@@ -134,11 +134,11 @@ standard/high drive split for LED_LINK.
 
 | Ref | Value | HDG item | Where |
 |---|---|---|---|
-| FB10 | BLM18SD220SN1 (22R@100 MHz, 6 A, 8 mOhm, 0603) | FB1 | `+VBAT_LTE` -> `NRF_VDD` (HDG *VDD*: "highly recommended", DCR < 0.1 ohm) |
+| FB10 | BLM18SD220SN1 (22R@100 MHz, 6 A, 8 mOhm, 0603) | FB1 | `+VBAT_LTE` -> `+VBAT_LTE_NRF` (HDG *VDD*: "highly recommended", DCR < 0.1 ohm) |
 | C100, C101 | 1 uF | C1, C2 (optional) | `+VBAT_LTE`, source side of FB10 |
 | C102 | 47 uF 0805 | C3 | VDD pin 14 |
 | C103 | 10 uF | C4 | VDD pin 14 |
-| R101 | 10k | R1 | ENABLE series from `NRF_VDD` (= `+VBAT_LTE` via FB10) |
+| R101 | 10k | R1 | ENABLE series from `+VBAT_LTE_NRF` (= `+VBAT_LTE` via FB10) |
 | C104 | 100 nF | -- | ENABLE decoupling (HDG *ENABLE*: recommended) |
 | C107 | 4.7 uF | C6 | VDD_GPIO pin 65 (HDG *VDD_GPIO*: minimum) |
 | C108 | 100 nF | C5 | VDD_GPIO pin 65 |
@@ -167,7 +167,7 @@ under load.
   *ENABLE sequence*). The regulation sheet does this: +3V3 rises 12-41 ms
   after +VBAT_LTE (power handoff). So R103 0R ties +3V3 straight to
   VDD_GPIO. The DNP fallback is U21 TPS22917 with an RC-delayed ON
-  (R102 100k / C105 1 uF from NRF_VDD; R155 QOD tie; C106 CIN). The
+  (R102 100k / C105 1 uF from +VBAT_LTE_NRF; R155 QOD tie; C106 CIN). The
   estimated delay with the 750k smart pull-down is ~10-12 ms to VIL(max)
   0.35 V and ~30 ms to VIH(min) 1.0 V (TI SLVSDW8B VIH/VIL/RPD). That
   estimate is not simulated.
@@ -222,7 +222,7 @@ external GNSS LNA, active high, configured with `AT%XCOEX0`.
   because no part was verified.
 
 **SIM.** Per HDG *UICC*: ESD/EMI filtering between the slot and the
-nRF9151 is recommended, the interface is 1.8 V Class C, SIM_1V8 can take
+nRF9151 is recommended, the interface is 1.8 V Class C, +1V8_SIM can take
 100-220 nF, and SIM_RST/CLK/IO should have test pads. (Pads TP40-TP43 were
 deleted 2026-11-18 to cut the board's pad count; the J12 socket pads and
 U22 pins are the probe points. This is a deliberate departure from the HDG

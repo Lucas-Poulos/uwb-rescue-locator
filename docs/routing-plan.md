@@ -228,9 +228,9 @@ groups with citations). Summary:
 | ordinary, fast | BLE bridge UART (TXD/RXD/RTS/CTS/IRQ) | FASTDIG | 0.2 | plane | no |
 | ordinary, fast | SWDIO/SWDCLK x2, debug UART | FASTDIG | 0.2 | plane | no |
 | ordinary | I2C_SCL/SDA, interrupts, LEDs, straps | Default | 0.2 | plane | no |
-| power | +5V_IN, +VSYS, VBATT_PROT, BATT_RAW, BARREL_VIN, SW_3V3, L1/L2_LTE | POWER_HI | 1.0 | | no |
-| power | +3V3, +VBAT_LTE, regulator outputs, NRF_VDD | POWER_MID | 0.5 | | no |
-| power | +3V3_A0-A3, +3V3_TCXO, +3V3_CLKBUF, +3V3_SNS, LNA VCC, NRF_VDD_GPIO | POWER_LO | 0.3 | | no |
+| power | +5V_IN, +VSYS, +VBATT_PROT, BATT_RAW, +VIN_BARREL, SW_3V3, L1/L2_LTE | POWER_HI | 1.0 | | no |
+| power | +3V3, +VBAT_LTE, regulator outputs, +VBAT_LTE_NRF | POWER_MID | 0.5 | | no |
+| power | +3V3_A0-A3, +3V3_TCXO, +3V3_CLKBUF, +3V3_SNS, LNA VCC, +3V3_NRF | POWER_LO | 0.3 | | no |
 
 Tolerances and where they come from:
 
@@ -487,7 +487,7 @@ skipped: no CLI yet).  Numbers:
 * Router (not mine): 168 of 418 connections unrouted at 150 s, 59.8 % complete.
 * Remaining DRC at that point: hole_to_hole 2 (a fan-out via against J32 pin 10), track_dangling 2,
   plus placement items (courtyards, silk, copper-to-edge).  Gates: direction policy fails with 302
-  ordinary-net segments (ESIM_VCC and others from the router/fan-out, not from the HS stage), GND
+  ordinary-net segments (+ESIM_VCC and others from the router/fan-out, not from the HS stage), GND
   tied fails (above), DRC hole_to_hole fails.  Warnings: thin power copper on 22 nets (0.2 mm stubs),
   courtyard gap < 0.6 mm on 69 pairs.
 

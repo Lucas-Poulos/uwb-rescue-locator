@@ -58,7 +58,7 @@ def color_for(net):
         return (200, 0, 200)
     if n.startswith(("UWB_", "A0_", "A1_", "A2_", "A3_")):
         return (0, 90, 220)
-    if n.startswith(("+", "VBATT", "BATT", "NRF_VDD", "SW_", "L1_", "L2_")):
+    if n.startswith(("+", "BATT", "SW_", "L1_", "L2_")):
         return (240, 140, 0)
     return (0, 150, 70)
 

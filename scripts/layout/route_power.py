@@ -1049,13 +1049,13 @@ DIST = [  # (short net, class, source pad)
     ("FB_3V3", "Default", None), ("FB_LTE", "Default", None),
     ("+3V3_A0", "POWER_LO", None), ("+3V3_A1", "POWER_LO", None), ("+3V3_A2", "POWER_LO", None), ("+3V3_A3", "POWER_LO", None),
     ("+3V3_TCXO", "POWER_LO", None), ("+3V3_CLKBUF", "POWER_LO", None),
-    ("NRF_VDD", "POWER_MID", ("U20", 14)), ("NRF_VDD_GPIO", "POWER_LO", ("U20", 65)),
+    ("+VBAT_LTE_NRF", "POWER_MID", ("U20", 14)), ("+3V3_NRF", "POWER_LO", ("U20", 65)),
     ("+VBAT_LTE_REG", "POWER_MID", ("U40", 6)), ("+VBAT_LTE", "POWER_MID", ("R302", 2)),
     ("+3V3_REG", "POWER_MID", ("L1", 2)), ("+VSYS", "POWER_HI", ("U1", 1)),
-    ("VBATT_PROT", "POWER_HI", ("U1", 14)), ("+5V_IN", "POWER_HI", ("U1", 17)),
-    ("BATT_RAW", "POWER_HI", ("BT1", 1)), ("BARREL_VIN", "POWER_HI", ("J1", 1)),
-    ("+3V3", "POWER_MID", ("R300", 2)), ("+3V3_SNS", "POWER_LO", None), ("GNSS_LNA_VCC", "POWER_LO", None),
-    ("ESIM_VCC", "POWER_LO", None), ("SIM_CARD_VCC", "POWER_LO", None),
+    ("+VBATT_PROT", "POWER_HI", ("U1", 14)), ("+5V_IN", "POWER_HI", ("U1", 17)),
+    ("BATT_RAW", "POWER_HI", ("BT1", 1)), ("+VIN_BARREL", "POWER_HI", ("J1", 1)),
+    ("+3V3", "POWER_MID", ("R300", 2)), ("+3V3_SNS", "POWER_LO", None), ("+2V8_GNSS", "POWER_LO", None),
+    ("+ESIM_VCC", "POWER_LO", None), ("+SIM_VCC", "POWER_LO", None),
 ]
 
 

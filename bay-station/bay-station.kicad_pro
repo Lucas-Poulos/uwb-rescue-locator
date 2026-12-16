@@ -852,7 +852,7 @@
       },
       {
         "netclass": "POWER_HI",
-        "pattern": "VBATT_PROT"
+        "pattern": "+VBATT_PROT"
       },
       {
         "netclass": "POWER_HI",
@@ -860,7 +860,7 @@
       },
       {
         "netclass": "POWER_HI",
-        "pattern": "BARREL_VIN"
+        "pattern": "+VIN_BARREL"
       },
       {
         "netclass": "POWER_HI",
@@ -892,7 +892,7 @@
       },
       {
         "netclass": "POWER_MID",
-        "pattern": "*NRF_VDD"
+        "pattern": "*+VBAT_LTE_NRF"
       },
       {
         "netclass": "POWER_LO",
@@ -912,11 +912,11 @@
       },
       {
         "netclass": "POWER_LO",
-        "pattern": "*GNSS_LNA_VCC"
+        "pattern": "*+2V8_GNSS"
       },
       {
         "netclass": "POWER_LO",
-        "pattern": "*NRF_VDD_GPIO"
+        "pattern": "*+3V3_NRF"
       }
     ]
   },

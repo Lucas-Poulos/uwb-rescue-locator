@@ -478,6 +478,33 @@ not settle:
 
 ## Resolved
 
+- **Bay-station power nets are power symbols named `+<volts>_<suffix>` (2026-12-16).**
+  All 316 supply and `GND` global/local labels on the nine bay-station sheets are now KiCad
+  power symbols (stock `power:+3V3` / `+BATT` / `+1V8` / `+5V` / `GND` graphics with the rail
+  name as Value), so every rail reads as a supply on the page and gets the same global
+  behaviour regardless of which sheet it is on. Off-convention rails were renamed:
+  `BARREL_VIN` -> `+VIN_BARREL`, `VBATT_PROT` -> `+VBATT_PROT`, `NRF_VDD` -> `+VBAT_LTE_NRF`,
+  `NRF_VDD_GPIO` -> `+3V3_NRF`, `SIM_1V8` -> `+1V8_SIM`, `SIM_CARD_VCC` -> `+SIM_VCC`,
+  `ESIM_VCC` -> `+ESIM_VCC`, `GNSS_LNA_VCC` -> `+2V8_GNSS`, `A0..A3_VDD2A` ->
+  `+3V3_A0..A3_VDD2A`. Sheet-local rails (`+3V3_A0..3`, `+3V3_TCXO`, `+3V3_CLKBUF`,
+  `+3V3_SNS`, `+3V3_REG`, `+VBAT_LTE_REG`) lose their `/Sheet/` prefix because a power
+  symbol is global; `power_nets.json`, `hs_nets.json` (hence the `.kicad_pro` patterns),
+  `testpoint_labels.json`, `route_power.py` and the PCB net names were updated to match.
+  Control and switch-node nets (`EN_3V3`, `FB_3V3`, `PG_3V3`, `SW_3V3`) keep their names.
+  The nRF9151 *pin* `SIM_1V8` keeps Nordic's name.
+  - **Checked against the pre-change tree** (`kicad-cli` 10.0.5): the netlist has the same 335
+    nets with identical pin sets (21 renamed, none merged or split); ERC is unchanged at the 7
+    `lib_symbol_mismatch` warnings; PCB-vs-schematic parity is unchanged at the 27 existing
+    `net_conflict` items; no net changed netclass; `check_gates.py --skip-drc` output is identical.
+  - **Two `PWR_FLAG`s added** (`+VIN_BARREL` on power_bms, `+3V3_REG` on regulation): neither net
+    has a power-output pin, and a power symbol is a power input, so ERC otherwise reports
+    "power pin not driven".
+  - **Not done:** `+1V8_SIM`, `+SIM_VCC`, `+ESIM_VCC` and `+3V3_A?_VDD2A` still have no `POWER_*`
+    netclass pattern (they were Default before too). Symbol text is placed by rule, not by eye,
+    so some values overlap on crowded stubs (e.g. around J30/J31); only the regulation sheet
+    has been looked at.
+  - Older entries below still use the pre-rename names.
+
 - **30 m range target: no on-board LNAs; PCB goes to 6 layers; Freerouting approved (2026-11-23).**
   - **Range.** The station must work at about 30 m. DW3000 Datasheet v1.1 Table 12
     gives an 86 dB link budget at CH5 (850 kbps, 1024-symbol preamble; 0 dBi

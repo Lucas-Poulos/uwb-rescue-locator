@@ -36,7 +36,7 @@ kicad-cli netlist, gives 0 mismatches.
   - DNP LNA bypass: R124.
   - DNP ESD footprint D100 and shunt C126.
 - **SIM**: U22 TPD3F303DPVR ESD/EMI filter, J12 GCT SIM8060-6-0-14-00-A
-  nano-SIM, C111 100 nF on SIM_1V8. DNP eSIM/MFF2 U23 is selected by 0R
+  nano-SIM, C111 100 nF on +1V8_SIM. DNP eSIM/MFF2 U23 is selected by 0R
   steering (R106-R109 fitted, R110-R113 DNP).
 - **BT840 U3** is now the bridge:
   - UART with the cross-over done on this sheet, through R140-R144 0R.
@@ -90,7 +90,7 @@ DNP eSIM MFF2 (U23) + steering 0R (R106-R113),DNP / 0R 0603,bay_station:eSIM_MFF
 "RF connectors LTE / GNSS / LTE test (J10, J11, J13 DNP)",Hirose U.FL-R-SMT-1(10),Connector:Conn_Coaxial (KiCad default),Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical (KiCad default),https://www.hirose.com/product/series/U.FL,"Hirose PDF not downloaded (fetch failed) -- verify MPN and footprint. LTE/GNSS only (< 6 GHz); UWB CH5 stays SMA."
 "RF pi/steering pads (C124-C126, C130, C131, R123-R125, R130, R131) and DNP ESD (D100, D101) and DNP bias tee (L100, R122, C122)",0R / DNP 0402,Device:R / Device:C / Device:D_TVS / Device:L,*_0402_1005Metric,n/a,"0402 on RF paths (smaller discontinuity than 0603 at 0.7-2.2 GHz). HDG ANT/GNSS: >=3-component match, extra ESD recommended. ESD and bias-tee part values not chosen (estimates)."
 "Bridge / host series links (R140-R145, R150-R154)",0R 0603,Device:R,Resistor_SMD:R_0603_1608Metric,n/a,"Rework links; R150/R151 can become 33-100R edge-rate resistors (HDG GPIOs)."
-"Local test pads (TP40-TP50, TP52, TP53)",test pad,Connector:TestPoint,TestPoint:TestPoint_Pad_D1.0mm,n/a,"Sheet-local nets only (SIM, COEX1/2, LNA rail/enable, NRF_VDD, VDD_GPIO, ENABLE, DEC0, VGPIO_IN)."
+"Local test pads (TP40-TP50, TP52, TP53)",test pad,Connector:TestPoint,TestPoint:TestPoint_Pad_D1.0mm,n/a,"Sheet-local nets only (SIM, COEX1/2, LNA rail/enable, +VBAT_LTE_NRF, VDD_GPIO, ENABLE, DEC0, VGPIO_IN)."
 ```
 
 Change: the I2C pull-up row for **R37/R38 becomes 3.3k** (reason: nRF9151
@@ -149,7 +149,7 @@ New Open:
 ## 5. For other sheet owners
 
 - **power**: +VBAT_LTE and ENABLE are wired as you assumed. ENABLE is
-  NRF_VDD (= +VBAT_LTE after FB10) through R101 10k + C104. No second 1k
+  +VBAT_LTE_NRF (= +VBAT_LTE after FB10) through R101 10k + C104. No second 1k
   on nRESET. Figures you asked for, all from the HDG:
   - VDD 3.0-5.5 V.
   - Peak about 500 mA at 3.7 V (*Maximum output power*).

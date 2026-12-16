@@ -20,7 +20,7 @@ footprints placed on the PCB, no wires drawn -- every net is carried by
   needs several caps across multiple 3V3 pins per Espressif's hardware
   design guidelines; DWM3000 needs its own decoupling per the Qorvo
   datasheet). This sheet only decouples the rails it directly produces
-  (`+VSYS`, `VBATT_PROT`) at the point they leave the IC, for whatever loads
+  (`+VSYS`, `+VBATT_PROT`) at the point they leave the IC, for whatever loads
   attach downstream.
 - **No dedicated 3.3V buck/LDO regulator on this sheet.** MCP73871's `OUT`
   power-path pin is *not* a regulated 3.3V rail -- it tracks close to
@@ -47,9 +47,9 @@ footprints placed on the PCB, no wires drawn -- every net is carried by
   to the host's logic supply, not to the battery rail that happens to pass
   through here.
 
-  The caution below was correct and is worth keeping. `VBATT_PROT` reaches
+  The caution below was correct and is worth keeping. `+VBATT_PROT` reaches
   ~4.2 V at full charge, which would exceed the nRF52840's 3.6 V I/O
-  maximum. **Pull to `+3V3`, never to `VBATT_PROT`.**
+  maximum. **Pull to `+3V3`, never to `+VBATT_PROT`.**
 
   What makes `+3V3` safe in the other direction -- the MAX17048 being
   powered from the battery rail while its bus sits at 3.3 V -- is that I2C
@@ -85,7 +85,7 @@ footprints placed on the PCB, no wires drawn -- every net is carried by
 | R6, R7 | 5.1k 0603 | `Device:R` | -- | CC1/CC2 pulldowns, matches USB-C spec + sibling wristband project convention. |
 | D2 | TVS, ESD5B5.0ST1G | `Device:D_TVS` | https://www.onsemi.com/pdf/datasheet/esd5b5.0st1-d.pdf | 5V standoff (min breakdown 5.8V, clamp 5.8V typ, 50W peak pulse), SOD-523. Shared across the barrel-jack/USB-C `+5V_IN` node. Clamp voltage (5.8V) stays comfortably under MCP73871's 7.0V absolute-max `IN` rating. Already the part suggested in `libs/components.csv` for USB VBUS; reused here rather than sourcing a second part. |
 | D3 | TVS, ESD5B5.0ST1G (same part as D2) | `Device:D_TVS` | (same as D2) | Battery-line protection. 5V standoff comfortably exceeds the single-cell Li-Ion's 3.0-4.4V normal range (~14%+ margin at 4.4V) while still clamping well below MCP73871's abs-max `VDD` rating. Reusing the identical part as D2 for BOM commonality rather than sourcing a battery-specific TVS. |
-| Q1 | P-MOSFET, AO3401A | `Transistor_FET:AO3401A` | http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf | Reverse-battery-polarity "ideal diode": source = BT1 `+` (`BATT_RAW`), gate pulled to GND through R1 (100k), drain feeds `VBATT_PROT`. -4.0A / -30V SOT-23 (AOS datasheet, already the exact part in KiCad's own `Transistor_FET.kicad_sym`, verified pinout 1=G/2=S/3=D against the datasheet's own SOT-23 pin diagram). -4A rating gives ~3-4x headroom over the expected combined charge (500 mA) + system-load (~1A peak, ESP32-S3 Wi-Fi TX bursts + 4x DWM3000) current, without stepping up to a larger SO-8 part -- SOT-23 was judged sufficient rather than "size for size's sake." **Cache note:** this symbol's embedded `lib_symbols` copy is a flattened, self-contained duplicate of KiCad's real `Transistor_FET:AO3401A` (which normally uses `(extends "TP0610T")`), not the extends-based original -- see "AO3401A extends-symbol issue" below. |
+| Q1 | P-MOSFET, AO3401A | `Transistor_FET:AO3401A` | http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf | Reverse-battery-polarity "ideal diode": source = BT1 `+` (`BATT_RAW`), gate pulled to GND through R1 (100k), drain feeds `+VBATT_PROT`. -4.0A / -30V SOT-23 (AOS datasheet, already the exact part in KiCad's own `Transistor_FET.kicad_sym`, verified pinout 1=G/2=S/3=D against the datasheet's own SOT-23 pin diagram). -4A rating gives ~3-4x headroom over the expected combined charge (500 mA) + system-load (~1A peak, ESP32-S3 Wi-Fi TX bursts + 4x DWM3000) current, without stepping up to a larger SO-8 part -- SOT-23 was judged sufficient rather than "size for size's sake." **Cache note:** this symbol's embedded `lib_symbols` copy is a flattened, self-contained duplicate of KiCad's real `Transistor_FET:AO3401A` (which normally uses `(extends "TP0610T")`), not the extends-based original -- see "AO3401A extends-symbol issue" below. |
 | R1 | 100k 0603 | `Device:R` | -- | Q1 gate-to-GND bias resistor. Gate leakage is negligible, so any value in the 100k-1M range works; 100k chosen as a common, unremarkable value. |
 | BT1 | 3.7V Li-Ion cell, JST-PH pigtail | `Device:Battery_Cell` | n/a (generic) | Backup/topped-off single-cell Li-Ion. JST-PH chosen over the 18650-holder alternative noted in `libs/components.csv` for consistency with the wristband project's existing convention; either is compatible with MCP73871/MAX17048's single-cell (3.0-4.4V) assumptions. |
 | U1 | MCP73871 | `Battery_Management:MCP73871` | https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73871-Data-Sheet-20002090E.pdf | Charge management + power-path IC. See dedicated section below. |
@@ -96,10 +96,10 @@ footprints placed on the PCB, no wires drawn -- every net is carried by
 | TH1 | 10k NTC, B25/50 ~3380 K | `Device:Thermistor_NTC` | n/a (generic; see "THERM cold-charge window") | MCP73871 THERM battery-temperature sense. A plain 10k/B3380 NTC gives a +1.1 to +5.0 C cold cut-off with no trim resistor -- see below. Must be on the cell, not the PCB. |
 | C1 | 10uF 0603 | `Device:C` | -- | MCP73871 `IN` decoupling, value from the datasheet's typical application circuit (page 2 diagram) -- note Section 3.1's *minimum* is 4.7uF; 10uF is the diagram's actual shown value. See "open concerns" re: 10uF in a 0603 case. |
 | C2 | 4.7uF 0603 | `Device:C` | -- | MCP73871 `OUT` decoupling / `+VSYS` rail bulk cap, per datasheet typical application circuit. |
-| C3 | 4.7uF 0603 | `Device:C` | -- | MCP73871 `VBAT`/`VBATT_PROT` decoupling, per datasheet typical application circuit. |
+| C3 | 4.7uF 0603 | `Device:C` | -- | MCP73871 `VBAT`/`+VBATT_PROT` decoupling, per datasheet typical application circuit. |
 | U2 | MAX17048G+T10 | `bay_station:MAX17048G+T10` | https://www.analog.com/media/en/technical-documentation/data-sheets/max17048-max17049.pdf | Fuel gauge, hand-authored symbol already in `libs/bay_station.kicad_sym` (not modified by this task). |
 | C4 | 0.1uF 0603 | `Device:C` | -- | MAX17048 VDD decoupling, the standard value from Maxim/ADI's typical operating circuit for this part. |
-| #FLG01, #FLG02 | `power:PWR_FLAG` | n/a | -- | Not physical parts (`in_bom no`, `on_board no`). Asserts to ERC that `GND` and `+5V_IN` are legitimately externally-sourced nets (from the connectors/battery) even though no placed symbol has a `power_out`-type pin on those specific nets -- the standard KiCad mechanism for exactly this situation. `VBATT_PROT` and `+VSYS` don't need one: MCP73871's `VBAT` (pins 14/15) and `OUT` (pins 1/20) pins are themselves `power_out` type and already satisfy ERC for those two nets. |
+| #FLG01, #FLG02 | `power:PWR_FLAG` | n/a | -- | Not physical parts (`in_bom no`, `on_board no`). Asserts to ERC that `GND` and `+5V_IN` are legitimately externally-sourced nets (from the connectors/battery) even though no placed symbol has a `power_out`-type pin on those specific nets -- the standard KiCad mechanism for exactly this situation. `+VBATT_PROT` and `+VSYS` don't need one: MCP73871's `VBAT` (pins 14/15) and `OUT` (pins 1/20) pins are themselves `power_out` type and already satisfy ERC for those two nets. |
 
 ## MCP73871 charge + power-path circuit
 
@@ -153,7 +153,7 @@ Reused the datasheet's own worked numeric example verbatim (assumes a
 330k) from input to VPCC, R2(=R5 here, 110k) from VPCC to GND, giving
 VPCC = 5V x 110k/(330k+110k) = 1.23V, the datasheet's stated threshold.
 
-**VBAT/VBAT_SENSE (pins 14/15/16):** grouped onto one node (`VBATT_PROT`,
+**VBAT/VBAT_SENSE (pins 14/15/16):** grouped onto one node (`+VBATT_PROT`,
 downstream of the reverse-protection FET) with a single 4.7uF cap, matching
 the datasheet's own typical-circuit simplification (no separate Kelvin-sense
 resistor).
@@ -167,7 +167,7 @@ Per the datasheet already cited/verified in `libs/README.md` and
 `libs/components.csv` (pin functions already fully verified there; not
 re-verified here). CTG (pin 1) -> GND per its description ("connect to
 ground"). QSTRT (pin 6) -> GND ("tie to GND if unused"). VDD (pin 3, also
-the cell-voltage-sense input) -> `VBATT_PROT`, i.e. connected *downstream*
+the cell-voltage-sense input) -> `+VBATT_PROT`, i.e. connected *downstream*
 of the reverse-protection FET rather than directly to BT1+, so the fuel
 gauge is covered by the same reverse-battery protection as the rest of the
 circuit -- accepted trade-off: the FET's Rds(on) introduces a small IR drop
@@ -292,7 +292,7 @@ the cell.** TH1 on the PCB measures the board. Either use a 3-wire pack
 with an integrated 10k NTC (wire it to THERM/GND in place of TH1) or bond
 TH1 to the cell. Unchanged in this pass because the pack is not chosen.
 
-Test pads on this sheet: TP415 `VBATT_PROT`, TP416 `THERM`, TP417 `BATT_RAW`
+Test pads on this sheet: TP415 `+VBATT_PROT`, TP416 `THERM`, TP417 `BATT_RAW`
 (2026-11-17). TP414 `+5V_IN` was deleted 2026-11-18 as a duplicate of TP104;
 `+VSYS` has its pads on `testpoints.kicad_sch`. No current-break link was added here: the two
 regulator break points (`regulation_notes.md` Sec 5) cover the loads, and a

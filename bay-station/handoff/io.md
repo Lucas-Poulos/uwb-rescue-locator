@@ -241,7 +241,7 @@ New **Open** items:
 
 - **power**: rename `FG_SCL`/`FG_SDA` -> `I2C_SCL`/`I2C_SDA` (contract). Keep
   `+5V_IN` spelled exactly (indicators + TP104 use it). Add local test pads on
-  `VBATT_PROT`, `BATT_RAW`, `VPCC`, `THERM` if you want them -- not contract
+  `+VBATT_PROT`, `BATT_RAW`, `VPCC`, `THERM` if you want them -- not contract
   nets, so I did not. `+VBAT_LTE` needs its current break; TP100 is the rail pad.
 - **regulation**: the rail must be labelled `+3V3` (TP1 previously read
   `+3V3_SYS` and the regulation title still says `+3V3_SYS`).

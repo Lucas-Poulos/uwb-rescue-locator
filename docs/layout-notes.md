@@ -257,7 +257,7 @@ R231/R233/C24/C26 show 20-21 mm because the R -> C leg of the clock link is itse
 buffer-to-chip run); J33 20.8 (debug UART header at the south edge, nRF at north), D4/D6/R31 19.6-19.7 (charger LEDs on the
 south edge, by design). The DNP load-switch parts around U21 (U21, R102-R104, C105, C106, R155) were 13-23 mm from the nRF
 in the first pass (they did not fit their region); they are now a compact cluster at (52-59, 18-30), 2-4 mm between
-members, 6-10 mm from U20's west pin 65 (NRF_VDD_GPIO) (they are placed with the pin-critical host
+members, 6-10 mm from U20's west pin 65 (+3V3_NRF) (they are placed with the pin-critical host
 parts, before the test pads).
 
 ## Rotations and conventions

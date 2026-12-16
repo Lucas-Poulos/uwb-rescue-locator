@@ -105,18 +105,18 @@ load. Detail: `bay-station/connectivity_notes.md` section 3.
 
 | Passive | Value | Role | Status |
 |---|---|---|---|
-| FB10 | BLM18SD220SN1 (22 ohm @ 100 MHz, 6 A, 8 mOhm) | `+VBAT_LTE` -> `NRF_VDD` bead, "highly recommended", DCR < 0.1 ohm (HDG *VDD*) [FB1] | Placed |
+| FB10 | BLM18SD220SN1 (22 ohm @ 100 MHz, 6 A, 8 mOhm) | `+VBAT_LTE` -> `+VBAT_LTE_NRF` bead, "highly recommended", DCR < 0.1 ohm (HDG *VDD*) [FB1] | Placed |
 | C100, C101 | 1uF | VDD bank, source side of FB10 [C1, C2 -- optional] | Placed |
 | C102 | 47uF 0805 | VDD pin 14 bulk [C3] | Placed |
 | C103 | 10uF | VDD pin 14 [C4] | Placed |
-| R101 | 10k | ENABLE series resistor from `NRF_VDD` (HDG *ENABLE*) [R1] | Placed. The `+3V3`-after-VDD sequencing on regulation assumes ENABLE is tied this way |
+| R101 | 10k | ENABLE series resistor from `+VBAT_LTE_NRF` (HDG *ENABLE*) [R1] | Placed. The `+3V3`-after-VDD sequencing on regulation assumes ENABLE is tied this way |
 | C104 | 100nF | ENABLE decoupling (HDG *ENABLE*: recommended) | Placed |
 | C107 | 4.7uF | VDD_GPIO pin 65 -- the HDG minimum [C6] | Placed |
 | C108 | 100nF | VDD_GPIO pin 65 [C5] | Placed |
 | C109 | 4.7uF X5R | DEC0 pin 24, ground to the nRF9151 GND plane [C7] | Placed |
 | C110 | 100nF | nRESET pin 9, close to the pin (HDG *nRESET*) [C8] | Placed |
 | R313 | 1k | nRESET series, on `programming_debug` [R2]. **No pull-up anywhere** -- "External pull-up is not allowed" (13k internal to 2.2 V) | Placed |
-| C111 | 100nF | SIM_1V8 (HDG *UICC*: 100-220 nF may be added) | Placed |
+| C111 | 100nF | +1V8_SIM (HDG *UICC*: 100-220 nF may be added) | Placed |
 | R103 / R104 | 0R / 0R | `+3V3` -> VDD_GPIO; R104 is the VDD_GPIO current-measure link | Placed. DNP fallback U21 TPS22917 + R102/C105/C106/R155 if the regulation-sheet delay ever proves short |
 
 **GNSS LNA (U24 BGA524N6, U25 TPS7A0228 2.8 V), from Infineon DS Rev 3.5
@@ -224,7 +224,7 @@ Real typical application circuit + Sections 3-5, DS20002090E, page 2.
 | TH1 | 10k NTC | THERM battery-temperature bias (typical application circuit) | Placed |
 | C1 | 10uF | IN decoupling (datasheet diagram's shown value; Section 3.1's stated *minimum* is 4.7uF) | Placed -- flagged: 10uF in an 0603 case may be tight to source at a real working voltage rating, verify at BOM time |
 | C2 | 4.7uF | OUT/+VSYS decoupling | Placed |
-| C3 | 4.7uF | VBAT/VBATT_PROT decoupling | Placed |
+| C3 | 4.7uF | VBAT/+VBATT_PROT decoupling | Placed |
 
 Strap pins (SEL, PROG2, TE, CE) are tied directly to logic rails, not through
 passives -- see `bay-station/power_bms_notes.md` for the full reasoning.

@@ -145,7 +145,7 @@ The dense placed board (T) is the worst case: the 128 x 68 top side leaves 108 p
 * IIS2MDC axes and Z direction (above). IIS2DLPC axes are read from the figure,
   not from a mechanical drawing of the die.
 * Station FWD direction and frame axes (positioning.md defines none).
-* J1 `CENTRE +`: taken from the schematic (pad 1 = tip = `BARREL_VIN`, `power_bms_notes.md` "Pin 1 = tip/+"); the CUI PJ-063AH drawing was not checked for which pad is the centre pin. `5V ONLY` follows the MCP73871 VIN limit note (`power_bms_notes.md`), not a measured spec.
+* J1 `CENTRE +`: taken from the schematic (pad 1 = tip = `+VIN_BARREL`, `power_bms_notes.md` "Pin 1 = tip/+"); the CUI PJ-063AH drawing was not checked for which pad is the centre pin. `5V ONLY` follows the MCP73871 VIN limit note (`power_bms_notes.md`), not a measured spec.
 * LED cathode orientation vs the real Kingbright parts (open note in `indicators.kicad_sch`).
 * D4 `CHG` / D5 `FULL` / D6 `PG` wording comes from the sheet's truth table; D4 also means low-battery on some MCP73871 variants.
 * BT840 antenna region is taken from the footprint description; keep clear of copper below it per Fanstel datasheet p.16 (not re-read here).

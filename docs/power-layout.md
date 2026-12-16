@@ -75,7 +75,7 @@ their area is not tabulated. The output loops (L - Cout - GND) carry triangular,
 Stage 6 (`route_manhattan.py`) must skip every net in `routed_nets`. **Left unconnected** (A* found no path within the
 class ladder or the corridors/keep-outs blocked it; to be finished by hand or by `route_manhattan.py --only`):
 +5V_IN (the whole net: U1 IN pins, J2, D2, C1, R4, R31, TP104), +3V3_SNS (orientation sensors), most of
-+3V3_A0..A3 (FB1.1 and DW3210 VDD pins 26/29 on A0/A1/A2/A3 are not tied to the caps on four anchors), GNSS_LNA_VCC (U24),
++3V3_A0..A3 (FB1.1 and DW3210 VDD pins 26/29 on A0/A1/A2/A3 are not tied to the caps on four anchors), +2V8_GNSS (U24),
 +3V3 sinks C212, R104, R202, R203, R411, +3V3_TCXO C211. Ground-via failures: C211.2, C60.2, C67.2. Pads of test
 points on routed nets are connected only when the net routing reaches them (see the JSON). Several hot-loop sub-connections
 failed in the L/Z shape step and were left to the A* (`FAIL connect ...` lines): U8 PG pull-up path, U40 feed

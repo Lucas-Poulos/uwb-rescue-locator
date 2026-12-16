@@ -24,15 +24,15 @@
    "U1.3",
    "U1.9"
   ],
-  "/Clock Distribution/+3V3_TCXO": [
+  "+3V3_TCXO": [
    "C211.1"
   ],
-  "/Connectivity/GNSS_LNA_VCC": [
+  "+2V8_GNSS": [
    "C128.1",
    "U24.2",
    "U24.6"
   ],
-  "/Orientation/+3V3_SNS": [
+  "+3V3_SNS": [
    "C36.1",
    "C401.1",
    "C402.1",
@@ -46,12 +46,12 @@
    "U11.2",
    "U11.9"
   ],
-  "/UWB Array/+3V3_A0": [
+  "+3V3_A0": [
    "FB1.1",
    "U4.26",
    "U4.29"
   ],
-  "/UWB Array/+3V3_A1": [
+  "+3V3_A1": [
    "C48.1",
    "C51.1",
    "C52.1",
@@ -59,10 +59,10 @@
    "U5.26",
    "U5.29"
   ],
-  "/UWB Array/+3V3_A2": [
+  "+3V3_A2": [
    "U6.26"
   ],
-  "/UWB Array/+3V3_A3": [
+  "+3V3_A3": [
    "C66.1",
    "U7.26"
   ]
@@ -135,7 +135,7 @@
     "U8.4"
    ]
   },
-  "/Clock Distribution/+3V3_CLKBUF": {
+  "+3V3_CLKBUF": {
    "cls": "POWER_LO",
    "pads_connected": [
     "C213.1",
@@ -146,7 +146,7 @@
     "U31.6"
    ]
   },
-  "/Clock Distribution/+3V3_TCXO": {
+  "+3V3_TCXO": {
    "cls": "POWER_LO",
    "pads_connected": [
     "C210.1",
@@ -156,7 +156,7 @@
     "U30.6"
    ]
   },
-  "/Connectivity/ESIM_VCC": {
+  "+ESIM_VCC": {
    "cls": "POWER_LO",
    "pads_connected": [
     "C112.1",
@@ -164,7 +164,7 @@
     "U23.C1"
    ]
   },
-  "/Connectivity/GNSS_LNA_VCC": {
+  "+2V8_GNSS": {
    "cls": "POWER_LO",
    "pads_connected": [
     "C129.1",
@@ -173,7 +173,7 @@
     "U25.5"
    ]
   },
-  "/Connectivity/NRF_VDD": {
+  "+VBAT_LTE_NRF": {
    "cls": "POWER_MID",
    "pads_connected": [
     "C102.1",
@@ -185,7 +185,7 @@
     "U20.14"
    ]
   },
-  "/Connectivity/NRF_VDD_GPIO": {
+  "+VBAT_LTE_NRF_GPIO": {
    "cls": "POWER_LO",
    "pads_connected": [
     "C107.1",
@@ -197,14 +197,14 @@
     "U21.6"
    ]
   },
-  "/Connectivity/SIM_CARD_VCC": {
+  "+SIM_VCC": {
    "cls": "POWER_LO",
    "pads_connected": [
     "J12.1",
     "R106.2"
    ]
   },
-  "/Orientation/+3V3_SNS": {
+  "+3V3_SNS": {
    "cls": "POWER_LO",
    "pads_connected": [
     "C35.1",
@@ -212,7 +212,7 @@
     "U10.9"
    ]
   },
-  "/Regulation/+3V3_REG": {
+  "+3V3_REG": {
    "cls": "POWER_MID",
    "pads_connected": [
     "C21.1",
@@ -225,7 +225,7 @@
     "TP400.1"
    ]
   },
-  "/Regulation/+VBAT_LTE_REG": {
+  "+VBAT_LTE_REG": {
    "cls": "POWER_MID",
    "pads_connected": [
     "C301.1",
@@ -278,7 +278,7 @@
     "U8.3"
    ]
   },
-  "/UWB Array/+3V3_A0": {
+  "+3V3_A0": {
    "cls": "POWER_LO",
    "pads_connected": [
     "C40.1",
@@ -289,7 +289,7 @@
     "U4.23"
    ]
   },
-  "/UWB Array/+3V3_A1": {
+  "+3V3_A1": {
    "cls": "POWER_LO",
    "pads_connected": [
     "C50.1",
@@ -297,7 +297,7 @@
     "U5.23"
    ]
   },
-  "/UWB Array/+3V3_A2": {
+  "+3V3_A2": {
    "cls": "POWER_LO",
    "pads_connected": [
     "C56.1",
@@ -310,7 +310,7 @@
     "U6.29"
    ]
   },
-  "/UWB Array/+3V3_A3": {
+  "+3V3_A3": {
    "cls": "POWER_LO",
    "pads_connected": [
     "C64.1",
@@ -322,7 +322,7 @@
     "U7.29"
    ]
   },
-  "BARREL_VIN": {
+  "+VIN_BARREL": {
    "cls": "POWER_HI",
    "pads_connected": [
     "D1.2",
@@ -337,7 +337,7 @@
     "TP417.1"
    ]
   },
-  "VBATT_PROT": {
+  "+VBATT_PROT": {
    "cls": "POWER_HI",
    "pads_connected": [
     "C3.1",

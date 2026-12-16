@@ -94,7 +94,7 @@
   "TP415": {
    "label": "VBAT PROT",
    "group": "power",
-   "net": "VBATT_PROT"
+   "net": "+VBATT_PROT"
   },
   "TP416": {
    "label": "THERM",
@@ -304,17 +304,17 @@
   "TP47": {
    "label": "LNA VCC",
    "group": "modem",
-   "net": "GNSS_LNA_VCC"
+   "net": "+2V8_GNSS"
   },
   "TP48": {
    "label": "NRF VDD",
    "group": "modem",
-   "net": "NRF_VDD"
+   "net": "+VBAT_LTE_NRF"
   },
   "TP49": {
    "label": "VDD GPIO",
    "group": "modem",
-   "net": "NRF_VDD_GPIO"
+   "net": "+3V3_NRF"
   },
   "TP50": {
    "label": "NRF ENABLE",

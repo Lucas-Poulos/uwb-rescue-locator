@@ -44,7 +44,7 @@ Rules:
 **Sheet-local rails** (not contract nets, listed so nobody re-invents them):
 `+3V3_SNS` (orientation, after the R411 break), `+3V3_TCXO` and `+3V3_CLKBUF`
 (clock_dist, after R225/R226), `+3V3_A0`..`+3V3_A3` (uwb_array, after
-R200-R203), `NRF_VDD` (connectivity, `+VBAT_LTE` after FB10), and the
+R200-R203), `+VBAT_LTE_NRF` (connectivity, `+VBAT_LTE` after FB10), and the
 regulator-side `+3V3_REG` / `+VBAT_LTE_REG` (regulation, before the break
 links).
 

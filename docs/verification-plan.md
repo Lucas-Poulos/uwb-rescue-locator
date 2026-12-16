@@ -283,7 +283,7 @@ inductor pad instead.
 | TP408 (EN LTE) | `EN_LTE` | U40 EN = battery UVLO divider | `+VSYS` x 0.344 (~1.72 V at 5 V); rails off below `+VSYS` 2.82-3.00 V, on above 3.11-3.29 V | 3 |
 | TP409 (PG LTE) | `PG_LTE` | U40 power good, releases `EN_3V3` | high once VOUT >= 95 % | 3 |
 | TP410 (FB LTE) | `FB_LTE` | U40 feedback | 0.495-0.505 V (TI SLVSEU9D) | 3 |
-| TP415 (VBAT PROT) | `VBATT_PROT` | Cell after the Q1 reverse-polarity FET | = cell voltage (3.0-4.2 V) | 3 |
+| TP415 (VBAT PROT) | `+VBATT_PROT` | Cell after the Q1 reverse-polarity FET | = cell voltage (3.0-4.2 V) | 3 |
 | TP416 (THERM) | `THERM` | MCP73871 THERM / NTC | ~0.5 V at 25 C (10k x ~50 uA); charging stops at 1.20-1.26 V, i.e. +1.1..+5.3 C | 7 |
 | TP417 (BATT RAW) | `BATT_RAW` | Raw cell at the connector | record at each UVLO event | 3 |
 
@@ -308,10 +308,10 @@ Descriptions on `connectivity.kicad_sch`. TP40-TP45, TP52 and TP53 were deleted 
 | TP | Net | Purpose | Expect | Stage |
 |---|---|---|---|---|
 | TP46 (LNA EN) | `GNSS_LNA_EN` | COEX0 -> U25 LDO enable | high only during GNSS reception (`AT%XCOEX0`) | 5 |
-| TP47 (LNA VCC) | `GNSS_LNA_VCC` | BGA524N6 supply (U25 output) | 2.8 V during GNSS, else 0 V | 5 |
-| TP48 (NRF VDD) | `NRF_VDD` | nRF9151 VDD after FB10 | = `+VBAT_LTE` minus the bead drop (FB10 8 mOhm DCR) | 3 |
-| TP49 (VDD GPIO) | `NRF_VDD_GPIO` | nRF9151 VDD_GPIO pin side | = `+3V3`, rising >= 6 ms after `NRF_VDD` (HDG *ENABLE sequence*) | 3 |
-| TP50 (NRF ENABLE) | `NRF_ENABLE` | ENABLE, R101 10k from `NRF_VDD` | = `NRF_VDD`; high threshold >= 0.89 x VDD (HDG *ENABLE*) | 3 |
+| TP47 (LNA VCC) | `+2V8_GNSS` | BGA524N6 supply (U25 output) | 2.8 V during GNSS, else 0 V | 5 |
+| TP48 (NRF VDD) | `+VBAT_LTE_NRF` | nRF9151 VDD after FB10 | = `+VBAT_LTE` minus the bead drop (FB10 8 mOhm DCR) | 3 |
+| TP49 (VDD GPIO) | `+3V3_NRF` | nRF9151 VDD_GPIO pin side | = `+3V3`, rising >= 6 ms after `+VBAT_LTE_NRF` (HDG *ENABLE sequence*) | 3 |
+| TP50 (NRF ENABLE) | `NRF_ENABLE` | ENABLE, R101 10k from `+VBAT_LTE_NRF` | = `+VBAT_LTE_NRF`; high threshold >= 0.89 x VDD (HDG *ENABLE*) | 3 |
 
 ### Orientation local pad
 
