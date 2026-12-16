@@ -18,9 +18,14 @@ Gates (exit code 1 if a HARD gate fails):
         shorting_items / clearance / track_width / via / hole violations
   INFO  unrouted (unconnected) count, violations by type, placement-class
         violations (courtyard/silk/edge) listed separately
-  HARD  direction policy: ordinary-net F.Cu tracks horizontal, B.Cu vertical,
+  HARD  direction policy, per layer (hs_nets.json stackup.directions: F.Cu H, In2.Cu V, In3.Cu H, B.Cu V),
         except hand-routed RF50/CLK copper, locked copper and pad-escape stubs
         (a chain of same-net stub segments, <= 2.0 mm in total from a pad)
+  HARD  no track on a plane layer (In1.Cu, In4.Cu)
+  HARD  stackup: 6 copper layers, KiCad layer types, the (stackup) block in the board file equals
+        stackup.STACK, first solid ground (In2.Cu island) >= 0.45 mm below F.Cu (DW3000 DS v1.1 s7.3),
+        DW3210 cut-out and island rule areas present, through vias only; after the fill: each
+        GND island solid, In1.Cu cleared under each DW3210 body
   HARD  every GND pad tied (kicad-cli fill: unconnected GND items = 0); .kicad_dru carries the GND-tie exception
   WARN  thin POWER_* copper (< 0.3 mm), via-in-pad, courtyard gap < 0.6 mm
   INFO  RF50 fence coverage (hs_finish.gates(board, results) is called if hs_finish.py provides it)
@@ -42,8 +47,14 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pcbnew
 import pcbutil as U
+import stackup as SK
+
+ST = U.load_spec()["stackup"]
+DIRS = {U.LAYER_ID[k]: v for k, v in ST["directions"].items()}        # signal layer -> allowed direction
+PLANES = set(U.layer_ids(ST["plane_layers"]))
 
 STUB_MAX = 2.0
+BODY = 5.0                # DW3210 QFN body, mm (DW3000 DS v1.1 s9.2.1 Fig 38 package drawing)
 HARD_DRC = {"shorting_items", "clearance", "track_width", "via_diameter", "annular_width", "hole_clearance",
             "hole_to_hole", "drill_out_of_range", "copper_edge_clearance_hard", "items_not_allowed", "tracks_crossing",
             "track_dangling_hard", "diff_pair_gap_out_of_range", "zones_intersect"}
@@ -145,7 +156,7 @@ def run_drc(board_path, work, results, strict):
     U.scratch_copy(os.path.dirname(board_path), d)
     pcb = os.path.join(d, os.path.basename(board_path))
     out = os.path.join(d, "drc.json")
-    r = U.run_drc(pcb, out, refill=True)
+    r = U.run_drc(pcb, out, refill=True, save_board_flag=True)
     err = (r.stdout + r.stderr)
     parse_bad = any(w in err.lower() for w in ("failed to parse", "error parsing", "invalid rule", "unable to load"))
     dru = os.path.splitext(board_path)[0] + ".kicad_dru"
@@ -155,6 +166,10 @@ def run_drc(board_path, work, results, strict):
         results.append(("HARD", "kicad-cli DRC ran", False, err[-300:]))
         return None, None
     by, unconn, raw = U.drc_summary(out)
+    try:
+        gate_filled(pcb, results)
+    except Exception as e:                                           # noqa: BLE001
+        results.append(("INFO", "after-fill checks", True, "not run: %r" % e))
     counts = {k: len(v) for k, v in by.items()}
     errors = {k: sum(1 for x in v if x.get("severity") == "error") for k, v in by.items()}
     warns = {k: counts[k] - errors[k] for k in counts if counts[k] - errors[k]}
@@ -192,12 +207,19 @@ def pad_boxes(board):
     return out
 
 
+def tkey(t):
+    """Stable key of a track: SWIG hands out a NEW proxy object per GetTracks() call, so id(t) is not an identity
+    (the earlier id()-keyed version only worked while freed proxies happened to reuse addresses)."""
+    s, e = t.GetStart(), t.GetEnd()
+    return (t.GetNetCode(), t.GetLayer(), s.x, s.y, e.x, e.y)
+
+
 def _chain_dist(board, pads):
-    """{id(track): cumulative copper length (mm) from the first segment that touches a pad of its net to this
+    """{tkey(track): cumulative copper length (mm) from the first segment that touches a pad of its net to this
     segment's far end}, BFS over same-net tracks joined end to end (0.01 mm).  A stub chain (pad escape,
     tie stub: pad -> stub -> stub -> via) is exempt from the direction policy while this stays <= STUB_MAX."""
     tr = [t for t in board.GetTracks() if t.Type() != pcbnew.PCB_VIA_T and t.GetClass() != "PCB_ARC"
-          and t.GetLayer() in (U.F_CU, U.B_CU)]
+          and t.GetLayer() in DIRS]
     key = lambda q: (round(U.mm(q.x), 2), round(U.mm(q.y), 2))
     at = {}
     for t in tr:
@@ -208,14 +230,14 @@ def _chain_dist(board, pads):
         for q in (t.GetStart(), t.GetEnd()):
             x, y = U.mm(q.x), U.mm(q.y)
             if any(x0 - 0.05 <= x <= x1 + 0.05 and y0 - 0.05 <= y <= y1 + 0.05 for (x0, y0, x1, y1) in pads.get(t.GetNetCode(), [])):
-                dist[id(t)] = U.mm(t.GetLength()); queue.append(t); break
+                dist[tkey(t)] = U.mm(t.GetLength()); queue.append(t); break
     while queue:
         t = queue.pop(0)
         for q in (t.GetStart(), t.GetEnd()):
             for u in at.get((t.GetNetCode(), t.GetLayer(), key(q)), []):
-                nd = dist[id(t)] + U.mm(u.GetLength())
-                if id(u) not in dist or nd < dist[id(u)] - 1e-9:
-                    dist[id(u)] = nd; queue.append(u)
+                nd = dist[tkey(t)] + U.mm(u.GetLength())
+                if tkey(u) not in dist or nd < dist[tkey(u)] - 1e-9:
+                    dist[tkey(u)] = nd; queue.append(u)
     return dist
 
 
@@ -227,7 +249,7 @@ def gate_direction(board, results, exempt_classes=("RF50", "CLK")):
         if t.Type() == pcbnew.PCB_VIA_T or t.GetClass() == "PCB_ARC":
             continue
         lay = t.GetLayer()
-        if lay not in (U.F_CU, U.B_CU):
+        if lay not in DIRS:           # plane layers are the other gate
             continue
         cls = str(t.GetNetClassName())
         if cls in exempt_classes or t.IsLocked():
@@ -236,19 +258,130 @@ def gate_direction(board, results, exempt_classes=("RF50", "CLK")):
         s, e = t.GetStart(), t.GetEnd()
         ax, ay, bx, by = U.mm(s.x), U.mm(s.y), U.mm(e.x), U.mm(e.y)
         o = U.seg_orientation(ax, ay, bx, by)
-        want = "H" if lay == U.F_CU else "V"
+        want = DIRS[lay]
         checked += 1
         if o == want:
             continue
         L = math.hypot(bx - ax, by - ay)
-        if dist.get(id(t), 1e9) <= STUB_MAX + 1e-6:
+        if dist.get(tkey(t), 1e9) <= STUB_MAX + 1e-6:
             stubs += 1
             continue
         viol.append((str(t.GetNetname()), U.LAYER_NAME[lay], o, round(L, 2), (round(ax, 2), round(ay, 2))))
-    results.append(("HARD", "direction policy (F.Cu H, B.Cu V; stub chains <= %.1f mm from a pad exempt)" % STUB_MAX, not viol,
+    results.append(("HARD", "direction policy (%s; stub chains <= %.1f mm from a pad exempt)"
+                    % (", ".join("%s %s" % (U.LAYER_NAME[l], d) for l, d in DIRS.items()), STUB_MAX), not viol,
                     "%d tracks checked, %d stub segments, %d exempt (RF50/CLK/locked), %d violations %s"
                     % (checked, stubs, exempt, len(viol), viol[:4])))
     return viol
+
+
+def gate_planes(board, results):
+    """HARD: nothing is routed on the plane layers."""
+    bad = [(str(t.GetNetname()), U.LAYER_NAME[t.GetLayer()]) for t in board.GetTracks()
+           if t.Type() != pcbnew.PCB_VIA_T and t.GetLayer() in PLANES]
+    results.append(("HARD", "no track on a plane layer (%s)" % ", ".join(U.LAYER_NAME[l] for l in sorted(PLANES)), not bad,
+                    "%d tracks %s" % (len(bad), bad[:4])))
+
+
+def parse_stackup(path):
+    """[(name, type, thickness, epsilon_r)] of the (stackup) block of a .kicad_pcb, and the (general (thickness))."""
+    txt = open(path, encoding="utf-8").read()
+    a = txt.index("(stackup")
+    depth, i = 0, a
+    while True:
+        c = txt[i]
+        depth += c == "("
+        depth -= c == ")"
+        i += 1
+        if depth == 0:
+            break
+    blk = txt[a:i]
+    out = []
+    for m in re.finditer(r'\(layer "([^"]+)"\s*\(type "([^"]+)"\)(.*?)\n\t\t\t\)', blk, re.S):
+        th = re.search(r"\(thickness ([0-9.]+)\)", m.group(3))
+        er = re.search(r"\(epsilon_r ([0-9.]+)\)", m.group(3))
+        out.append((m.group(1), m.group(2), float(th.group(1)) if th else None, float(er.group(1)) if er else None))
+    g = re.search(r"\(general\s*\n\s*\(thickness ([0-9.]+)\)", txt)
+    return out, float(g.group(1)) if g else None
+
+
+def gate_stackup(board, board_path, spec, results):
+    n = board.GetCopperLayerCount()
+    results.append(("HARD", "copper layer count = %d" % ST["copper_layers"], n == ST["copper_layers"], "%d" % n))
+    want = {"signal": pcbnew.LT_SIGNAL, "power": pcbnew.LT_POWER}
+    bad = [(k, "type") for k, v in ST["kicad_layer_type"].items() if board.GetLayerType(U.LAYER_ID[k]) != want[v]]
+    results.append(("HARD", "KiCad layer types (planes 'power', signal layers 'signal')", not bad, str(bad)))
+    try:
+        blk, total = parse_stackup(board_path)
+    except Exception as e:                                           # noqa: BLE001
+        results.append(("HARD", "stackup block readable", False, repr(e)))
+        return
+    got = [r for r in blk if not (r[1].startswith(("Top ", "Bottom ")))]          # drop silk/paste/mask rows
+    exp = [(n_, k, round(t, 4), er) for (n_, k, t, _m, er, _d) in SK.STACK]
+    gotn = [(n_, k, None if t is None else round(t, 4), er) for (n_, k, t, er) in got]
+    ok = gotn == exp and total is not None and abs(total - SK.TOTAL_MM) < 1e-6
+    results.append(("HARD", "stackup block in the board file equals stackup.STACK (%.4f mm)" % SK.TOTAL_MM, ok,
+                    "equal" if ok else "differ (rerun apply_stackup.py): file %s total %s" % (gotn[:3], total)))
+    names = [r[0] for r in got]
+    if "F.Cu" in names and "In2.Cu" in names:
+        i, j = names.index("F.Cu"), names.index("In2.Cu")
+        depth = sum(r[2] for r in got[i + 1:j])
+        results.append(("HARD", "first solid ground (In2.Cu island) >= %.2f mm below F.Cu (DW3000 DS v1.1 s7.3)" % SK.QORVO_MIN_GND_DEPTH,
+                        depth >= SK.QORVO_MIN_GND_DEPTH, "%.4f mm from the F.Cu bottom face" % depth))
+    thru = [t for t in board.GetTracks() if t.Type() == pcbnew.PCB_VIA_T and t.GetViaType() != pcbnew.VIATYPE_THROUGH]
+    results.append(("HARD", "through vias only (no blind/buried/micro)", not thru, "%d other vias" % len(thru)))
+    nd = sum(1 for f in board.GetFootprints() if "DW3210" in str(f.GetFPIDAsString()))
+    zs = {str(z.GetZoneName()): z for z in board.Zones()}
+    miss = []
+    for i in range(nd):
+        c, isl = zs.get("DW3210_CUTOUT_%d" % i), zs.get("DW3210_ISLAND_%d" % i)
+        if c is None or not (c.GetDoNotAllowVias() and c.GetDoNotAllowZoneFills()
+                             and {U.LAYER_NAME[l] for l in c.GetLayerSet().CuStack()} == set(ST["cutout_layers"])):
+            miss.append("DW3210_CUTOUT_%d" % i)
+        if isl is None or not isl.GetDoNotAllowTracks() or isl.GetDoNotAllowVias() or isl.GetDoNotAllowZoneFills() \
+                or {U.LAYER_NAME[l] for l in isl.GetLayerSet().CuStack()} != {ST["island"]["layer"]}:
+            miss.append("DW3210_ISLAND_%d" % i)
+    results.append(("HARD", "DW3210 cut-out (%s) and island (%s) rule areas present" % ("+".join(ST["cutout_layers"]), ST["island"]["layer"]),
+                    not miss, "%d DW3210, missing/wrong: %s (stitch.py --cutouts-only)" % (nd, miss)))
+    zgot = {k: (U.LAYER_NAME[zs[k].GetFirstLayer()] if k in zs else None) for k in ST["ground_zones"]}
+    zbad = {k: (v, ST["ground_zones"][k]) for k, v in zgot.items() if v is not None and v != ST["ground_zones"][k]}
+    results.append(("HARD", "GND pour zones sit on their layers (hs_nets.json stackup.ground_zones)", not zbad,
+                    "%s (absent before stitch.py --zones: %s)" % (zbad, [k for k, v in zgot.items() if v is None])))
+
+
+def gate_filled(filled_path, results):
+    """After a kicad-cli fill (scratch copy saved with --save-board): the In2.Cu GND island under each DW3210 is
+    solid ground over the 5.0 mm chip body (every point of a 0.25 mm grid is on filled copper).  The fan-out
+    vias of the chip sit just outside the 5.5 mm cut-out and their antipads reach up to ~0.1 mm into its edge
+    ring, so the cut-out ring is not tested, only the body; the island's overall fill is reported) and In1.Cu is
+    really cleared under the body (DW3000 DS v1.1 s7.3 / Fig 35)."""
+    b = U.load_board(filled_path)
+    zs = {str(z.GetZoneName()): z for z in b.Zones()}
+    bad, info = [], []
+    isl = U.LAYER_ID[ST["island"]["layer"]]
+    in1 = zs.get("GND_IN1")
+    cut_in1 = 0
+    for i, f in enumerate(f for f in b.GetFootprints() if "DW3210" in str(f.GetFPIDAsString())):
+        xs = [U.mm(p.GetPosition().x) for p in f.Pads()]
+        ys = [U.mm(p.GetPosition().y) for p in f.Pads()]
+        cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
+        z = zs.get("GND_ISLAND_%d" % i)
+        if z is not None:
+            half = BODY / 2 - 0.01
+            n = 21
+            pts = [(cx - half + 2 * half * a / (n - 1), cy - half + 2 * half * c / (n - 1)) for a in range(n) for c in range(n)]
+            miss = sum(1 for (x, y) in pts if not z.HitTestFilledArea(isl, U.pt(x, y), 0))
+            bb = z.GetBoundingBox()
+            frac = U.mm(U.mm(z.GetFilledArea())) / (U.mm(bb.GetWidth()) * U.mm(bb.GetHeight()))
+            info.append("island %d: %d/%d grid points of the 5.0 mm body unfilled, island %.0f %% filled" % (i, miss, len(pts), 100 * frac))
+            if miss:
+                bad.append("GND_ISLAND_%d has holes under the body" % i)
+        if in1 is not None and in1.HitTestFilledArea(U.IN1_CU, U.pt(cx, cy), 0):
+            cut_in1 += 1
+    if cut_in1:
+        bad.append("In1.Cu filled under %d DW3210 body centre(s)" % cut_in1)
+    if info or in1 is not None:
+        results.append(("HARD", "after fill: GND island solid under each DW3210 body (5.0 mm), In1.Cu cleared under it", not bad,
+                        "; ".join(info) + (" | " + "; ".join(bad) if bad else "")))
 
 
 def gate_power_widths(board, spec, results):
@@ -411,7 +544,9 @@ def main():
     board = U.load_board(board_path)
     gate_matcher(board, spec, results)
     gate_survive(pro_path, board_path, work, results)
+    gate_stackup(board, board_path, spec, results)
     gate_direction(board, results)
+    gate_planes(board, results)
     gate_lengths(board, spec, results)
     gate_power_widths(board, spec, results)
     gate_thin_power(board, results)

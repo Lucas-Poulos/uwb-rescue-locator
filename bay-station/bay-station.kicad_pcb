@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(general
-		(thickness 1.048)
+		(thickness 1.5544)
 		(legacy_teardrops no)
 	)
 	(paper "A4")
@@ -12,8 +12,10 @@
 	)
 	(layers
 		(0 "F.Cu" signal)
-		(4 "In1.Cu" signal)
+		(4 "In1.Cu" power)
 		(6 "In2.Cu" signal)
+		(8 "In3.Cu" signal)
+		(10 "In4.Cu" power)
 		(2 "B.Cu" signal)
 		(9 "F.Adhes" user "F.Adhesive")
 		(11 "B.Adhes" user "B.Adhesive")
@@ -53,7 +55,10 @@
 			)
 			(layer "F.Mask"
 				(type "Top Solder Mask")
-				(thickness 0.01)
+				(thickness 0.02)
+				(material "Solder Resist")
+				(epsilon_r 3.7)
+				(loss_tangent 0.025)
 			)
 			(layer "F.Cu"
 				(type "copper")
@@ -61,31 +66,53 @@
 			)
 			(layer "dielectric 1"
 				(type "prepreg")
-				(thickness 0.254)
-				(material "FR4")
-				(epsilon_r 4.5)
+				(thickness 0.2104)
+				(material "FR4 7628 prepreg")
+				(epsilon_r 4.4)
 				(loss_tangent 0.02)
 			)
 			(layer "In1.Cu"
 				(type "copper")
-				(thickness 0.035)
+				(thickness 0.0152)
 			)
 			(layer "dielectric 2"
 				(type "core")
 				(thickness 0.4)
-				(material "FR4")
-				(epsilon_r 4.5)
+				(material "FR4 core")
+				(epsilon_r 4.6)
 				(loss_tangent 0.02)
 			)
 			(layer "In2.Cu"
 				(type "copper")
-				(thickness 0.035)
+				(thickness 0.0152)
 			)
 			(layer "dielectric 3"
 				(type "prepreg")
-				(thickness 0.254)
-				(material "FR4")
-				(epsilon_r 4.5)
+				(thickness 0.2028)
+				(material "FR4 7628 prepreg")
+				(epsilon_r 4.4)
+				(loss_tangent 0.02)
+			)
+			(layer "In3.Cu"
+				(type "copper")
+				(thickness 0.0152)
+			)
+			(layer "dielectric 4"
+				(type "core")
+				(thickness 0.4)
+				(material "FR4 core")
+				(epsilon_r 4.6)
+				(loss_tangent 0.02)
+			)
+			(layer "In4.Cu"
+				(type "copper")
+				(thickness 0.0152)
+			)
+			(layer "dielectric 5"
+				(type "prepreg")
+				(thickness 0.2104)
+				(material "FR4 7628 prepreg")
+				(epsilon_r 4.4)
 				(loss_tangent 0.02)
 			)
 			(layer "B.Cu"
@@ -94,7 +121,10 @@
 			)
 			(layer "B.Mask"
 				(type "Bottom Solder Mask")
-				(thickness 0.01)
+				(thickness 0.02)
+				(material "Solder Resist")
+				(epsilon_r 3.7)
+				(loss_tangent 0.025)
 			)
 			(layer "B.Paste"
 				(type "Bottom Solder Paste")
@@ -65337,7 +65367,7 @@
 		(layer "Edge.Cuts")
 		(uuid "ddc20506-b82e-4940-adab-57fd7e58ff24")
 	)
-	(gr_text "BAY STATION -- 4-LAYER CONTROLLED-IMPEDANCE STACKUP\nSet 2026-09-23 from DW3000 Datasheet v1.3, Section 7.3.2 Figure 35\n(Recommended QFN Stack-up) -- the variant that applies to the DW3210 QFN40:\n  F.Cu 35um / prepreg 254um / In1.Cu 35um / core 400um /\n  In2.Cu 35um / prepreg 254um / B.Cu 35um  =  1.048mm finished\n\nSection 7.3 also requires the following, NONE of which is done yet:\n  - RF1/RF2 routed as 50 ohm impedance-controlled lines, with the 2pF\n    DC-block pads embedded in the track at the same width so there is\n    no discontinuity.\n  - Ground copper REMOVED under each DW3210 on F.Cu and In1.Cu. In2.Cu\n    is the first SOLID ground plane. If this stackup is ever changed,\n    that first solid plane must stay at least 0.25mm below F.Cu.\n  - Analog (RF1, RF2, XIN, XOUT), power and digital groups kept apart.\n\nMaterial is KiCad's FR4 default (er 4.5, tan d 0.02). That is NOT from\nthe datasheet, which gives thicknesses only. Controlled impedance means\nthe fab's real stackup governs -- get their numbers and re-solve trace\nwidths before trusting any 50 ohm geometry.\n\nBoard outline, 4x M3 holes, 3 fiducials and the footprint placement are drawn by\nscripts/layout/place_bay_station.py (see docs/layout-notes.md). Nothing is routed yet and\nno zones are filled; the Section 7.3 copper rules above are still open for routing."
+	(gr_text "BAY STATION -- 6-LAYER CONTROLLED-IMPEDANCE STACKUP (scripts/layout/stackup.py, apply_stackup.py)\nBuild: JLCPCB-listed JLC06161H-7628 (jlcpcb.com/impedance, read 2026-11-23 via a summarising fetch: UNVERIFIED).\n  F.Cu 35 um / dielectric-1 210.4 um / In1.Cu 15.2 um / dielectric-2 400 um / In2.Cu 15.2 um / dielectric-3 202.8 um / In3.Cu 15.2 um / dielectric-4 400 um / In4.Cu 15.2 um / dielectric-5 210.4 um / B.Cu 35 um  =  1.554 mm\n  prepreg (7628) Dk 4.4, core Dk 4.6 (fab page; tan d 0.02 is KiCad's default, NOT a fab value).\nRoles: F.Cu signal H | In1 GND plane (RF reference, h=0.2104 mm) | In2 signal V + GND island under each DW3210\n  | In3 signal H + power pours | In4 GND plane | B.Cu signal V.  Through vias only.\nDW3000 Datasheet v1.1 s7.3 / Fig 35: copper cleared under each DW3210 on F.Cu and In1.Cu; the first solid ground is the\n  In2.Cu island, 0.6256 mm below F.Cu (Qorvo: >= 0.45 mm); no vias under the body.  RF1/RF2/CLK are 0.35 mm microstrip over In1.\nThe fab's own stackup and impedance report govern: re-run stackup.py with their numbers (docs/routing-plan.md s9)."
 		(at 60 130 0)
 		(layer "Cmts.User")
 		(uuid "c0de0001-0000-4000-8000-0000000000b1")
@@ -65350,7 +65380,410 @@
 		)
 	)
 	(zone
-		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
+		(layer "F.Cu")
+		(uuid "055aa1dc-6b9b-4f52-9c8e-6674f1317107")
+		(name "DW3210_TIE_3")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 92.25 59.25) (xy 101.75 59.25) (xy 101.75 68.75) (xy 92.25 68.75)
+			)
+		)
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "0c76cbf4-e66a-480c-8e09-e9fcd60bedb1")
+		(name "HS_TIE_5")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 81.325 93.3625) (xy 84.325 93.3625) (xy 84.325 96.3625) (xy 81.325 96.3625)
+			)
+		)
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "11612c70-d1fd-4a40-ba75-8c33304b02c5")
+		(name "HS_TIE_0")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 121.625 78.25) (xy 124.625 78.25) (xy 124.625 81.25) (xy 121.625 81.25)
+			)
+		)
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "15a742bf-c081-444f-ba18-810be295f78a")
+		(name "HS_TIE_1")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 120.75 74.875) (xy 123.75 74.875) (xy 123.75 77.875) (xy 120.75 77.875)
+			)
+		)
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "2134246e-2e21-4f72-b5ec-8058d34182f1")
+		(name "HS_TIE_8")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 80.025 87.6375) (xy 83.025 87.6375) (xy 83.025 90.6375) (xy 80.025 90.6375)
+			)
+		)
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "37de0584-f6d8-4226-b06c-19ea6e5e7acf")
+		(name "HS_TIE_2")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 129.15 69.7) (xy 132.15 69.7) (xy 132.15 72.7) (xy 129.15 72.7)
+			)
+		)
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "86f3184a-464b-4260-85f2-51d6b07213f4")
+		(name "HS_TIE_7")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 80.675 87.6375) (xy 83.675 87.6375) (xy 83.675 90.6375) (xy 80.675 90.6375)
+			)
+		)
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "a7ff2a87-8d72-42f7-9e06-976dbc38aa44")
+		(name "DW3210_TIE_1")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 92.25 111.25) (xy 101.75 111.25) (xy 101.75 120.75) (xy 92.25 120.75)
+			)
+		)
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "c865cc40-8502-411b-a060-6fb725a79a7e")
+		(name "HS_TIE_4")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 80.025 93.3625) (xy 83.025 93.3625) (xy 83.025 96.3625) (xy 80.025 96.3625)
+			)
+		)
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "d7835d6d-8678-47d1-aeae-7cb4bc041bce")
+		(name "HS_TIE_3")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 128.75 69.3) (xy 131.75 69.3) (xy 131.75 72.3) (xy 128.75 72.3)
+			)
+		)
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "df613a85-986e-4a18-a5a9-a1f395f41b52")
+		(name "DW3210_TIE_0")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 70.25 111.25) (xy 79.75 111.25) (xy 79.75 120.75) (xy 70.25 120.75)
+			)
+		)
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "eef7045c-608e-4853-ba2e-f086123d6350")
+		(name "HS_TIE_6")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 81.975 87.6375) (xy 84.975 87.6375) (xy 84.975 90.6375) (xy 81.975 90.6375)
+			)
+		)
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "f8783ab0-8a82-4b0c-b0e8-e065053caa62")
+		(name "DW3210_TIE_2")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 70.25 59.25) (xy 79.75 59.25) (xy 79.75 68.75) (xy 70.25 68.75)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu" "In3.Cu" "In4.Cu")
 		(uuid "6753f403-2773-4f98-afe9-bfe01c8ca376")
 		(name "KO_BT840_antenna")
 		(hatch edge 0.5)
@@ -65377,6 +65810,99 @@
 		(polygon
 			(pts
 				(xy 109.5 50) (xy 124.5 50) (xy 124.5 57.1) (xy 109.5 57.1)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "In1.Cu")
+		(uuid "0ba11218-b7a1-468e-8974-f8be106db65e")
+		(name "DW3210_CUTOUT_2")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 72.25 61.25) (xy 77.75 61.25) (xy 77.75 66.75) (xy 72.25 66.75)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "In1.Cu")
+		(uuid "1003205c-5573-4d24-b720-c8558ac83692")
+		(name "DW3210_CUTOUT_1")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 94.25 113.25) (xy 99.75 113.25) (xy 99.75 118.75) (xy 94.25 118.75)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "In1.Cu")
+		(uuid "29db1a75-0df8-43d9-922e-7c4682eea56d")
+		(name "DW3210_CUTOUT_3")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 94.25 61.25) (xy 99.75 61.25) (xy 99.75 66.75) (xy 94.25 66.75)
 			)
 		)
 	)
@@ -65501,6 +66027,161 @@
 		(polygon
 			(pts
 				(xy 73 114) (xy 77 114) (xy 77 118) (xy 73 118)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "In1.Cu")
+		(uuid "fa7e4e37-d2fc-4a0e-83a0-9a8f9e309b46")
+		(name "DW3210_CUTOUT_0")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 72.25 113.25) (xy 77.75 113.25) (xy 77.75 118.75) (xy 72.25 118.75)
+			)
+		)
+	)
+	(zone
+		(layer "In2.Cu")
+		(uuid "59732a08-ddf2-4aab-b479-c03e21941e20")
+		(name "DW3210_ISLAND_0")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 70.75 111.75) (xy 79.25 111.75) (xy 79.25 120.25) (xy 70.75 120.25)
+			)
+		)
+	)
+	(zone
+		(layer "In2.Cu")
+		(uuid "a27b3a4b-c026-4557-bee2-246f8506c056")
+		(name "DW3210_ISLAND_1")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 92.75 111.75) (xy 101.25 111.75) (xy 101.25 120.25) (xy 92.75 120.25)
+			)
+		)
+	)
+	(zone
+		(layer "In2.Cu")
+		(uuid "a7938f27-da54-441e-9276-8508da3b9d99")
+		(name "DW3210_ISLAND_3")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 92.75 59.75) (xy 101.25 59.75) (xy 101.25 68.25) (xy 92.75 68.25)
+			)
+		)
+	)
+	(zone
+		(layer "In2.Cu")
+		(uuid "a9006dbd-26b5-4c2c-bee4-37d726ebe7a8")
+		(name "DW3210_ISLAND_2")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 70.75 59.75) (xy 79.25 59.75) (xy 79.25 68.25) (xy 70.75 68.25)
 			)
 		)
 	)

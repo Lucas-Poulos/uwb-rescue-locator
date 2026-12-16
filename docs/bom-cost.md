@@ -27,7 +27,7 @@ lines are visible early.
 |---|---|---|---|---|
 | Qorvo DWM3001C module | 1 | $38 | $38 | [E] -- replaces NINA-B111 + DWM3000 + antenna |
 | LiPo cell | 1 | $8 | $8 | [E] |
-| PCB, 4-layer, small, qty-5 order | 1 | $10 | $10 | [E] |
+| PCB, small, qty-5 order (station board is now 6-layer, see below) | 1 | $10 | $10 | [E] -- 4-layer figure, not re-quoted |
 | SWD header, 2x5 1.27mm | 1 | $1.50 | $1.50 | [E] |
 | MCP73831 charger | 1 | $0.70 | $0.70 | [E] |
 | MCP1700T-3302E/TT LDO | 1 | $0.50 | $0.50 | [E] |
@@ -44,7 +44,7 @@ lines are visible early.
 |---|---|---|---|---|
 | **Coax assemblies, 1-2 m, SMA both ends** | 4 | $15 | **$60** | [E] -- see note |
 | Qorvo DW3210 (DW3210TR13) | 4 | $10.45 | $41.80 | **[V]** DigiKey, Sept 2026 |
-| PCB, 4-layer **controlled impedance**, qty-5 | 1 | $40 | $40 | [E] |
+| PCB, 6-layer **controlled impedance**, qty-5 | 1 | $40 | $40 | [E] -- carried over from the 4-layer estimate; 6 layers cost more, needs a quote |
 | UWB antennas (Taoglas UWC.01 class) | 4 | $8 | $32 | [E] |
 | Rigid antenna frame (fabrication) | 1 | $30 | $30 | [E] |
 | SMA board connectors | 4 | $2.50 | $10 | [E] |
@@ -153,13 +153,9 @@ are big and because the estimates behind them are the weakest:
    loss-spec these together. Note a longer baseline costs little electrically
    (~1 dB/m against ~17 dB of margin) but buys accuracy directly -- if the
    frame can be larger, the cable line item is the wrong place to economise.
-2. **Controlled-impedance 4-layer PCB** -- $40 for a qty-5 order varies a lot
-   by vendor and by stackup. DW3000 Section 7.3 constrains the stackup (see
-   `positioning.md`), and as of 2026-09-23 it is set in the board file:
-   35um copper throughout, 254um prepreg / 400um core / 254um prepreg,
-   **1.048 mm finished**. That is deliberately the datasheet's own figure and
-   **not a catalogue thickness** -- fabs quote 1.0 or 1.2 mm 4-layer, so
-   expect to work to their nearest stackup and re-solve the 50 ohm trace
-   widths against their real dielectric numbers. Get quotes against the
-   actual spec, not a generic 4-layer, and ask for the impedance-control
-   surcharge separately.
+2. **Controlled-impedance 6-layer PCB** -- $40 for a qty-5 order is the old 4-layer
+   estimate and varies a lot by vendor and by stackup. DW3000 Section 7.3 constrains
+   the stackup (see `positioning.md`); since 2026-11-23 the board file carries a
+   6-layer, 1.554 mm build taken from JLCPCB's impedance page (`routing-plan.md`
+   section 1; not verified with the fab). Get quotes against that spec, not a
+   generic 6-layer, and ask for the impedance-control surcharge separately.

@@ -502,13 +502,28 @@ not settle:
     the 1 m baseline is about 1.4 m, about 14 cm after 100 averaged shots; it
     assumes jitter scales inversely with received amplitude, which is not a
     datasheet figure. Check at bring-up.
-  - **6 layers (user decision).** More routing layers for the ordinary nets and
-    inner power pours for the di/dt loops. The stackup is NOT yet designed: it
-    must keep the Qorvo rule (DW3000 DS v1.1 Fig 35: copper cleared under the
-    DW3210 on the top layer and the first inner layer, first solid ground at
-    least 0.45 mm below the top surface) and a 50 ohm line that is still
-    buildable at a fab. The 0.45 mm line width, the 1.048 mm thickness and the
-    cut-out geometry were solved for the 4-layer stack and must be re-solved.
+  - **6 layers (user decision), stackup designed 2026-11-23.** More routing layers for the ordinary nets and inner
+    power pours for the di/dt loops.  Chosen: the JLCPCB-listed build **JLC06161H-7628**, 1.554 mm:
+    F.Cu 35 um / 7628 prepreg 210.4 um (Dk 4.4) / In1 15.2 um **GND plane**, the RF reference / core 400 um (4.6) /
+    In2 15.2 um signal (V) + **GND island under each DW3210** / 7628 prepreg 202.8 um / In3 15.2 um signal (H) + power
+    pours / core 400 um / In4 15.2 um **GND plane** / 7628 prepreg 210.4 um / B.Cu 35 um; through vias only.
+    - *Qorvo rule kept.* DW3000 Datasheet v1.1 s7.3 (text under "Recommended chip layout and Stack-up", read with
+      `pdftotext -raw`) and Fig 35: ground removed under the chip on Top and Inner Layer 1, "if different stack-up
+      will be used - this first solid copper layer should be at least 0.45mm away from the Top Layer, any inner layers
+      close to the Top Layer should have the ground removed in the same manner".  F.Cu and In1 are cleared (5.5 mm
+      square, no vias); the first solid ground is the In2 island 0.6256 mm below the F.Cu copper (0.2104 + 0.0152 +
+      0.400), checked by `check_gates.py` against the stackup written in the board file.
+    - *50 ohm line.* h = 0.2104 mm, Dk 4.4: 0.372 mm closed form (Hammerstad-Jensen), 0.367 mm bare / 0.348 mm under
+      a 20 um mask coat from `stackup.py`'s finite-element solve; **0.35 mm adopted** (was 0.45 mm on the old stack,
+      which would now be about 41 ohm).  The thin standard builds (JLC06161H-3313: L1-L2 0.0994 mm, Dk 4.1) need
+      0.155-0.175 mm, twice as sensitive to etch tolerance and a 26 ohm (against 42) discontinuity at the 0.5 mm wide
+      2 pF pad; kept only as the fall-back (`docs/routing-plan.md` s1).
+    - *Provenance, unverified.* The build, thicknesses and Dk are from jlcpcb.com/impedance read on 2026-11-23
+      through a summarising web fetch, not from a fab-issued stackup or impedance report; tan d 0.02, mask and the
+      etch tolerance are my assumptions.  Open fab questions are listed in `docs/routing-plan.md` s9 (build
+      availability, inner copper weight, 0.20 mm drill at 7.8:1 aspect, impedance report, finish, board thickness
+      against the SMA connector).
+    - *Direction per layer:* F.Cu H, In2 V, In3 H, B.Cu V.  *Power pours:* In3.  Both inner GND layers stay solid.
   - **Freerouting approved** by the user for the ordinary nets only; hand-routed
     RF/clock/power-loop/fan-out copper stays locked. See `docs/routing-plan.md`.
 
@@ -902,9 +917,8 @@ from SnapEDA / SnapMagic / Ultra Librarian / Flux was used.
   than needing a second pass.
 
 - **Bay-station stackup: 4 layers, 1.048 mm, controlled impedance.** Resolved
-  2026-09-23 and now actually present in `bay-station.kicad_pcb`, which until
-  this point was an empty 2-layer default stub contradicting the decision
-  recorded here.
+  2026-09-23; **superseded 2026-11-23 by the 6-layer stack** (entry "30 m range target" above;
+  `docs/routing-plan.md` s1).  Kept for the Qorvo Fig 35 facts below, which still hold.
 
   Taken from DW3000 Datasheet v1.3, Section 7.3.2 Figure 35 "Recommended QFN
   Stack-up". The QFN variant is the one that applies -- this board uses the
@@ -925,7 +939,8 @@ from SnapEDA / SnapMagic / Ultra Librarian / Flux was used.
   in the track at full width; ground copper removed under each DW3210 on
   F.Cu and In1.Cu, with In2.Cu as the first solid plane; analog, power and
   digital groups kept apart. If the stackup is ever changed, that first solid
-  plane must stay at least 0.25 mm below F.Cu.
+  plane must stay at least 0.45 mm below the top layer (v1.1 text, read in the local PDF; the 0.25 mm
+  recorded earlier came from v1.3, which could not be re-read).
 
   **The dielectric constants are NOT from the datasheet**, which gives
   thicknesses only. KiCad's FR4 defaults (er 4.5, tan d 0.02) sit in the file

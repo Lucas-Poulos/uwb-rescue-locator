@@ -13,7 +13,8 @@ stage, md5 of the board after each stage.  The repo board is never written unles
 Stages, in order (a stage whose script is not in scripts/layout is SKIPPED with a note, so the driver
 works while other stages are still being merged):
 
-  cutouts    stitch.py --cutouts-only          DW3210 cut-out + tie rule areas (before anything is routed)
+  cutouts    apply_stackup.py, then             6 copper layers + stackup block, then DW3210 cut-out, In2.Cu island
+             stitch.py --cutouts-only           and tie rule areas (before anything is routed)
   fanout     fanout.py                         stub + via for every non-HS pad (its doc: before the test pads)
   testpads   place_testpads_bottom.py          test pads to the bottom side
   hs         route_hs_uwb.py all               RF chains, DW3210 GND ties first, clocks (CLK0 spurs counted),
@@ -21,7 +22,7 @@ works while other stages are still being merged):
   power      route_power.py                    power stages and distribution
   hs_finish  hs_finish.py                      corners, mask openings, fence (hs_finish agent)
   manhattan  route_manhattan.py --jobs N       ordinary nets
-  stitch     stitch.py --zones --rescue auto   lattice, DW3210 cut-outs, GND pours, GND pad ties
+  stitch     stitch.py --zones --rescue auto   lattice, island ring, GND pours (In1, In4, F, B), In2 islands, GND pad ties
   fill       kicad-cli pcb drc --refill-zones --save-board   on a scratch copy (never in process)
   drc        kicad-cli pcb drc --all-track-errors on the filled copy; counts, unconnected items
   gates      check_gates.py --json             every gate (its own refill + DRC)
@@ -144,7 +145,10 @@ def main():
     summary = {}
     for s in plan:
         if s == "cutouts":
-            rec, log = P.run(s, [KP, L("stitch.py"), "--board", b, "--cutouts-only"])
+            # 6-layer stackup first (layer count, layer types, KO layers, stackup block; idempotent), then the rule areas
+            rec, log = P.run("stackup", [KP, L("apply_stackup.py"), "--board", b])
+            if rec["ok"]:
+                rec, log = P.run(s, [KP, L("stitch.py"), "--board", b, "--cutouts-only"])
         elif s == "fanout":
             rec, log = P.run(s, [KP, L("fanout.py"), "--board", b, "--report", os.path.join(P.logs, "fanout.json")])
         elif s == "testpads":

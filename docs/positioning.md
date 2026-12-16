@@ -253,13 +253,16 @@ than WLCSP.
   terminated into 50 ohm through a 50 ohm PCB trace**.
 - **Section 7.3**: RF1/RF2 must be 50 ohm impedance-controlled; ground removed
   from under the chip on the top layer and inner layer 1; first solid ground
-  copper at least 0.25 mm below the top layer. This forces a
-  controlled-impedance stackup of **at least 4 layers**.
+  copper on inner layer 2, or with a different stack-up at least 0.45 mm below
+  the top layer (DW3000 DS v1.1 s7.3 text; an earlier note here said 0.25 mm,
+  from v1.3).  This forces a controlled-impedance stackup of **at least 4 layers**.
 
-  Section 7.3.2 Figure 35 gives the recommended QFN stackup outright, and it
-  is now the one in `bay-station.kicad_pcb`: 35 um copper throughout, 254 um
-  prepreg / 400 um core / 254 um prepreg, 1.048 mm finished. Note Figure 34
-  is the WLCSP variant -- not this board.
+  Section 7.3.2 Figure 35 gives the recommended QFN stackup (35 um copper,
+  254 um prepreg / 400 um core / 254 um prepreg, 1.048 mm).  The bay-station
+  board does **not** use it any more: it has 6 layers (decisions.md, "30 m
+  range target ... 6 layers"), 1.554 mm, with the first solid ground as a GND
+  island on the third copper layer, 0.6256 mm down (`docs/routing-plan.md` s1).
+  Note Figure 34 is the WLCSP variant -- not this board.
 
 ### Connectors: SMA on the UWB path
 

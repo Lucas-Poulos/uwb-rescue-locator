@@ -13,6 +13,10 @@ Lattice (derived, see docs/routing-plan.md section 6), all sized from the board 
   * board edge ring: 2.5 mm pitch, 1.0 mm inset (edge clearance 0.5 + via radius 0.225 + margin);
   * the 4 DW3210 bodies: no vias (DW3000 DS v1.1 s7.3.2 Fig 35: keep clear of copper, tracks and
     vias under the body on Top and Inner Layer 1);
+  * island ring: a ring of GND vias (2.0 mm pitch) just outside each no-via square, inside the
+    GND island that is the first solid ground on In2.Cu (6-layer stack, docs/routing-plan.md s1);
+  * every other copper layer: tracks on In2.Cu / In3.Cu (an external router's output) are obstacles
+    too, so a stitch / tie via never lands on inner copper of another net;
   * bottom-side test pads (pogo probes land there): vias keep TP_CLEAR (0.6 mm) from any
     TestPoint pad, so a probe tip / guide never sits on a via hole;
   * a candidate within 0.4 x pitch of an existing GND via counts as already stitched, so a
@@ -22,7 +26,7 @@ Lattice (derived, see docs/routing-plan.md section 6), all sized from the board 
     every through hole, also the vias this run just placed.
 RF fences along locked RF lines come from route_hs.via_fence (1.5 mm pitch).
 
-Vias are 0.45/0.20 GND, through (JLCPCB min via 0.25/0.15 per the jlcpcb skill; 0.45 gives a
+Vias are 0.45/0.20 GND, THROUGH only (no blind/buried; JLCPCB min via 0.25/0.15 per the jlcpcb skill; 0.45 gives a
 0.125 mm annular ring).  Skipped near: any pad (0.25 mm edge to via edge: keeps vias out of mask
 openings and solder wicking), tracks (0.15; 0.5 for RF50/CLK), other vias/holes, the board edge,
 keep-out rule areas.  Candidate positions are nudged up to +-1.2 mm (spiral) before skipping.
@@ -68,12 +72,15 @@ LATTICE_INSET = 2.0       # general / dense lattice starts this far inside the o
 NUDGE = 1.2
 COVER = 0.4               # an existing GND via within COVER x pitch already stitches a candidate
 CUTOUT = 5.5              # mm square under each DW3210 (QFN 5x5 body + 0.25 per side)
+STK = U.load_spec()["stackup"]              # layer lists, island geometry: hs_nets.json "stackup"
+ISLAND = STK["island"]
 TIE_MARGIN = 2.0          # DW3210_TIE_n = cut-out + this per side (scope of the RF keep-off exception)
 TIE_CLEARANCE = 0.15      # GND stub to RF50 track inside DW3210_TIE_n (= the netclass clearance)
 STUB_W = 0.2
 STEP = 0.05               # grid of the pad-tie search
 RELAX_PAD = 0.15          # second-tier via-to-foreign-pad margin of a tie via (netclass clearance)
 H2H_DEFAULT = 0.25
+INNER_CLR = 0.20          # via copper to an inner-layer track of another net (netclass 0.15 + margin)
 
 
 def hole_to_hole():
@@ -123,6 +130,24 @@ def tie_areas(board):
     """Scope of the .kicad_dru GND-tie exception: DW3210_TIE_n (cut-out + 2 mm per side) followed by
     HS_TIE_k (see hs_pin_rects)."""
     return [(cx, cy, w + 2 * TIE_MARGIN, h + 2 * TIE_MARGIN) for (cx, cy, w, h) in dw3210_cutouts(board)] + hs_pin_rects(board)
+
+
+def island_rect(cut):
+    """(cx, cy, w, h) of the In2.Cu GND island round a cut-out (cut-out + margin per side)."""
+    cx, cy, w, h = cut
+    return (cx, cy, w + 2 * ISLAND["margin_mm"], h + 2 * ISLAND["margin_mm"])
+
+
+def island_ring(cx, cy, w, h):
+    """Sites of the GND via ring that ties the island to the In1/In4 planes: a square ring ring_offset
+    outside the no-via square (via centre >= cut-out/2 + via radius there), pitch <= ring_pitch."""
+    hx, hy = w / 2 + ISLAND["ring_offset_mm"], h / 2 + ISLAND["ring_offset_mm"]
+    pts = []
+    for x in Stitcher.axis(cx - hx, cx + hx, ISLAND["ring_pitch_mm"]):
+        pts += [(x, cy - hy), (x, cy + hy)]
+    for y in Stitcher.axis(cy - hy, cy + hy, ISLAND["ring_pitch_mm"])[1:-1]:
+        pts += [(cx - hx, y), (cx + hx, y)]
+    return pts
 
 
 class Hash:
@@ -177,6 +202,12 @@ class Stitcher:
                 rec = (U.mm(bb.GetLeft()), U.mm(bb.GetTop()), U.mm(bb.GetRight()), U.mm(bb.GetBottom()),
                        p.HasHole(), U.mm(q.x), U.mm(q.y), U.mm(max(p.GetDrillSize().x, p.GetDrillSize().y)) / 2, clr)
                 self.padh.add((rec[0] - 3, rec[1] - 3, rec[2] + 3, rec[3] + 3), rec)
+        self.inner = Hash()    # tracks on the inner signal layers: (x0, y0, x1, y1, half_width, net code)
+        for t in board.GetTracks():
+            if t.Type() != pcbnew.PCB_VIA_T and t.GetLayer() not in (U.F_CU, U.B_CU):
+                s_, e_ = t.GetStart(), t.GetEnd()
+                rec = (U.mm(s_.x), U.mm(s_.y), U.mm(e_.x), U.mm(e_.y), U.mm(t.GetWidth()) / 2, t.GetNetCode())
+                self.inner.add((min(rec[0], rec[2]) - 1, min(rec[1], rec[3]) - 1, max(rec[0], rec[2]) + 1, max(rec[1], rec[3]) + 1), rec)
         self.vias = []         # (x, y, drill_r, copper_r, is_gnd)
         self.gnd_vias = []
         self.rfpts = []        # sample points of RF50/CLK copper
@@ -252,6 +283,9 @@ class Stitcher:
         for l in (F, B):
             if not self.m.obst.seg_ok(self.gnd, l, x, y, x, y, R, slack=-0.02):
                 return False
+        for (ax, ay, bx, by, hw, nc) in self.inner.near(x, y, 1.0):       # inner-layer tracks (In2/In3)
+            if nc != self.gnd_code and U.dist_pt_seg(x, y, ax, ay, bx, by) < R + hw + INNER_CLR:
+                return False
         if not U.point_in_poly(x, y, self.m.poly):
             return False
         return True
@@ -308,6 +342,8 @@ class Stitcher:
             for y in dy:
                 if self.near_rf(x, y):
                     out.append((x, y, "rf"))
+        for (cx, cy, w, h) in self.cut:
+            out.extend((x, y, "island") for (x, y) in island_ring(cx, cy, w, h))
         n = len(poly)
         for i in range(n):
             a, c = poly[i], poly[(i + 1) % n]
@@ -329,8 +365,9 @@ class Stitcher:
     def run(self, locked=False, gen_pitch=None):
         gnd_net = U.get_net(self.b, "GND")
         gp = gen_pitch or GEN_PITCH
-        radius = {"gen": COVER * gp, "rf": COVER * DENSE_PITCH, "edge": COVER * EDGE_PITCH}
-        stats = {"gen": [0, 0], "rf": [0, 0], "edge": [0, 0]}
+        radius = {"gen": COVER * gp, "rf": COVER * DENSE_PITCH, "edge": COVER * EDGE_PITCH,
+                  "island": COVER * ISLAND["ring_pitch_mm"]}
+        stats = {"gen": [0, 0], "rf": [0, 0], "edge": [0, 0], "island": [0, 0]}
         for (x, y, kind) in self.candidates(gp):
             stats[kind][0] += 1
             if self.covered(x, y, radius[kind]):
@@ -558,15 +595,20 @@ def _rule_area(board, name, layers, rect, no_vias, no_zone_fill, no_tracks=False
 
 
 def add_dw3210_cutouts(board):
-    """Rule areas: no copper pour on F.Cu and In1.Cu, and no vias, under each DW3210
-    body (DW3000 DS v1.1 s7.3.2 Fig 35).  Tracks stay allowed (the RF pad escape).  Also the
+    """Rule areas: no copper pour on the cutout layers (F.Cu, In1.Cu) and no vias under each DW3210
+    body (DW3000 DS v1.1 s7.3.2 Fig 35).  Tracks stay allowed (the RF pad escape).  DW3210_ISLAND_n:
+    no tracks on In2.Cu in the cut-out + 1.5 mm square, where the GND island is the first solid
+    ground (see add_gnd_zones); vias are allowed there (fan-out vias, the GND ring) but not in the cut-out.  Also the
     DW3210_TIE_n areas (cut-out + 2 mm, nothing forbidden): the scope of the .kicad_dru rule that
     lets a GND pad-tie stub sit 0.15 mm from an RF50 neck."""
     have = {str(z.GetZoneName()) for z in board.Zones()}
     made = []
     for i, rect in enumerate(dw3210_cutouts(board)):
         if "DW3210_CUTOUT_%d" % i not in have:
-            made.append(_rule_area(board, "DW3210_CUTOUT_%d" % i, (pcbnew.F_Cu, pcbnew.In1_Cu), rect, True, True))
+            made.append(_rule_area(board, "DW3210_CUTOUT_%d" % i, U.layer_ids(STK["cutout_layers"]), rect, True, True))
+        if "DW3210_ISLAND_%d" % i not in have:
+            # tracks forbidden on the island layer; pour and vias allowed (the GND island itself, and its ring vias)
+            made.append(_rule_area(board, "DW3210_ISLAND_%d" % i, (U.LAYER_ID[ISLAND["layer"]],), island_rect(rect), False, False, True))
     add_tie_areas(board)
     return made
 
@@ -584,25 +626,28 @@ def add_tie_areas(board):
 
 
 def add_gnd_zones(board, inset=0.6):
-    """Solid GND pours on In1.Cu and In2.Cu (the reference planes) and thinner pours on
-    F.Cu and B.Cu.  Unfilled: fill a scratch copy with kicad-cli (never in-process).
-    KIIDs are seeded so the file is reproducible.  Outer pours drop every island that is not
-    connected to GND (an unconnected island is dead copper and shows up as an unconnected item)."""
+    """Solid GND pours on the two plane layers (In1.Cu, In4.Cu), thinner pours on F.Cu and B.Cu, and one
+    GND island per DW3210 on In2.Cu (the first solid ground under the chip; the rest of In2.Cu and In3.Cu
+    are signal layers and carry no pour).  Layer / zone names come from hs_nets.json stackup.ground_zones.
+    Unfilled: fill a scratch copy with kicad-cli (never in-process).  KIIDs are seeded so the file is
+    reproducible.  Outer pours drop every island that is not connected to GND (an unconnected island is
+    dead copper and shows up as an unconnected item)."""
     poly = U.outline_polygon(board)
     xs = [p[0] for p in poly]; ys = [p[1] for p in poly]
     x0, x1, y0, y1 = min(xs) + inset, max(xs) - inset, min(ys) + inset, max(ys) - inset
     gnd = U.get_net(board, "GND")
+    have = {str(z.GetZoneName()) for z in board.Zones()}
     made = []
-    for prio, (layer, name) in enumerate(((U.IN1_CU, "GND_IN1"), (U.IN2_CU, "GND_IN2"),
-                                          (U.F_CU, "GND_TOP"), (U.B_CU, "GND_BOT"))):
+
+    def gnd_zone(layer, name, prio, rect_pts, plane, clearance=0.3):
         z = pcbnew.ZONE(board)
         z.SetLayer(layer)
         z.SetNet(gnd)
         z.SetZoneName(name)
         z.SetAssignedPriority(prio)
         z.SetMinThickness(U.iu(0.25))
-        z.SetLocalClearance(U.iu(0.3))
-        z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL if layer in (U.IN1_CU, U.IN2_CU) else pcbnew.ZONE_CONNECTION_THERMAL)
+        z.SetLocalClearance(U.iu(clearance))
+        z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL if plane else pcbnew.ZONE_CONNECTION_THERMAL)
         z.SetThermalReliefGap(U.iu(0.3))
         z.SetThermalReliefSpokeWidth(U.iu(0.4))
         if layer in (U.F_CU, U.B_CU):
@@ -612,10 +657,21 @@ def add_gnd_zones(board, inset=0.6):
             z.SetMinIslandArea(U.iu(1.0) * U.iu(10.0))
         ol = z.Outline()
         ol.NewOutline()
-        for (px, py) in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+        for (px, py) in rect_pts:
             ol.Append(U.iu(px), U.iu(py))
         board.Add(z)
         made.append(z)
+
+    for prio, (name, lname) in enumerate(STK["ground_zones"].items()):
+        if name not in have:
+            layer = U.LAYER_ID[lname]
+            gnd_zone(layer, name, prio, ((x0, y0), (x1, y0), (x1, y1), (x0, y1)), layer in (U.IN1_CU, U.IN4_CU))
+    for i, cut in enumerate(dw3210_cutouts(board)):
+        if "GND_ISLAND_%d" % i not in have:
+            cx, cy, w, h = island_rect(cut)
+            gnd_zone(U.LAYER_ID[ISLAND["layer"]], "GND_ISLAND_%d" % i, 10 + i,
+                     ((cx - w / 2, cy - h / 2), (cx + w / 2, cy - h / 2), (cx + w / 2, cy + h / 2), (cx - w / 2, cy + h / 2)), True,
+                     clearance=ISLAND.get("clearance_mm", 0.3))
     return made
 
 
@@ -655,7 +711,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--board", required=True)
     ap.add_argument("--out")
-    ap.add_argument("--zones", action="store_true", help="also add DW3210 cut-outs and the four GND pours")
+    ap.add_argument("--zones", action="store_true", help="also add DW3210 cut-outs, the GND pours (In1, In4, F, B) and the In2 GND islands")
     ap.add_argument("--cutouts-only", action="store_true", help="only add the DW3210 cut-out + tie rule areas (run BEFORE routing so the router and the GND fan-out keep out of them) and exit")
     ap.add_argument("--rescue", help="'auto' (find isolated GND pads with a kicad-cli fill of a scratch copy) or a JSON list of [ref, pad]")
     ap.add_argument("--rescue-only", action="store_true", help="with --rescue: do only the pad ties (no lattice, no zones)")
@@ -670,6 +726,9 @@ def main():
     pcbnew.KIID.SeedGenerator(0x57175)
     board_dir = os.path.dirname(os.path.abspath(a.board))
     b = U.load_board(a.board)
+    if b.GetCopperLayerCount() != STK["copper_layers"]:
+        raise SystemExit("board has %d copper layers, the stackup is %d: run apply_stackup.py first (run_pipeline's cutouts stage does)"
+                         % (b.GetCopperLayerCount(), STK["copper_layers"]))
     report = {}
     if a.cutouts_only:
         n = len(add_dw3210_cutouts(b))

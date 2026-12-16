@@ -65,7 +65,7 @@ def apply_pro(path, spec):
     r["min_copper_edge_clearance"] = fab["min_edge_clearance_mm"]
 
     ds = pro["board"]["design_settings"]
-    ds["track_widths"] = [0.0, 0.2, 0.3, 0.45, 0.5, 1.0]
+    ds["track_widths"] = sorted({0.0, 0.2, 0.3, 0.5, 1.0, spec["classes"]["RF50"]["track"]})
     ds["via_dimensions"] = [{"diameter": 0.0, "drill": 0.0},
                             {"diameter": 0.6, "drill": 0.3},
                             {"diameter": spec["stitch_via"]["dia"], "drill": spec["stitch_via"]["drill"]},
@@ -88,8 +88,10 @@ def dru_text(spec):
          "# applies only track/via/zone-to-track/via/zone, never pad-to-pad.",
          ""]
 
-    def rule(name, cond, *constraints, severity=None):
+    def rule(name, cond, *constraints, severity=None, layer=None):
         L.append('(rule "%s"' % name)
+        if layer:
+            L.append('\t(layer "%s")' % layer)
         if severity:
             L.append("\t(severity %s)" % severity)
         L.append('\t(condition "%s")' % cond)
@@ -101,7 +103,7 @@ def dru_text(spec):
     rule("RF50 keep-off (track/via/zone to foreign track/via/zone)",
          "A.NetClass == 'RF50' && A.Type != 'Pad' && B.NetClass != 'RF50' && (B.Type == 'Track' || B.Type == 'Via' || B.Type == 'Zone')",
          "(constraint clearance (min %.2fmm))" % rf["dru_clearance_mm"])
-    rule("RF50 width window (neck at the pad .. 0.5 mm)",
+    rule("RF50 width window (neck at the pad .. %.2f mm)" % rf["dru_track_max"],
          "A.NetClass == 'RF50' && A.Type == 'Track'",
          "(constraint track_width (min %.2fmm) (max %.2fmm))" % (rf["dru_track_min"], rf["dru_track_max"]))
     rule("RF50 carries no vias",
@@ -110,6 +112,11 @@ def dru_text(spec):
     rule("CLK keep-off from other tracks/vias/zones",
          "A.NetClass == 'CLK' && A.Type == 'Track' && B.NetClass != 'CLK' && (B.Type == 'Track' || B.Type == 'Via' || B.Type == 'Zone')",
          "(constraint clearance (min %.2fmm))" % clk["dru_clearance_mm"])
+    # 6-layer stack (hs_nets.json stackup): In1.Cu / In4.Cu are GND planes, the 50 ohm line's reference
+    # and the return plane of the inner signal layers; nothing is routed on them
+    st = spec["stackup"]
+    for lay in st["plane_layers"]:
+        rule("No tracks on the %s GND plane" % lay, "A.Type == 'Track'", "(constraint disallow track)", layer=lay)
     ex = spec.get("gnd_tie_exception")
     if ex:
         L.extend(["# GND pad tie stub next to an RF50/CLK pad neck (scripts/layout/stitch.py --rescue, route_hs_uwb.py ties).",

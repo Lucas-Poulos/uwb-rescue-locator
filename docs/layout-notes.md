@@ -12,7 +12,7 @@ python3 scripts/layout/layout_metrics.py layout.json [--worst 30]      # HPWL/MS
 python3 scripts/layout/render_layout.py layout.json out.png [--crop x0 y0 x1 y1] [--nets uwb] [--labels]
 ```
 
-The script resets nothing it does not own: it keeps the footprints, nets, 4-layer stackup and the
+The script resets nothing it does not own: it keeps the footprints, nets, stackup (6 layers) and the
 `.kicad_pro` (restored after `BOARD.Save()`, which otherwise wipes the netclasses; memory note
 *kicad-pcbnew-headless-gotchas*) and seeds the KIIDs. Hand-placed parts (ICs, connectors, SMA, RF chains,
 mechanical) are the `FIXED` table plus `chain_positions()`. Everything else is placed in two stages:

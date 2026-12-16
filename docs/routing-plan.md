@@ -1,22 +1,23 @@
 # Bay station routing plan
 
-Routing infrastructure for `bay-station/bay-station.kicad_pcb` (150 x 80 mm, 4 layers, placement done).
+Routing infrastructure for `bay-station/bay-station.kicad_pcb` (150 x 80 mm, 6 copper layers, placement done).
 Everything is scripted and lives in `scripts/layout/`; the numbers come from `scripts/layout/stackup.py`
-and the per-net inventory from `scripts/layout/hs_nets.json`, which also generates the project rules
-(`scripts/layout/apply_rules.py`). Status: the hand-first high-speed stage and the stitch/rescue stage
+and the per-net inventory and the layer map from `scripts/layout/hs_nets.json`, which also generates the project
+rules (`scripts/layout/apply_rules.py`); `apply_stackup.py` sets the 6 layers and the stackup block. Status: the hand-first high-speed stage and the stitch/rescue stage
 were run on the real placement (section 8); the ordinary router, the power stage and the final HS
 clean-up (`hs_finish.py`) are other agents' scripts and only their interfaces are described here.
 
 User routing policy, as implemented:
 
 1. Every high-speed signal that needs a solid ground reference is routed first, by script, on F.Cu
-   over solid In1 (section 2), then locked.  The GND pads of the chips that carry those signals are
+   over solid In1 (section 1), then locked.  The GND pads of the chips that carry those signals are
    tied BEFORE the clocks and host RF are laid (section 6), so those route around the ties.
-2. Everything else is Manhattan: F.Cu horizontal, B.Cu vertical, vias only at direction changes, no
+2. Everything else is Manhattan: F.Cu horizontal, B.Cu vertical, the inner signal layers alternate (In2 vertical,
+   In3 horizontal), through vias only at direction changes, no
    45 degrees from the router (45 degrees or arcs only on the hand-first RF/clock lines and on pad
    stubs of at most 2.0 mm).
 3. GND stitching vias across the whole board, a fence along RF lines (section 6).
-4. The inner layers are the reference planes (section 1).
+4. In1 and In4 are the GND reference planes, In2 and In3 are signal layers (power pours on In3), section 1.
 
 Order of work is one command, `scripts/layout/run_pipeline.py` (any python3; every stage runs in a
 subprocess with KiCad's python on a COPY of the board, logs and a board md5 per stage, stops on the
@@ -24,14 +25,14 @@ first hard failure, `--stages`/`--skip`/`--silk`/`--keep-going`/`--in-place`):
 
 ```
 python3 scripts/layout/run_pipeline.py --workdir /tmp/bay_pipe [--stages cutouts,fanout,...] [--seconds 900]
-  cutouts   stitch.py --cutouts-only         DW3210 cut-out + tie rule areas, before anything is routed
+  cutouts   apply_stackup.py, stitch.py --cutouts-only   6 layers + stackup block, DW3210 cut-out / In2 island / tie rule areas, before anything is routed
   fanout    fanout.py                        stub + via for every non-HS pad
   testpads  place_testpads_bottom.py         test pads to the bottom side
   hs        route_hs_uwb.py all              RF x4 -> DW3210 GND ties -> host RF/TCXO -> UWB clocks -> other chips' ties
   power     route_power.py                   (skipped until the script has a CLI)
   hs_finish hs_finish.py                     (skipped until present: arcs, mask openings, fence)
   manhattan route_manhattan.py --jobs 6      ordinary nets
-  stitch    stitch.py --zones --rescue auto  lattice, pours, GND pad ties
+  stitch    stitch.py --zones --rescue auto  lattice, island ring, pours (In1, In4, F, B), In2 islands, GND pad ties
   fill, drc kicad-cli zone fill on a scratch copy, DRC --all-track-errors
   gates     check_gates.py --json
 ```
@@ -41,133 +42,176 @@ its vias).  Stages whose script is absent, or has no `__main__` yet, are skipped
 
 ## 1. Stackup, reference planes, impedance
 
+User decision 2026-11-23: **6 copper layers** (decisions.md, "30 m range target ... 6 layers"), for more routing
+layers for the ordinary nets and inner pours for the di/dt loops.  Everything below is generated from
+`scripts/layout/stackup.py` (`STACK`) and `hs_nets.json` ("stackup"); `apply_stackup.py` writes it into the board.
+
 ### Stackup (as in the board file)
 
-| Layer | Thickness | Role |
-|---|---|---|
-| F.Cu | 35 um | signal; RF50, CLK first, then horizontal ordinary tracks |
-| prepreg | 254 um | |
-| In1.Cu | 35 um | **GND**, solid except the cut-outs under each DW3210 body |
-| core | 400 um | |
-| In2.Cu | 35 um | **GND**, solid (Qorvo's "first solid ground") |
-| prepreg | 254 um | |
-| B.Cu | 35 um | signal, vertical ordinary tracks |
+Build: the JLCPCB-listed 6-layer build **JLC06161H-7628**.  Its numbers were read from jlcpcb.com/impedance on
+2026-11-23 through a summarising web fetch, not from a fab-issued stackup report: **unverified** (section 9).
 
-1.048 mm finished: DW3000 Datasheet v1.1 s7.3.2 Fig 35 (QFN stack-up). Material is
-KiCad's default FR4, `epsilon_r` 4.5 / tan d 0.02; **that is not a datasheet or fab
-value** (decisions.md says the same). 1.048 mm is also not a catalogue thickness:
-the fab's own stackup governs and `stackup.py` has to be re-run with their numbers.
+| Layer | KiCad | Thickness | Material / Dk (fab page) | Role | Direction |
+|---|---|---|---|---|---|
+| L1 F.Cu | F.Cu | 35 um | | signal: RF50 / CLK first, then ordinary | H |
+| | | 210.4 um | 7628 prepreg, 4.4 | h of the 50 ohm line | |
+| L2 | In1.Cu | 15.2 um | | **GND plane**, the RF reference; cleared under each DW3210 | (none) |
+| | | 400 um | core, 4.6 | | |
+| L3 | In2.Cu | 15.2 um | | signal; **GND island** under each DW3210 | V |
+| | | 202.8 um | 7628 prepreg, 4.4 | | |
+| L4 | In3.Cu | 15.2 um | | signal; **power pours** (+3V3, +VBAT_LTE, +VSYS) | H |
+| | | 400 um | core, 4.6 | | |
+| L5 | In4.Cu | 15.2 um | | **GND plane** | (none) |
+| | | 210.4 um | 7628 prepreg, 4.4 | | |
+| L6 B.Cu | B.Cu | 35 um | | signal | V |
 
-### Which inner layer is what
+Total 1.5544 mm computed (copper 0.1308 + dielectric 1.4236); the build name implies a 1.6 mm board and the finished
+thickness is the fab's.  Loss tangent 0.02 is KiCad's FR4 default, **not** on the fab page.  Solder mask is modelled
+as 20 um, er 3.7, tan d 0.025 (assumption, `stackup.py`).  Inner copper 15.2 um is JLC's default 0.5 oz as listed;
+the same page lists 1 oz inner as an option, which would change the build (open question).  Through vias only:
+no blind/buried/micro vias, nothing in the scripts creates one and `check_gates.py` fails if one exists.
 
-Both inner layers are GND. There is no power plane.
+### Rule kept: DW3000 Datasheet v1.1 s7.3 / Fig 35
 
-* Qorvo requires ground removed under the chip on Top and Inner Layer 1 and the
-  first solid ground on Inner Layer 2 (DW3000 DS v1.1 s7.3, Fig 35). In1 is
-  therefore solid GND everywhere *except* under each DW3210 body, and In2 is
-  solid everywhere.
-* F.Cu signals then see In1 (h = 0.254 mm) and B.Cu signals see In2 (h = 0.254 mm,
-  the stackup is symmetric): every track, not just the RF lines, has an adjacent
-  unbroken plane. A split In2 (GND + +3V3) would put every B.Cu crossing of the
-  split over a gap; the power budget does not need it (largest steady load is
-  +VSYS 0.75 A at 5 V / 1.2 A at a 3.0 V cell, `handoff/power.md`), so power
-  is distributed as wide tracks and local pours on the outer layers
-  (POWER_* classes, section 5). The cost is more outer-layer copper devoted to power.
-* The v1.1 text in the local PDF says the first solid ground must be "at least
-  0.45 mm away from the Top Layer"; the repo's 0.25 mm (decisions.md, bay-station
-  note) comes from v1.3, which could not be re-read. In2 is 0.689 mm below the
-  F.Cu surface (0.254 + 0.035 + 0.400), which satisfies either number.
+Text under "Recommended chip layout and Stack-up" (read in the local PDF with `pdftotext -raw`): ground copper is
+removed under the chip on the Top layer and Inner Layer 1; "the first solid ground copper should be on the Inner
+Layer 2. If different stack-up will be used - this first solid copper layer should be at least 0.45mm away from the
+Top Layer, any inner layers close to the Top Layer should have the ground removed in the same manner as in Inner
+Layer 1."  (The repo's earlier 0.25 mm came from v1.3, which could not be re-read; decisions.md carried both.)
+
+How the 6-layer stack keeps it:
+
+* **F.Cu and In1.Cu (L2) are cleared** under each DW3210: `DW3210_CUTOUT_n` rule area, 5.5 x 5.5 mm, no pour, no
+  vias.  L2 is the only inner layer closer than 0.45 mm (L3 is at 0.626 mm), so it is the only one that needs it.
+* **First solid ground = a GND island on In2.Cu (L3)**, 0.6256 mm below the F.Cu copper (0.2104 + 0.0152 + 0.400;
+  Qorvo: >= 0.45 mm, and 0.6606 mm from the top surface of F.Cu; the 4-layer board had 0.689 mm).
+* The island is a GND pour of the cut-out + 1.5 mm per side (8.5 x 8.5 mm, 72 mm2) with a **no-track rule area**
+  `DW3210_ISLAND_n` on In2.Cu, so no router can cut it, plus a **ring of GND vias** (2.0 mm pitch, 3.5 mm from the
+  chip centre = 0.75 mm outside the no-via square, `stitch.py` kind "island") that ties it to In1 (solid outside the
+  cut-out) and In4.  Vias are not forbidden in the 1.5 mm margin: the chip's own fan-out vias land there
+  (`fanout.py`), each costs an antipad, and the gate therefore tests solidity over the **5.5 mm cut-out square**
+  (a 23 x 23 grid, every point on filled copper), not over the whole island.  The rest of In2.Cu is a signal layer.
+  Verified on a filled scratch board (below): the square is solid, In1.Cu is not filled at the body centre.
+* Under the island, In3.Cu is a normal layer (tracks and power pours allowed): it is 0.2 mm beneath solid ground.
+
+### Which layer is what, and why
+
+* **L2 In1 GND plane** is the reference of everything on F.Cu, including the 50 ohm lines, at the smallest practical
+  h (0.2104 mm).  It also sits directly under the hot loops (`route_power.py` takes `H_F_IN1` from `stackup.py`),
+  so a switching loop's return path is 0.21 mm away.
+* **L5 In4 GND plane** is the reference of B.Cu (0.2104 mm, symmetric) and the second return plane for the inner signal
+  layers.  Two solid planes, no power plane split: the largest steady load is +VSYS 0.75 A at 5 V / 1.2 A at a 3.0 V
+  cell (`handoff/power.md`).
+* **L3 In2 (V) and L4 In3 (H)** are the new ordinary-routing layers.  They are 0.4 mm from their own plane
+  (L2 / L5) and only 0.2028 mm from each other, which is why they cross at 90 degrees (V against H) and carry
+  nothing with an impedance requirement: no RF50/CLK copper, FASTDIG tolerated (8 MHz SPI, 1 Mbaud UART).
+  Their return path is the neighbouring plane through the dielectric; a signal that changes between L3/L4 and the
+  outer layers by a through via has the via's own return, so signals with an edge-rate concern should keep their
+  GND stitch via beside the signal via (the router does not do this).
+* **Power pours live on In3 (L4)**: +3V3, +VBAT_LTE, +VSYS as zones created by the power stage (`route_power.py`,
+  not by anything here), with In3 tracks (H) outside them.  Reasons: it is the layer furthest from the RF reference
+  (L2) and the island, it keeps L3 (V) as a clean second signal layer, and L4 sits 0.4 mm above the L5 plane
+  (some plane capacitance).  Inner copper is thin: IPC-2221A internal, dT = 10 C, 15.2 um: 1.2 A needs 2.3 mm width,
+  so anything over about 0.5 A belongs in a pour, not a track.  Not designed or created here.
+* **Direction map** (`hs_nets.json` stackup.directions, enforced per layer by `check_gates.py`): F.Cu horizontal,
+  In2.Cu vertical, In3.Cu horizontal, B.Cu vertical (user policy for the outer pair; the inner pair alternates so
+  adjacent signal layers always cross).  In1 / In4 are KiCad layer type `power` (an exporter such as a Specctra DSN
+  then lists them as planes), a `.kicad_dru` rule forbids tracks on them, and a gate fails on any track there.
+* **What 6 layers do and do not buy**: through vias only, so every via crosses all four signal layers and blocks
+  an inner via keep-out of 0.45 mm (+0.15 clearance) on each.  Four signal layers are not four times the capacity;
+  the hand-routed RF/clock copper and the 5.5 mm cut-outs still consume F.Cu.
 
 ### Reference plane of each high-speed net
 
 | Net group | Reference | h (mm) | Note |
 |---|---|---|---|
-| RF1 -> SMA (x4), RF2 stubs | In1 | 0.254 | outside the cut-out. Inside the cut-out (only the pad escape, ~1 mm) the plane is In2, h = 0.689 mm, where 50 ohm would be 1.26 mm wide: that stretch is the DW3210 pad neck and is not 50 ohm (accepted, ~lambda/25). |
-| LTE / GNSS RF (u.FL) | In1 | 0.254 | no cut-out nearby |
-| UWB_CLK0-3, TCXO_OUT | In1 | 0.254 | none of them may cross a DW3210 cut-out except at the XTI pad |
-| SPI, UART, SWD (FASTDIG) | In1 on F.Cu, In2 on B.Cu | 0.254 | keep out of the cut-outs |
+| RF1 -> SMA (x4), RF2 stubs | In1 | 0.2104 | outside the cut-out.  Inside the cut-out (only the pad escape, ~1 mm) the plane is the In2 island, h = 0.6256 mm, where 50 ohm would be 1.13 mm wide and the 0.24 mm pad neck is about 99 ohm: that stretch is the DW3210 pad neck and is not 50 ohm (accepted, ~lambda/25). |
+| LTE / GNSS RF (u.FL) | In1 | 0.2104 | no cut-out nearby |
+| UWB_CLK0-3, TCXO_OUT | In1 | 0.2104 | none of them may cross a DW3210 cut-out except at the XTI pad |
+| SPI, UART, SWD (FASTDIG) | In1 on F.Cu, In4 on B.Cu; In2/In3 between planes | 0.2104 / 0.4 | keep out of the cut-outs |
 | everything else | same | | |
 
-Fig 35 in the datasheet itself shows the 50 ohm lines on the top layer over the solid
-In1 copper with top-layer ground either side (coplanar clearance), so the
-"RF line references In1 or In2" question resolves to In1 with the cut-out being
-the only place In2 takes over.
+Fig 35 itself shows the 50 ohm lines on the top layer over solid inner copper with top-layer ground either side
+(coplanar clearance); the line is a microstrip over In1 with the island taking over only inside the cut-out.
+
+### Alternatives weighed (50 ohm width; `python3 scripts/layout/stackup.py`)
+
+| Stack | L1-L2 h (mm), er | 50 ohm width, closed form | Verdict |
+|---|---|---|---|
+| **JLC06161H-7628 (adopted)** | 0.2104, 4.4 | 0.372 (FD: 0.367 bare, 0.348 masked) | listed standard build; line close to the old 0.45 mm; neck rules unchanged |
+| JLC06161H-3313 (a "standard" thin build) | 0.0994, 4.1 | 0.175 (FD: about 0.172 bare, 0.155 masked) | buildable, but see below |
+| JLC06161H-1080 | 0.0764, 3.91 | 0.135 | narrower still |
+| old 4-layer, KiCad FR4 default | 0.254, 4.5 | 0.446 | no longer the stack; a 0.254 mm custom 6-layer build is possible only by a custom request (unverified) |
+
+Why the thin builds lose, although a 0.175 mm line is narrower than the 0.25 mm DW3210 pad (so it needs no neck):
+etch tolerance moves a narrow line twice as much (+-0.02 mm width: 50 -> 47.1 / 53.2 ohm at 0.175, against
+50.2 / 53.4 ohm at 0.35 on the adopted stack, closed form; the +-0.02 mm is my assumption, not a fab figure); the
+0402-width (0.5 mm) 2 pF pad "embedded in the track" (Qorvo s7.3) is a 26 ohm discontinuity over 0.0994 mm against
+42 ohm over 0.2104 mm; and the jump to the island reference under the cut-out is larger (about 110 ohm for the
+0.175 mm line over L3 at 0.665 mm).  The thin stack's only advantage is less radiation and crosstalk from the line.
+It is the fall-back if the fab refuses the 7628 build, in which case `rf50_width_mm` becomes about 0.17 and the
+neck / fence constants in `route_hs.py` change again.
 
 ### 50 ohm geometry
 
-Method (all closed-form, none replaces the fab's impedance report):
-Hammerstad and Jensen, "Accurate Models for Microstrip Computer-Aided Design",
-IEEE MTT-S Digest 1980, with their thickness correction (Pozar, *Microwave
-Engineering* 4th ed. s3.8; Wadell, *Transmission Line Design Handbook* 1991),
-Getsinger/Edwards-Owens dispersion for er_eff at 6.4896 GHz; grounded coplanar
-waveguide by conformal mapping (Simons, *Coplanar Waveguide Circuits, Components
-and Systems*, 2001 s2.2). Run `python3 scripts/layout/stackup.py` to reprint.
+Method (closed-form, none replaces the fab's impedance report): Hammerstad and Jensen, "Accurate Models for
+Microstrip Computer-Aided Design", IEEE MTT-S Digest 1980, with their thickness correction (Pozar, *Microwave
+Engineering* 4th ed. s3.8; Wadell, *Transmission Line Design Handbook* 1991), Getsinger/Edwards-Owens dispersion
+for er_eff at 6.4896 GHz; grounded coplanar waveguide by conformal mapping (Simons, *Coplanar Waveguide Circuits,
+Components and Systems*, 2001 s2.2).  The solder-mask effect (bare vs masked) comes from `stackup.py`'s own 2-D
+finite-element solve (`python3 stackup.py --fd`; quasi-static, 20 um conformal mask er 3.7, an assumption).
 
-50 ohm microstrip, t = 35 um:
+50 ohm microstrip, t = 35 um, h = 0.2104 mm, over In1:
 
-| er | w over In1, h = 0.254 | w over In2, h = 0.689 | er_eff at 6.49 GHz |
+| er | closed form | er_eff at 6.49 GHz | Z0 of a 0.35 mm line |
 |---|---|---|---|
-| 3.9 | 0.498 mm | 1.401 mm | 3.02 |
-| 4.2 | 0.471 | 1.325 | 3.21 |
-| **4.5 (file)** | **0.446** | 1.258 | **3.40** |
-| 4.6 | 0.439 | 1.237 | 3.47 |
+| 3.9 | 0.408 mm | | 54.5 ohm |
+| 4.2 | 0.386 | | 52.8 |
+| **4.4 (fab page)** | **0.372** | **3.34** | **51.7** (FD bare 51.3, masked 49.8) |
+| 4.6 | 0.359 | | 50.7 |
 
-**Adopted: 0.45 mm** (RF50 and CLK classes). The repo's earlier "~0.45 mm" estimate
-(uwb_array_notes.md) agrees.
+**Bare vs masked** (FD solve, er 4.4): 50 ohm needs w = 0.367 mm bare and 0.348 mm under a 20 um coat (mask
+lowers Z0 by about 1.5 ohm at fixed width).  **Adopted: 0.35 mm** for RF50 and CLK (netclass `track`,
+`hs_nets.json` stackup.rf50_width_mm): about 51.3 ohm bare, 49.8 ohm masked, +-2.5 ohm over Dk 3.9-4.6.  The old 0.45 mm
+line would be 41-42 ohm on this stack, so the `.kicad_dru` width window is now 0.20 (neck) to **0.40 mm**: a 0.45 mm
+line from a script that still carries the old constant fails DRC instead of passing silently.
 
-Sensitivity at w = 0.45: er 3.9 -> 53.2 ohm, 4.2 -> 51.5, 4.8 -> 48.6; width
--/+0.03 mm -> 52.0 / 48.2 ohm. Dispersion moves Z0 by 0.1 ohm at 6.49 GHz, so it
-is not the issue; the dielectric constant is.
+**Dk at 6.5 GHz differs from the fab page's number.**  FR4 laminates quote Dk at 1 GHz or below and it drifts down
+with frequency; the page gives a nominal value per glass style, not a tolerance.  The window used here (3.9-4.6)
+is a judgement, not a cited number.  Action: ask the fab for its impedance report for this build and re-run
+`stackup.py`; the widths in `hs_nets.json`, `RF_W` and `FENCE_OFFSET` in `route_hs.py` are the places to change.
 
-**Dk at 6.5 GHz differs from the file's 4.5.** FR4 laminates quote Dk at 1 GHz or
-below and Dk drifts down with frequency; prepreg with high resin content is lower
-than core. I did not find, and did not look up, a datasheet for the fab's prepreg,
-so the plausible window used here (3.9-4.6, roughly +/-2.5 ohm at fixed width) is a
-judgement, not a cited number. Solder mask over the line lowers Z0 by 1-2 ohm more
-(not modelled). Action: ask the fab for the exact prepreg Dk/thickness for a
-1.048 mm 4-layer stack and re-run `stackup.py`; the width in `hs_nets.json` and
-`RF_W` in `route_hs.py` are the only places to change.
-
-Coplanar with ground (top pour beside the line, In1 below), er 4.5:
+Coplanar with ground (top pour beside the line, In1 below), er 4.4:
 
 | gap to pour | width for 50 ohm |
 |---|---|
-| 0.20 mm | 0.300 mm |
-| 0.30 | 0.356 |
-| 0.50 | 0.397 |
+| 0.20 mm | 0.262 mm |
+| 0.30 | 0.303 |
+| 0.50 | 0.333 |
 
-With w = 0.45 and a top pour at gap 0.3 / 0.5 / 0.75 mm / none, Z0 = 44.4 / 46.8 /
-48.1 / 49.8 ohm. So the line is a **microstrip** by design and the pour must stay
-**0.5 mm or more** from it (the `.kicad_dru` keep-off; Z0 ends up 47-50 ohm
-where the pour is close). Do not shrink the gap without changing the width.
+With w = 0.35 and a top pour at gap 0.3 / 0.5 / 0.75 mm / none, Z0 = 46.5 / 48.7 / 49.9 / 51.7 ohm.  The line is
+a **microstrip** by design and the pour stays **0.5 mm or more** from it (the `.kicad_dru` keep-off).
 
-**Trace-to-ground gap rules:** pour/via/foreign copper 0.5 mm from RF50 and CLK
-tracks (`.kicad_dru`); GND fence via centre 0.96 mm from the line centre (0.225 line
-half-width + 0.5 keep-off + 0.225 via radius + 0.01); RF to other tracks at least 0.5 mm
-(about 2h). The DW3210 pads (0.25 mm on 0.4 mm pitch, 0.15 mm gap) force a 0.24 mm
-neck on RF1, RF2 and XTI, continuing 0.32 mm past the pad end before widening to
-0.45 mm. A wider line touches the GND neighbours: on the fixture the first attempt (0.2
-mm past the pad) measured 0.14 mm to pads 17/19 because the round end cap of the wide
-section sits closer than its edge; 0.32 mm clears 0.15 mm.
+**Trace-to-ground gap rules:** pour/via/foreign copper 0.5 mm from RF50 and CLK tracks (`.kicad_dru`); GND fence via
+centre 0.91 mm from the line centre (0.175 line half-width + 0.5 keep-off + 0.225 via radius + 0.01; the old 0.96 mm
+was for 0.45); RF to other tracks at least 0.5 mm (about 2.4 h).  The DW3210 pads (0.25 mm on 0.4 mm pitch, 0.15 mm
+gap) force a 0.24 mm neck on RF1, RF2 and XTI; the line is now only 0.11 mm wider than the neck (it was 0.21), so the
+widening transition is milder, and `route_hs.py`'s `NECK_EXTRA = 0.32` (sized for 0.45) is conservative.
 
 ### SMA launch (not solved)
 
-The CONSMA020.042-G footprint is a **PLACEHOLDER**: the centre pad is drawn 1.52 x
-5.08 mm from Linx DS21264 Fig 2, 3.4x the 0.45 mm line, with two GND pads 4.24 mm
-off-axis on both layers. At 6.49 GHz (lambda_g 25 mm) a 1.5 mm step plus the pad's
-edge-launch field is not negligible. A tapered launch and a ground cut-back
-under the pad need an EM simulation (e.g. openEMS or a field solver; not
-available on this machine and not attempted). Nothing in this repo claims that
-launch is 50 ohm. The router treats the pad as a plain target; `route_hs` routes
-into the pad centre at 0.45 mm.
+The CONSMA020.042-G footprint is a **PLACEHOLDER**: the centre pad is drawn 1.52 x 5.08 mm from Linx DS21264 Fig 2,
+4.3x the 0.35 mm line, with two GND pads 4.24 mm off-axis on both layers.  A tapered launch and a ground cut-back
+under the pad need an EM simulation (not available here).  **New with 6 layers:** the connector is rated for 1.07 mm
+boards (decisions.md) and this board is now about 1.55 mm; an edge-mount SMA for 1.6 mm boards is needed, or a
+vertical one.  No part is named here (rule 4).
 
 ### Via fence pitch
 
-lambda_g(6.4896 GHz) in the actual line = c/(f sqrt(er_eff)) = 25.04 mm with
-er_eff 3.40; lambda/10 = 2.50 mm, lambda/20 = 1.25 mm. Adopted fence pitch
-**1.5 mm** (lambda/16.7), via 0.45/0.20. `route_hs.via_fence` asserts pitch <
-lambda/10 from `stackup.py` every time it runs. Delay: 6.15 ps/mm (1 cm = 61.5 ps),
-which is what the length-matching tolerances below are quoted against.
+lambda_g(6.4896 GHz) in the actual line = c/(f sqrt(er_eff)) = 25.29 mm with er_eff 3.34; lambda/10 = 2.53 mm,
+lambda/20 = 1.26 mm.  Adopted fence pitch **1.5 mm** (lambda/16.9), via 0.45/0.20.  `route_hs.via_fence` asserts pitch <
+lambda/10 from `stackup.py` every time it runs.  Delay: 6.09 ps/mm (1 cm = 60.9 ps), which is what the length-matching
+tolerances below are quoted against (it was 61.5 ps).
 
 ## 2. High-speed net inventory
 
@@ -176,14 +220,14 @@ groups with citations). Summary:
 
 | Tier | Group | Class | Width | Reference | Length match |
 |---|---|---|---|---|---|
-| **hand first** | RF1 -> C47 2 pF -> R220 0R -> SMA, x4; RF2 stub to 49R9 x4 | RF50 | 0.45 (0.24 neck) | In1 | **RF_PATH** x4, +/-0.5 mm (3.1 ps) |
-| hand first | LTE ANT -> pi -> J10 u.FL; GNSS pin -> pi -> BGA524N6 -> J11 u.FL | RF50 | 0.45 | In1 | no |
-| hand first | CLK_Yn -> R231-234 -> CLK_Tn -> C24-27 -> UWB_CLKn (buffer to XTI) x4 | CLK | 0.45 | In1 | **CLK_PATH** x4, +/-0.5 mm (3.1 ps) |
-| hand first | TCXO_OUT, TCXO_RF (TCXO -> buffer) | CLK | 0.45 | In1 | no (common to all four) |
-| ordinary, fast | SPI bus (SCK/MOSI/MISO shared; CSn, IRQn per anchor) | FASTDIG | 0.2 | In1/In2 | not required (+/-10 mm hygiene) |
-| ordinary, fast | BLE bridge UART (TXD/RXD/RTS/CTS/IRQ) | FASTDIG | 0.2 | In1/In2 | no |
-| ordinary, fast | SWDIO/SWDCLK x2, debug UART | FASTDIG | 0.2 | In1/In2 | no |
-| ordinary | I2C_SCL/SDA, interrupts, LEDs, straps | Default | 0.2 | In1/In2 | no |
+| **hand first** | RF1 -> C47 2 pF -> R220 0R -> SMA, x4; RF2 stub to 49R9 x4 | RF50 | 0.35 (0.24 neck) | In1 | **RF_PATH** x4, +/-0.5 mm (3.1 ps) |
+| hand first | LTE ANT -> pi -> J10 u.FL; GNSS pin -> pi -> BGA524N6 -> J11 u.FL | RF50 | 0.35 | In1 | no |
+| hand first | CLK_Yn -> R231-234 -> CLK_Tn -> C24-27 -> UWB_CLKn (buffer to XTI) x4 | CLK | 0.35 | In1 | **CLK_PATH** x4, +/-0.5 mm (3.1 ps) |
+| hand first | TCXO_OUT, TCXO_RF (TCXO -> buffer) | CLK | 0.35 | In1 | no (common to all four) |
+| ordinary, fast | SPI bus (SCK/MOSI/MISO shared; CSn, IRQn per anchor) | FASTDIG | 0.2 | plane | not required (+/-10 mm hygiene) |
+| ordinary, fast | BLE bridge UART (TXD/RXD/RTS/CTS/IRQ) | FASTDIG | 0.2 | plane | no |
+| ordinary, fast | SWDIO/SWDCLK x2, debug UART | FASTDIG | 0.2 | plane | no |
+| ordinary | I2C_SCL/SDA, interrupts, LEDs, straps | Default | 0.2 | plane | no |
 | power | +5V_IN, +VSYS, VBATT_PROT, BATT_RAW, BARREL_VIN, SW_3V3, L1/L2_LTE | POWER_HI | 1.0 | | no |
 | power | +3V3, +VBAT_LTE, regulator outputs, NRF_VDD | POWER_MID | 0.5 | | no |
 | power | +3V3_A0-A3, +3V3_TCXO, +3V3_CLKBUF, +3V3_SNS, LNA VCC, NRF_VDD_GPIO | POWER_LO | 0.3 | | no |
@@ -232,10 +276,10 @@ nets are 0.2 mm for at most 2 mm (router) -- noted, not hidden.
 
 ## 3. Rules adopted
 
-Fab: the repo names no fab, so **JLCPCB 4-layer standard** is assumed
+Fab: the repo names no fab, so **JLCPCB 6-layer, build JLC06161H-7628** is assumed (section 1)
 (`~/.claude/skills/jlcpcb/SKILL.md`, "PCB Design Rules": multi-layer min trace/space
 0.09 mm, min via 0.25 mm pad / 0.15 mm drill; 1-2 layer annular ring 0.125 mm). These
-were not re-checked against jlcpcb.com. Adopted, with margin:
+were not re-checked against jlcpcb.com; a 0.20 mm drill through 1.554 mm is a 7.8:1 aspect ratio, which the fab must confirm. Adopted, with margin:
 
 | Item | Value | Why |
 |---|---|---|
@@ -252,8 +296,8 @@ keeps every other key; the file round-trips unchanged through `json.dumps(indent
 | Class | Track | Clearance | Via | Patterns |
 |---|---|---|---|---|
 | Default | 0.2 | 0.15 | 0.6/0.3 | everything else |
-| RF50 | 0.45 | 0.15 (0.5 via .kicad_dru) | 0.6/0.3 | 15 |
-| CLK | 0.45 | 0.15 (0.5 via .kicad_dru) | 0.6/0.3 | 5 |
+| RF50 | 0.35 | 0.15 (0.5 via .kicad_dru) | 0.6/0.3 | 15 |
+| CLK | 0.35 | 0.15 (0.5 via .kicad_dru) | 0.6/0.3 | 5 |
 | FASTDIG | 0.2 | 0.15 | 0.6/0.3 | 26 |
 | POWER_HI | 1.0 | 0.15 | 0.8/0.4 | 8 |
 | POWER_MID | 0.5 | 0.15 | 0.6/0.3 | 5 |
@@ -274,9 +318,10 @@ kicad-netclass-patterns-are-wildcards (memory note).
 rule would override all netclasses):
 
 * RF50 track/via/zone to foreign track/via/zone: 0.5 mm (never pad-to-pad).
-* RF50 track width window 0.2 (neck) to 0.5 mm.
+* RF50 track width window 0.2 (neck) to 0.4 mm (was 0.5 for the 0.45 mm line; a 0.45 mm line now fails DRC).
 * RF50 carries no vias.
 * CLK track to foreign track/via/zone: 0.5 mm (CLK next to CLK exempt, 0.15).
+* **No track on In1.Cu / In4.Cu** (`(layer ...)` rules, `disallow track`): the plane layers.
 * **GND pad-tie exception (last rule):** a GND *track* may sit 0.15 mm (the netclass clearance) from an
   RF50/CLK track when it touches a tie rule area; vias, pours and every other net keep 0.5 mm.
   Source: `hs_nets.json` `gnd_tie_exception`, written by `apply_rules.py`, verified by `check_gates.py`.
@@ -353,9 +398,13 @@ A candidate within 0.4 x pitch of an existing GND via counts as stitched (a seco
 nothing).  Skips: pads (0.25 mm edge to via edge), TestPoint pads (0.6 mm: pogo probe tip and guide),
 tracks (0.15; 0.5 to RF50/CLK), other vias and holes (drill edge to drill edge >= the hole-to-hole
 rule, 0.25 mm, `hs_nets.json` fab block), the board edge, keep-out rule areas including footprint
-ones, and the 5.5 x 5.5 mm square under each DW3210 (no vias: DS v1.1 Fig 35).  Zones: GND on In1,
-In2, F.Cu, B.Cu (outer pours drop every island that is not connected), rule areas under each DW3210
-(no pour on F.Cu/In1, no vias).  Never filled in process: `kicad-cli pcb drc --refill-zones` on a
+ones, the 5.5 x 5.5 mm square under each DW3210 (no vias: DS v1.1 Fig 35), and tracks on the inner signal layers (In2/In3: a
+router's output is read as obstacles, 0.2 mm via-copper to track).  **Island ring**: 2.0 mm pitch GND vias on a
+square 0.75 mm outside the no-via square (3.5 mm from the chip centre), tying the In2 island to In1/In4.  Zones: GND
+on In1 and In4 (the planes), F.Cu, B.Cu (outer pours drop every island that is not connected), one GND island
+(`GND_ISLAND_n`, 8.5 mm square) on In2 per DW3210; rule areas per DW3210: `DW3210_CUTOUT_n` (no pour on F.Cu/In1,
+no vias), `DW3210_ISLAND_n` (no tracks on In2).  Layer lists come from `hs_nets.json` stackup; `stitch.py` refuses a
+board that is not at the 6-layer count (run `apply_stackup.py` first).  All vias are 0.45/0.20 through vias.  Never filled in process: `kicad-cli pcb drc --refill-zones` on a
 scratch copy fills with the `.kicad_dru` applied.
 
 **GND pad ties** (`--rescue auto`; the same engine is called by `route_hs_uwb.py ties`).  Why they
@@ -365,7 +414,7 @@ GND pads on the first routed board).  Method: a Dijkstra search on the pad's own
 grid, 0.2 mm stub, orthogonal and 45 degree steps, bend penalty) to the nearest of an existing GND
 via, an earlier tie stub, or a new legal via site; chain length pad centre to via <= 2.0 mm (the
 direction-policy stub limit).  Vias are never inside the DW3210 cut-out, so a DW3210 pad reaches
-out past the 5.5 mm square, and In1 under the body stays cleared while In2 is the first solid
+out past the 5.5 mm square, and In1 under the body stays cleared while the In2 island is the first solid
 ground (DW3000 DS v1.1 s7.3, Fig 35; positioning.md "Required passives and layout").  `auto`
 finds the isolated pads itself: kicad-cli fills a scratch copy, the unconnected GND items name
 them, two passes.
@@ -376,8 +425,8 @@ pads, and the 0.24 mm neck continues straight out between them.  The `.kicad_dru
 GND *track* to RF50/CLK *track* clearance from 0.5 to the netclass 0.15 mm, only where the GND track
 touches a rule area that forbids nothing: `DW3210_TIE_n` (cut-out + 2 mm per side) or `HS_TIE_k` (3 mm
 square round an RF/CLK pad of a fine-pitch non-DW3210 chip: nRF9151 LGA RF pins, BGA524N6).  Within
-that stretch the line is a pad neck over the cleared In1 (In2 at h = 0.689 mm is the reference),
-which is not 50 ohm anyway (a 0.24 mm neck over In2 is about 100 ohm); GND copper beside it lowers
+that stretch the line is a pad neck over the cleared In1 (the In2 island at h = 0.6256 mm is the reference),
+which is not 50 ohm anyway (a 0.24 mm neck over In2 is about 99 ohm); GND copper beside it lowers
 Z0 toward 50 ohm, as the chip's own GND pads do.  Evidence: on the first routed board the same
 filled board gave 25 `clearance` errors without the rule and 0 with it.  Not simulated; the width of
 the stretch is at most ~1.5 mm (lambda_g/16 at 6.49 GHz).  Vias, pours and other nets keep 0.5 mm.
@@ -402,8 +451,12 @@ HARD (exit 1): netclasses present and equal to `hs_nets.json`; each net's class 
 intended one by KiCad's matcher; no dead pattern; classes survive `pcbutil.save_board()`;
 `.kicad_dru` parses and carries the GND-tie exception; DRC (`--all-track-errors --refill-zones`)
 has no short/clearance/width/via/hole violations; **every GND pad tied** (unconnected GND items
-after the fill = 0); direction policy, strict: F.Cu horizontal, B.Cu vertical, except RF50/CLK/locked
-copper and stub chains (same-net segments joined end to end, <= 2.0 mm in total from a pad).
+after the fill = 0); direction policy, strict and per layer from `hs_nets.json` stackup.directions (F.Cu H, In2 V,
+In3 H, B.Cu V), except RF50/CLK/locked copper and stub chains (same-net segments joined end to end, <= 2.0 mm in
+total from a pad; chains are keyed by track geometry, an earlier id()-keyed version could misjudge them); no track on
+In1/In4; **stackup**: 6 copper layers, KiCad layer types, the file's (stackup) block equals `stackup.STACK`, first solid
+ground >= 0.45 mm below F.Cu (DW3000 DS v1.1 s7.3), DW3210 cut-out and island rule areas present, GND zones on the
+right layers, through vias only; after the fill the In2 island is solid over the 5.5 mm square and In1 is clear of it.
 WARN: thin POWER_* copper (< 0.3 mm), via-in-pad, courtyard gap < 0.6 mm (bounding-box test).
 INFO: unrouted count, violations by type, RF_PATH / CLK_PATH spread against `hs_nets.json`, RF50
 fence coverage (share of RF50 copper with a GND via within 2.5 mm); `hs_finish.gates(board, results)`
@@ -450,10 +503,30 @@ the H/V rule costs vias, rip-up is shallow).  Those figures are for that fixture
 
 ## 9. Uncertainties and things not done
 
-* **Dk 4.5** is KiCad's FR4 default, not a datasheet or fab value; at 6.5 GHz the real laminate is
-  probably 3.9-4.6 (about +/-2.5 ohm at fixed width).  All widths follow from it: re-run `stackup.py`
-  with the fab's numbers (hs_finish.py owns that file now) and change `hs_nets.json` / `RF_W`.
-* **1.048 mm** (Fig 35 stackup) is not an orderable thickness; the fab's own stackup governs.
+* **The stackup numbers are unverified.**  The build (JLC06161H-7628), its thicknesses and Dk (7628 prepreg 4.4, core
+  4.6) come from jlcpcb.com/impedance through a summarising web fetch on 2026-11-23; the page was not saved, the fetch
+  tool noted that some rows look inconsistent (3313 and 3313A identical), and it gave no total thickness.  Loss
+  tangent 0.02, the 20 um / er 3.7 mask, the +-0.02 mm etch tolerance and the Dk window 3.9-4.6 are my assumptions.
+  At 6.5 GHz the real laminate is probably lower than the nominal Dk (about +-2.5 ohm at fixed width).  All widths
+  follow from these: re-run `stackup.py` (`--fd` for the mask) with the fab's numbers and change `hs_nets.json`
+  `rf50_width_mm` / the class widths, `RF_W` and `FENCE_OFFSET` in `route_hs.py`.
+* **Open fab questions** (none asked yet; each is a yes/no from the fab, not something to assume):
+  1. Is JLC06161H-7628 (L1-L2 7628 prepreg 0.2104 mm) orderable with impedance control at the quantity and
+     thickness wanted, and is its stackup report the same as the fetched page?  What is the finished thickness (this
+     file says 1.554 mm; the build name suggests 1.6)?
+  2. Inner copper: 0.5 oz (15.2 um) is the default listed; 1 oz inner is listed as an option -- does it change the
+     dielectric build, and is it needed for the +VSYS / +VBAT_LTE pours?
+  3. Is a 0.20 mm drill / 0.45 mm via accepted through a 1.55 mm board (7.8:1 aspect ratio) in their multilayer
+     process, and at what extra cost?  (The jlcpcb skill note's 0.15 mm minimum drill was for the general table.)
+  4. Surface finish for a 6.5 GHz line: HASL thickness varies; ENIG is flat.  Which is allowed with impedance control?
+  5. Impedance report: which structure do they model (single-ended microstrip over In1, bare or masked, what mask
+     Dk/thickness), and what width tolerance do they quote?  Our 0.35 mm sits between bare (0.367) and masked (0.348).
+  6. Is there a custom stackup request (e.g. 0.254 mm L1-L2 prepreg, 0.45 mm line) and at what price?  Only the
+     fall-back if 7628 is refused (the thin 3313 build is listed, 0.155-0.175 mm line).
+  7. Does the 7628 build's thick L3-L4 prepreg (0.2028 mm) leave enough lamination margin for the In2 island and the
+     In3 pours (copper-balance rules)?  The island and pours are not yet drawn, so this is a question for the pour step.
+  8. Board thickness against the SMA connector (rated 1.07 mm in decisions.md): the edge-mount SMA and its footprint
+     must be re-chosen for 1.55-1.6 mm (not done; no part named).
 * **SMA launch is unsimulated**: the CONSMA020.042-G footprint is a placeholder (1.52 mm centre pad);
   a tapered launch needs an EM solver, none available here.
 * The GND-tie exception (0.15 mm GND stub beside an RF neck inside DW3210_TIE_n / HS_TIE_k) is
@@ -463,7 +536,8 @@ the H/V rule costs vias, rip-up is shallow).  Those figures are for that fixture
 * Tented vias are assumed only by the optional `--tented` tier; via-in-pad needs the fab's filled-via
   option and is off by default.
 * BT840 U3.F0-F3: decision in section 6; datasheet not re-read.
-* Fab not named in the repo: JLCPCB assumed, capability numbers from the skill note, not re-checked.
+* Fab not named in the repo: JLCPCB assumed (the stackup page was fetched, the capability numbers are from the skill note), nothing re-checked with the fab.
+* **Not done in the 6-layer change**: `route_hs.py`'s `RF_W = 0.45` and `FENCE_OFFSET = 0.96` still describe the old line (the DRU width window now makes a 0.45 mm line a DRC error, and the 0.91 mm fence offset is for 0.35); the power pours on In3 are not drawn; the Freerouting stage's DSN/SES handling of the `power` layer type, the island rule areas and the per-layer directions is untested here; fan-out vias in the island margin and `mh_model.py` (the in-house router) still ignore inner-layer tracks.
 * Dielectric loss (tan d 0.02 -> about 0.7-0.8 dB/10 cm at 6.5 GHz, estimate): ~0.1 dB on the RF runs.
 * The length tolerances (0.5 mm = 3.1 ps) are my choice against the 33 ps budget.
 * Power stage and `hs_finish.py` were not run; the power-class copper is only audited (thin copper

@@ -3,10 +3,18 @@
 bay-station board.  Pure standard library; run it to print the tables that
 docs/routing-plan.md quotes.
 
-Stackup (DW3000 Datasheet v1.1 s7.3.2 Fig 35, as set in bay-station.kicad_pcb):
-  F.Cu 35um / prepreg 254um / In1.Cu 35um / core 400um / In2.Cu 35um /
-  prepreg 254um / B.Cu 35um = 1.048 mm finished.  er = 4.5 is KiCad's FR4
-  default, NOT a datasheet or fab value (see docs/routing-plan.md).
+Stackup: 6 copper layers, the JLCPCB-listed build "JLC06161H-2116C" (docs/routing-plan.md s1):
+  F.Cu 35um / 2116 prepreg 2 plies 246.4um / In1.Cu 15.2um (GND, cleared under each DW3210) /
+  core 300um / In2.Cu 15.2um (signal V + GND island under each DW3210) / 2116 prepreg 3 plies
+  365.8um / In3.Cu 15.2um (signal H + power pours) / core 300um / In4.Cu 15.2um (GND) /
+  2116 prepreg 2 plies 246.4um / B.Cu 35um = 1.589 mm.  Thicknesses and Dk (2116 prepreg 4.16,
+  core 4.6, mask 3.8) are what JLCPCB's web pages list (jlcpcb.com/impedance, the impedance
+  calculator user guide; read 2026-11-23 through summarising web fetches): UNVERIFIED by an order
+  quote or a fab stackup report (docs/routing-plan.md s9).  The rule it must keep is DW3000
+  Datasheet v1.1 s7.3 / Fig 35: first solid ground >= 0.45 mm from the top layer, inner layers
+  nearer than that cleared under the chip.  The earlier 4-layer stack (35/254/35/400/35/254/35 =
+  1.048 mm, er 4.5 = KiCad's default) is gone; its 0.45 mm line is kept because this build's
+  L1-L2 dielectric (0.2464 mm, er 4.16) is electrically within a few percent of the old 0.254 mm.
 
 Formulas and where they come from:
   microstrip  Hammerstad & Jensen, "Accurate Models for Microstrip
@@ -34,12 +42,58 @@ ETA0 = 376.730313668
 MU0 = 4e-7 * math.pi
 
 # ---- stackup (mm) ----------------------------------------------------------
-T_CU = 0.035
-H_F_IN1 = 0.254                       # F.Cu -> In1 dielectric
-H_IN1_IN2 = 0.400
-H_F_IN2 = H_F_IN1 + T_CU + H_IN1_IN2  # F.Cu -> In2 (valid where In1 is cleared)
-ER_FILE = 4.5                         # value in the .kicad_pcb (placeholder)
-TAND_FILE = 0.02
+# STACK is the single source of truth: apply_stackup.py writes it into the .kicad_pcb and
+# check_gates.py compares the file against it.  (name, kind, thickness mm, material, er, tan d)
+T_CU = 0.035                          # outer copper, 1 oz (the fab guide text says ~0.041: open question)
+T_CU_IN = 0.0152                      # inner copper, JLC default 0.5 oz
+ER_PP = 4.16                          # 2116 prepreg Dk (JLC impedance page)
+ER_CORE = 4.6                         # core Dk (impedance page; the capabilities page says 4.5: open question)
+TAND_FILE = 0.02                      # NOT on any fab page: KiCad's FR4 default, an assumption
+BUILD = "JLC06161H-2116C"
+RF50_WIDTH_MM = 0.45                  # adopted 50 ohm line (bare / masked solve in routing-plan.md s1)
+STACK = [
+    ("F.Cu", "copper", T_CU, None, None, None),
+    ("dielectric 1", "prepreg", 0.2464, "FR4 2116 prepreg, 2 plies (0.127 + 0.1194)", ER_PP, TAND_FILE),
+    ("In1.Cu", "copper", T_CU_IN, None, None, None),
+    ("dielectric 2", "core", 0.3, "FR4 core", ER_CORE, TAND_FILE),
+    ("In2.Cu", "copper", T_CU_IN, None, None, None),
+    ("dielectric 3", "prepreg", 0.3658, "FR4 2116 prepreg, 3 plies (0.1194 + 0.127 + 0.1194)", ER_PP, TAND_FILE),
+    ("In3.Cu", "copper", T_CU_IN, None, None, None),
+    ("dielectric 4", "core", 0.3, "FR4 core", ER_CORE, TAND_FILE),
+    ("In4.Cu", "copper", T_CU_IN, None, None, None),
+    ("dielectric 5", "prepreg", 0.2464, "FR4 2116 prepreg, 2 plies (0.1194 + 0.127)", ER_PP, TAND_FILE),
+    ("B.Cu", "copper", T_CU, None, None, None),
+]
+COPPER_LAYERS = [r[0] for r in STACK if r[1] == "copper"]
+TOTAL_MM = round(sum(r[2] for r in STACK), 4)
+# Layer roles, the per-layer routing direction map and the cut-out / island layer lists live in
+# hs_nets.json "stackup" (the one place the other scripts read them from).
+QORVO_MIN_GND_DEPTH = 0.45            # DW3000 DS v1.1 s7.3 text under "Recommended chip layout and Stack-up"
+MASK_MM = 0.020                       # solder mask thickness assumed (see ER_MASK below)
+
+
+def depth_to(layer, from_layer="F.Cu"):
+    """mm from the BOTTOM face of from_layer's copper to the TOP face of `layer`'s copper.  Qorvo's
+    '>= 0.45 mm away from the Top Layer' is read the strict way (from the F.Cu bottom face); from the
+    top surface it would be T_CU more."""
+    names = [r[0] for r in STACK]
+    i, j = names.index(from_layer), names.index(layer)
+    return round(sum(r[2] for r in STACK[i + 1:j]), 4)
+
+
+def er_mix(layer, from_layer="F.Cu"):
+    """Series (parallel-plate) effective er of the dielectrics between two copper layers: crude, used only for the
+    neck-over-the-island estimate where the field crosses prepreg AND core."""
+    names = [r[0] for r in STACK]
+    i, j = names.index(from_layer), names.index(layer)
+    d = [(r[2], r[4]) for r in STACK[i + 1:j] if r[1] != "copper"]
+    return sum(t for t, _ in d) / sum(t / e for t, e in d)
+
+
+H_F_IN1 = depth_to("In1.Cu")          # F.Cu -> In1 (GND plane): 0.2464; name kept, route_power.py imports it
+H_F_IN2 = depth_to("In2.Cu")          # F.Cu -> In2, the first solid ground under a DW3210: 0.5616
+H_B_IN4 = depth_to("B.Cu", "In4.Cu")  # In4 -> B.Cu: 0.2464
+ER_FILE = ER_PP                       # er of the F.Cu-In1 dielectric; name kept, route_power.py imports it
 F_CH5 = 6489.6e6
 
 
@@ -143,11 +197,11 @@ def fence_pitch_mm(er=ER_FILE, h=H_F_IN1, w=None, f=F_CH5, divisor=10):
 
 
 # ---- solder mask over the line (bare vs masked) ------------------------------
-# ASSUMPTIONS (not fab data): JLCPCB-class LPI mask, er 3.7 (range 3.3-4.2 quoted for
-# epoxy LPI at 1-10 GHz), tan d ~0.025, 0.020 mm thick on the laminate AND on the
-# copper (real mask is thinner on top of copper, 10-15 um, and thicker in the gaps;
-# a uniform 20 um coat is the simple, slightly pessimistic case).
-ER_MASK = 3.7
+# Mask Dk 3.8 is the "soldermask coating" value JLCPCB's impedance guide lists (read 2026-11-23 through a
+# web fetch, unverified); the THICKNESS and tan d are ASSUMPTIONS (not fab data): 0.020 mm on the laminate AND
+# on the copper (real mask is thinner on top of copper, 10-15 um, and thicker in the gaps; a uniform 20 um
+# coat is the simple, slightly pessimistic case), tan d ~0.025.
+ER_MASK = 3.8
 TAND_MASK = 0.025
 T_MASK = 0.020
 
@@ -308,45 +362,82 @@ def fd_z0(w, h, er, t=T_CU, tm=0.0, erm=ER_MASK, **kw):
     return z0, ee
 
 
-def table():
+def ms_width_fd(h, er, mask, w0=None, target=50.0):
+    """Width for `target` ohm from the finite-element solve (secant on w; each solve takes tens of
+    seconds, hence only behind `stackup.py --fd`).  mask=True: conformal ER_MASK / T_MASK coat."""
+    w0 = w0 or ms_width(h, er)
+    f = lambda w: fd_z0(w, h, er, tm=T_MASK if mask else 0.0)[0] - target
+    w1, w2 = w0, w0 * 0.92
+    f1, f2 = f(w1), f(w2)
+    for _ in range(6):
+        if abs(f2) < 0.05 or f2 == f1:
+            break
+        w1, w2, f1 = w2, w2 - f2 * (w2 - w1) / (f2 - f1), f2
+        f2 = f(w2)
+    return w2
+
+
+# stack alternatives weighed in docs/routing-plan.md s1 (L1-L2 dielectric, er): all JLC-listed builds are from
+# the fetched jlcpcb.com/impedance page (unverified); "old" is the 4-layer stack of the earlier board.
+ALTERNATIVES = [
+    ("JLC06161H-7628 (adopted)", 0.2104, 4.4),
+    ("JLC06161H-3313 / -3313A", 0.0994, 4.1),
+    ("JLC06161H-1080 / -1080A", 0.0764, 3.91),
+    ("JLC06161H-2116A / -2116B", 0.1164, 4.16),
+    ("old 4-layer (KiCad FR4 default)", 0.254, 4.5),
+]
+
+
+def table(fd=False):
     o = []
-    o.append("stackup: h(F->In1)=%.3f  h(F->In2)=%.3f mm, t=%.3f, er=%.2f (file)" %
-             (H_F_IN1, H_F_IN2, T_CU, ER_FILE))
+    o.append("stackup (%d copper layers, total %.4f mm):" % (len(COPPER_LAYERS), TOTAL_MM))
+    for (n, kind, t, mat, er, td) in STACK:
+        o.append("  %-13s %-8s %7.4f mm  %s" % (n, kind, t, "" if er is None else "%s er=%.2f tand=%.3f" % (mat, er, td)))
+    o.append("h(F.Cu->In1 GND) = %.4f mm   first solid ground under a DW3210 = In2 at %.4f mm (Qorvo >= %.2f: %s)" %
+             (H_F_IN1, H_F_IN2, QORVO_MIN_GND_DEPTH, "OK" if H_F_IN2 >= QORVO_MIN_GND_DEPTH else "FAILS"))
     o.append("")
-    o.append("50 ohm microstrip width (mm) vs er; reference In1 (h=0.254) / In2 (h=0.689):")
-    for er in (3.9, 4.0, 4.2, 4.5, 4.6):
-        w1 = ms_width(H_F_IN1, er)
-        w2 = ms_width(H_F_IN2, er)
-        _, ee6 = microstrip(w1, H_F_IN1, er, f=F_CH5)
-        o.append("  er=%.2f  In1: w=%.3f (er_eff0=%.2f)   In2: w=%.3f   | er_eff@6.49GHz=%.2f" %
-                 (er, w1, microstrip(w1, H_F_IN1, er)[1], w2, ee6))
-    w = ms_width(H_F_IN1, ER_FILE)
+    o.append("50 ohm microstrip width, closed form (Hammerstad-Jensen, t=%.3f), over In1; In2 where In1 is cleared:" % T_CU)
+    for name, h, er in ALTERNATIVES:
+        w = ms_width(h, er)
+        _, ee = microstrip(w, h, er, f=F_CH5)
+        o.append("  %-34s h=%.4f er=%.2f  w=%.3f mm  er_eff@6.49GHz=%.2f" % (name, h, er, w, ee))
     o.append("")
-    o.append("with w=%.3f fixed: " % w + ", ".join(
-        "er=%.1f -> %.1f ohm" % (er, microstrip(w, H_F_IN1, er)[0]) for er in (3.9, 4.2, 4.5, 4.8)))
-    o.append("width tol -/+0.03 mm -> " + ", ".join(
-        "%.1f ohm" % microstrip(w + d, H_F_IN1, ER_FILE)[0] for d in (-0.03, 0.03)))
-    o.append("Z0 at 6.49 GHz with w=%.3f: %.1f ohm" % (w, microstrip(w, H_F_IN1, ER_FILE, f=F_CH5)[0]))
+    w1 = ms_width(H_F_IN1, ER_PP)
+    o.append("adopted stack, w over In1 vs er (prepreg Dk window):")
+    for er in (3.9, 4.2, 4.4, 4.6, 4.8):
+        o.append("  er=%.2f  w=%.3f mm   w=0.35 gives %.1f ohm" % (er, ms_width(H_F_IN1, er), microstrip(0.35, H_F_IN1, er)[0]))
+    er_in2 = (ER_PP * 0.2104 + ER_CORE * 0.4) / (0.2104 + 0.4)     # crude series mix, only for the neck estimate
+    o.append("neck over In2 (h=%.4f, er~%.2f): 50 ohm needs w=%.3f mm; the 0.24 mm DW3210 pad neck is %.0f ohm there" %
+             (H_F_IN2, er_in2, ms_width(H_F_IN2, er_in2), microstrip(0.24, H_F_IN2, er_in2)[0]))
+    o.append("width tol -/+0.03 mm at 0.35 -> " + ", ".join("%.1f ohm" % microstrip(0.35 + d, H_F_IN1, ER_PP)[0] for d in (-0.03, 0.03)))
+    o.append("Z0 at 6.49 GHz with w=0.35: %.1f ohm (dispersion)" % microstrip(0.35, H_F_IN1, ER_PP, f=F_CH5)[0])
     o.append("")
-    o.append("CPWG, reference In1, er=4.5:")
-    for s in (0.2, 0.25, 0.3, 0.4, 0.5):
-        wc = cpwg_width(s, H_F_IN1, ER_FILE)
-        o.append("  gap %.2f -> w=%.3f mm, er_eff=%.2f" % (s, wc, cpwg(wc, s, H_F_IN1, ER_FILE)[1]))
-    for wr in (0.45,):
-        o.append("  w=%.2f with a top GND pour at gap 0.3/0.5/0.75/inf: %s ohm" % (wr, " / ".join(
-            "%.1f" % cpwg(wr, g, H_F_IN1, ER_FILE)[0] for g in (0.3, 0.5, 0.75)) + " / %.1f" %
-            microstrip(wr, H_F_IN1, ER_FILE)[0]))
+    o.append("CPWG, reference In1, er=%.1f:" % ER_PP)
+    for s in (0.2, 0.3, 0.5):
+        wc = cpwg_width(s, H_F_IN1, ER_PP)
+        o.append("  gap %.2f -> w=%.3f mm, er_eff=%.2f" % (s, wc, cpwg(wc, s, H_F_IN1, ER_PP)[1]))
+    o.append("  w=0.35 with a top GND pour at gap 0.3/0.5/0.75/inf: %s ohm" % (" / ".join(
+        "%.1f" % cpwg(0.35, g, H_F_IN1, ER_PP)[0] for g in (0.3, 0.5, 0.75)) + " / %.1f" % microstrip(0.35, H_F_IN1, ER_PP)[0]))
     o.append("")
     for div in (10, 20):
         lg, p = fence_pitch_mm(divisor=div)
         o.append("lambda_g(6489.6 MHz)=%.2f mm -> lambda/%d = %.2f mm" % (lg, div, p))
-    _, ee = microstrip(w, H_F_IN1, ER_FILE, f=F_CH5)
+    _, ee = microstrip(w1, H_F_IN1, ER_PP, f=F_CH5)
     o.append("delay: %.2f ps/mm  (1 cm = %.1f ps)" % (delay_ps_per_mm(ee), delay_ps_per_mm(ee) * 10))
     o.append("")
     o.append("IPC-2221 external 35um, dT=10C: " + ", ".join(
         "%.2fA -> %.2f mm" % (i, ipc2221_width_mm(i)) for i in (0.1, 0.5, 1.0, 1.2, 1.8, 3.4)))
+    o.append("IPC-2221 internal 15.2um, dT=10C: " + ", ".join(
+        "%.2fA -> %.2f mm" % (i, ipc2221_width_mm(i, t_mm=T_CU_IN, external=False)) for i in (0.5, 1.2, 1.8)))
+    if fd:
+        o.append("")
+        o.append("finite-element solve (quasi-static; mask %.0f um conformal, er %.1f, an assumption):" % (T_MASK * 1e3, ER_MASK))
+        for name, h, er in ALTERNATIVES[:2]:
+            wb, wm = ms_width_fd(h, er, False), ms_width_fd(h, er, True)
+            o.append("  %-30s 50 ohm: bare w=%.3f mm, masked w=%.3f mm" % (name, wb, wm))
     return "\n".join(o)
 
 
 if __name__ == "__main__":
-    print(table())
+    import sys
+    print(table(fd="--fd" in sys.argv))

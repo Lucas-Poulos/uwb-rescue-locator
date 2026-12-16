@@ -285,9 +285,9 @@ silent corruption from hand-resolving `.kicad_sch` conflicts still stands.
    multi-instance DW3000 driver is the gating task (`firmware/README.md`).
 6. Wire the wristband's placement-only sheets (independent of everything
    above).
-7. PCB layout. The bay station's `.kicad_pcb` has its **4-layer
-   controlled-impedance stackup** set from DW3000 Section 7.3.2 Figure 35
-   (1.048mm finished); since 2026-11-18 it also has the board outline and all 428 footprints placed (unrouted;
+7. PCB layout. The bay station's `.kicad_pcb` has its **6-layer
+   controlled-impedance stackup** (JLCPCB-listed JLC06161H-7628, 1.554 mm, unverified with the fab;
+   `docs/routing-plan.md` section 1) that keeps DW3000 Section 7.3's ground rule; since 2026-11-18 it also has the board outline and all 428 footprints placed (unrouted;
    `docs/layout-notes.md`).
    **The wristband's `.kicad_pcb` is not an empty stub** -- it already carries
    36 footprints, a routed board outline, and real DRC findings from the

@@ -23,8 +23,16 @@ KICAD_CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 
-F_CU, IN1_CU, IN2_CU, B_CU = pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu
-LAYER_NAME = {F_CU: "F.Cu", IN1_CU: "In1.Cu", IN2_CU: "In2.Cu", B_CU: "B.Cu"}
+F_CU, IN1_CU, IN2_CU, IN3_CU, IN4_CU, B_CU = (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu,
+                                               pcbnew.In4_Cu, pcbnew.B_Cu)
+LAYER_NAME = {F_CU: "F.Cu", IN1_CU: "In1.Cu", IN2_CU: "In2.Cu", IN3_CU: "In3.Cu", IN4_CU: "In4.Cu", B_CU: "B.Cu"}
+LAYER_ID = {v: k for k, v in LAYER_NAME.items()}
+CU_ORDER = [F_CU, IN1_CU, IN2_CU, IN3_CU, IN4_CU, B_CU]      # top to bottom (the 6-layer stack)
+
+
+def layer_ids(names):
+    """['F.Cu', 'In1.Cu'] -> [pcbnew ids]; the names come from hs_nets.json 'stackup'."""
+    return [LAYER_ID[n] for n in names]
 
 
 def mm(v):

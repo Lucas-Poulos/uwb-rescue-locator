@@ -991,7 +991,7 @@ def apply_to_board(board, parts, strip_copper=True):
 
     u3 = parts["U3"]
     keepout("KO_BT840_antenna", u3.x - 7.5, 0.0, u3.x + 7.5, u3.y - 1.3,
-            [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu])
+            [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.In4_Cu, pcbnew.B_Cu])    # every copper layer (6-layer stack)
     for n in range(4):
         cx, cy, rot = SLOT[n]
         keepout("KO_DW3210_A%d_body" % n, cx - 2.0, cy - 2.0, cx + 2.0, cy + 2.0, [pcbnew.F_Cu, pcbnew.In1_Cu])

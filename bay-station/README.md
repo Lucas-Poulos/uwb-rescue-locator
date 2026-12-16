@@ -68,12 +68,13 @@ on 2026-11-18, so its warning is now a `lib_symbol_mismatch`
 
 ### The PCB
 
-`bay-station.kicad_pcb` now carries the **4-layer controlled-impedance
-stackup** (F.Cu / prepreg 254um / In1.Cu / core 400um / In2.Cu / prepreg
-254um / B.Cu, 35um copper throughout, 1.048mm finished), taken from DW3000
-Datasheet v1.3 Section 7.3.2 Figure 35. Until 2026-09-23 the file was an
-empty 2-layer default stub, which contradicted a decision the docs had
-already recorded as settled. The rest of Section 7.3 -- 50 ohm RF1/RF2,
+`bay-station.kicad_pcb` carries a **6-layer controlled-impedance stackup**
+(F.Cu 35um / 7628 prepreg 210.4um / In1 GND / core 400um / In2 signal + GND
+island under each DW3210 / prepreg 202.8um / In3 signal + power / core 400um /
+In4 GND / prepreg 210.4um / B.Cu, 1.554mm), set by `scripts/layout/apply_stackup.py`
+from `stackup.py`; it keeps the DW3000 Section 7.3 ground rule. The build and Dk are
+from JLCPCB's impedance page and are not verified with the fab (`docs/routing-plan.md`
+section 1 and 9). (Until 2026-11-23 it was the 4-layer 1.048mm stack of Figure 35.) The rest of Section 7.3 -- 50 ohm RF1/RF2,
 ground cutouts under each DW3210, group separation -- is written as a note
 on the board's `Cmts.User` layer, where layout will actually see it.
 

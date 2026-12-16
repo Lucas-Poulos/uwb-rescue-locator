@@ -14,9 +14,9 @@
 	(constraint clearance (min 0.50mm))
 )
 
-(rule "RF50 width window (neck at the pad .. 0.5 mm)"
+(rule "RF50 width window (neck at the pad .. 0.40 mm)"
 	(condition "A.NetClass == 'RF50' && A.Type == 'Track'")
-	(constraint track_width (min 0.20mm) (max 0.50mm))
+	(constraint track_width (min 0.20mm) (max 0.40mm))
 )
 
 (rule "RF50 carries no vias"
@@ -27,6 +27,18 @@
 (rule "CLK keep-off from other tracks/vias/zones"
 	(condition "A.NetClass == 'CLK' && A.Type == 'Track' && B.NetClass != 'CLK' && (B.Type == 'Track' || B.Type == 'Via' || B.Type == 'Zone')")
 	(constraint clearance (min 0.50mm))
+)
+
+(rule "No tracks on the In1.Cu GND plane"
+	(layer "In1.Cu")
+	(condition "A.Type == 'Track'")
+	(constraint disallow track)
+)
+
+(rule "No tracks on the In4.Cu GND plane"
+	(layer "In4.Cu")
+	(condition "A.Type == 'Track'")
+	(constraint disallow track)
 )
 
 # GND pad tie stub next to an RF50/CLK pad neck (scripts/layout/stitch.py --rescue, route_hs_uwb.py ties).
