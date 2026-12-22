@@ -445,7 +445,7 @@ docs/
   bom-cost.md                # build cost estimate for one prototype pair
   net-contract.md            # bay-station cross-sheet net names
   verification-plan.md       # bay-station bring-up/test plan + test-point index
-firmware/                    # NCS firmware (nRF9151 / BT840 / nRF52833) -- skeletons, never built
+firmware/                    # NCS firmware for station and wristband. Both station apps build on v3.3.0.
 CLAUDE.md                    # working rules for Claude Code / other coding agents
 CONTRIBUTING.md              # git workflow, sheet conventions, pre-push checks
 ```

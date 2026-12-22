@@ -19,10 +19,9 @@ Board definitions: `../boards/uwbrl/bay_station_lte/` (nRF9151),
 in each board's `*_pins.h`, from `bay-station/connectivity_notes.md`; until
 then the build stops with `#error`. Net names are `docs/net-contract.md`.
 
-**Nothing here has been built.** No nRF Connect SDK was installed where this
-was written. What has been run: the shared protocol code's host unit test
-(`make -C ../common/test`), and a `dtc` parse of the board devicetrees
-against stub SoC nodes (`../boards/README.md`).
+Both bay-station apps built on the custom boards with NCS v3.3.0. The
+project's v3.4.x build and hardware bring-up are pending. See the
+[build commands and images](../README.md#build-the-bay-station-firmware).
 
 ## Toolchain: nRF Connect SDK, v3.4.x LTS
 

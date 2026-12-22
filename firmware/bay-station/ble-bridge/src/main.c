@@ -42,7 +42,7 @@ static K_SEM_DEFINE(work_sem, 0, 1);
 static struct uwbrl_rx from_host;   /* frames arriving on UART */
 static struct uwbrl_rx from_laptop; /* frames arriving on NUS */
 static struct bt_conn *cur_conn;
-static uint8_t seq_to_host, seq_to_laptop;
+static uint8_t seq_to_host;
 static uint32_t e2e_dropped;
 /* to_host/to_laptop run from both the main loop and the BT RX thread. */
 static K_MUTEX_DEFINE(host_tx_lock);

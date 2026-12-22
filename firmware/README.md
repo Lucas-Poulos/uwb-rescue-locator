@@ -5,15 +5,86 @@ boards come back. The hardware only meets its 10-30 cm target if the
 software half exists -- the array calibration in particular is a
 deliverable, not a bring-up nicety (`../docs/positioning.md`).
 
-Toolchain: **nRF Connect SDK v3.4.x (LTS)** for every image. The bay
-station's nRF9151 forces it (the nRF5 SDK covers only nRF51/nRF52);
-see `bay-station/README.md`, "Toolchain".
+## Build the bay-station firmware
 
-**Status: skeletons only, never built** (no SDK installed where they were
-written). The shared protocol code has a passing host unit test
-(`make -C common/test`). Pins are unassigned by design -- each board's
-`*_pins.h` is the one place they get filled in, and the build stops until
-it is.
+**The project targets nRF Connect SDK (NCS) v3.4.x LTS.** Both custom-board
+apps compile and link from scratch on the locally installed **v3.3.0**.
+Validation on v3.4.x and on physical boards is still open.
+
+| App | Custom board target | v3.3.0 result | Image under the build directory |
+|---|---|---|---|
+| nRF9151 host | `bay_station_lte/nrf9151/ns` | Passed | `host/merged.hex` (TF-M and the nonsecure host app) |
+| BT840 BLE bridge | `bay_station_ble/nrf52840` | Passed | `bridge/merged.hex` (nRF52840 app) |
+
+The nRF9151 modem firmware is a separate Nordic image. See the [modem firmware notes](bay-station/README.md#modem-firmware-nordic-binary).
+
+### Set up the target SDK on macOS
+
+From the project checkout, save its path before entering a Nordic toolchain shell.
+
+```sh
+export UWBRL_FW="$(git rev-parse --show-toplevel)/firmware"
+```
+
+On a Mac with network access, install the SDK and matching toolchain together.
+The commands below select v3.4.0 within the project's v3.4.x series. [Nordic v3.4.0 installation guide](https://github.com/nrfconnect/sdk-nrf/blob/v3.4.0/doc/nrf/installation/install_ncs.rst)
+
+```sh
+nrfutil install sdk-manager
+nrfutil sdk-manager install v3.4.0
+nrfutil sdk-manager toolchain launch --ncs-version v3.4.0 --shell
+# Inside the launched shell
+cd /opt/nordic/ncs/v3.4.0
+west topdir
+cat nrf/VERSION
+```
+
+The build machine had only the v3.3.0 workspace and toolchain. The
+`sdk-manager` command was missing, its package index failed DNS lookup, and
+the Git check for the v3.4.0 tag returned `Could not resolve host: github.com`.
+The v3.4.x builds are blocked at SDK setup.
+
+### Reproduce the v3.3.0 fallback on this Mac
+
+With `UWBRL_FW` set from the checkout as above, launch the installed bundle.
+It supplies west 1.5.0, CMake 4.2.1 and Arm GCC 12.2.0 (Zephyr SDK 0.17.0).
+
+```sh
+nrfutil toolchain-manager launch \
+  --toolchain-path /opt/nordic/ncs/toolchains/0c0f19d91c \
+  --chdir "$HOME/ncs/v3.3.0" --shell
+# Inside the launched shell
+west topdir
+cat nrf/VERSION
+```
+
+### Build both images
+
+Run from the selected SDK's west workspace. Passing the roots to sysbuild
+makes the project's boards and devicetree bindings available at configure time.
+Each invocation below uses its own directory outside the checkout.
+
+```sh
+UWBRL_BUILD=$(mktemp -d "$HOME/uwbrl-build-XXXXXX")
+west build -p always -b bay_station_lte/nrf9151/ns -d "$UWBRL_BUILD/host" \
+  "$UWBRL_FW/bay-station/nrf9151-app" -- \
+  -DBOARD_ROOT="$UWBRL_FW" -DDTS_ROOT="$UWBRL_FW"
+west build -p always -b bay_station_ble/nrf52840 -d "$UWBRL_BUILD/bridge" \
+  "$UWBRL_FW/bay-station/ble-bridge" -- \
+  -DBOARD_ROOT="$UWBRL_FW" -DDTS_ROOT="$UWBRL_FW"
+ls -lh "$UWBRL_BUILD/host/merged.hex" "$UWBRL_BUILD/bridge/merged.hex"
+```
+
+On v3.3.0, both builds emit SDK warnings about deprecated Partition Manager
+and duplicate peripheral addresses in the Nordic SoC devicetrees. The host
+also emits TF-M experimental and CMake policy warnings. The shared protocol
+test passes with `make -C "$UWBRL_FW/common/test"`.
+
+The host devicetree resolves A0 on CS0 as the two-way-ranging center and
+A1–A3 on CS1–CS3 as the outer timestamp receivers. The bridge uses the
+schematic's P0.18 for `RESET_BLE_N`. One open bench check is whether the
+shared SPI clock and MOSI need higher drive strength with all four DW3210s
+attached. Measure the edges at bring-up before changing drive strength.
 
 ## Pinout reference
 

@@ -23,15 +23,13 @@ BUILD_ASSERT(DT_ENUM_IDX(A_NODE(3), anchor_role) == 1, "uwb_a3 must be \"outer\"
 BUILD_ASSERT(DT_REG_ADDR(A_NODE(0)) == 0 && DT_REG_ADDR(A_NODE(3)) == 3,
 	     "anchor index must equal CS index");
 
-/* NOTE: newer Zephyr dropped SPI_DT_SPEC_GET's delay argument; drop the
- * trailing 0 if the pinned NCS release complains. */
 #define SPI_OP (SPI_OP_MODE_MASTER | SPI_WORD_SET(8) | SPI_TRANSFER_MSB) /* DW3000 SPI mode 0 */
 
 static const struct spi_dt_spec anchors[UWBRL_N_ANCHORS] = {
-	SPI_DT_SPEC_GET(A_NODE(0), SPI_OP, 0),
-	SPI_DT_SPEC_GET(A_NODE(1), SPI_OP, 0),
-	SPI_DT_SPEC_GET(A_NODE(2), SPI_OP, 0),
-	SPI_DT_SPEC_GET(A_NODE(3), SPI_OP, 0),
+	SPI_DT_SPEC_GET(A_NODE(0), SPI_OP),
+	SPI_DT_SPEC_GET(A_NODE(1), SPI_OP),
+	SPI_DT_SPEC_GET(A_NODE(2), SPI_OP),
+	SPI_DT_SPEC_GET(A_NODE(3), SPI_OP),
 };
 
 static const struct gpio_dt_spec irqs[UWBRL_N_ANCHORS] = {

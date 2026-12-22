@@ -34,9 +34,7 @@ contains a pin number, so a schematic pin move is a one-line change here.
 
 ## What has been checked
 
-No NCS/Zephyr SDK is installed where this was written, so **nothing here has
-been built with `west`**. What was checked: host `clang -E` + `dtc` over all
-three `.dts` files against stub SoC nodes, with dummy pin numbers -- the trees
-parse and every label resolves, and with the real (unassigned) headers both
-stop at the `#error`. That proves syntax only, not that properties match the
-real Nordic SoC dtsi or the bindings.
+The nRF9151 nonsecure and BT840 targets passed full application builds with
+the schematic pin headers on NCS v3.3.0. The nRF9151 secure-only target has
+had a devicetree syntax check with stub SoC nodes. See the [SDK setup and
+custom-board build commands](../README.md#build-the-bay-station-firmware).

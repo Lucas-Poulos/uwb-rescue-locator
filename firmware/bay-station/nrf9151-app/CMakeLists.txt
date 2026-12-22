@@ -1,6 +1,5 @@
 # Bay station host application (nRF9151). Target: NCS v3.4.x (LTS).
-#   west build -b bay_station_lte/nrf9151/ns firmware/bay-station/nrf9151-app
-# Not built yet: no SDK in the environment this was written in.
+# See firmware/README.md for the custom-board sysbuild command.
 cmake_minimum_required(VERSION 3.20.0)
 
 # Out-of-tree board + project bindings live in firmware/.

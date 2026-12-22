@@ -43,6 +43,10 @@
 	};
 };
 
+&uicr {
+	gpio-as-nreset; /* RESET_BLE_N on P0.18 */
+};
+
 &pinctrl {
 	uart0_default: uart0_default {
 		group1 {

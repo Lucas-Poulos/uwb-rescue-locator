@@ -10,7 +10,7 @@
  *
  * RESET_BLE_N is not here: it lands on BT840 pad 14, P0.18/RESET -- the
  * nRF52840's fixed pin-reset pin. It only acts as a reset once UICR
- * PSELRESET[0..1] are programmed to P0.18 (CONFIG_GPIO_AS_PINRESET=y);
+ * PSELRESET[0..1] are programmed to P0.18 (gpio-as-nreset in the DTS);
  * until then SW11, the J32 header and the nRF9151 cannot reset the BT840.
  *
  * Filled 2026-11-17 and cross-checked against the merged schematic netlist.

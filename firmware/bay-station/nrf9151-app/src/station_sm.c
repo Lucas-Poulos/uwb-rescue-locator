@@ -1,6 +1,7 @@
 #include "station_sm.h"
 
 #include <errno.h>
+#include <stddef.h>
 
 void uwbrl_station_sm_init(struct uwbrl_station_sm *sm)
 {
