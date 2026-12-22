@@ -482,6 +482,50 @@ not settle:
 
 ## Resolved
 
+- **The 2026-12-16 rail names are restored; the 2026-12-21 revert was a stale KiCad window (2026-12-22).**
+  The bay-station lock file was written at 2026-12-16 13:29 and 990ac09 was committed headless at
+  14:16, so the open window still held the old names and later saved them back. Netlist comparison
+  of 990ac09 against 599e559: identical components, values, footprints and all 335 connectivity
+  groups; only 23 net names differ. Restored the `+<volts>_<suffix>` names (and the matching five
+  `.kicad_pro` netclass patterns, plus the `L1_LTE`/`L2_LTE` labels whose loss had left the TPS63802
+  switch nodes on the 0.2 mm Default class). The 12-21 local-scope `Local_Power` symbols are kept, so
+  sheet-local rails keep their `/Sheet/` prefix. ERC unchanged (0 errors, 7 warnings).
+
+- **Both PCBs will be hand-routed (2026-12-22).** User decision; supersedes the "Freerouting approved"
+  item of 2026-11-23. The routing stages of `scripts/layout/run_pipeline.py` must not be run on a
+  hand-routed board (they rewrite copper); `stackup.py`, `apply_rules.py` and `check_gates.py` remain
+  the references for widths, rules and length matching.
+
+- **Wristband: protected cell, on-board DW01A/FS8205 stage removed, Q1 corrected (2026-12-22).**
+  The protection stage could never start on battery alone: DW01A VCC came from VBAT, downstream of
+  Q1, while Q1's gate needed the pack-negative GND that only exists once the DW01A turns the FS8205
+  on; `power_bms_notes.md` had the AO3401A body diode backwards. User chose a 1S LiPo pouch with its
+  own protection board instead. Q1 now has D = CELL_P, S = VBAT, G via R1 to GND (it was reversed).
+  Also: DWM3001C pins 14/15 (I2C0, shared with the internal LIS2DH12, DS Rev B Table 2) wired with
+  4.7k pull-ups so firmware can read motion; VBAT sense divider 1M -> 4.7M (~2.1 -> 0.45 uA);
+  J3 is now TC2030-IDC-NL pads. ERC 0 errors.
+
+- **GNSS LNA BGA524N6 -> BGA525N6 (2026-12-22).** infineon.com lists BGA524N6 as end of life with no
+  replacement; BGA525N6 is "Active and preferred", fits the same TSNP-6-2 land, and the existing
+  pin 4 = GND / pin 6 = +2V8 wiring selects Standard mode (BGA525N6 DS Table 10). L101 -> 11 nH.
+
+- **Bay-station component calls made 2026-12-22, schematic edits still to do.**
+  - Battery: GlobTek BL5000C21701S3PFTM104IBC1NN (1S3P 21700, 15 Ah, protection + BQ27742 gauge on
+    I2C, 4-pin Mini-Fit Jr, no NTC wire; GlobTek spec Rev A4) for multi-day runtime. Parallel cells
+    only, so no balancing. Charger: TI BQ25798 (SLUSDV2C) with its dual-input ACDRV selection, which
+    replaces MCP73871, D1 and the barrel OVP problem. **Its POR / watchdog default VREG is 4.2 V
+    (Table 7-2) but the pack allows 4.125 V max (OV trip 4.225 +/- 0.05 V)**, so CE defaults to
+    charging-disabled and firmware enables charging only after setting VREG; a leaded 10k NTC bonded
+    to the pack feeds TS because the pack has no under-temperature charge protection. MAX17048 and
+    Q1 are removed (pack gauge; keyed connector, single specified pack).
+  - TCXO: Epson TG2520CEN 38.4000M-KFGNNMB (CMOS, +/-2 ppm -40..+85 C) replaces the unorderable
+    RPT1490LN; phase noise -136 / -149 dBc/Hz at 1 / 10 kHz is a 39 MHz **typical**, against
+    DW3000 Table 10's -132 / -145, so measure it on first articles. No Vc pin: the TCXO_VC divider goes.
+  - SMA: TE/Linx CONSMA020.062-G (0.062 in board; C-CONSMA020.062-G Rev A) replaces the 1 mm
+    CONSMA020.042-G, which cannot fit the 1.5544 mm board. Launch still needs EM simulation.
+  - SYNC: retimed SYNC (one flip-flop clocked by the 38.4 MHz reference, fanned out to all four
+    DW3210s) with DNP bypass links, so OSTR offsets repeat across power cycles (User Manual v1.1 s7.1).
+
 - **Power symbols preserve the saved working circuit (2026-12-21).** The
   current working tree had reverted much of the December 16 conversion.
   Replaced remaining general supply labels with symbols without restoring

@@ -53,9 +53,9 @@ Consequences an agent must not "simplify" away:
   SIM. There is no WiFi. Pin assignments live in one place,
   `bay-station/connectivity_notes.md` section 2. The nRF9151, BT840 and DWM3001C footprints
   come from vendor files (Nordic DK PcbDoc, Fanstel `BT840.lbr`, Qorvo's
-  Altium library; `docs/decisions.md`, Resolved) -- but the TCXO, SMA launch,
-  MAX17048 and eSIM footprints are still placeholders, so neither board is
-  fab-ready.
+  Altium library; `docs/decisions.md`, Resolved) -- but the TCXO and SMA launch
+  footprints are still placeholders (replacement parts chosen 2026-12-22,
+  not yet placed), so neither board is fab-ready.
 - **The bay station is deployed OUTDOORS and moved between sites**, and
   georeferences itself: the nRF9151's built-in GNSS for position (time-shared
   with LTE, which is fine for a stationary survey-in), IIS2MDC magnetometer

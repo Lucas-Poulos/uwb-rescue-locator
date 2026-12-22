@@ -19,7 +19,7 @@ decoupling.
 | Passive | Value | Role | Status |
 |---|---|---|---|
 | C6 | 100nF | VDD (pin 12) bypass | Placed (`radio_mcu.kicad_sch`). Conservative standard practice; Qorvo publishes no external application circuit, so there is no datasheet value to confirm against. |
-| C7 | 10uF | VDD bulk | Placed (`radio_mcu.kicad_sch`). Same basis as C6. |
+| C7 | 4.7uF | VDD bulk | Placed (`radio_mcu.kicad_sch`, CL10A475KP8NNNC). Same basis as C6. |
 
 **Superseded:** this section previously covered u-blox NINA-B111 (C6/C7 as
 VCC/VCC_IO bypass) and an L1/C13 DNP antenna matching network on
@@ -57,18 +57,11 @@ Battery Charger").
 | C3 | 4.7uF | VBAT output decoupling (datasheet's exact shown value) | Placed |
 | R5, R6 | 5.1k | USB-C CC1/CC2 pull-downs (not part of the charger IC itself, but needed to source its VDD from a real USB-C port) | Placed |
 
-## Fortune Semiconductor DW01A + FS8205 (wristband protection, U1 + Q2)
+## Fortune Semiconductor DW01A + FS8205 (wristband protection) -- removed
 
-Real typical application circuit, DW01A-DS-11/12_EN, Section 8/page 5.
-
-| Passive | Value | Role | Status |
-|---|---|---|---|
-| R2 | 100Ω | Cell+ to DW01A VCC feed (datasheet's own "R1") | Placed |
-| C1 | 0.1uF | DW01A VCC-to-GND decoupling (datasheet's own "C1") | Placed |
-| R3 | 1k | DW01A CS pin to post-FET GND, current-sense (datasheet's own "R2") | Placed |
-
-No passives needed around FS8205 itself beyond what's shared with DW01A above
--- it's driven directly by DW01A's OD/OC outputs.
+Removed 2026-12-22 with R2, R3 and C1: the cell is now a protected pouch cell
+(Pkcell LP552035, PCM S-8261AAJMD) and the on-board stage could not start on
+battery alone. See `docs/decisions.md` and `wristband/power_bms_notes.md`.
 
 ## AOS AO3401A (both boards, reverse-polarity "ideal diode" FET)
 
@@ -119,8 +112,8 @@ load. Detail: `bay-station/connectivity_notes.md` section 3.
 | C111 | 100nF | +1V8_SIM (HDG *UICC*: 100-220 nF may be added) | Placed |
 | R103 / R104 | 0R / 0R | `+3V3` -> VDD_GPIO; R104 is the VDD_GPIO current-measure link | Placed. DNP fallback U21 TPS22917 + R102/C105/C106/R155 if the regulation-sheet delay ever proves short |
 
-**GNSS LNA (U24 BGA524N6, U25 TPS7A0228 2.8 V), from Infineon DS Rev 3.5
-Table 6 and TI SBVS277C:** L101 8.2 nH 0402 input match [L1] and C123 1 nF
+**GNSS LNA (U24 BGA525N6, U25 TPS7A0228 2.8 V), from the Infineon BGA525N6 DS
+and TI SBVS277C:** L101 11 nH 0402 input match [L1] (LQW15AN11NG80D; was 8.2 nH for the EOL BGA524N6) and C123 1 nF
 0402 DC block [C1] -- **C123 is mandatory**, the LNA input is 0.9 V abs max;
 C129 1 uF VCC bypass at pin 2 [C2, > 10 nF]; C127/C128 1 uF LDO CIN/COUT
 (0.5 uF effective COUT minimum). RF pi pads C124/R125/C125 (GPS pin) and

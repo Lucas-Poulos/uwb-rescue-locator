@@ -1,5 +1,10 @@
 # Bay station routing plan
 
+> **Superseded for routing, 2026-12-22:** the team routes both boards by hand (`docs/decisions.md`,
+> Resolved). Do not run the routing stages below on the board; they rewrite copper. The stackup,
+> widths, rules, length-matching targets and the high-speed net inventory in this document and in
+> `scripts/layout/` remain the reference for the hand route.
+
 Routing infrastructure for `bay-station/bay-station.kicad_pcb` (150 x 80 mm, 6 copper layers, placement done).
 Everything is scripted and lives in `scripts/layout/`; the numbers come from `scripts/layout/stackup.py`
 and the per-net inventory and the layer map from `scripts/layout/hs_nets.json`, which also generates the project
