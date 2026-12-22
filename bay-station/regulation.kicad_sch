@@ -2851,6 +2851,46 @@
 		)
 		(uuid "fff135cc-8913-4d23-9d77-da9b4eb3b33f")
 	)
+	(label "L1_LTE"
+		(at 99.06 187.96 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5bfece56-aba2-469e-b205-4546279e3f7e")
+	)
+	(label "L2_LTE"
+		(at 107.95 172.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ab2bb466-23f7-4001-9308-38e8a276527a")
+	)
+	(label "L2_LTE"
+		(at 104.14 187.96 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b18a60e9-8850-4059-921a-2a915fa981e6")
+	)
+	(label "L1_LTE"
+		(at 95.25 172.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c2b0c7eb-decc-493f-874e-ec5416e81ae0")
+	)
 	(label "FB_LTE"
 		(at 165.1 217.17 180)
 		(effects

@@ -2112,7 +2112,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "bay_station:BGA524N6"
+		(symbol "bay_station:BGA525N6"
 			(pin_names
 				(offset 1.016)
 			)
@@ -2131,7 +2131,7 @@
 					)
 				)
 			)
-			(property "Value" "BGA524N6"
+			(property "Value" "BGA525N6"
 				(at 0 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2152,7 +2152,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.infineon.com/part/BGA524N6"
+			(property "Datasheet" "https://www.infineon.com/part/BGA525N6"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2163,7 +2163,7 @@
 					)
 				)
 			)
-			(property "Description" "Infineon BGA524N6 SiGe GNSS LNA, 1550-1615 MHz, 19.6 dB gain, 0.55 dB NF, 2.5 mA, VCC 1.5-3.3 V, TSNP-6-2. Pins per Infineon BGA524N6 Data Sheet Rev 3.5 (2021-08-31) Table 1: 1 GND, 2 VCC, 3 AO, 4 GND, 5 AI, 6 PON. AI absolute max 0.9 V -> DC block required ahead of it when a bias-tee is fitted. PON max VCC+0.3 V."
+			(property "MPN" "BGA525N6E6327XTSA1"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2174,7 +2174,18 @@
 					)
 				)
 			)
-			(symbol "BGA524N6_0_1"
+			(property "Description" "Infineon BGA525N6 SiGe broadband GNSS LNA (L1/L2/L5), VCC 1.1-3.3 V, PG-TSNP-6-10 0.7 x 1.1 x 0.37 mm; replaces the end-of-life BGA524N6. Pins per Infineon BGA525N6 Data Sheet Rev 1.2 (2025-07-14) Table 9: 1 GND, 2 VCC, 3 AO, 4 CTRL2, 5 AI, 6 CTRL1. Mode per Table 10 (CTRL1/CTRL2): High/Low = Standard (this design: CTRL1 on VCC, CTRL2 on GND; 17 dB, NF 0.85 dB, Table 7), Low/High = High gain, High/High = Low power, Low/Low = OFF. CTRL abs max VCC+0.3 V, VIH 0.7*VCC (Tables 1, 2). AI: no external DC voltage allowed (Table 1 note 2) -> keep the DC block. Pins 4 and 6 are logic inputs, NOT ground/PON as on the BGA524N6: do not 'fix' pin 4 to GND by symbol type. Input match L1 11 nH for Standard mode (Table 12)."
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "BGA525N6_0_1"
 				(rectangle
 					(start -7.62 5.08)
 					(end 7.62 -5.08)
@@ -2187,7 +2198,7 @@
 					)
 				)
 			)
-			(symbol "BGA524N6_1_1"
+			(symbol "BGA525N6_1_1"
 				(pin power_in line
 					(at 0 -10.16 90)
 					(length 5.08)
@@ -2242,10 +2253,10 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at 0 -10.16 90)
+				(pin input line
+					(at 2.54 -10.16 90)
 					(length 5.08)
-					(name "GND"
+					(name "CTRL2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2281,7 +2292,7 @@
 				(pin input line
 					(at 2.54 10.16 270)
 					(length 5.08)
-					(name "PON"
+					(name "CTRL1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3885,7 +3896,7 @@
 					)
 				)
 			)
-			(property "Footprint" "bay_station:eSIM_MFF2_PLACEHOLDER"
+			(property "Footprint" "bay_station:eSIM_MFF2"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3907,7 +3918,7 @@
 					)
 				)
 			)
-			(property "Description" "Generic eSIM/MFF2 UICC footprint (DNP), contacts named by ISO/IEC 7816 contact number (C1 VCC, C2 RST, C3 CLK, C5 GND, C6 VPP, C7 I/O). Mirrors the unpopulated MFF2 footprint on the nRF9151 DK (DK User Guide 'SIM and eSIM'). PLACEHOLDER: the MFF2 package pad-number-to-contact mapping (ETSI TS 102 671) was not verified -- check before fitting a part."
+			(property "Description" "eSIM / MFF2 UICC footprint (DNP option, no eSIM part chosen), contacts named by ISO/IEC 7816 contact number (C1 VCC, C2 RST, C3 CLK, C5 GND, C6 VPP, C7 I/O) plus EP = exposed die pad (GND). Footprint bay_station:eSIM_MFF2 = Infineon OPTIGA Connect IoT OC2550 preliminary datasheet Rev 2.0 (2026-10-12) Fig 3 land pattern (PG-VQFN-8-4 / MFF2). Pad map from OC2550 Table 4: pad 8 VCC = C1, 7 UART_RST = C2, 6 UART_CLK = C3, 3 UART_IO = C7, 1 GND = C5; pads 2 (C6 VPP), 4 (C8) and 5 (C4) are NC 'do not connect externally'. The C-number to pad crosswalk is derived (ISO 7816 numbering as in this symbol); ETSI TS 102 671 was not read. Exposed pad: connect to GND (Fig 7 note). Mirrors the unpopulated MFF2 footprint on the nRF9151 DK (DK UG SIM and eSIM)."
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4069,6 +4080,24 @@
 						)
 					)
 					(number "C8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -10.16 90)
+					(length 5.08)
+					(name "EP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "EP"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6701,7 +6730,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "U20 nRF9151 SiP -- host MCU (replaces the BT840 as host)\nPin map = nRF9151 PS v1.0 Pin assignments (HTML PS; PDF download blocked, see connectivity_notes.md).\nGPIO allocation: connectivity_notes.md section 2 is the single source of truth.\nUNUSED, left open per Nordic: SIM_DET (must float), AUX (may float), MAGPIO0-2, MIPI RFFE SDATA/SCLK/VIO,\nRESERVED 31-33 (solder only) and 81-104 (do not connect). COEX0 = GNSS LNA enable (active high, HDG COEX).\nAll 32 P0 GPIOs are used -- no spares, ETM trace pins P0.21-25 are taken as GPIO.\nFOOTPRINT IS A PLACEHOLDER: pad geometry was not readable (PS drawing is an image). Do not fab."
+	(text "U20 nRF9151 SiP -- host MCU (replaces the BT840 as host)\nPin map = nRF9151 PS v1.0 Pin assignments (HTML PS; PDF download blocked, see connectivity_notes.md).\nGPIO allocation: connectivity_notes.md section 2 is the single source of truth.\nUNUSED, left open per Nordic: SIM_DET (must float), AUX (may float), MAGPIO0-2, MIPI RFFE SDATA/SCLK/VIO,\nRESERVED 31-33 (solder only) and 81-104 (do not connect). COEX0 = GNSS LNA enable (active high, HDG COEX).\nAll 32 P0 GPIOs are used -- no spares, ETM trace pins P0.21-25 are taken as GPIO.\nFootprint: pad geometry from Nordic DK hardware files (PCA10171 PcbDoc), mask/paste per HDG Footprint figures; not yet compared with the PS land-pattern figure."
 		(exclude_from_sim no)
 		(at 185.42 90.17 0)
 		(effects
@@ -6756,7 +6785,7 @@
 		)
 		(uuid "91e2ee92-f647-4ede-8bfd-977735d7e2ca")
 	)
-	(text "GNSS front end (nRF9151 GPS pin 42, 50 ohm, DC grounded -- HDG GNSS). Mirrors the nRF9151 DK: LNA enabled by COEX0\n(DK UG GNSS; HDG COEX: COEX0 = external GNSS LNA control, active high, AT%XCOEX0). LNA = Infineon BGA524N6 (verified DS rev 3.5):\nC123 1 nF DC block (DS Table 6 C1, mandatory here: AI abs max 0.9 V and the bias-tee puts DC on GNSS_ANT), L101 8.2 nH\ninput match (DS Table 6 L1, Murata LQW type), C129 1 uF VCC bypass (DS Table 6 C2). PON tied to VCC (PON max = VCC+0.3 V).\nU25 TPS7A0228 2.8 V LDO, EN = COEX0: powers LNA and (via DNP R122/L100) an active antenna on J11, like the DK feeding\nan active antenna through J2. LNA bypass: fit R124, remove R123. Pi pads C124/R125/C125 at the GPS pin, C126 at J11.\nD100 DNP: HDG GNSS recommends ESD beyond the on-chip ESD (part not chosen). NO pre-filter: HDG GNSS warns a coupled\nLTE TX can damage an external LNA and recommends filter-before-LNA -- open risk, see notes."
+	(text "GNSS front end (nRF9151 GPS pin 42, 50 ohm, DC grounded -- HDG GNSS). Mirrors the nRF9151 DK: LNA enabled by COEX0\n(DK UG GNSS; HDG COEX: COEX0 = external GNSS LNA control, active high, AT%XCOEX0). LNA = Infineon BGA525N6 (BGA524N6 is EOL; DS Rev 1.2, 2025-07-14):\nC123 1 nF DC block (DS Table 11 C1; kept: AI allows no external DC, Table 1 note 2, and the bias-tee puts DC on GNSS_ANT), L101 11 nH\ninput match (DS Table 12, Standard mode; Murata LQW15AN11NG80D), C129 1 uF VCC bypass. CTRL1 (pin 6) on VCC, CTRL2 (pin 4) on GND = Standard mode (DS Table 10; CTRL max VCC+0.3 V).\nU25 TPS7A0228 2.8 V LDO, EN = COEX0: powers LNA and (via DNP R122/L100) an active antenna on J11, like the DK feeding\nan active antenna through J2. LNA bypass: fit R124, remove R123. Pi pads C124/R125/C125 at the GPS pin, C126 at J11.\nD100 DNP: HDG GNSS recommends ESD beyond the on-chip ESD (TPD1E0B04DPYR; footprint still the 0402 stock one, land pattern check pending). NO pre-filter: HDG GNSS warns a coupled\nLTE TX can damage an external LNA and recommends filter-before-LNA -- open risk, see notes."
 		(exclude_from_sim no)
 		(at 210.82 238.76 0)
 		(effects
@@ -6778,7 +6807,7 @@
 		)
 		(uuid "a8777a2f-770c-4450-b8b3-aa56f037df53")
 	)
-	(text "UICC: nano-SIM J12 (GCT SIM8060-6-0-14-00-A) and DNP eSIM/MFF2 U23, steered by 0R links (fit ONE set).\nHDG UICC: external ESD/EMI filtering recommended between card slot and nRF9151 -- TPD3F303 is one of the two parts\nNordic names. TI SLVSAM5A Fig. 6: socket on the OUT side, controller on the IN side; DATA1 = RST, DATA2 = I/O.\nC111 = 100 nF on SIM_1V8 (HDG: 100-220 nF can be considered). Test pads on SIM_RST/CLK/IO per HDG UICC.\neSIM MFF2 pad map NOT verified (placeholder footprint). The DK has an unpopulated MFF2 footprint too (DK UG)."
+	(text "UICC: nano-SIM J12 (GCT SIM8060-6-0-14-00-A) and DNP eSIM/MFF2 U23, steered by 0R links (fit ONE set).\nHDG UICC: external ESD/EMI filtering recommended between card slot and nRF9151 -- TPD3F303 is one of the two parts\nNordic names. TI SLVSAM5A Fig. 6: socket on the OUT side, controller on the IN side; DATA1 = RST, DATA2 = I/O.\nC111 = 100 nF on SIM_1V8 (HDG: 100-220 nF can be considered). Test pads on SIM_RST/CLK/IO per HDG UICC.\nU23 footprint eSIM_MFF2 = Infineon OC2550 DS Rev 2.0 Fig 3 land pattern; pad map from its Table 4 (C1 VCC, C2 RST, C3 CLK, C5 GND, C7 I/O;\nC4/C6/C8 NC, EP = GND). ETSI TS 102 671 not read. The DK has an unpopulated MFF2 footprint too (DK UG)."
 		(exclude_from_sim no)
 		(at 20.32 241.3 0)
 		(effects
@@ -6789,7 +6818,7 @@
 		)
 		(uuid "da6135f0-de81-4ff3-8b85-708f377562bb")
 	)
-	(text "nRF9151 VDD (from +VBAT_LTE)  -- values = nRF9151 HDG Schematic design BOM (C1-C4, FB1, R1)\nFB10 = HDG FB1 BLM18SD220SN1 (22R@100MHz, 6 A, 8 mOhm, 0603), placed at VDD per HDG VDD.\nC100/C101 = HDG C1/C2 1 uF (optional, place at the source side). C102/C103 = HDG C3 47 uF / C4 10 uF at the VDD pin.\nR101 = HDG R1 10k ENABLE series resistor (always-on: ENABLE tied to VDD, HDG ENABLE). C104 DNP = optional ENABLE cap.\nNordic example parts are 0201/0402; 0603/0805 used here per repo standard (HDG: keep DCR and frequency\ncharacteristics close to the selected component). Peak supply ~500 mA at 3.7 V (HDG Maximum output power)."
+	(text "nRF9151 VDD (from +VBAT_LTE)  -- values = nRF9151 HDG Schematic design BOM (C1-C4, FB1, R1)\nFB10 = HDG FB1 BLM18SD220SN1 (orderable BLM18SD220SN1D, reel) (22R@100MHz, 6 A, 8 mOhm, 0603), placed at VDD per HDG VDD.\nC100/C101 = HDG C1/C2 1 uF (optional, place at the source side). C102/C103 = HDG C3 47 uF / C4 10 uF at the VDD pin.\nR101 = HDG R1 10k ENABLE series resistor (always-on: ENABLE tied to VDD, HDG ENABLE). C104 DNP = optional ENABLE cap.\nNordic example parts are 0201/0402; 0603/0805 used here per repo standard (HDG: keep DCR and frequency\ncharacteristics close to the selected component). Peak supply ~500 mA at 3.7 V (HDG Maximum output power)."
 		(exclude_from_sim no)
 		(at 20.32 22.86 0)
 		(effects
@@ -7181,6 +7210,58 @@
 	(no_connect
 		(at 558.8 204.47)
 		(uuid "f93b7907-2839-4bd4-9f09-6e4d0d2b6005")
+	)
+	(wire
+		(pts
+			(xy 322.58 297.18) (xy 322.58 299.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8fd06037-9bd2-4a28-b304-01c2a0aae1f3")
+	)
+	(wire
+		(pts
+			(xy 322.58 299.72) (xy 320.04 299.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e582df65-5251-4752-9216-2488ea5d26e0")
+	)
+	(junction
+		(at 320.04 299.72)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5753c90d-f32c-491b-ba91-3eaf63029b44")
+	)
+	(wire
+		(pts
+			(xy 182.88 309.88) (xy 182.88 312.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ddd4f20c-2df3-42b2-ae51-becb43beadfb")
+	)
+	(wire
+		(pts
+			(xy 182.88 312.42) (xy 177.8 312.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "482ab76a-8660-4591-a089-1ae33b7e89ab")
+	)
+	(junction
+		(at 177.8 312.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3788f427-5b34-43d2-9289-c9c519121f44")
 	)
 	(wire
 		(pts
@@ -12077,7 +12158,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "DNP"
+		(property "Value" "TPD1E0B04DPYR"
 			(at 364.49 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12088,7 +12169,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_0402_1005Metric"
+		(property "Footprint" "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm"
 			(at 360.68 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -12099,7 +12180,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/gpn/tpd1e0b04"
 			(at 360.68 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -12110,7 +12191,18 @@
 				)
 			)
 		)
-		(property "Description" "DNP low-capacitance RF ESD footprint at the LTE antenna connector. HDG ANT: additional ESD protection recommended. Part not selected."
+		(property "MPN" "TPD1E0B04DPYR"
+			(at 360.68 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "DNP low-capacitance RF ESD footprint at the LTE antenna connector. HDG ANT: additional ESD protection recommended. TI TPD1E0B04DPYR (SLVSDG9C, 0.15 pF typ at 1 MHz, X1SON 1.0 x 0.6 mm); the footprint is still the stock 0402 one, DPY0002A land pattern check pending."
 			(at 360.68 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -12238,7 +12330,7 @@
 				)
 			)
 		)
-		(property "Value" "NRF_VDD"
+		(property "Value" "+VBAT_LTE_NRF"
 			(at 45.72 70.866 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12475,7 +12567,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BLM18SD220SN1"
+		(property "Value" "BLM18SD220SN1D"
 			(at 49.53 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12497,7 +12589,18 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=BLM18SD220SN1D"
+			(at 45.72 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BLM18SD220SN1D"
 			(at 45.72 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -12636,7 +12739,7 @@
 				)
 			)
 		)
-		(property "Value" "SIM_1V8"
+		(property "Value" "+1V8_SIM"
 			(at 68.58 252.984 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12791,7 +12894,7 @@
 				)
 			)
 		)
-		(property "Value" "U.FL-R-SMT-1(10)"
+		(property "Value" "U.FL-R-SMT-1"
 			(at 375.92 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12812,7 +12915,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.hirose.com/product/series/U.FL"
 			(at 378.46 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -12823,7 +12926,18 @@
 				)
 			)
 		)
-		(property "Description" "LTE antenna connector (to an external LTE antenna / bulkhead pigtail). Also the conducted-test port. Hirose U.FL-R-SMT-1(10) -- verify."
+		(property "MPN" "U.FL-R-SMT-1(60)"
+			(at 378.46 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "LTE antenna connector (to an external LTE antenna / bulkhead pigtail). Also the conducted-test port. Hirose U.FL-R-SMT-1(60) (4000 pcs reel; Hirose U.FL catalog Oct 2024 ordering table, the (10) packing code is not in it)."
 			(at 378.46 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -12872,7 +12986,7 @@
 				)
 			)
 		)
-		(property "Value" "GNSS_LNA_VCC"
+		(property "Value" "+2V8_GNSS"
 			(at 317.5 270.764 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13110,7 +13224,7 @@
 				)
 			)
 		)
-		(property "Value" "NRF_VDD"
+		(property "Value" "+VBAT_LTE_NRF"
 			(at 194.564 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13270,7 +13384,7 @@
 				)
 			)
 		)
-		(property "Value" "NRF_VDD_GPIO"
+		(property "Value" "+3V3_NRF"
 			(at 106.68 131.826 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13348,7 +13462,7 @@
 				)
 			)
 		)
-		(property "Value" "NRF_VDD_GPIO"
+		(property "Value" "+3V3_NRF"
 			(at 77.216 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13447,6 +13561,17 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps7a02.pdf"
+			(at 251.46 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TPS7A0228PDBVR"
 			(at 251.46 322.58 0)
 			(hide yes)
 			(show_name no)
@@ -14105,7 +14230,7 @@
 				)
 			)
 		)
-		(property "Description" "SIM_1V8 decoupling. nRF9151 HDG UICC: a separate 100-220 nF supply capacitor on SIM_1V8 can be considered."
+		(property "Description" "+1V8_SIM decoupling. nRF9151 HDG UICC: a separate 100-220 nF supply capacitor on +1V8_SIM can be considered."
 			(at 25.4 266.7 0)
 			(hide yes)
 			(show_name no)
@@ -14152,7 +14277,7 @@
 				)
 			)
 		)
-		(property "Value" "NRF_VDD_GPIO"
+		(property "Value" "+3V3_NRF"
 			(at 162.56 360.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14184,7 +14309,7 @@
 				)
 			)
 		)
-		(property "Description" "Local test pad on NRF_VDD_GPIO."
+		(property "Description" "Local test pad on +3V3_NRF."
 			(at 162.56 368.3 0)
 			(hide yes)
 			(show_name no)
@@ -14250,6 +14375,17 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd3f303.pdf"
+			(at 68.58 269.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TPD3F303DPVR"
 			(at 68.58 269.24 0)
 			(hide yes)
 			(show_name no)
@@ -14362,7 +14498,7 @@
 				)
 			)
 		)
-		(property "Description" "Pull-up for the MAX17048 ALRT output (open-drain, datasheet 19-6171). The MAX17048 sinks it (4 mA at 0.4 V); the nRF9151 only reads it. To +3V3, never VBATT_PROT."
+		(property "Description" "Pull-up for the MAX17048 ALRT output (open-drain, datasheet 19-6171). The MAX17048 sinks it (4 mA at 0.4 V); the nRF9151 only reads it. To +3V3, never +VBATT_PROT."
 			(at 452.12 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -14807,7 +14943,7 @@
 				)
 			)
 		)
-		(property "Value" "ESIM_VCC"
+		(property "Value" "+ESIM_VCC"
 			(at 142.24 287.274 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15125,7 +15261,7 @@
 				)
 			)
 		)
-		(property "Value" "NRF_VDD_GPIO"
+		(property "Value" "+3V3_NRF"
 			(at 127 112.014 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15638,7 +15774,7 @@
 				)
 			)
 		)
-		(property "Description" "BGA524N6 VCC RF bypass = DS rev 3.5 Table 6 C2 (>10 nF; 1 uF used for the DS characteristics). Place at pin 2."
+		(property "Description" "BGA525N6 VCC RF bypass. DS Rev 1.2 Table 11 C2 = 68 pF 0402 (optional RF decoupling, not fitted here); 1 uF kept as bulk bypass. Place at pin 2."
 			(at 350.52 287.02 0)
 			(hide yes)
 			(show_name no)
@@ -15765,7 +15901,7 @@
 				)
 			)
 		)
-		(property "Value" "SIM_1V8"
+		(property "Value" "+1V8_SIM"
 			(at 101.6 256.794 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16003,7 +16139,7 @@
 				)
 			)
 		)
-		(property "Value" "NRF_VDD_GPIO"
+		(property "Value" "+3V3_NRF"
 			(at 162.56 374.396 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16192,7 +16328,7 @@
 				)
 			)
 		)
-		(property "Description" "I2C SDA Pull-up for the shared I2C bus (nRF9151 host; MAX17048 0x36, IIS2MDC 0x1E, IIS2DLPC 0x18/0x19). 3.3k: Rp(min) = (3.3-0.4)/IOL = 2.9k for the nRF9151 standard-drive IOL,SD min 1 mA (nRF9151 PS GPIO electrical spec), so 2.2k (sized for the nRF52840) would need high-drive pins. tr = 0.8473*Rp*Cb (NXP UM10204) allows ~107 pF at 400 kHz. MUST pull up to +3V3, never to VBATT_PROT (MAX17048 VDD reaches 4.2 V; nRF9151 VDD_GPIO max 3.6 V)."
+		(property "Description" "I2C SDA Pull-up for the shared I2C bus (nRF9151 host; MAX17048 0x36, IIS2MDC 0x1E, IIS2DLPC 0x18/0x19). 3.3k: Rp(min) = (3.3-0.4)/IOL = 2.9k for the nRF9151 standard-drive IOL,SD min 1 mA (nRF9151 PS GPIO electrical spec), so 2.2k (sized for the nRF52840) would need high-drive pins. tr = 0.8473*Rp*Cb (NXP UM10204) allows ~107 pF at 400 kHz. MUST pull up to +3V3, never to +VBATT_PROT (MAX17048 VDD reaches 4.2 V; nRF9151 VDD_GPIO max 3.6 V)."
 			(at 431.8 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -16420,7 +16556,18 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://fanstel.squarespace.com/s/BT840F_datasheets.pdf"
+		(property "Datasheet" "https://www.fanstel.com/s/BT840F_BT840N-Product-Specifications-fhfk.pdf"
+			(at 533.4 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BT840"
 			(at 533.4 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -17423,7 +17570,7 @@
 				)
 			)
 		)
-		(property "Description" "I2C SCL Pull-up for the shared I2C bus (nRF9151 host; MAX17048 0x36, IIS2MDC 0x1E, IIS2DLPC 0x18/0x19). 3.3k: Rp(min) = (3.3-0.4)/IOL = 2.9k for the nRF9151 standard-drive IOL,SD min 1 mA (nRF9151 PS GPIO electrical spec), so 2.2k (sized for the nRF52840) would need high-drive pins. tr = 0.8473*Rp*Cb (NXP UM10204) allows ~107 pF at 400 kHz. MUST pull up to +3V3, never to VBATT_PROT (MAX17048 VDD reaches 4.2 V; nRF9151 VDD_GPIO max 3.6 V)."
+		(property "Description" "I2C SCL Pull-up for the shared I2C bus (nRF9151 host; MAX17048 0x36, IIS2MDC 0x1E, IIS2DLPC 0x18/0x19). 3.3k: Rp(min) = (3.3-0.4)/IOL = 2.9k for the nRF9151 standard-drive IOL,SD min 1 mA (nRF9151 PS GPIO electrical spec), so 2.2k (sized for the nRF52840) would need high-drive pins. tr = 0.8473*Rp*Cb (NXP UM10204) allows ~107 pF at 400 kHz. MUST pull up to +3V3, never to +VBATT_PROT (MAX17048 VDD reaches 4.2 V; nRF9151 VDD_GPIO max 3.6 V)."
 			(at 441.96 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -17713,7 +17860,7 @@
 				)
 			)
 		)
-		(property "Value" "ESIM_VCC"
+		(property "Value" "+ESIM_VCC"
 			(at 159.004 294.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17873,7 +18020,7 @@
 				)
 			)
 		)
-		(property "Value" "GNSS_LNA_VCC"
+		(property "Value" "+2V8_GNSS"
 			(at 350.52 277.114 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18428,7 +18575,7 @@
 				)
 			)
 		)
-		(property "Value" "ESIM_VCC"
+		(property "Value" "+ESIM_VCC"
 			(at 152.4 318.516 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18668,7 +18815,7 @@
 				)
 			)
 		)
-		(property "Value" "NRF_VDD"
+		(property "Value" "+VBAT_LTE_NRF"
 			(at 55.88 51.054 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18826,7 +18973,7 @@
 				)
 			)
 		)
-		(property "Value" "ESIM_VCC"
+		(property "Value" "+ESIM_VCC"
 			(at 101.6 307.086 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18983,7 +19130,7 @@
 				)
 			)
 		)
-		(property "Value" "U.FL-R-SMT-1(10)"
+		(property "Value" "U.FL-R-SMT-1"
 			(at 213.36 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19004,7 +19151,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.hirose.com/product/series/U.FL"
 			(at 215.9 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -19015,7 +19162,18 @@
 				)
 			)
 		)
-		(property "Description" "GNSS antenna connector (passive patch, or active antenna with R122/L100/C122 fitted). Hirose U.FL-R-SMT-1(10); KiCad stock footprint. Hirose PDF not downloaded -- verify."
+		(property "MPN" "U.FL-R-SMT-1(60)"
+			(at 215.9 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "GNSS antenna connector (passive patch, or active antenna with R122/L100/C122 fitted). Hirose U.FL-R-SMT-1(60) (4000 pcs reel; Hirose U.FL catalog Oct 2024 ordering table); KiCad stock footprint, land pattern not yet checked against the Hirose catalog."
 			(at 215.9 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -19788,7 +19946,7 @@
 				)
 			)
 		)
-		(property "Value" "NRF_VDD"
+		(property "Value" "+VBAT_LTE_NRF"
 			(at 147.32 374.396 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19844,7 +20002,7 @@
 		)
 	)
 	(symbol
-		(lib_id "bay_station:BGA524N6")
+		(lib_id "bay_station:BGA525N6")
 		(at 320.04 287.02 0)
 		(unit 1)
 		(body_style 1)
@@ -19864,7 +20022,7 @@
 				)
 			)
 		)
-		(property "Value" "BGA524N6"
+		(property "Value" "BGA525N6"
 			(at 320.04 299.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19885,7 +20043,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.infineon.com/part/BGA524N6"
+		(property "Datasheet" "https://www.infineon.com/part/BGA525N6"
 			(at 320.04 287.02 0)
 			(hide yes)
 			(show_name no)
@@ -19896,7 +20054,18 @@
 				)
 			)
 		)
-		(property "Description" "GNSS LNA (DK-style external LNA, enabled with its LDO by COEX0). Infineon BGA524N6, DS rev 3.5."
+		(property "MPN" "BGA525N6E6327XTSA1"
+			(at 320.04 287.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "GNSS LNA (DK-style external LNA, enabled with its LDO by COEX0). Infineon BGA525N6 (BGA524N6 is EOL), DS Rev 1.2. CTRL1 = +2V8_GNSS, CTRL2 = GND -> Standard mode (DS Table 10)."
 			(at 320.04 287.02 0)
 			(hide yes)
 			(show_name no)
@@ -20835,7 +21004,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "DNP"
+		(property "Value" "TPD1E0B04DPYR"
 			(at 232.41 288.29 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20846,7 +21015,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_0402_1005Metric"
+		(property "Footprint" "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm"
 			(at 228.6 287.02 0)
 			(hide yes)
 			(show_name no)
@@ -20857,7 +21026,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/gpn/tpd1e0b04"
 			(at 228.6 287.02 0)
 			(hide yes)
 			(show_name no)
@@ -20868,7 +21037,18 @@
 				)
 			)
 		)
-		(property "Description" "DNP low-capacitance RF ESD footprint on the GNSS antenna port. HDG GNSS: additional ESD protection recommended. Part not selected (must be < ~0.5 pF at 1.6 GHz)."
+		(property "MPN" "TPD1E0B04DPYR"
+			(at 228.6 287.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "DNP low-capacitance RF ESD footprint on the GNSS antenna port. HDG GNSS: additional ESD protection recommended. TI TPD1E0B04DPYR (SLVSDG9C, 0.15 pF typ at 1 MHz, VRWM 3.6 V so keep antenna bias <= 3.3 V); footprint still the stock 0402, DPY0002A land pattern check pending."
 			(at 228.6 287.02 0)
 			(hide yes)
 			(show_name no)
@@ -20949,7 +21129,7 @@
 				)
 			)
 		)
-		(property "Description" "BGA524N6 input DC block = Infineon BGA524N6 DS rev 3.5 Table 6 C1 (1 nF 0402). Required: AI abs max 0.9 V. 0402 on the RF path (not the board-standard 0603): smaller pads are a smaller discontinuity on a 50-ohm line at 0.7-2.2 GHz."
+		(property "Description" "BGA525N6 input DC block = Infineon BGA525N6 DS Rev 1.2 Table 11 C1 (1 nF 0402; optional in the DS figure). Kept: AI allows no external DC voltage (Table 1 note 2) and the DNP bias-tee would put DC on GNSS_ANT. 0402 on the RF path (not the board-standard 0603): smaller pads are a smaller discontinuity on a 50-ohm line at 0.7-2.2 GHz."
 			(at 279.4 287.02 0)
 			(hide yes)
 			(show_name no)
@@ -20998,7 +21178,7 @@
 				)
 			)
 		)
-		(property "Value" "NRF_VDD_GPIO"
+		(property "Value" "+3V3_NRF"
 			(at 194.564 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21584,6 +21764,17 @@
 				)
 			)
 		)
+		(property "MPN" "nRF9151-LACA-R7"
+			(at 228.6 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Description" "Host MCU + LTE-M/NB-IoT modem + GNSS. Nordic nRF9151 SiP: LTE-M/NB-IoT/DECT NR+ modem + GPS L1 C/A receiver + Arm Cortex-M33 (1 MB flash, 256 kB RAM). LGA 12.1 x 11.1 x 1.2 mm, 113 pins. Orderable codes per nRF9151 PS v1.0 'Ordering information': nRF9151-LACA-R (MOQ 2000), nRF9151-LACA-R7 (MOQ 100). Pin numbers/names transcribed from the nRF9151 PS 'Pin assignments' table (docs.nordicsemi.com ps_nrf9151/pin.html, HTML rendition of PS v1.0; the PDF was not downloadable, see connectivity_notes.md). VDD 3.0-5.5 V, VDD_GPIO 1.7-3.6 V (PS 'Operating conditions'). nRESET: external pull-up NOT allowed. SIM_DET: leave floating. RESERVED 31-33: solder, no electrical connection; RESERVED 81-104 (RSVD, top/bottom edges): do not connect. All GND pins are stacked on one symbol pin location (same net)."
 			(at 228.6 162.56 0)
 			(hide yes)
@@ -21966,7 +22157,7 @@
 				)
 			)
 		)
-		(property "Value" "SIM_1V8"
+		(property "Value" "+1V8_SIM"
 			(at 25.4 256.794 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22283,7 +22474,7 @@
 				)
 			)
 		)
-		(property "Value" "GNSS_LNA_VCC"
+		(property "Value" "+2V8_GNSS"
 			(at 132.08 374.396 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22518,7 +22709,7 @@
 				)
 			)
 		)
-		(property "Value" "GNSS_LNA_VCC"
+		(property "Value" "+2V8_GNSS"
 			(at 276.86 312.674 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22596,7 +22787,7 @@
 				)
 			)
 		)
-		(property "Value" "SIM_CARD_VCC"
+		(property "Value" "+SIM_VCC"
 			(at 106.68 285.496 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22782,6 +22973,17 @@
 				)
 			)
 		)
+		(property "MPN" "SIM8060-6-0-14-00-A"
+			(at 177.8 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Description" "GCT SIM8060-6-0-14-00-A nano-SIM (4FF) holder, hinged, SMT, 6 contacts, no detect switch, 1.43 mm, T&R. Verified on the GCT drawing SIM8060 (rev A6, 2025-01-21) ordering grid; contact map C1 VCC C2 RST C3 CLK C5 GND C6 VPP C7 I/O from the same drawing."
 			(at 177.8 266.7 0)
 			(hide yes)
@@ -22846,7 +23048,7 @@
 				)
 			)
 		)
-		(property "Value" "SIM_1V8"
+		(property "Value" "+1V8_SIM"
 			(at 101.6 287.274 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22924,7 +23126,7 @@
 				)
 			)
 		)
-		(property "Value" "NRF_VDD"
+		(property "Value" "+VBAT_LTE_NRF"
 			(at 66.04 51.054 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23083,7 +23285,7 @@
 				)
 			)
 		)
-		(property "Value" "SIM_CARD_VCC"
+		(property "Value" "+SIM_VCC"
 			(at 101.6 276.606 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23180,7 +23382,18 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.hirose.com/product/series/U.FL"
+			(at 378.46 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "U.FL-R-SMT-1(60)"
 			(at 378.46 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -23478,7 +23691,7 @@
 				)
 			)
 		)
-		(property "Value" "GNSS_LNA_VCC"
+		(property "Value" "+2V8_GNSS"
 			(at 132.08 360.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23510,7 +23723,7 @@
 				)
 			)
 		)
-		(property "Description" "Local test pad on GNSS_LNA_VCC."
+		(property "Description" "Local test pad on +2V8_GNSS."
 			(at 132.08 368.3 0)
 			(hide yes)
 			(show_name no)
@@ -23556,7 +23769,7 @@
 				)
 			)
 		)
-		(property "Value" "GNSS_LNA_VCC"
+		(property "Value" "+2V8_GNSS"
 			(at 322.58 270.764 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23634,7 +23847,7 @@
 				)
 			)
 		)
-		(property "Value" "SIM_1V8"
+		(property "Value" "+1V8_SIM"
 			(at 194.564 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23903,6 +24116,17 @@
 				)
 			)
 		)
+		(property "MPN" "TPS22917DBVR"
+			(at 60.96 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Description" "DNP rework option (fit TPS22917DBVR, remove R103) if the regulation-sheet +3V3 delay ever proves insufficient. TI TPS22917DBVR load switch 1-5.5 V 2 A. Sequences nRF9151 VDD_GPIO after VDD/ENABLE (HDG ENABLE sequence). Pins verified against TI SLVSDW8B Figure 6-1/Table 6-1 with pdftotext -layout (the -raw output of that table is scrambled): 1 VIN 2 GND 3 ON 4 CT 5 QOD 6 VOUT."
 			(at 60.96 121.92 0)
 			(hide yes)
@@ -23962,7 +24186,7 @@
 				)
 			)
 		)
-		(property "Value" "NRF_VDD"
+		(property "Value" "+VBAT_LTE_NRF"
 			(at 147.32 360.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23994,7 +24218,7 @@
 				)
 			)
 		)
-		(property "Description" "Local test pad on NRF_VDD."
+		(property "Description" "Local test pad on +VBAT_LTE_NRF."
 			(at 147.32 368.3 0)
 			(hide yes)
 			(show_name no)
@@ -24040,7 +24264,7 @@
 				)
 			)
 		)
-		(property "Value" "NRF_VDD_GPIO"
+		(property "Value" "+3V3_NRF"
 			(at 167.64 131.826 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24283,7 +24507,7 @@
 				)
 			)
 		)
-		(property "Footprint" "bay_station:eSIM_MFF2_PLACEHOLDER"
+		(property "Footprint" "bay_station:eSIM_MFF2"
 			(at 177.8 299.72 0)
 			(hide yes)
 			(show_name no)
@@ -24305,7 +24529,18 @@
 				)
 			)
 		)
-		(property "Description" "DNP eSIM (MFF2) footprint, as on the nRF9151 DK (DK UG SIM and eSIM). No part selected."
+		(property "MPN" ""
+			(at 177.8 299.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "DNP eSIM (MFF2) footprint, as on the nRF9151 DK (DK UG SIM and eSIM). No eSIM part selected; land pattern per Infineon OC2550 DS Rev 2.0 Fig 3. EP (exposed pad) on GND; C4/C6/C8 are NC (OC2550 Table 4)."
 			(at 177.8 299.72 0)
 			(hide yes)
 			(show_name no)
@@ -24340,6 +24575,9 @@
 		(pin "C5"
 			(uuid "4fccaf25-5358-4eec-a611-fba61876764b")
 		)
+		(pin "EP"
+			(uuid "94891b6a-dc12-4dab-8423-f01fe37e9ad1")
+		)
 		(instances
 			(project "bay-station"
 				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/615db515-37ad-4c26-9aab-9d4c2fc23c63"
@@ -24372,7 +24610,7 @@
 				)
 			)
 		)
-		(property "Value" "GNSS_LNA_VCC"
+		(property "Value" "+2V8_GNSS"
 			(at 259.08 277.114 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24450,7 +24688,7 @@
 				)
 			)
 		)
-		(property "Value" "NRF_VDD"
+		(property "Value" "+VBAT_LTE_NRF"
 			(at 96.52 64.516 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24606,7 +24844,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "8.2nH"
+		(property "Value" "11nH"
 			(at 293.37 288.29 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24628,7 +24866,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=LQW15AN11NG80D"
 			(at 289.56 287.02 0)
 			(hide yes)
 			(show_name no)
@@ -24639,7 +24877,18 @@
 				)
 			)
 		)
-		(property "Description" "BGA524N6 input match = DS rev 3.5 Table 6 L1 (8.2 nH 0402, Murata LQW type, e.g. LQW15 series -- exact MPN not yet chosen)."
+		(property "MPN" "LQW15AN11NG80D"
+			(at 289.56 287.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "BGA525N6 input match for Standard mode = DS Rev 1.2 Table 12 (L1 = 11 nH, 0402, Murata LQW15 type). Murata LQW15AN11NG80D: 11 nH +/-2 %, Q 32 min, SRF 6.2 GHz min, 1400 mA (Murata spec JELF243A_0100K-01 p.6)."
 			(at 289.56 287.02 0)
 			(hide yes)
 			(show_name no)
@@ -25249,7 +25498,7 @@
 				)
 			)
 		)
-		(property "Value" "NRF_VDD_GPIO"
+		(property "Value" "+3V3_NRF"
 			(at 116.84 112.014 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25327,7 +25576,7 @@
 				)
 			)
 		)
-		(property "Value" "GNSS_LNA_VCC"
+		(property "Value" "+2V8_GNSS"
 			(at 267.716 320.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25484,7 +25733,7 @@
 				)
 			)
 		)
-		(property "Value" "NRF_VDD"
+		(property "Value" "+VBAT_LTE_NRF"
 			(at 86.36 112.014 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25641,7 +25890,7 @@
 				)
 			)
 		)
-		(property "Value" "SIM_CARD_VCC"
+		(property "Value" "+SIM_VCC"
 			(at 159.004 259.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26358,7 +26607,7 @@
 				)
 			)
 		)
-		(property "Value" "NRF_VDD"
+		(property "Value" "+VBAT_LTE_NRF"
 			(at 76.2 51.054 0)
 			(show_name no)
 			(do_not_autoplace no)

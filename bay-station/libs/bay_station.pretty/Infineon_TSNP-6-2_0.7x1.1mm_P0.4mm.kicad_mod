@@ -2,7 +2,7 @@
 	(version 20240108)
 	(generator "uwb_rescue_locator_lib_builder")
 	(layer "F.Cu")
-	(descr "Infineon TSNP-6-2 / TSNP-6-10 (BGA524N6). Body 0.7 x 1.1 mm (DS rev 3.5 Figure 5). Land pattern per DS Figure 7 Footprint Recommendation: 6 NSMD copper pads 0.25 x 0.25 mm on a 0.4 x 0.4 mm grid (2 columns x 3 rows). Pin numbering from the Figure 5 bottom view mirrored to top view: pins 1-3 in the column on the pin-1-marking side (+X here), pin 1 at +Y, pins 4-6 opposite with 4 at -Y. Stencil per Fig. 7: 100 um thick, round apertures; KiCad default square paste used here -- set round 0.25 mm apertures in the paste layer at stencil generation if the fab needs it.")
+	(descr "Infineon TSNP-6-2 / TSNP-6-10 (BGA525N6 fitted; BGA524N6 is end of life). BGA525N6 DS Fig. 3/4 give the same 0.25 mm pads on the 0.4 mm grid and pin-1 corner (checked 2026-12-22). Body 0.7 x 1.1 mm (DS rev 3.5 Figure 5). Land pattern per DS Figure 7 Footprint Recommendation: 6 NSMD copper pads 0.25 x 0.25 mm on a 0.4 x 0.4 mm grid (2 columns x 3 rows). Pin numbering from the Figure 5 bottom view mirrored to top view: pins 1-3 in the column on the pin-1-marking side (+X here), pin 1 at +Y, pins 4-6 opposite with 4 at -Y. Stencil per Fig. 7: 100 um thick, round apertures; KiCad default square paste used here -- set round 0.25 mm apertures in the paste layer at stencil generation if the fab needs it.")
 	(tags "Infineon TSNP-6-2 BGA524N6 LNA")
 	(property "Reference" "REF**"
 		(at 0 -1.75 0)

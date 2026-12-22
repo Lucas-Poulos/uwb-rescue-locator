@@ -9657,7 +9657,7 @@
 				)
 			)
 		)
-		(property "Value" "A3_VDD2A"
+		(property "Value" "+3V3_A3_VDD2A"
 			(at 524.256 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9815,7 +9815,7 @@
 				)
 			)
 		)
-		(property "Value" "A1_VDD2A"
+		(property "Value" "+3V3_A1_VDD2A"
 			(at 266.7 305.816 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10448,7 +10448,7 @@
 				)
 			)
 		)
-		(property "Value" "A3_VDD2A"
+		(property "Value" "+3V3_A3_VDD2A"
 			(at 472.186 172.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10856,7 +10856,7 @@
 				)
 			)
 		)
-		(property "Value" "A2_VDD2A"
+		(property "Value" "+3V3_A2_VDD2A"
 			(at 384.556 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11818,7 +11818,7 @@
 				)
 			)
 		)
-		(property "Value" "A3_VDD2A"
+		(property "Value" "+3V3_A3_VDD2A"
 			(at 546.1 305.816 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13703,7 +13703,18 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0201_0603Metric"
+		(property "Footprint" "bay_station:Murata_BLM03PG_0201"
+			(at 182.88 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BLM03PG330SN1D"
 			(at 182.88 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -15936,7 +15947,7 @@
 				)
 			)
 		)
-		(property "Value" "A0_VDD2A"
+		(property "Value" "+3V3_A0_VDD2A"
 			(at 33.274 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16106,7 +16117,18 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0201_0603Metric"
+		(property "Footprint" "bay_station:Murata_BLM03PG_0201"
+			(at 462.28 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BLM03PG330SN1D"
 			(at 462.28 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -18706,7 +18728,7 @@
 				)
 			)
 		)
-		(property "Value" "A2_VDD2A"
+		(property "Value" "+3V3_A2_VDD2A"
 			(at 406.4 305.816 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19603,7 +19625,18 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0201_0603Metric"
+		(property "Footprint" "bay_station:Murata_BLM03PG_0201"
+			(at 322.58 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BLM03PG330SN1D"
 			(at 322.58 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -19755,7 +19788,7 @@
 				)
 			)
 		)
-		(property "Value" "A1_VDD2A"
+		(property "Value" "+3V3_A1_VDD2A"
 			(at 172.974 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21442,7 +21475,7 @@
 				)
 			)
 		)
-		(property "Value" "A2_VDD2A"
+		(property "Value" "+3V3_A2_VDD2A"
 			(at 312.674 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21833,7 +21866,7 @@
 				)
 			)
 		)
-		(property "Value" "A0_VDD2A"
+		(property "Value" "+3V3_A0_VDD2A"
 			(at 105.156 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25014,7 +25047,7 @@
 				)
 			)
 		)
-		(property "Value" "A3_VDD2A"
+		(property "Value" "+3V3_A3_VDD2A"
 			(at 452.374 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25834,7 +25867,7 @@
 				)
 			)
 		)
-		(property "Value" "A1_VDD2A"
+		(property "Value" "+3V3_A1_VDD2A"
 			(at 244.856 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26400,7 +26433,7 @@
 				)
 			)
 		)
-		(property "Value" "A2_VDD2A"
+		(property "Value" "+3V3_A2_VDD2A"
 			(at 332.486 172.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27136,7 +27169,7 @@
 				)
 			)
 		)
-		(property "Value" "A0_VDD2A"
+		(property "Value" "+3V3_A0_VDD2A"
 			(at 53.086 172.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29611,7 +29644,7 @@
 				)
 			)
 		)
-		(property "Value" "A0_VDD2A"
+		(property "Value" "+3V3_A0_VDD2A"
 			(at 127 305.816 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30564,7 +30597,7 @@
 				)
 			)
 		)
-		(property "Value" "A1_VDD2A"
+		(property "Value" "+3V3_A1_VDD2A"
 			(at 192.786 172.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32181,7 +32214,18 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0201_0603Metric"
+		(property "Footprint" "bay_station:Murata_BLM03PG_0201"
+			(at 43.18 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BLM03PG330SN1D"
 			(at 43.18 172.72 0)
 			(hide yes)
 			(show_name no)

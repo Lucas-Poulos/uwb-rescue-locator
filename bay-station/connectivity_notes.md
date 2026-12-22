@@ -23,12 +23,18 @@ against the PDF before fab".
 | nRF9151 Hardware Design Guidelines (HDG), HTML bundle `nwp_056` | Schematic design BOM (C1-C8, FB1, R1, R2), VDD, VDD_GPIO, ENABLE, ENABLE sequence, DEC0, nRESET, UICC, ANT, GNSS, COEX, MAGPIO, GPIOs, Maximum output power, TX current tables, Footprint |
 | nRF9151 DK User Guide, HTML `ug_nrf9151_dk` | GNSS (LNA U2 enabled by COEX0), SIM and eSIM (nano-SIM J5 + unpopulated MFF2), Antenna interfaces |
 | Nordic nrfx MDK `bsp/stable/mdk/nrf91/nrf9120/nrf9120_peripherals.h` + `_bitfields.h` (GitHub, raw) | `SPIM0..3_MAX_DATARATE 8`, `SPIM_FREQUENCY_FREQUENCY_M8` = 8 Mbps is the top setting. The nRF9151 uses the nRF9120 die in nrfx. |
-| Infineon BGA524N6 Data Sheet Rev 3.5, 2021-08-31 (PDF; third-party mirror static.chipdip.ru, because the infineon.com link could not be resolved) | Pinout (Table 1, `-raw` and `-layout` agree), VCC/PON/AI limits, application BOM (Table 6), TSNP-6-2 outline and land pattern (Figures 5 and 7, rendered and read as images) |
+| Infineon BGA525N6 Data Sheet Rev 1.2, 2025-07-14 (`BGA525N6.pdf` from infineon.com; `-raw` and `-layout` agree) | **U24.** Pinout (Table 9, Fig. 1), mode truth table (Table 10), abs max incl. RF input +25 dBm and "no external DC voltage" on AI (Table 1), CTRL thresholds (Table 2), Standard-mode data (Table 7), BOM and matching inductor (Tables 11, 12), PG-TSNP-6-10 outline and land pattern (Fig. 3, Fig. 4). Orderable `BGA525N6E6327XTSA1` and "Active and preferred" are from infineon.com/part/BGA525N6 (page 1 of the DS shows the ordering code "BGA525N6 E6327"). |
+| Infineon BGA524N6 Data Sheet Rev 3.5, 2021-08-31 (third-party mirror static.chipdip.ru) | **Superseded.** BGA524N6 is end of life (infineon.com/part/BGA524N6, 2026-12-22) and was replaced by the BGA525N6. Kept for the TSNP-6-2 outline and land pattern (Figures 5 and 7), which the BGA525N6 shares. |
+| Infineon OPTIGA Connect IoT OC2550 preliminary data sheet Rev 2.0, 2026-10-12 (`eSIM_MFF2_ref_Infineon_OC2550.pdf`) | **U23 footprint and pad map.** Fig. 2/3 (pp. 15-16) PG-VQFN-8-4 (MFF2) outline and land pattern, Fig. 7 / Table 4 (p. 18) pin table and the exposed-pad note. Preliminary. |
+| Murata Reference Specifications JELF243A_0100K-01 (LQW15AN_80, p.6) and JENF243A-0003AJ-01 (BLM18...SN1, p.1/p.3/p.7-8; copy from a chipdip.ru mirror) | L101 `LQW15AN11NG80D`; FB10 `BLM18SD220SN1D` (9th field of the part number = packaging, D = tape and reel) |
+| Hirose [U.FL] Series Catalog, created 2024-09-18 / modified 2024-10-31, ordering table (PDF p.12) | J10/J11/J13 `U.FL-R-SMT-1(60)` = CL0331-0472-2-60, 4000 pcs/reel. There is no `(10)` code in this catalog. |
+| TI TPD1E0B04 SLVSDG9C (Jun 2025), Packaging Information and Electrical characteristics | D100/D101 `TPD1E0B04DPYR` (X1SON DPY, 10000/reel, Active), CL 0.15 pF typ / 0.18 pF max at 1 MHz, VRWM 3.6 V |
 | TI TPS22917 SLVSDW8B (Dec 2021) | DBV pinout. **`-raw` scrambles Figure 6-1** (it reads "1 VOUT 2 QOD..."); `-layout` and Table 6-1 agree on 1 VIN 2 GND 3 ON 4 CT 5 QOD 6 VOUT |
 | TI TPS7A02 SBVS277C (Sep 2022) | DBV pinout (Table 5-1), CIN/COUT, VEN thresholds, orderable TPS7A0228PDBVR (Active) |
 | TI TPD3F303 SLVSAM5A (Apr 2016) | Pin functions, Figure 6 orientation (socket on OUT, controller on IN), orderable TPD3F303DPVR |
 | GCT SIM8060 drawing (rev A6, 2025-01-21) | Ordering grid -> SIM8060-6-0-14-00-A = 6 contacts, no switch, 1.43 mm, T&R; contact map C1/C2/C3/C5/C6/C7 |
 | Fanstel BT840/F/E/X/XE Ver 1.15 (Sep 2019) | BT840 pins (existing symbol). The model summary lists the plain BT840's 32.768 kHz crystal as **External**, so no LF crystal is fitted on-module. |
+| Fanstel "BLE 5.3, Thread, Zigbee Modules, BT840/F/E/N/NE" Ver 1.28, Mar. 2026 (`BT840.pdf`; U3 Datasheet URL `https://www.fanstel.com/s/BT840F_BT840N-Product-Specifications-fhfk.pdf`, md5 identical to the saved PDF) | Current model names, p.1 APprotect box, p.3-4 module list (BT840 = nRF52840 QIAA, BT840-p = QIAA F or newer with approtect, both "Production"). Pinout is still from Ver 1.15 above. The old URL `fanstel.squarespace.com/s/BT840F_datasheets.pdf` now serves the 2019 file. |
 
 **Orderable nRF9151 part number** (PS *Ordering information*):
 `nRF9151-LACA-R` (reel, MOQ 2000) and **`nRF9151-LACA-R7`** (MOQ 100). The
@@ -134,7 +140,7 @@ standard/high drive split for LED_LINK.
 
 | Ref | Value | HDG item | Where |
 |---|---|---|---|
-| FB10 | BLM18SD220SN1 (22R@100 MHz, 6 A, 8 mOhm, 0603) | FB1 | `+VBAT_LTE` -> `+VBAT_LTE_NRF` (HDG *VDD*: "highly recommended", DCR < 0.1 ohm) |
+| FB10 | BLM18SD220SN1D (22R@100 MHz, 6 A, 8 mOhm, 0603; MPN with packaging suffix D = tape and reel, 4000/180 mm reel, Murata JENF243A-0003AJ-01 p.1, p.3, p.7-8) | FB1 | `+VBAT_LTE` -> `+VBAT_LTE_NRF` (HDG *VDD*: "highly recommended", DCR < 0.1 ohm) |
 | C100, C101 | 1 uF | C1, C2 (optional) | `+VBAT_LTE`, source side of FB10 |
 | C102 | 47 uF 0805 | C3 | VDD pin 14 |
 | C103 | 10 uF | C4 | VDD pin 14 |
@@ -185,7 +191,7 @@ antenna pigtail. HDG *ANT* says a matching network of at least three
 components is typically needed close to the antenna, tuned per design.
 **Place the pi at J10.** For conducted test, J10 itself serves, or move
 R130 to R131 to steer to J13 (DNP). D101 is a DNP ESD footprint (HDG *ANT*
-recommends extra ESD; no part chosen). The 0402 RF parts give a smaller
+recommends extra ESD; part = TI TPD1E0B04DPYR, see GNSS below; its footprint is still the stock 0402 one). The 0402 RF parts give a smaller
 pad discontinuity on a 50-ohm line than 0603.
 
 **GNSS (GPS pin 42).** The pin is 50 ohm and DC grounded. Its line loss
@@ -194,15 +200,36 @@ protection. The design copies the nRF9151 DK, where an external LNA is
 enabled from COEX0 (DK UG *GNSS*). HDG *COEX* says COEX0 can drive an
 external GNSS LNA, active high, configured with `AT%XCOEX0`.
 
-- **U24 Infineon BGA524N6**: 19.6 dB gain, 0.55 dB NF, 2.5 mA, VCC
-  1.5-3.3 V (DS rev 3.5).
-- **AI is 0.9 V abs max**, so **C123 1 nF DC block** is required (DS
-  Table 6 C1). Without it, the bias-tee option would put DC on the LNA
-  input. L101 is 8.2 nH 0402 Murata LQW (DS Table 6 L1; exact MPN still
-  open). C129 1 uF VCC bypass (DS Table 6 C2).
-- **Supply:** U25 TPS7A0228PDBVR, 2.8 V, EN = COEX0. It is needed because
-  BGA524N6 PON is limited to VCC+0.3 V, so COEX0 at 3.3 V cannot drive PON
-  on a 2.8 V LNA directly, and VCC max is 3.3 V. PON is tied to VCC. The
+- **U24 Infineon BGA525N6** (MPN `BGA525N6E6327XTSA1`, replaces the
+  end-of-life BGA524N6; "Active and preferred" on infineon.com/part/BGA525N6,
+  2026-12-22). DS Rev 1.2 Table 7, Standard mode, 1575 MHz, VCC 2.8 V:
+  gain 17 dB typ (16-18), NF 0.85 dB typ (1.15 max), input P1dB -6.7 dBm,
+  Icc 2.3 mA at 1.8 V; VCC 1.1-3.3 V (Table 2). Cost against the old part
+  (BGA524N6: 19.6 dB, 0.55 dB NF, DS Rev 3.5 Table 5): NF +0.3 dB, gain -2.6 dB.
+- **Pins 4 and 6 changed function, not nets.** BGA524N6: 4 = GND, 6 = PON.
+  BGA525N6: **4 = CTRL2, 6 = CTRL1** (DS Table 9, p.10; pins 1 GND, 2 VCC,
+  3 AO, 5 AI are unchanged). Table 10 (p.10): CTRL1 High + CTRL2 Low =
+  **Standard mode**; Low/High = High gain; High/High = Low power; Low/Low =
+  OFF. Pin 6 stays on `+2V8_GNSS` and pin 4 stays on GND, so the board is in
+  Standard mode with no net change. Do not "fix" pin 4 to a ground symbol
+  later; it is a logic input. VIH = 0.7 x VCC = 1.96 V at 2.8 V, CTRL abs
+  max VCC + 0.3 V (Tables 1, 2), so never drive CTRL from a 3.3 V GPIO. The
+  symbol now has pin 4 at its own position (next to pin 1), wired to GND.
+  High-gain mode (NF 0.75 dB, 3 dB better out-of-band IIP3, +1 mA) would
+  need pin 4 on VCC, pin 6 on GND and L101 = 10 nH (Table 12); not chosen.
+- **AI allows "no external DC voltage"** (Table 1 note 2), so the
+  **C123 1 nF DC block stays** (DS Table 11 C1, shown as optional in the DS
+  figure). The bias-tee option would otherwise put DC on the LNA input.
+  **L101 = 11 nH** 0402, Standard-mode match (DS Table 12), MPN
+  **`LQW15AN11NG80D`** (Murata, 11 nH +/-2 %, Q 32 min, SRF 6.2 GHz min,
+  1400 mA; spec JELF243A_0100K-01 p.6; the "80" series chosen over "00" for
+  higher Q and lower DCR). C129 1 uF VCC bypass stays. The DS BOM C2 is 68
+  pF 0402 (Table 11); an optional 68 pF at pin 2 for L1/L5 RF decoupling
+  was not added (not bench-verified).
+- **Supply:** U25 TPS7A0228PDBVR, 2.8 V, EN = COEX0. It is kept because
+  CTRL1 is limited to VCC + 0.3 V (Table 1), the same reason PON needed it
+  on the BGA524N6: COEX0 at 3.3 V cannot drive CTRL1 on a 2.8 V LNA
+  directly, and VCC max is 3.3 V. CTRL1 is tied to VCC. The
   DK also powers its LNA from an LDO switched by COEX0. The power appears
   only during GNSS reception.
 - **Bias-tee for an active antenna (DNP):** R122 10R feed from the 2.8 V
@@ -213,13 +240,26 @@ external GNSS LNA, active high, configured with `AT%XCOEX0`.
   bias reaches the DC-grounded GPS pin. Then the GPS pin sees the antenna
   passively, or the active antenna's own LNA.
 - **Pi pads** C124/R125/C125 sit at the GPS pin, plus shunt C126 at J11.
-  D100 is a DNP ESD footprint.
-- **Open risk (no pre-filter):** HDG *GNSS* warns that a coupled cellular
-  TX signal can damage an external LNA and recommends a filter before the
-  LNA. BGA524N6 RF input is 0 dBm abs max. With external antennas, keep
-  LTE-to-GNSS antenna isolation high, or prefer an active GNSS antenna
-  with an integrated SAW (then bypass U24). A SAW footprint was not added
-  because no part was verified.
+- **D100 / D101 (DNP RF ESD): TI TPD1E0B04DPYR** (SLVSDG9C): X1SON DPY
+  1.00 x 0.60 mm (0402 size), Active, 10000/reel; CL 0.15 pF typ, 0.18 pF
+  max at 1 MHz, 0 V (the value at 1.6 GHz was not read from the curves);
+  bidirectional, VRWM 3.6 V. On the GNSS port the DNP bias-tee puts about
+  2.8 V DC on the line (inside VRWM; an active antenna fed above 3.3 V
+  is not), and D100 should sit on the J11 side of C123/L101. **The
+  footprint is still the stock `D_0402_1005Metric`**: it was not changed
+  because TI's DPY0002A land pattern has not yet been compared with it
+  (pending).
+- **Open risk (no pre-filter), reduced but not closed:** HDG *GNSS* warns
+  that a coupled cellular TX signal can damage an external LNA and
+  recommends a filter before the LNA. The BGA525N6 RF input abs max is
+  **+25 dBm** (DS Table 1; the BGA524N6 was 0 dBm), so damage is much less
+  likely, but the part is still a broadband amplifier with no cellular
+  rejection (AN656 Fig. 5/6 shows gain at 1.7-1.9 GHz), so desensitisation
+  and intermodulation from LTE TX remain. Keep LTE-to-GNSS antenna
+  isolation high, or prefer an active GNSS antenna with an integrated SAW
+  (then bypass U24). A SAW footprint was not added because no part was
+  verified. Infineon lists AN091908 (BGA525N6 with LTE B13 rejection);
+  not read.
 
 **SIM.** Per HDG *UICC*: ESD/EMI filtering between the slot and the
 nRF9151 is recommended, the interface is 1.8 V Class C, +1V8_SIM can take
@@ -235,8 +275,17 @@ recommendation.)
 - J12 is the GCT SIM8060-6-0-14-00-A nano-SIM, with the stock KiCad
   footprint `nanoSIM_GCT_SIM8060-6-0-14-00`. Its shell (SH) goes to GND.
 - The DNP eSIM/MFF2 U23 is steered by R110-R113 instead of R106-R109; the
-  DK has the same unpopulated MFF2 footprint. **The U23 footprint is a
-  placeholder**: the MFF2 pad-to-contact map is unverified.
+  DK has the same unpopulated MFF2 footprint. The footprint is now
+  `bay_station:eSIM_MFF2` (the placeholder file was deleted), built from
+  Infineon OPTIGA Connect IoT OC2550 DS Rev 2.0 Fig. 3 (p.16): 0.4 x 0.8
+  pads, 1.27 mm pitch, rows 5.7 mm centre to centre, 4.2 x 3.4 mm die pad.
+  Pad map from Table 4 (p.18): pad 8 VCC = C1, 7 RST = C2, 6 CLK = C3,
+  3 I/O = C7, 1 GND = C5; pads 2 (C6 VPP), 4 (C8) and 5 (C4) are "NC, do
+  not connect externally". **C4, C6 and C8 carry no-connect flags (no net);
+  the exposed pad `EP` (new symbol pin) is on GND**, as Fig. 7 recommends.
+  The C-number to pad crosswalk is derived (the DS gives pad numbers only);
+  ETSI TS 102 671 was not read; the datasheet is marked Preliminary; and no
+  eSIM part is chosen (U23 MPN empty, Datasheet empty).
 
 ## 5. BT840 bridge
 
@@ -254,6 +303,15 @@ Pins: P0.26 RX, P0.27 TX, P0.11 RTS, P1.00 CTS, P0.13 IRQ out, P0.02
 - DCCH (F5) is open. VBUS, D+ and D- are open because USB is unused.
 - C5/C6/C7 are kept: generic values, not from the Fanstel datasheet.
 - R140-R144 are 0R series on all five bridge lines.
+- **U3 is the plain `BT840`** (MPN `BT840`, Fanstel Ver 1.28 p.3-4: nRF52840
+  QIAA, "Production"). Alternative: **`BT840-p`** = QIAA F or newer with
+  APPROTECT support (Ver 1.28 p.1 APprotect box and p.3-4); same 14 x 16 x
+  1.9 mm package and pinout, so the footprint is shared. Fanstel does not say
+  what silicon current plain-BT840 stock carries (supply risk to ask about);
+  with BT840-p, J32 stays but firmware must leave the access port open
+  (NCS default, per Nordic documents that were NOT read here) and the
+  ERASEALL recovery path belongs in the bring-up notes. The datasheet has
+  no ordering table with packaging codes or MOQs.
 - The BT840 footprint was authored 2026-11-18 (`Fanstel_BT840_Module_14x16mm_16Cast_49LGA`, from Fanstel's own `BT840.lbr`; section 7).
 
 ## 6. I2C pull-ups (re-checked)
@@ -270,8 +328,30 @@ nRF9151 only reads it.
 
 | Footprint | Status |
 |---|---|
-| `bay_station:Nordic_nRF9151_LGA-113_12.1x11.1mm_P0.5mm` | **Real pads, 2026-11-18.** From Nordic's own nRF9151 DK hardware files (`400797.PcbDoc`, `LGA50P1210X1110X130-113N`); all 113 pad positions/sizes match the DK top-copper Gerber `400797.GTL`, and the pad numbering agrees with the symbol (GND on 1/20/41/60 and 105-113, RSVD 81-104). Edge pitch is 0.5 mm; the PS `e 0.55` is the inner RSVD pitch. Mask and paste are Altium rules, not in the data: reduce paste on the 1.6 mm ground pads. Still to do when the PS PDF is obtainable: compare with its land-pattern figure. |
+| `bay_station:Nordic_nRF9151_LGA-113_12.1x11.1mm_P0.5mm` | **Real pads, 2026-11-18.** From Nordic's own nRF9151 DK hardware files (`400797.PcbDoc`, `LGA50P1210X1110X130-113N`); all 113 pad positions/sizes match the DK top-copper Gerber `400797.GTL`, and the pad numbering agrees with the symbol (GND on 1/20/41/60 and 105-113, RSVD 81-104). Edge pitch is 0.5 mm; the PS `e 0.55` is the inner RSVD pitch. Mask and paste were set from the HDG *Footprint, solder resist, and solder paste stencil* figures: every pad NSMD with mask = copper + 0.05 mm per side (HDG fig 3: 1.6 -> 1.7, 1.95 -> 2.05, 0.3 -> 0.4), paste on the 1.6 x 1.6 / 1.95 x 1.6 ground pads cut to about 75 %, corner/pin-1 pads about 75 %, edge pads about 83 % (separate paste-only pads), inner RSVD pads no paste. The paste percentages are from the HDG figures; the HDG page text was not readable (docs.nordicsemi.com serves a Cloudflare challenge), so the exact percentage wording is UNVERIFIED. Copper is identical to the previous revision (113 pads, diffed). 0.10 mm mask webs between edge pads were not checked against the JLC limit. Still to do when the PS PDF is obtainable: compare with its land-pattern figure. |
 | `bay_station:Fanstel_BT840_Module_14x16mm_16Cast_49LGA` | **Real pads, 2026-11-18.** From Fanstel's `BT840.lbr` (package `BT840`, 65 pads), matching the datasheet Ver 1.15 pp. 9-10 drawings. Pad names equal the symbol pin numbers (1-16, Z0-F6). |
-| `bay_station:Infineon_TSNP-6-2_0.7x1.1mm_P0.4mm` | Verified against BGA524N6 DS Fig. 5 and Fig. 7 (0.25 mm pads on a 0.4 mm grid; pin 1 from the mirrored bottom view). Paste is KiCad-default square; the DS shows round 100 um stencil apertures. |
-| `bay_station:eSIM_MFF2_PLACEHOLDER` | DNP part; pad map not verified. |
-| U.FL (Hirose U.FL-R-SMT-1(10)), SIM8060, TPD3F303 USON-8, SOT-23-5/6 | Stock KiCad footprints. The Hirose PDF was not downloaded. |
+| `bay_station:Infineon_TSNP-6-2_0.7x1.1mm_P0.4mm` | Verified against BGA524N6 DS Fig. 5 and Fig. 7 (0.25 mm pads on a 0.4 mm grid; pin 1 from the mirrored bottom view). Paste is KiCad-default square; the DS shows round 100 um stencil apertures. Same land pattern for the BGA525N6 (DS Rev 1.2 Fig. 4: 0.25 mm pads, 0.4 mm pitch, round O0.25 stencil apertures) and outline Fig. 3 (0.7 x 1.1 x 0.37 mm, pin 1 same corner), so the footprint is kept. Its description still says BGA524N6 only; update it to "BGA524N6 / BGA525N6" (library file not in this sheet's scope). |
+| `bay_station:eSIM_MFF2` | **Real pads, replaces `eSIM_MFF2_PLACEHOLDER` (deleted).** Infineon OC2550 DS Rev 2.0 Fig. 3: 8 pads 0.4 x 0.8, EP 4.2 x 3.4 (pad `EP`, GND), paste 3 x 3 apertures on the die pad. Mask margin 0.05 mm and courtyard/silk are assumptions, not datasheet values. DNP part, no eSIM chosen. |
+| U.FL (Hirose U.FL-R-SMT-1(60)), SIM8060, TPD3F303 USON-8, SOT-23-5/6 | Stock KiCad footprints. The U.FL stock footprint has not been compared with the land pattern in the Hirose catalog (Oct 2024). D100/D101 use `D_0402_1005Metric` for a TI X1SON-2 (DPY0002A) part; not compared, pending. |
+
+## 8. MPNs on this sheet (schematic `MPN` property)
+
+| Ref | MPN | Source |
+|---|---|---|
+| U20 | `nRF9151-LACA-R7` | nRF9151 PS v1.0 Ordering information (HTML; see section 1) |
+| U3 | `BT840` (alt. `BT840-p`) | Fanstel Ver 1.28 p.1, p.3-4 |
+| U24 | `BGA525N6E6327XTSA1` | infineon.com/part/BGA525N6; DS Rev 1.2 p.1 "BGA525N6 E6327" |
+| U25 | `TPS7A0228PDBVR` | TI SBVS277 packaging table (Active, 3000/reel) |
+| U22 | `TPD3F303DPVR` | TI SLVSAM5A packaging table (Active, 3000/reel) |
+| U21 (DNP) | `TPS22917DBVR` | TI SLVSDW8B packaging table (Active, 3000/reel) |
+| J12 | `SIM8060-6-0-14-00-A` | GCT drawing rev A6 ordering grid |
+| J10, J11, J13 (DNP) | `U.FL-R-SMT-1(60)` | Hirose U.FL catalog Oct 2024, ordering table p.12 |
+| L101 | `LQW15AN11NG80D` | Murata JELF243A_0100K-01 p.6 |
+| FB10 | `BLM18SD220SN1D` | Murata JENF243A-0003AJ-01 |
+| D100, D101 (DNP) | `TPD1E0B04DPYR` | TI SLVSDG9C |
+| U23 (DNP) | empty | no eSIM part selected |
+
+The `Datasheet` links for L101 and FB10 use Murata's product-page pattern
+(`productdetail?partno=<MPN>`, as for BLM03PG330SN1D elsewhere in the repo);
+murata.com was not reachable from the scripted client, so those two URLs were
+not opened.

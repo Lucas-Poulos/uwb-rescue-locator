@@ -4874,7 +4874,7 @@
 				)
 			)
 		)
-		(property "Value" "VBATT_PROT"
+		(property "Value" "+VBATT_PROT"
 			(at 196.85 194.3099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5320,7 +5320,7 @@
 				)
 			)
 		)
-		(property "Value" "VBATT_PROT"
+		(property "Value" "+VBATT_PROT"
 			(at 318.262 142.494 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5479,7 +5479,7 @@
 				)
 			)
 		)
-		(property "Value" "BARREL_VIN"
+		(property "Value" "+VIN_BARREL"
 			(at 39.116 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6187,7 +6187,7 @@
 				)
 			)
 		)
-		(property "Value" "VBATT_PROT"
+		(property "Value" "+VBATT_PROT"
 			(at 62.23 202.184 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8173,7 +8173,7 @@
 				)
 			)
 		)
-		(property "Value" "VBATT_PROT"
+		(property "Value" "+VBATT_PROT"
 			(at 292.1 70.104 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8407,7 +8407,7 @@
 				)
 			)
 		)
-		(property "Value" "VBATT_PROT"
+		(property "Value" "+VBATT_PROT"
 			(at 292.1 203.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8642,7 +8642,7 @@
 				)
 			)
 		)
-		(property "Value" "VBATT_PROT"
+		(property "Value" "+VBATT_PROT"
 			(at 64.77 204.4699 0)
 			(hide yes)
 			(show_name no)
@@ -9746,7 +9746,7 @@
 				)
 			)
 		)
-		(property "Value" "VBATT_PROT"
+		(property "Value" "+VBATT_PROT"
 			(at 318.008 147.574 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9824,7 +9824,7 @@
 				)
 			)
 		)
-		(property "Value" "VBATT_PROT"
+		(property "Value" "+VBATT_PROT"
 			(at 304.038 80.772 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10011,7 +10011,7 @@
 				)
 			)
 		)
-		(property "Description" "Battery + before Q1. BATT_RAW - VBATT_PROT = Q1 drop (Rds(on) x battery current)."
+		(property "Description" "Battery + before Q1. BATT_RAW - +VBATT_PROT = Q1 drop (Rds(on) x battery current)."
 			(at 317.5 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -10544,7 +10544,7 @@
 				)
 			)
 		)
-		(property "Value" "VBATT_PROT"
+		(property "Value" "+VBATT_PROT"
 			(at 292.1 214.376 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10700,7 +10700,7 @@
 				)
 			)
 		)
-		(property "Value" "BARREL_VIN"
+		(property "Value" "+VIN_BARREL"
 			(at 60.706 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
