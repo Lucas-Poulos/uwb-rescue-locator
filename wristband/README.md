@@ -1,5 +1,7 @@
 # Wristband
 
+Repository index: [`../PROJECT_MAP.md`](../PROJECT_MAP.md). Controller pin and firmware inventory: [`../firmware/firmware-pinout-and-scope.md`](../firmware/firmware-pinout-and-scope.md).
+
 The worn tag. Open `wristband.kicad_pro` in KiCad.
 
 ## Scope
@@ -27,17 +29,20 @@ the tag is the power-constrained side. See `../docs/positioning.md`.
 
 ## Status
 
+Power-symbol cleanup checked 2026-12-21: all 63 named nets unchanged; ERC
+remains 0 errors / 2 existing warnings. See `../docs/schematic-review.md`.
+
 Seven hierarchical sheets, all registered in `wristband.kicad_pro`'s `sheets`
 list and wired into `wristband.kicad_sch` as sheet symbols.
 
 | Sheet | Status | Contents |
 |---|---|---|
-| `power_bms` | **Wired** (global labels, no drawn wires), ERC clean | Full battery/charging/protection chain |
+| `power_bms` | **Wired** (power symbols and signal labels), ERC clean | Full battery/charging/protection chain |
 | `radio_mcu` | **Wired**, ERC clean | DWM3001C (U4) + decoupling; SWD, RESET_N, SWO, VBAT_SENSE, SOS button, LED_SYS, FW_MARKER |
 | `regulation` | **Wired**, ERC clean | TPS7A0233PDBVR LDO -> 3.3V (U5) |
 | `programming_debug` | **Wired**, ERC clean | ARM Cortex Debug SWD header |
-| `indicators` | **Wired** (global labels + short wires), ERC clean | System LED D4/R13 on P0.14. Charge LED is D2/R10 on `power_bms` |
-| `testpoints` | **Wired** (global labels, no drawn wires), ERC clean | TP1-TP5: +3V3, VBAT, 2x GND, FW_MARKER |
+| `indicators` | **Wired** (power symbols, signal labels and short wires), ERC clean | System LED D4/R13 on P0.14. Charge LED is D2/R10 on `power_bms` |
+| `testpoints` | **Wired** (power symbols and signal labels), ERC clean | TP1-TP5: +3V3, VBAT, 2x GND, FW_MARKER |
 | `mechanical` | No wiring needed | 4x M2 mounting holes |
 
 **Every sheet that has nets is now wired.** `mechanical` carries only

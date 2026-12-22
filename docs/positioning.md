@@ -64,10 +64,9 @@ chosen over three alternatives (all recorded in `decisions.md`):
 - Wireless clock-calibration-packet sync between independent anchors -- works,
   keeps the modules, but moves everything into firmware.
 
-Putting all four receivers on one board makes synchronization **structurally
-absent rather than solved**: one oscillator, one set of short matched traces,
-no drift model, no sync firmware. The cost moves to the RF path instead,
-where it is a link-budget problem rather than a timing problem.
+Sharing the reference removes independent oscillator drift, but timestamp
+alignment still needs verification. See `decisions.md`, timestamp synchronization
+sign-off gate (DW3000 User Manual v1.1, section 7.1).
 
 ### Baseline sets everything
 

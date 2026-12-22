@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "Programming / Debug")
-		(comment 1 "Wristband NINA-B400 SWD/debug header -- placement only, not yet wired")
+		(comment 1 "SWD/debug header for the nRF52833 inside DWM3001C")
 	)
 	(lib_symbols
 		(symbol "Connector:Conn_ARM_JTAG_SWD_10"

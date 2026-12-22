@@ -15,12 +15,16 @@ written). The shared protocol code has a passing host unit test
 `*_pins.h` is the one place they get filled in, and the build stops until
 it is.
 
+## Pinout reference
+
+For a controller-by-controller signal inventory and firmware task breakdown, see [firmware-pinout-and-scope.md](firmware-pinout-and-scope.md). The bay-station nRF9151 assignments remain in [`bay-station/connectivity_notes.md`](../bay-station/connectivity_notes.md), section 2, and are mirrored in the board headers under `boards/uwbrl/`. Review the pinout document against those sources before changing firmware.
+
 ## Layout
 
 ```
 firmware/
   bay-station/
-    nrf9151-app/   nRF9151 host: 4x DW3210, exchange, timestamps, calibration,
+    nrf9151-app/   nRF9151 host: lifecycle state machine, 4x DW3210, exchange, timestamps, calibration,
                    sensors, LTE-M + GNSS, 'bringup' shell
     ble-bridge/    BT840 (nRF52840): framed UART <-> BLE NUS relay to the laptop
     (modem FW)     Nordic binary, version-pinned -- see bay-station/README.md

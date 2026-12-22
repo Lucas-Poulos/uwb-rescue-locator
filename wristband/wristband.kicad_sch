@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "Wristband")
-		(comment 1 "UWB rescue locator -- wristband tag: NINA-B1 + UWB radio + compact BMS")
+		(comment 1 "UWB rescue locator -- DWM3001C wristband tag and compact BMS")
 	)
 	(lib_symbols)
 	(sheet

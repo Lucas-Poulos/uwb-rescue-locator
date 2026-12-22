@@ -1,7 +1,8 @@
 # clock_dist.kicad_sch -- notes
 
 One 38.4 MHz reference for all four DW3210s. This is the block that makes
-TDoA possible: one oscillator, four matched copies, no sync firmware.
+TDoA possible: one oscillator and four matched copies. Timestamp alignment
+still needs verification; see `../docs/decisions.md`, synchronization sign-off gate.
 
 ```
 +3V3 -R225 0R-> +3V3_TCXO --- U30 RPT1490LN --R230 22R--> TCXO_OUT --> U31 LMK1C1104 CLKIN

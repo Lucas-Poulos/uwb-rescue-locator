@@ -1,5 +1,7 @@
 # Bay Station
 
+Repository index: [`../PROJECT_MAP.md`](../PROJECT_MAP.md). Controller pin and firmware inventory: [`../firmware/firmware-pinout-and-scope.md`](../firmware/firmware-pinout-and-scope.md). The authoritative nRF9151 pin table is below in `connectivity_notes.md`, section 2.
+
 The fixed reference station. Open `bay-station.kicad_pro` in KiCad.
 
 ## Scope
@@ -57,14 +59,10 @@ table is the summary. Pins are assigned in one place:
 | `testpoints` | **Wired** | 62 pads project-wide (cut from 127 on 2026-11-18: 42 on this sheet, the other 20 local to regulation 8, connectivity 5, power_bms 3, clock_dist 3, orientation 1): rails incl. far ends, shared SPI, per-anchor CSn/IRQ, interrupts, resets, 7 GND springs; clock pads TP5/TP6 behind DNP 0R. Labels and function groups: `../scripts/layout/testpoint_labels.json` | `../docs/verification-plan.md`, Test-point index and "Cut pads and why" |
 | `mechanical` | Placement only | H1-H4 (M3, NPTH), FID1-FID3 | grounding the holes is Open |
 
-**ERC.** Each sheet owner ran `kicad-cli` ERC on the whole project during
-the 2026-11-17 redesign and recorded before/after counts in
-`handoff/*.md` (596 before; 0-10 per redesigned sheet afterwards, the rest
-cross-sheet items waiting on the other branches). A
-whole-project count for the merged branch has not been recorded here yet --
-re-run it before quoting a number. U8's lib_id was renamed to `TPS62A02PDDC`
-on 2026-11-18, so its warning is now a `lib_symbol_mismatch`
-(`../docs/decisions.md`).
+**ERC, checked 2026-12-21:** 0 errors and 7 pre-existing library-symbol
+mismatch warnings. Power-symbol cleanup preserves all 335 net names,
+component-pin memberships and net classes. This is not schematic sign-off;
+see `../docs/schematic-review.md` for open design checks and the DRC limitation.
 
 ### The PCB
 

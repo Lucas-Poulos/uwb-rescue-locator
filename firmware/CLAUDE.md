@@ -6,6 +6,10 @@ still applies and is not repeated here: read it first for what the project
 facts. This file covers only what changes when the work is code instead of
 schematics.
 
+## Navigation
+
+Use [`../PROJECT_MAP.md`](../PROJECT_MAP.md) for the repository index and [`firmware-pinout-and-scope.md`](firmware-pinout-and-scope.md) for a controller inventory. The authoritative bay-station nRF9151 assignments remain in [`../bay-station/connectivity_notes.md`](../bay-station/connectivity_notes.md), section 2, and the board pin headers.
+
 ## Read this before writing any code
 
 **The hardware/firmware interface exists by name, not yet by pin.** The

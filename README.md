@@ -14,6 +14,8 @@ arrival-time differences. The four anchors are **not interchangeable** --
 see [`docs/positioning.md`](docs/positioning.md), which is the document to
 read first if you're working on anchors, clocking, coax, or connectors.
 
+For a quick repository index, see [PROJECT_MAP.md](PROJECT_MAP.md).
+
 ## Getting started (new contributor setup)
 
 ### 1. Install KiCad
@@ -78,7 +80,11 @@ Before pushing anything, also read `CONTRIBUTING.md` -- branch off `main`,
 don't edit a sheet someone else is actively working on, and PRs need review
 (branch protection is on).
 
-## Status (last updated 2026-11-18)
+## Status
+
+Schematic cleanup reviewed 2026-12-21: see [schematic review](docs/schematic-review.md)
+for current ERC/netlist results and remaining sign-off gates. The detailed
+architecture status below was last updated 2026-11-18.
 
 **Schematic capture is well along on the bay station and early on the
 wristband.** On branch `redesign/nrf9151-host` every bay-station sheet has

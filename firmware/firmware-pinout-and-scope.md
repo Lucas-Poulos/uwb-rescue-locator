@@ -1,0 +1,101 @@
+# Controller pinout and firmware scope
+
+This is a working inventory from the current schematic and pin-allocation notes. It records the intended hardware interface; re-export the KiCad netlist and verify device documentation before treating it as a released pin map.
+
+## Bay station: nRF9151 host (U20)
+
+| Pin | Port | Net | Firmware use | Notes |
+|---:|---|---|---|---|
+| 56 | P0.00 | BRIDGE_TXD | UARTE1 TX | To BT840 RX |
+| 57 | P0.01 | BRIDGE_RXD | UARTE1 RX | From BT840 TX; pull-up |
+| 58 | P0.02 | BRIDGE_RTS | UARTE1 RTS | To BT840 CTS |
+| 59 | P0.03 | BRIDGE_CTS | UARTE1 CTS | From BT840 RTS; pull-up |
+| 61 | P0.04 | BRIDGE_IRQ | GPIO interrupt | BT840 attention |
+| 62–63 | P0.05–06 | I2C_SCL/SDA | TWIM2 | 100/400 kHz; 3.3 kΩ pull-ups |
+| 64 | P0.07 | ACC_INT1 | GPIO interrupt | IIS2DLPC motion/knock |
+| 67–70 | P0.08–11 | UWB_IRQ0–3 | GPIO interrupts | DW3210 A0–A3 |
+| 72 | P0.12 | UWB_RST_N | GPIO output | Shared, open-drain only |
+| 73–75 | P0.13–15 | UWB_SCK/MOSI/MISO | SPIM3 | SPI mode 0, documented 8 MHz host cap |
+| 77–80 | P0.16–19 | UWB_CS0_N–CS3_N | GPIO outputs | One select per DW3210, A0–A3 |
+| 2 | P0.20 | UWB_WAKEUP | GPIO output | Shared wake line |
+| 5 | P0.21 | UWB_SYNC | GPIO/timer output | Shared SYNC/OSTR; timing implementation open |
+| 6, 8 | P0.22–23 | DBG_UART_TX/RX | UARTE0 | Bring-up console |
+| 11 | P0.24 | — | Spare | No-connect in schematic |
+| 12 | P0.25 | MAG_INT | GPIO interrupt | IIS2MDC data-ready/interrupt |
+| 44 | P0.26 | ACC_INT2 | GPIO interrupt | IIS2DLPC second interrupt |
+| 45 | P0.27 | FG_ALRT | GPIO interrupt | MAX17048 alert |
+| 47 | P0.28 | RESET_BLE_N | GPIO output | Open-drain BT840 reset |
+| 48 | P0.29 | BTN_USER | GPIO input | Active low |
+| 49–50 | P0.30–31 | LED_SYS/LED_LTE | GPIO outputs | Active high |
+| 3, 4 | SWDCLK/SWDIO | SWD | Debug interface | J3 |
+| 9 | nRESET | RESET_MCU_N | Reset/debug | nRF9151 reset pin, not GPIO |
+| 52 | COEX0 | GNSS_LNA_EN | Modem coexistence output | Enables GNSS LNA; configure through modem AT command |
+| 53–54 | COEX1/2 | — | Not connected | GNSS 1PPS and RF activity are not currently used |
+
+### nRF9151 firmware responsibilities
+
+- Configure SPIM3 and manage four DW3210 instances: A0 two-way ranging, A1–A3 reception timestamps, per-chip CS and IRQ, shared reset/wakeup/SYNC.
+- Implement and validate external SYNC/OSTR startup and per-anchor timing calibration. Shared clock alone does not align timestamp counters.
+- Implement TWIM2 sensor and fuel-gauge reads, interrupt handling, and heading/tilt compensation.
+- Implement LTE/GNSS scheduling, survey-in state, GNSS LNA control, and no-SIM operation.
+- Implement UARTE1 bridge framing, flow control and reset/attention behavior; implement UARTE0 bring-up shell/logging.
+- Drive user/system/LTE indicators and button input.
+- Multi-instance DW3000 driver and Zephyr/NCS device-tree integration are major bring-up tasks.
+
+## Bay station: BT840 (U3, nRF52840 BLE bridge)
+
+The bridge signal names below are from the host's perspective. Directions and UART functions are from the BT840's perspective.
+
+| Module pad | BT840 port | Host signal | BT840 function |
+|---:|---|---|---|
+| 1 | P0.26 | BRIDGE_TXD | UART RX input from host |
+| 2 | P0.27 | BRIDGE_RXD | UART TX output to host |
+| 11 | P0.11 | BRIDGE_CTS | UART RTS output to host |
+| 12 | P1.00 | BRIDGE_RTS | UART CTS input from host |
+| 13 | P0.13 | BRIDGE_IRQ | Attention output to host |
+| 14 | P0.18/RESET | RESET_BLE_N | Reset input, host pulls low |
+| 5 | P0.02 | LED_LINK | Active-high BLE link indicator |
+| 15, 16 | SWDCLK, SWDIO | SWDCLK_BLE, SWDIO_BLE | Programming/debug |
+
+The bridge firmware relays framed data between the host and laptop over BLE, reports link state, handles IRQ/reset, and uses UART RTS/CTS. BLE service, security/bonding policy, queue sizing, and recovery behavior still need implementation and validation.
+
+## Wristband: DWM3001C (U4, nRF52833 + DW3110 module)
+
+| Module pin | MCU port / function | Net | Firmware use |
+|---:|---|---|---|
+| 2 | SWD_CLK | SWDCLK | Debug/programming |
+| 3 | SWD_DIO | SWDIO | Debug/programming |
+| 12 | VDD | +3V3 | Supply |
+| 14–15 | I2C0_SDA/SCL | Unconnected | Optional module accelerometer access is unresolved |
+| 6 | P0.17 | SOS_BNT | Button input, active low; net spelling should be checked against intended name SOS_BTN |
+| 7 | P0.14 | LED_SYS | Active-high status LED |
+| 46 | P0.02/AIN0 | VBAT_SENSE | Battery ADC input through divider |
+| 47 | RESET | RESET_N | Reset |
+| 8 | P0.22 | FW_MARKER | Timing/test marker output |
+| 28 | P1.00 | SWO | Debug trace output |
+| 1, 11, 21, 38, 48 | GND | GND | Ground |
+
+The schematic routes only the listed external control/debug pins; the DW3110-to-nRF52833 UWB interface is internal to the module. Do not invent external SPI or IRQ assignments for it.
+
+### Wristband firmware responsibilities
+
+- Configure and test the nRF52833 GPIO, ADC battery measurement, button debounce/long press, LED, SWD/reset and timing marker.
+- Bring up the on-module DW3110 and implement the wristband side of the agreed POLL/RESP/FINAL ranging exchange.
+- Define low-power states and wake behavior; assess whether motion-gating is possible through the on-module LIS2DH12. Its I²C access/pull-up situation is unresolved.
+- Add a wristband pin header and devicetree board configuration from verified pin assignments; none is currently present in the firmware board definitions.
+
+## Shared firmware interface and bring-up order
+
+1. Verify exported schematic nets and device pins against the controller tables and module documentation; correct the SOS_BNT spelling if confirmed as a typo.
+2. Freeze the frame protocol, timestamp units, ranging schedule, error/status codes and calibration table format in `firmware/common/`.
+3. Build the wristband single-device UWB driver path and test radio initialization and two-way ranging with A0.
+4. Build the nRF9151 four-device driver and validate each anchor independently, then SPI/CS/IRQ concurrency.
+5. Implement SYNC/OSTR and measure repeatable differential timestamp offsets; attach the approved calibration procedure.
+6. Bring up the host/BT840 framed bridge, then add sensors, GNSS/LTE scheduling, enclosure-related behavior and power-state tests.
+
+## Existing source files
+
+- Pin assignments: `bay-station/connectivity_notes.md` section 2.
+- Cross-sheet signal names: `docs/net-contract.md`.
+- Bay-station headers: `firmware/boards/uwbrl/bay_station_lte/bay_station_lte_pins.h` and `bay_station_ble_pins.h`.
+- System responsibilities and open hardware decisions: `firmware/bay-station/README.md`, `firmware/wristband/README.md`, and `docs/decisions.md`.

@@ -546,25 +546,6 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "RF50",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.35,
-        "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.15,
-        "diff_pair_gap": 0.25,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.2,
-        "line_style": 0,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
         "name": "CLK",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 1,
@@ -622,6 +603,25 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
+        "name": "POWER_LO",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 5,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
         "name": "POWER_MID",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 4,
@@ -641,11 +641,11 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "POWER_LO",
+        "name": "RF50",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 5,
+        "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.3,
+        "track_width": 0.35,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -852,7 +852,7 @@
       },
       {
         "netclass": "POWER_HI",
-        "pattern": "+VBATT_PROT"
+        "pattern": "VBATT_PROT"
       },
       {
         "netclass": "POWER_HI",
@@ -860,7 +860,7 @@
       },
       {
         "netclass": "POWER_HI",
-        "pattern": "+VIN_BARREL"
+        "pattern": "BARREL_VIN"
       },
       {
         "netclass": "POWER_HI",
@@ -892,7 +892,7 @@
       },
       {
         "netclass": "POWER_MID",
-        "pattern": "*+VBAT_LTE_NRF"
+        "pattern": "*NRF_VDD"
       },
       {
         "netclass": "POWER_LO",
@@ -912,11 +912,11 @@
       },
       {
         "netclass": "POWER_LO",
-        "pattern": "*+2V8_GNSS"
+        "pattern": "*GNSS_LNA_VCC"
       },
       {
         "netclass": "POWER_LO",
-        "pattern": "*+3V3_NRF"
+        "pattern": "*NRF_VDD_GPIO"
       }
     ]
   },
@@ -1064,7 +1064,7 @@
         "uuid": "543ba435-6cf4-448c-821e-3c5778b02e9c"
       }
     ],
-    "used_designators": "#PWR1-6",
+    "used_designators": "#PWR1-7",
     "variants": []
   },
   "sheets": [

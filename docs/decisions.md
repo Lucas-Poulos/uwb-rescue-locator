@@ -434,12 +434,16 @@ not settle:
   stack targets the nRF52840, and Qorvo publishes no Zephyr/NCS support and no
   TDoA reference for this use (staff reply on the Qorvo forum, 2026-08-10).
   Scope it before it surprises anyone.
-- **Is SYNC/OSTR needed at all** now that the clock is genuinely shared? The
-  DW3000 **User Manual** (not the datasheet) documents the one-shot timebase
-  reset procedure, and could not be obtained on 2026-11-17 (Qorvo rate-limited;
-  the same pass could not re-read DW3000 DS v1.3 either). Hardware hedge in
-  place: `UWB_SYNC` reaches every anchor through DNP 0R R216-R219; fit them
-  only after reading the OSTR section.
+- **Timestamp synchronization remains a schematic sign-off gate (reviewed 2026-12-21).**
+  The DW3000 Family User Manual v1.1, section 7.1, pp66-67
+  ([PDF mirror](https://manuals.plus/m/d7a25b05c0c68d4de68137529f9ece5bd34dbf96c4ca611715e06b86733c0a94.pdf)),
+  is now readable. Its OSTR method uses a shared reference plus an external
+  SYNC event to align internal timebases; sharing the oscillator alone is
+  not evidence of aligned timestamps. Distribution and device delays still
+  require calibration. Keep `UWB_SYNC` and R216-R219 available. Before
+  finalizing their population, verify the applicable silicon/manual revision,
+  SYNC timing/distribution, reset sequence, and repeatability. This review
+  does not change DNP flags or claim bench validation.
 - **Mechanical frame design**: the rigid structure carrying the four
   antennas, including the A0 out-of-plane offset (see `positioning.md`).
 - **Firmware is on the critical path.** The NCS skeletons, board definitions
@@ -477,6 +481,15 @@ not settle:
   Moot for the bay station, which uses discrete ICs with remote antennas.
 
 ## Resolved
+
+- **Power symbols preserve the saved working circuit (2026-12-21).** The
+  current working tree had reverted much of the December 16 conversion.
+  Replaced remaining general supply labels with symbols without restoring
+  old files or renaming nets. Bay-station local supplies use a local-scope
+  power symbol to retain their sheet-qualified names; signal labels stay
+  labels. The earlier globalizing/renaming convention below describes the
+  December 16 commit, not this working-tree cleanup. Validation and remaining
+  design gates are in `schematic-review.md`.
 
 - **Bay-station power nets are power symbols named `+<volts>_<suffix>` (2026-12-16).**
   All 316 supply and `GND` global/local labels on the nine bay-station sheets are now KiCad
@@ -1255,12 +1268,9 @@ from SnapEDA / SnapMagic / Ultra Librarian / Flux was used.
     works, keeps the modules and their certification, but moves the entire
     problem into firmware.
 
-  Putting all four receivers on one board makes synchronization
-  **structurally absent rather than solved**: one oscillator, short matched
-  traces, no drift model, no sync firmware. The cost moves into the RF path,
-  where it becomes a link-budget question instead of a timing one. Accepted
-  because CH5 leaves ~17 dB of link margin at 10 m, comfortably covering the
-  2-5 dB of expected cable loss.
+  A shared oscillator removes independent reference drift; it does not
+  establish timestamp alignment. See the open timestamp synchronization
+  sign-off gate above. Remote antennas also consume RF link margin.
 - **UWB: module vs. discrete IC** -- the bay station moves from the DWM3000
   module to the **bare DW3000-family IC** so all four anchors can share one
   38.4 MHz reference. TDoA compares timestamps across receivers, and 1 ns of

@@ -48,6 +48,9 @@ too, so the whole project is one toolchain.
 
 ### nRF9151 host app (`nrf9151-app/`)
 
+The application lifecycle starts in [`src/station_sm.h`](nrf9151-app/src/station_sm.h) and is reduced by [`src/station_sm.c`](nrf9151-app/src/station_sm.c). `main.c` currently reports boot self-test outcomes into the state machine; synchronization, ranging, recovery, and fault policy still need hardware-backed implementation.
+
+
 - DW3210 x4 over SPIM3: multi-instance driver, configuration (CH5),
   exchange scheduling, timestamp collection.
 - Calibration table: store, ship to laptop, stamp every record with its CRC.

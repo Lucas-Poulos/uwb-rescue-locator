@@ -4,6 +4,10 @@ Guidance for Claude Code / other coding agents working in this repo. Read
 this before touching anything. Human-facing setup and status live in
 `README.md`; this file is the working rules.
 
+## Repository navigation
+
+Start with [`PROJECT_MAP.md`](PROJECT_MAP.md) for links to board projects, architecture, pinouts, firmware, and validation. Human-facing setup and status live in `README.md`; this file is the working rules.
+
 ## What this project is
 
 A two-board UWB positioning system. A worn **wristband** tag is located in

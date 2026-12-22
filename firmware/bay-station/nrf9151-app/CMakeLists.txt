@@ -14,6 +14,7 @@ project(uwbrl_bay_station_lte)
 target_include_directories(app PRIVATE ${UWBRL_FW_ROOT}/common/include src)
 target_sources(app PRIVATE
   src/main.c
+  src/station_sm.c
   src/uwb_array.c
   src/bridge_link.c
   src/lte_gnss.c
