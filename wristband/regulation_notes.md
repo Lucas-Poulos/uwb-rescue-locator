@@ -1,5 +1,43 @@
 # Regulation / Antenna / Programming-Debug -- design notes
 
+> **UPDATE 2026-12-22 (radio_mcu / programming_debug / regulation edits).**
+> - **Accelerometer access.** DWM3001C pin 14 `I2C0_SDA` (nRF52833 P0.24) and
+>   pin 15 `I2C0_SCL` (P1.04) are now wired out as nets `I2C0_SDA` / `I2C0_SCL`
+>   with external **R14 / R15 = 4.7 k 0603 pull-ups to +3V3**. Source: Qorvo
+>   DWM3001C Data Sheet Rev B (May 2022), Table 2: those pads are "I2C data/clock
+>   signal of nRF52833 processor and LIS12DH accelerometer", i.e. the bus the
+>   on-module LIS2DH12 sits on (address 0x19 and INT1 -> P0.16 per Qorvo's
+>   Zephyr board dts `decawave_dwm3001cdk.dts`; board-support file, not a Qorvo
+>   schematic). Whether the module carries its own pull-ups is **UNVERIFIED**
+>   (Rev B is silent; Qorvo's module schematic and the Rev F datasheet were
+>   behind a login wall; Nordic DevZone case 340138 needed `bias-pull-up` on the
+>   DWM3001CDK), hence the external pair; they may be DNP after a scope check.
+>   P0.16 (INT1) is not on any module pad, so wake-on-motion is only usable
+>   inside the nRF52833 firmware, or by polling over I2C.
+> - **Battery sense.** `R11`/`R12` changed **1 M -> 4.7 M** (RC0603FR-074M7L):
+>   4.2 V / 9.4 M = **0.45 uA** instead of 2.1 uA (the module's SLEEP current is
+>   850 nA, Rev B Table 5). The in-sheet claim that P0.02 is "the only ADC
+>   input" was wrong: the nRF52833 AIN pads on the module are pins 46 (P0.02),
+>   10 (P0.04), 9 (P0.05), 33 (P0.28), 43 (P0.30) and 42 (P0.31) (Nordic
+>   nRF52833 PS pin table + DWM3001C Rev B Table 2), so pin 46 stays. Source
+>   resistance is now 2.35 M, above the SAADC's 800 k limit at TACQ = 40 us
+>   (Nordic nRF52833 PS, SAADC), so firmware must sample rarely and rely on
+>   C16 (100 nF) as the reservoir; use the internal 0.6 V reference (gain 1/4),
+>   not VDD, since VDD sags near end of discharge. Validate against a DMM.
+> - **J3 is now a Tag-Connect TC2030-IDC-NL pad set, no part fitted**
+>   (`Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical`), cable
+>   TC2030-CTX-NL. Pins 1 VTref(+3V3), 2 SWDIO, 3 nRESET, 4 SWCLK, 5 GND,
+>   6 SWO (TC2030-CTX datasheet). Same nets as the old 2x5 header; the 2x5
+>   table further down is historical.
+> - **C12** is 2.2 uF (as decided below), MPN now **CL10A225KO8NNNC**
+>   (Samsung, 2.2 uF X5R 16 V 0603, Mass Production per product.samsungsem.com,
+>   2026-12-22). The old MPN was a 1 uF part. **C7** (radio_mcu) is 4.7 uF per
+>   the sheet note; MPN **CL10A475KP8NNNC** (4.7 uF X5R 10 V 0603, Mass
+>   Production; the CL10A475KO8NNN used elsewhere in the repo is NRND).
+> - The cell is now a protected pouch cell; the DW01A/FS8205A stage was removed
+>   (see `power_bms_notes.md`). References to DW01A cutoffs below are historical;
+>   undervoltage cutoff is now the pack PCM's (Pkcell LP552035: PCM S-8261AAJMD).
+
 > **SUPERSEDED IN PART — 2026-09-23.** The wristband has migrated again, this time
 > from the two-chip **NINA-B400 + DWM3000** pair to a single **Qorvo DWM3001C**
 > module, which integrates the DW3110 UWB transceiver, the same Nordic nRF52833
@@ -178,8 +216,8 @@ tag), without over-provisioning into a needlessly large/expensive part.
   an acceptable, expected behavior near end-of-discharge for a battery
   product (see "Open concerns" below).
 - **VIN range**: 2.3V-6.0V operating (6.5V absolute max) comfortably spans
-  the whole VBAT range (~3.0-4.2V, per `power_bms.kicad_sch`'s DW01A
-  overdischarge/MCP73831 charge-voltage limits).
+  the whole VBAT range (~3.0-4.2V; the lower end is now set by the pouch pack's
+  own protection board, upper end by the MCP73831 4.2V charge limit).
 
 ### Capacitors: C11 (Cin), C12 (Cout)
 
@@ -451,8 +489,7 @@ too.
 ## Open concerns
 
 1. **LDO end-of-discharge behavior**: as VBAT sags toward end-of-discharge
-   (DW01A's own overdischarge cutoff on `power_bms.kicad_sch` is 2.4V, release
-   3.0V), the LDO will fall out of full-accuracy regulation once VBAT drops
+   (historical: the removed DW01A cutoff was 2.4V; now the pack PCM's cutoff, which depends on the pack: read its spec; e.g. one candidate cell, the DPT DTP502535, cuts off at 2.4V), the LDO will fall out of full-accuracy regulation once VBAT drops
    below roughly 3.3V + dropout (~3.5-3.65V worst case) before the BMS itself
    cuts off around 2.4V -- output droops gracefully rather than failing
    outright, which is normal/expected for a battery product, but worth

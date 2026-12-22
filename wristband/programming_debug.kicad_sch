@@ -9,379 +9,215 @@
 		(comment 1 "SWD/debug header for the nRF52833 inside DWM3001C")
 	)
 	(lib_symbols
-		(symbol "Connector:Conn_ARM_JTAG_SWD_10"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at -2.54 16.51 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify right)
-				)
-			)
-			(property "Value" "Conn_ARM_JTAG_SWD_10"
-				(at -2.54 13.97 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify right bottom)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "http://infocenter.arm.com/help/topic/com.arm.doc.ddi0314h/DDI0314H_coresight_components_trm.pdf"
-				(at -8.89 -31.75 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Cortex Debug Connector, standard ARM Cortex-M SWD and JTAG interface"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "Cortex Debug Connector ARM SWD JTAG"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "PinHeader?2x05?P1.27mm*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_ARM_JTAG_SWD_10_0_1"
-				(rectangle
-					(start -10.16 12.7)
-					(end 10.16 -12.7)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -2.794 -12.7)
-					(end -2.286 -11.684)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -0.254 12.7)
-					(end 0.254 11.684)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -0.254 -12.7)
-					(end 0.254 -11.684)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 9.144 2.286)
-					(end 10.16 2.794)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 10.16 7.874)
-					(end 9.144 7.366)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 10.16 -0.254)
-					(end 9.144 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 10.16 -2.794)
-					(end 9.144 -2.286)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Conn_ARM_JTAG_SWD_10_1_1"
-				(rectangle
-					(start 9.144 -5.334)
-					(end 10.16 -4.826)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin power_in line
-					(at 0 15.24 270)
-					(length 2.54)
-					(name "VTref"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
+		(symbol "Connector:Conn_ARM_SWD_TagConnect_TC2030-NL"
+				(exclude_from_sim no)
+				(in_bom no)
+				(on_board yes)
+				(in_pos_files yes)
+				(duplicate_pin_numbers_are_jumpers no)
+				(property "Reference" "J"
+					(at 2.54 11.43 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(effects
+						(font
+							(size 1.27 1.27)
 						)
 					)
 				)
-				(pin bidirectional line
-					(at 12.7 0 180)
-					(length 2.54)
-					(name "SWDIO/TMS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
+				(property "Value" "Conn_ARM_SWD_TagConnect_TC2030-NL"
+					(at 2.54 8.89 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(effects
+						(font
+							(size 1.27 1.27)
 						)
 					)
 				)
-				(pin power_in line
-					(at 0 -15.24 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 12.7 2.54 180)
-					(length 2.54)
-					(name "SWCLK/TCK"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -15.24 90)
-					(length 2.54)
+				(property "Footprint" "Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical"
+					(at 0 -17.78 0)
+					(show_name no)
+					(do_not_autoplace no)
 					(hide yes)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
+					(effects
+						(font
+							(size 1.27 1.27)
 						)
 					)
 				)
-				(pin input line
-					(at 12.7 -2.54 180)
-					(length 2.54)
-					(name "SWO/TDO"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at -10.16 0 0)
-					(length 2.54)
+				(property "Datasheet" "https://www.tag-connect.com/wp-content/uploads/bsk-pdf-manager/TC2030-CTX_1.pdf"
+					(at 0 -15.24 0)
+					(show_name no)
+					(do_not_autoplace no)
 					(hide yes)
-					(name "KEY"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
+					(effects
+						(font
+							(size 1.27 1.27)
 						)
 					)
 				)
-				(pin output line
-					(at 12.7 -5.08 180)
-					(length 2.54)
-					(name "NC/TDI"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
+				(property "Description" "Tag-Connect ARM Cortex SWD JTAG connector, 6 pin, no legs"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
 						)
 					)
 				)
-				(pin passive line
-					(at -2.54 -15.24 90)
-					(length 2.54)
-					(name "GNDDetect"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
+				(property "ki_keywords" "Cortex Debug Connector ARM SWD JTAG"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
 						)
 					)
 				)
-				(pin open_collector line
-					(at 12.7 7.62 180)
-					(length 2.54)
-					(name "~{RESET}"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
+				(property "ki_fp_filters" "*TC2030*"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
 						)
 					)
 				)
+				(symbol "Conn_ARM_SWD_TagConnect_TC2030-NL_0_0"
+					(pin power_in line
+						(at -2.54 10.16 270)
+						(length 2.54)
+						(name "VCC"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "1"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin bidirectional line
+						(at 7.62 -2.54 180)
+						(length 2.54)
+						(name "SWDIO"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "2"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(alternate "TMS" bidirectional line)
+					)
+					(pin open_collector line
+						(at 7.62 5.08 180)
+						(length 2.54)
+						(name "~{RESET}"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "3"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin output line
+						(at 7.62 0 180)
+						(length 2.54)
+						(name "SWCLK"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "4"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(alternate "TCK" output line)
+					)
+					(pin power_in line
+						(at -2.54 -10.16 90)
+						(length 2.54)
+						(name "GND"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "5"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin input line
+						(at 7.62 -5.08 180)
+						(length 2.54)
+						(name "SWO"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "6"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(alternate "TDO" input line)
+					)
+				)
+				(symbol "Conn_ARM_SWD_TagConnect_TC2030-NL_0_1"
+					(rectangle
+						(start -5.08 7.62)
+						(end 5.08 -7.62)
+						(stroke
+							(width 0)
+							(type default)
+						)
+						(fill
+							(type background)
+						)
+					)
+				)
+				(embedded_fonts no)
 			)
-			(embedded_fonts no)
-		)
 		(symbol "power:+3V3"
 			(power global)
 			(pin_numbers
@@ -649,7 +485,7 @@
 		)
 		(uuid "3c1f9a02-7d44-4f1e-9b21-58e0a7c4d913")
 	)
-	(text "Standard 2x5 1.27mm pitch. Module-side pin numbers changed with"
+	(text "Tag-Connect TC2030-IDC-NL pads, no part fitted. Module-side pin numbers changed with"
 		(exclude_from_sim no)
 		(at 101.6 45.72 0)
 		(effects
@@ -673,7 +509,7 @@
 		)
 		(uuid "b90bc5e0-086a-447f-be3d-db75b5e578d0")
 	)
-	(text "SWD / ARM Cortex Debug header for DWM3001C (U4)"
+	(text "SWD / Tag-Connect TC2030-NL debug pads for DWM3001C (U4)"
 		(exclude_from_sim no)
 		(at 101.6 40.64 0)
 		(effects
@@ -709,43 +545,14 @@
 		)
 		(uuid "e9c1ad79-dc4a-4496-a941-193f8628f2aa")
 	)
-	(junction
-		(at 152.4 123.19)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4940c54b-2d4e-4eeb-bd97-279a7299953c")
-	)
-	(no_connect
-		(at 165.1 106.68)
-		(uuid "21078cb0-f7fa-4c6d-8013-fc5e2bc3e5f5")
-	)
-	(no_connect
-		(at 142.24 101.6)
-		(uuid "42d47761-e980-42c8-83c3-37fa876ef885")
-	)
+	
+	
+	
+	
+	
 	(wire
 		(pts
-			(xy 149.86 116.84) (xy 149.86 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0d7f8f3a-0ffc-484b-a39f-a5be02967a17")
-	)
-	(wire
-		(pts
-			(xy 149.86 123.19) (xy 152.4 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "30a8ef9f-4171-46c9-a1c4-f5bc476e613f")
-	)
-	(wire
-		(pts
-			(xy 165.1 99.06) (xy 175.26 99.06)
+			(xy 160.02 101.6) (xy 175.26 101.6)
 		)
 		(stroke
 			(width 0)
@@ -755,7 +562,7 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 93.98) (xy 175.26 93.98)
+			(xy 160.02 96.52) (xy 175.26 96.52)
 		)
 		(stroke
 			(width 0)
@@ -765,7 +572,7 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 104.14) (xy 175.26 104.14)
+			(xy 160.02 106.68) (xy 175.26 106.68)
 		)
 		(stroke
 			(width 0)
@@ -775,7 +582,7 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 101.6) (xy 175.26 101.6)
+			(xy 160.02 104.14) (xy 175.26 104.14)
 		)
 		(stroke
 			(width 0)
@@ -783,29 +590,11 @@
 		)
 		(uuid "a39048f1-8e3c-4d09-8939-8a4df7ffa188")
 	)
-	(wire
-		(pts
-			(xy 152.4 76.2) (xy 152.4 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d0a5e1d4-def1-41b3-8ab6-35cbbedf0af8")
-	)
-	(wire
-		(pts
-			(xy 152.4 116.84) (xy 152.4 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e3976582-2e03-471a-96a7-f2aae3938085")
-	)
+	
+	
 	(global_label "SWDIO"
 		(shape input)
-		(at 175.26 101.6 0)
+		(at 175.26 104.14 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -827,7 +616,7 @@
 	)
 	(global_label "SWO"
 		(shape input)
-		(at 175.26 104.14 0)
+		(at 175.26 106.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -849,7 +638,7 @@
 	)
 	(global_label "RESET_N"
 		(shape input)
-		(at 175.26 93.98 0)
+		(at 175.26 96.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -871,7 +660,7 @@
 	)
 	(global_label "SWDCLK"
 		(shape input)
-		(at 175.26 99.06 0)
+		(at 175.26 101.6 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -893,7 +682,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 152.4 123.19 0)
+		(at 149.86 111.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -904,7 +693,7 @@
 		(fields_autoplaced yes)
 		(uuid "01ca2d1f-e54b-4d16-8a3d-74f92db85d3b")
 		(property "Reference" "#PWR021"
-			(at 152.4 129.54 0)
+			(at 149.86 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -915,7 +704,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 152.4 128.27 0)
+			(at 149.86 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -925,7 +714,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 152.4 123.19 0)
+			(at 149.86 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -936,7 +725,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 152.4 123.19 0)
+			(at 149.86 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -947,7 +736,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 152.4 123.19 0)
+			(at 149.86 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -970,39 +759,39 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_ARM_JTAG_SWD_10")
+		(lib_id "Connector:Conn_ARM_SWD_TagConnect_TC2030-NL")
 		(at 152.4 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "10d02685-451d-44cb-b91d-20db902c9bba")
 		(property "Reference" "J3"
-			(at 139.446 110.49 0)
+			(at 154.94 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
-		(property "Value" "Conn_ARM_JTAG_SWD_10"
-			(at 136.652 93.98 0)
+		(property "Value" "Conn_ARM_SWD_TagConnect_TC2030-NL"
+			(at 154.94 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right bottom)
+				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical"
+		(property "Footprint" "Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical"
 			(at 152.4 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -1013,7 +802,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.tag-connect.com/wp-content/uploads/bsk-pdf-manager/TC2030-CTX_1.pdf"
 			(at 152.4 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -1024,7 +813,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Tag-Connect TC2030-IDC-NL footprint, 6 pads + 3 locating holes, NO PART FITTED (BOM: DNL). Program with a TC2030-CTX-NL cable. Pins: 1 VCC(VTref)=+3V3, 2 SWDIO, 3 nRESET, 4 SWCLK, 5 GND, 6 SWO (TC2030-CTX datasheet). No paste on the pads; keep tracks 0.5 mm clear of the pads."
 			(at 152.4 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1052,18 +841,6 @@
 		(pin "6"
 			(uuid "80984cf0-7717-4032-b872-ebd31b76b169")
 		)
-		(pin "7"
-			(uuid "d671f652-79e1-45be-ac41-2c60493ad0d6")
-		)
-		(pin "8"
-			(uuid "1b76c16b-63e3-4fb3-8b57-6785d829dca6")
-		)
-		(pin "9"
-			(uuid "31804254-345d-43f5-a418-ff7b440d15b6")
-		)
-		(pin "10"
-			(uuid "03ad9e96-2053-4ce9-9b13-26e8ac2d1f04")
-		)
 		(instances
 			(project "wristband"
 				(path "/b3417696-fb19-4c3e-bd30-28bb2d157bef/ddd7aa1e-0d16-49f7-8332-00365f7ee71d"
@@ -1075,7 +852,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 152.4 76.2 0)
+		(at 149.86 91.44 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1086,7 +863,7 @@
 		(fields_autoplaced yes)
 		(uuid "809536b3-ba4b-4366-b8a4-1ddc9f267dcd")
 		(property "Reference" "#PWR022"
-			(at 152.4 80.01 0)
+			(at 149.86 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1097,7 +874,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 152.4 71.12 0)
+			(at 149.86 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1107,7 +884,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 152.4 76.2 0)
+			(at 149.86 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1118,7 +895,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 152.4 76.2 0)
+			(at 149.86 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1129,7 +906,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 152.4 76.2 0)
+			(at 149.86 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

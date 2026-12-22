@@ -424,7 +424,7 @@
 		)
 		(uuid "11111111-0000-4000-8000-000000000001")
 	)
-	(text "Wired with global labels + short wires.\n\nCHARGE LED: not on this sheet. The MCP73831 charge LED already exists, wired,\non power_bms.kicad_sch as D2 + R10 (VBUS -> R10 -> D2 -> CHG_STAT), exactly\nthe topology in Microchip DS20001984H Fig. 6-1/Section 3.3. This sheet used to\ncarry a second D2/R10 pair; it was a duplicate (same reference designators on\ntwo sheets) and was removed.\n\nSYSTEM LED: P0.14 (DWM3001C pin 7, label LED_SYS) -> R13 1k -> D4 -> GND,\nactive high. I ~ (3.3V - Vf) / 1k, about 1.2 mA for a green/red 0603 LED.\nnRF52833 pin drive strength is NOT verified here (Product Specification not\nobtained); Qorvo DS Rev B Table 5 only gives drive current for the DW3110\npins. Firmware should pulse the LED, not hold it on -- the tag is the\npower-constrained side.\n\n0603 LED and resistor, per project standard."
+	(text "Wired with global labels + short wires.\n\nCHARGE LED: not on this sheet. The MCP73831 charge LED already exists, wired,\non power_bms.kicad_sch as D2 + R10 (VBUS -> R10 -> D2 -> CHG_STAT), exactly\nthe topology in Microchip DS20001984H Fig. 6-1/Section 3.3. This sheet used to\ncarry a second D2/R10 pair; it was a duplicate (same reference designators on\ntwo sheets) and was removed.\n\nSYSTEM LED: P0.14 (DWM3001C pin 7, label LED_SYS) -> R13 1k -> D4 -> GND,\nactive high. I ~ (3.3V - Vf) / 1k, about 1.2 mA for the yellow LTST-C191KSKT (Vf 1.8-2.4 V at 20 mA, Lite-On BNS-OD-C131/A4 p4; D2 charge LED is the green KGKT, so the two are told apart).\nnRF52833 pin drive strength is NOT verified here (Product Specification not\nobtained); Qorvo DS Rev B Table 5 only gives drive current for the DW3110\npins. Firmware should pulse the LED, not hold it on -- the tag is the\npower-constrained side.\n\n0603 LED and resistor, per project standard."
 		(at 30.48 33.02 0)
 		(effects
 			(font
@@ -450,7 +450,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "LTST-C191KSKT"
 			(at 54.61 93.98 0)
 			(effects
 				(font
@@ -467,7 +467,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.komponenten.es.aau.dk/fileadmin/komponenten/Data_Sheet/SMD_Data/Dioder/C191KSKT.pdf"
 			(at 54.61 90.17 0)
 			(effects
 				(font
@@ -476,7 +476,25 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "System status LED, active-high from nRF52833 P0.14 (DWM3001C pin 7) via R13"
+		(property "Description" "System status LED, yellow AlInGaP 0603 (Lite-On LTST-C191KSKT, datasheet BNS-OD-C131/A4: Vf 1.8-2.4 V at 20 mA p4). Active-high from nRF52833 P0.14 (DWM3001C pin 7) via R13. Pin 1 = cathode, pin 2 = anode (KiCad Device:LED); cathode is the T-notched terminal on the part."
+			(at 54.61 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "LTST-C191KSKT"
+			(at 54.61 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Lite-On"
 			(at 54.61 90.17 0)
 			(effects
 				(font

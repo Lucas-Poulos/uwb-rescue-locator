@@ -1160,7 +1160,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A225KO8NNN.do"
 			(at 154.94 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -1171,7 +1171,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "TPS7A0233 output capacitor, 2.2uF X5R 16V 0603 (Samsung CL10A225KO8NNN, Mass Production per product.samsungsem.com 2026-12-22). 2.2uF per regulation_notes.md (TI SBVS277C 6.3 needs >= 0.5uF effective); the earlier MPN CL10B105KA8NNNC was a 1uF part."
 			(at 154.94 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1181,7 +1181,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B105KA8NNNC"
+		(property "MPN" "CL10A225KO8NNNC"
 			(at 155.575 97.79 0)
 			(hide yes)
 			(show_name no)

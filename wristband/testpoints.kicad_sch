@@ -627,7 +627,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Protected battery rail out of the DW01A/FS8205 pair (power_bms.kicad_sch). Lets the cell and protection chain be checked independently of the regulator."
+		(property "Description" "Battery rail after the reverse-polarity FET Q1 (power_bms.kicad_sch); the cell protection is inside the pouch pack. Lets the cell and Q1 be checked independently of the regulator."
 			(at 64.77 95.25 0)
 			(effects
 				(font

@@ -1851,7 +1851,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "brings out that this board already had a divider for."
+	(text "(pins 46,10,9,33,43,42); R11/R12 = 4.7M/4.7M, 0.45 uA @ 4.2 V."
 		(exclude_from_sim no)
 		(at 266.446 156.718 0)
 		(effects
@@ -1972,7 +1972,7 @@
 		)
 		(uuid "9ad422f8-3663-4bed-90a2-ab160f4ad4cb")
 	)
-	(text "VBAT_SENSE = P0.02 / AIN0, the only ADC input DWM3001C"
+	(text "VBAT_SENSE = P0.02 / AIN0, one of six AIN pads on DWM3001C"
 		(exclude_from_sim no)
 		(at 266.446 151.638 0)
 		(effects
@@ -2071,10 +2071,7 @@
 		(at 232.41 134.62)
 		(uuid "622870bc-3176-4f83-bc3d-ac79e9ac4119")
 	)
-	(no_connect
-		(at 166.37 137.16)
-		(uuid "63660e77-b51b-41d5-9a70-f2962beed5da")
-	)
+	
 	(no_connect
 		(at 232.41 99.06)
 		(uuid "63874789-869c-46fb-bf84-362168233321")
@@ -2155,10 +2152,7 @@
 		(at 232.41 104.14)
 		(uuid "c902809b-2c17-4a39-8d20-0d700793220f")
 	)
-	(no_connect
-		(at 166.37 134.62)
-		(uuid "dc128f40-b047-48c0-a31e-f8b2371aa28a")
-	)
+	
 	(no_connect
 		(at 166.37 162.56)
 		(uuid "dfcd4866-8d9e-4526-91bb-87d04b31c86d")
@@ -2795,7 +2789,7 @@
 				)
 			)
 		)
-		(property "Value" "1M"
+		(property "Value" "4.7M"
 			(at 251.46 198.374 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2816,7 +2810,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.yageo.com/en/Chart/Download/pdf/RC0603FR-074M7L"
 			(at 251.46 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -2827,7 +2821,7 @@
 				)
 			)
 		)
-		(property "Description" "Battery-voltage monitor divider (R11 high side to VBAT, R12 low side to GND, tap to a NINA-B400 analog-capable GPIO). 1M/1M halves VBAT's 4.2V full-charge to 2.1V, safely inside the nRF52833 SAADC range at a 3.3V reference. TRADEOFF WORTH KNOWING: 4.2V/2M = ~2.1uA continuous, which is comparable to the module's own ~2.6uA System ON sleep current (UBX-19049405 R09 Table 12) -- i.e. this divider roughly doubles standby drain. If runtime matters more than always-on battery reporting, gate the divider's low side with a small FET driven by a GPIO and sample on demand."
+		(property "Description" "Battery-voltage monitor divider (R11 high side to VBAT, R12 low side to GND, tap VBAT_SENSE to DWM3001C pin 46 = nRF52833 P0.02/AIN0). 4.7M/4.7M halves VBAT's 4.2V full-charge to 2.1V (safe: pin max 3.6V, DWM3001C DS Rev B Table 4). Drain 4.2V/9.4M = 0.45uA (was 2.1uA with 1M/1M, about 2.5x the module's 850nA SLEEP current, Table 5). Source resistance 2.35M exceeds the SAADC 800k limit at TACQ=40us (Nordic nRF52833 PS, SAADC), so C16 (100nF) acts as the sampling reservoir: sample only every few seconds, TACQ=40us, internal 0.6V reference, gain 1/4, oversample. Validate against a DMM at 3.0/3.7/4.2V on the first board."
 			(at 251.46 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -2838,7 +2832,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071ML"
+		(property "MPN" "RC0603FR-074M7L"
 			(at 251.46 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -2928,7 +2922,7 @@
 				)
 			)
 		)
-		(property "Description" "ADC sampling capacitor across R12, stabilising the 1M/1M divider tap for the nRF52833 SAADC. The divider's ~500k source impedance is high for the SAADC, so this reservoir plus a long acquisition time setting in firmware is what makes the reading accurate."
+		(property "Description" "ADC sampling reservoir across R12, holding the 4.7M/4.7M divider tap for the nRF52833 SAADC. The divider's ~2.35M source impedance is far above the SAADC's 800k limit at TACQ=40us (Nordic nRF52833 PS, SAADC), so this reservoir plus infrequent sampling (every few seconds) with TACQ=40us is what makes the reading accurate."
 			(at 274.32 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -3185,7 +3179,7 @@
 				)
 			)
 		)
-		(property "Description" "User/SOS momentary tactile button, 4.5x4.5mm SMD, 2.2N actuation force, 100k cycles. Intended to drive a NINA-B400 GPIO low when pressed, with the nRF52833's internal pull-up enabled in firmware (no external pull-up part needed). Debounce in firmware. NOTE: actuation force and travel should be re-checked for glove/cold-weather use -- this is a rescue device."
+		(property "Description" "User/SOS momentary tactile button, 4.5x4.5mm SMD, 2.2N actuation force, 100k cycles. Intended to drive a DWM3001C (nRF52833) GPIO low when pressed, with the nRF52833's internal pull-up enabled in firmware (no external pull-up part needed). Debounce in firmware. NOTE: actuation force and travel should be re-checked for glove/cold-weather use -- this is a rescue device."
 			(at 274.32 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -3254,7 +3248,7 @@
 				)
 			)
 		)
-		(property "Value" "1M"
+		(property "Value" "4.7M"
 			(at 265.43 202.184 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3275,7 +3269,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.yageo.com/en/Chart/Download/pdf/RC0603FR-074M7L"
 			(at 262.89 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -3286,7 +3280,7 @@
 				)
 			)
 		)
-		(property "Description" "Battery-voltage monitor divider (R11 high side to VBAT, R12 low side to GND, tap to a NINA-B400 analog-capable GPIO). 1M/1M halves VBAT's 4.2V full-charge to 2.1V, safely inside the nRF52833 SAADC range at a 3.3V reference. TRADEOFF WORTH KNOWING: 4.2V/2M = ~2.1uA continuous, which is comparable to the module's own ~2.6uA System ON sleep current (UBX-19049405 R09 Table 12) -- i.e. this divider roughly doubles standby drain. If runtime matters more than always-on battery reporting, gate the divider's low side with a small FET driven by a GPIO and sample on demand."
+		(property "Description" "Battery-voltage monitor divider (R11 high side to VBAT, R12 low side to GND, tap VBAT_SENSE to DWM3001C pin 46 = nRF52833 P0.02/AIN0). 4.7M/4.7M halves VBAT's 4.2V full-charge to 2.1V (safe: pin max 3.6V, DWM3001C DS Rev B Table 4). Drain 4.2V/9.4M = 0.45uA (was 2.1uA with 1M/1M, about 2.5x the module's 850nA SLEEP current, Table 5). Source resistance 2.35M exceeds the SAADC 800k limit at TACQ=40us (Nordic nRF52833 PS, SAADC), so C16 (100nF) acts as the sampling reservoir: sample only every few seconds, TACQ=40us, internal 0.6V reference, gain 1/4, oversample. Validate against a DMM at 3.0/3.7/4.2V on the first board."
 			(at 262.89 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -3297,7 +3291,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071ML"
+		(property "MPN" "RC0603FR-074M7L"
 			(at 262.89 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -3378,7 +3372,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A475KP8NNN.do"
 			(at 162.56 213.36 0)
 			(hide yes)
 			(show_name no)
@@ -3389,7 +3383,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "VDD bulk capacitor, 4.7uF X5R 10V 0603 (Samsung CL10A475KP8NNN, Mass Production per product.samsungsem.com 2026-12-22; the earlier CL10A475KO8NNN is NRND). Value 4.7uF per the sheet note \"100nF + 4.7uF is this project's conservative default\"; docs/passives-reference.md still says 10uF and needs updating."
 			(at 162.56 213.36 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3399,7 +3393,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10A475KP8NNNC"
 			(at 163.195 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -4203,5 +4197,456 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 166.37 134.62) (xy 156.21 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04faad49-4266-40d5-ad5a-46bf6fd16416")
+	)
+	(wire
+		(pts
+			(xy 166.37 137.16) (xy 156.21 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7cbcaaad-4187-4c06-b96b-c5bf570b9ac2")
+	)
+	(global_label "I2C0_SDA"
+		(shape input)
+		(at 156.21 134.62 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "52b5d2ba-cc5c-4ddc-95e4-4660fc5ed50e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 156.21 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "I2C0_SCL"
+		(shape input)
+		(at 156.21 137.16 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2498565e-3378-4627-ada8-4d45a327377a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 156.21 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 156.21 130.81 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3122e1b2-51e7-48d9-9745-36887911c22a")
+		(property "Reference" "R14"
+			(at 153.162 127.762 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 158.75 131.064 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 156.21 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/Chart/Download/pdf/RC0603FR-074K7L"
+			(at 156.21 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "I2C pull-up to +3V3 for DWM3001C pin 14 (I2C0_SDA), the nRF52833 I2C0 line shared with the on-module ST LIS2DH12 accelerometer (addr 0x19 per the Qorvo Zephyr board dts). Whether the module has its own pull-ups is UNVERIFIED (DWM3001C Rev B Table 2 is silent), so this external 4.7k is fitted; may be DNP after a scope check. Place within a few mm of the pad."
+			(at 156.21 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-074K7L"
+			(at 156.21 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 156.21 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cc862037-aeee-4a73-9398-8e941cd6d32d")
+		)
+		(pin "2"
+			(uuid "e54a5dd8-a21e-4a78-8945-9c8a6b013ba9")
+		)
+		(instances
+			(project "wristband"
+				(path "/b3417696-fb19-4c3e-bd30-28bb2d157bef/86c28fe6-4393-4319-af10-ef3feae83fa8"
+					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 156.21 140.97 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9e49a851-c651-4e8a-abcf-6db68d7a60f8")
+		(property "Reference" "R15"
+			(at 153.162 137.922 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 158.75 141.224 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 156.21 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/Chart/Download/pdf/RC0603FR-074K7L"
+			(at 156.21 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "I2C pull-up to +3V3 for DWM3001C pin 15 (I2C0_SCL), the nRF52833 I2C0 line shared with the on-module ST LIS2DH12 accelerometer (addr 0x19 per the Qorvo Zephyr board dts). Whether the module has its own pull-ups is UNVERIFIED (DWM3001C Rev B Table 2 is silent), so this external 4.7k is fitted; may be DNP after a scope check. Place within a few mm of the pad."
+			(at 156.21 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-074K7L"
+			(at 156.21 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 156.21 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "70cd43d9-a7d6-45c7-950f-3788bff81056")
+		)
+		(pin "2"
+			(uuid "98efff77-a3f9-4656-bbf4-c6bc2b65e6d0")
+		)
+		(instances
+			(project "wristband"
+				(path "/b3417696-fb19-4c3e-bd30-28bb2d157bef/86c28fe6-4393-4319-af10-ef3feae83fa8"
+					(reference "R15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 156.21 127.0 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e2f0c916-af2b-4208-a6a8-537297a6629e")
+		(property "Reference" "#PWR0520"
+			(at 156.21 127.0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 150.114 125.476 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 156.21 127.0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 156.21 127.0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 156.21 127.0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6ec098c1-e355-4f43-8d65-653d25a3f3aa")
+		)
+		(instances
+			(project "wristband"
+				(path "/b3417696-fb19-4c3e-bd30-28bb2d157bef/86c28fe6-4393-4319-af10-ef3feae83fa8"
+					(reference "#PWR0520")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 156.21 144.78 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "22a2050b-c6af-49ee-896a-bc61c331059c")
+		(property "Reference" "#PWR0521"
+			(at 156.21 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 150.114 146.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 156.21 144.78 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 156.21 144.78 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 156.21 144.78 180)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8bd5f118-67d7-4a2c-9017-a7d1df9aa46f")
+		)
+		(instances
+			(project "wristband"
+				(path "/b3417696-fb19-4c3e-bd30-28bb2d157bef/86c28fe6-4393-4319-af10-ef3feae83fa8"
+					(reference "#PWR0521")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "U4 pins 14/15 = nRF52833 I2C0 (P0.24 SDA / P1.04 SCL), shared with the internal"
+		(exclude_from_sim no)
+		(at 92.0 152.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f760c917-b6a3-46ed-9d99-2cd9b40c0248")
+	)
+	(text "LIS2DH12 (addr 0x19). Module pull-ups unverified (DS Rev B Table 2): R14/R15 4.7k."
+		(exclude_from_sim no)
+		(at 92.0 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8f0426c2-0e5c-4ea3-bacb-b9b9d602f613")
+	)
+	(text "LIS2DH12 INT1 is internal only (not on a pad): poll over I2C or use the nRF-side wake."
+		(exclude_from_sim no)
+		(at 92.0 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "346b55fe-ccc8-4d9d-af75-fb4a796bac43")
 	)
 )

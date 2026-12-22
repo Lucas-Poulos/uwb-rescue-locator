@@ -1,5 +1,40 @@
 # `power_bms.kicad_sch` -- design notes
 
+> **UPDATE 2026-12-22 -- protection stage removed, Q1 corrected.**
+> - **DW01A (U1), FS8205A (Q2), R2, R3, C1, FLG03, FLG04 were deleted** along
+>   with nets `DW01A_VCC`, `PROT_OD`, `PROT_OC`, `PROT_CS`, `FS_D12`; `CELL_N`
+>   is merged into `GND` (BT1 pin 2 is now `GND`). Cell protection (overcharge,
+>   overdischarge, overcurrent, short circuit) now lives in the battery pack:
+>   BT1 **must** be a protected 1S LiPo pouch cell. Candidate: Pkcell LP552035,
+>   350 mAh, PCM = Seiko S-8261AAJMD + MOSFET 8814, UL1007 24 AWG leads with a
+>   JST PH-2P plug, red = +, black = - (Pkcell spec dated 2015-09-06, p2 and
+>   drawing p7, as hosted on Adafruit's product 2750 files). JST-PH wire order is
+>   **not standardised**: DMM-check the first sample against pad 1 (square, +).
+>   Charge: R4 = 6.8 k gives 147 mA = 0.42 C on this cell (spec: standard 0.5 C
+>   = 175 mA, max 1 C).
+> - **Q1 was wired backwards and is now fixed.** It was source = `CELL_P`,
+>   drain = `VBAT`. AOS AO3401A (Rev 3.1, Dec 2023, p1): pinout G=1 S=2 D=3,
+>   body-diode **anode on the drain, cathode on the source**. With S on the
+>   battery a reversed cell puts the drain (about 0 V via the load) above the
+>   source (negative), so the body diode conducts and nothing is protected.
+>   Now: **drain (pin 3) = `CELL_P` (BT1 pin 1), source (pin 2) = `VBAT`**,
+>   gate (pin 1) = `Q1_GATE`, R1 100 k to `GND`. Correct polarity: the body
+>   diode (D -> S) lifts VBAT to cell minus about 0.7 V, then Vgs = -VBAT turns
+>   the channel on (Rds(on) < 85 mOhm at Vgs = -2.5 V). Reversed cell: D at
+>   -4.2 V, S and gate near 0 V, Vgs = 0, channel off, diode reverse-biased
+>   (|Vds| 4.2 V inside -30 V; |Vgs| inside +/-12 V). Charge current flows
+>   VBAT -> channel -> cell once VBAT exceeds the gate threshold (about 1.3 V
+>   max), which the MCP73831 pre-charge reaches. Item 4 below ("startup bootstrap
+>   via the body diode with Source = CELL_P") described the diode with the wrong
+>   polarity and is superseded: nothing needs bootstrapping any more because
+>   GND is the cell negative directly.
+> - D1 (TVS) stays across `VBAT`-`GND`, now on the source side of Q1.
+> - Sections below that describe U1/Q2/R2/R3/C1, `CELL_N`, `DW01A_VCC`,
+>   `FS_D12`, `PROT_*` and the FLG03/FLG04 flags are **historical**.
+>   Remaining PWR_FLAGs: FLG01 (`VBUS`) and FLG02 (`GND`).
+> - D2 (charge LED, green) is Lite-On LTST-C191KGKT; its KGKT-specific datasheet
+>   was not retrievable (family dimensions read from the sibling KSKT datasheet).
+
 > **SUPERSEDED IN PART — 2026-09-15.** This document records the analysis pass that
 > was done when the wristband's BLE MCU was the **u-blox NINA-B111** (nRF52832) and the
 > antenna fed through a PCB-side U.FL connector (`J2`) and an L/C matching network
@@ -208,7 +243,7 @@ wants to `git checkout` it back.
    perfectly valid to leave floating (many designs do) -- but per this
    task's own guidance, an intentionally-unused pin gets a `no_connect`
    flag rather than being left dangling.
-4. **Q1's gate pull-down (R1) returns to `GND` (post-FET system ground),
+4. **[SUPERSEDED 2026-12-22: the bootstrap argument below was wrong -- the AO3401A body diode has its anode on the drain, and Q1 was wired backwards. See the update at the top.]** **Q1's gate pull-down (R1) returns to `GND` (post-FET system ground),
    not `CELL_N`.** The task explicitly says "gate tied to system
    ground/return through a resistor" -- and there's a real (if subtle)
    startup bootstrap argument for why this works: before Q1's channel is

@@ -11,8 +11,8 @@ footprint -> datasheet URL -> verification notes).
 ## What's in here
 
 ```
-wristband.kicad_sym    # 7 hand-authored symbols: DWM3001C, TPS7A0233PDBVR, NINA-B400 (legacy), NINA-B111 (legacy), MCP73831-2-OT, DW01A, FS8205A
-wristband.pretty/      # 2 footprints: Qorvo_DWM3001C_Module_19.13x27.1mm_48Pad (Qorvo's own Altium library), NINA111-42 (real u-blox Eagle-lib pad data)
+wristband.kicad_sym    # 5 hand-authored symbols: DWM3001C, TPS7A0233PDBVR, MCP73831-2-OT, DW01A (unused since 2026-12-22), FS8205A (unused since 2026-12-22)
+wristband.pretty/      # 1 footprint: Qorvo_DWM3001C_Module_19.13x27.1mm_48Pad (Qorvo's own Altium library)
 sym-lib-table          # project-local library registration (symbols) -- not touched here
 fp-lib-table           # project-local library registration (footprints) -- not touched here
 components.csv         # BOM -> symbol/footprint mapping + verification notes
@@ -24,6 +24,18 @@ already in KiCad's own bundled default libraries, so nothing extra for
 those was added here -- see `components.csv` for exactly which
 `library:part` to use for each.
 
+
+## Removed 2026-12-22
+
+- **NINA-B111 and NINA-B400 symbols, and the `NINA111-42` footprint, were deleted.**
+  A grep confirmed no wristband schematic or the PCB referenced them (only
+  free-text mentions remain). The notes below that describe them are kept as history.
+- **DW01A and FS8205A symbols are now unused**: the on-board cell protection stage was
+  removed (protected pouch cell instead, see `../power_bms_notes.md`). They were left in
+  the library; delete them if they will not be reused.
+- The debug connector J3 now uses KiCad's stock `Connector:Conn_ARM_SWD_TagConnect_TC2030-NL`
+  symbol (embedded as a self-contained copy in `programming_debug.kicad_sch`) and the stock
+  footprint `Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical`.
 
 ## DWM3001C (added 2026-09-23)
 
@@ -112,8 +124,8 @@ instead of duplicating it.
 
 | Status | Parts |
 |---|---|
-| **Hand-authored, fully verified against a real numbered pin diagram** | `NINA-B111`, `MCP73831-2-OT`, `DW01A`, `FS8205A` |
-| **Hand-authored footprint, built from a real manufacturer CAD library (not a placeholder)** | `NINA111-42` |
+| **Hand-authored, fully verified against a real numbered pin diagram** | `MCP73831-2-OT`, `DW01A`, `FS8205A` (the NINA-B111 symbol was removed 2026-12-22) |
+| **Hand-authored footprint, built from a real manufacturer CAD library (not a placeholder)** | `Qorvo_DWM3001C_Module_19.13x27.1mm_48Pad` (the `NINA111-42` footprint was removed 2026-12-22) |
 | **Reused unmodified from KiCad's own default libraries** | `Battery_Cell` + JST-PH footprint, `USB_C_Receptacle_PowerOnly_6P` + GCT USB4125 footprint, `D_TVS` + SOD-523, `LED` + 0805, `R`/`C`/`L` + 0603 |
 
 Nothing in this folder is a PLACEHOLDER any more.
