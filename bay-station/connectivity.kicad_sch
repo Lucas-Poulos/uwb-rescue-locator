@@ -6763,7 +6763,7 @@
 		)
 		(uuid "55555555-0000-4000-8000-000000000001")
 	)
-	(text "C5/C6/C7: kept from the previous revision, on +3V3 at BT840 VDD (9)/VDDH (F4).\nGeneric values, not from the Fanstel datasheet (it only asks for a ripple-free\nsupply, or a ferrite + >= 47 uF at the module for noisy ones).\nR37/R38 I2C pull-ups 2.2k -> 3.3k: host is now the nRF9151, standard-drive sink\nonly 1 mA min at 0.4 V (PS GPIO IOL,SD). 3.3k = 0.88 mA; ~107 pF at 400 kHz.\nR39 FG_ALRT stays 2.2k (MAX17048 sinks it; the nRF9151 only reads it)."
+	(text "C5/C6/C7: kept from the previous revision, on +3V3 at BT840 VDD (9)/VDDH (F4).\nGeneric values, not from the Fanstel datasheet (it only asks for a ripple-free\nsupply, or a ferrite + >= 47 uF at the module for noisy ones).\nR37/R38 I2C pull-ups 2.2k -> 3.3k: host is now the nRF9151, standard-drive sink\nonly 1 mA min at 0.4 V (PS GPIO IOL,SD). 3.3k = 0.88 mA; ~107 pF at 400 kHz.\nR39 CHG_INT stays 2.2k (BQ25798 /INT sinks it; the nRF9151 only reads it).\nP0.24 = CHG_EN (charge enable, drives Q502 on Power BMS; no internal pull assumed)."
 		(exclude_from_sim no)
 		(at 396.24 152.4 0)
 		(effects
@@ -7194,10 +7194,6 @@
 	(no_connect
 		(at 229.87 111.76)
 		(uuid "e3693d3c-cd42-4eb2-91b8-46d6ee38666c")
-	)
-	(no_connect
-		(at 256.54 180.34)
-		(uuid "e92e648f-3aed-4615-9bfe-5110bb5d18ad")
 	)
 	(no_connect
 		(at 200.66 182.88)
@@ -11139,7 +11135,7 @@
 		)
 		(uuid "bcd3dbbe-3b34-44bf-8622-00125a9a8959")
 	)
-	(hierarchical_label "FG_ALRT"
+	(hierarchical_label "CHG_INT"
 		(shape input)
 		(at 259.08 187.96 0)
 		(effects
@@ -11183,7 +11179,7 @@
 		)
 		(uuid "ca3390f7-a428-4d63-a528-989622092aac")
 	)
-	(hierarchical_label "FG_ALRT"
+	(hierarchical_label "CHG_INT"
 		(shape input)
 		(at 452.12 184.15 270)
 		(effects
@@ -14124,7 +14120,7 @@
 				)
 			)
 		)
-		(property "Description" "Pull-up for the MAX17048 ALRT output (open-drain, datasheet 19-6171). The MAX17048 sinks it (4 mA at 0.4 V); the nRF9151 only reads it. To +3V3, never +VBATT_PROT."
+		(property "Description" "Pull-up for the BQ25798 /INT output (open-drain, 6 V abs max, SLUSDV2C s6.1 and s7.3.11.2); the charger sinks it, the nRF9151 (P0.27) only reads it. To +3V3, never +VBAT. 2.2k = 1.5 mA when asserted; /INT is an active-low 256 us pulse (s7.3.11.2), not a level -- use an edge-triggered GPIO interrupt."
 			(at 452.12 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -15954,7 +15950,7 @@
 				)
 			)
 		)
-		(property "Description" "I2C SDA Pull-up for the shared I2C bus (nRF9151 host; MAX17048 0x36, IIS2MDC 0x1E, IIS2DLPC 0x18/0x19). 3.3k: Rp(min) = (3.3-0.4)/IOL = 2.9k for the nRF9151 standard-drive IOL,SD min 1 mA (nRF9151 PS GPIO electrical spec), so 2.2k (sized for the nRF52840) would need high-drive pins. tr = 0.8473*Rp*Cb (NXP UM10204) allows ~107 pF at 400 kHz. MUST pull up to +3V3, never to +VBATT_PROT (MAX17048 VDD reaches 4.2 V; nRF9151 VDD_GPIO max 3.6 V)."
+		(property "Description" "I2C SDA Pull-up for the shared I2C bus (nRF9151 host; BQ25798 0x6B, pack BQ27742 0x55, IIS2MDC 0x1E, IIS2DLPC 0x19; the pack pair leaves the board on J500). 3.3k: Rp(min) = (3.3-0.4)/IOL = 2.9k for the nRF9151 standard-drive IOL,SD min 1 mA (nRF9151 PS GPIO electrical spec), so 2.2k (sized for the nRF52840) would need high-drive pins. tr = 0.8473*Rp*Cb (NXP UM10204) allows ~107 pF at 400 kHz. MUST pull up to +3V3, never to +VBAT (nRF9151 VDD_GPIO max 3.6 V). Pack lead capacitance adds to Cb -- check rise time at bring-up."
 			(at 431.8 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -17274,7 +17270,7 @@
 				)
 			)
 		)
-		(property "Description" "I2C SCL Pull-up for the shared I2C bus (nRF9151 host; MAX17048 0x36, IIS2MDC 0x1E, IIS2DLPC 0x18/0x19). 3.3k: Rp(min) = (3.3-0.4)/IOL = 2.9k for the nRF9151 standard-drive IOL,SD min 1 mA (nRF9151 PS GPIO electrical spec), so 2.2k (sized for the nRF52840) would need high-drive pins. tr = 0.8473*Rp*Cb (NXP UM10204) allows ~107 pF at 400 kHz. MUST pull up to +3V3, never to +VBATT_PROT (MAX17048 VDD reaches 4.2 V; nRF9151 VDD_GPIO max 3.6 V)."
+		(property "Description" "I2C SCL Pull-up for the shared I2C bus (nRF9151 host; BQ25798 0x6B, pack BQ27742 0x55, IIS2MDC 0x1E, IIS2DLPC 0x19; the pack pair leaves the board on J500). 3.3k: Rp(min) = (3.3-0.4)/IOL = 2.9k for the nRF9151 standard-drive IOL,SD min 1 mA (nRF9151 PS GPIO electrical spec), so 2.2k (sized for the nRF52840) would need high-drive pins. tr = 0.8473*Rp*Cb (NXP UM10204) allows ~107 pF at 400 kHz. MUST pull up to +3V3, never to +VBAT (nRF9151 VDD_GPIO max 3.6 V). Pack lead capacitance adds to Cb -- check rise time at bring-up."
 			(at 441.96 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -26680,5 +26676,26 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 256.54 180.34) (xy 259.08 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d0ad225c-62dc-4c00-bb2d-be2f22c996a3")
+	)
+	(hierarchical_label "CHG_EN"
+		(shape output)
+		(at 259.08 180.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7a369b96-afd7-4623-acf7-e5f70e61ea02")
 	)
 )

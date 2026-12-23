@@ -2,7 +2,7 @@
 
 Hierarchical sub-sheet "Regulation" (sheet-symbol uuid
 `5c2a31d1-5b69-4a48-a195-eba324445020`). Two converters, both fed from
-`+VSYS` (MCP73871 `OUT`, `power_bms.kicad_sch`):
+`+VSYS` (BQ25798 `SYS`, `power_bms.kicad_sch`):
 
 | Rail | Converter | Loads | Nominal |
 |---|---|---|---|
@@ -28,7 +28,8 @@ Sources read for this pass (PDF/HTML actually opened, not recalled):
   quoted. Re-check against the PDF revision before fab.
 - Qorvo **DW3000 Datasheet Version 1.1** (Decawave 2020), Table 4 and Table 5.
 - Nordic **nRF52840 Product Brief v2.3** (radio current only).
-- Microchip **MCP73871** DS20002090E (BAT-to-OUT and IN-to-OUT RDS_ON).
+- TI **BQ25798** SLUSDV2C (VSYS regulation window, s6.5; input limit). The MCP73871 BAT-to-OUT
+  figure this section used to rest on went with that part (replaced 2026-12-23).
 - Coilcraft **XFL4020** Document 745-1 (revised 03/10/26).
 
 ## 1. Why `+VBAT_LTE` is its own regulator, not a jumper off `+VSYS`
@@ -41,20 +42,26 @@ minimum operating voltage of 3.2 V is recommended." HDG *VDD supply
 impedance*: "keep supply network impedance at the VDD pin below 0.2 Ohm from
 3.75 kHz to 50 kHz."
 
-On battery, `+VSYS` = cell - Q1 drop - MCP73871 BAT-to-OUT pass FET. That FET
-is **200 mOhm typ** (DS20002090E Sec 1.0, at VDD 4.5 V, 105 C); Q1 adds tens
-of mOhm. At the ~1.2 A worst-case board peak (Sec 3) the path drops ~0.3 V,
-so a 3.4 V cell -- still ~10-15% capacity on a typical Li-ion curve -- puts
-`+VSYS` near **3.1 V during each TX burst, under the 3.2 V recommendation**,
-and a 3.3 V cell crosses the 3.0 V floor. The path impedance alone
-(0.2 + Q1 + cell ESR) is already above Nordic's 0.2 Ohm target. A jumper
-from `+VSYS` would therefore work on wall power and fail at the low end of
-the battery, which is exactly the condition the outdoor station is built to
-survive.
+The case was made on the old charger: on battery `+VSYS` was the cell minus a
+reverse-battery FET (Q1) minus the MCP73871 BAT-to-OUT pass FET (**200 mOhm
+typ**, DS20002090E Sec 1.0), so at the ~1.2 A worst-case board peak (Sec 3)
+the path dropped ~0.3 V and a 3.4 V cell put `+VSYS` near 3.1 V during each TX
+burst, under the 3.2 V recommendation. **Both of those FETs are gone** (BQ25798
+swap, 2026-12-23; Q1 removed, the pack carries its own protection). The BQ25798
+BATFET drop and the pack's own series resistance have **not been re-derived**
+here -- `power_bms_notes.md` has the power-path detail -- so this argument is no
+longer quantified, and the 0.2 Ohm VDD-impedance point (Nordic HDG) needs the
+pack ESR plus BATFET figures before it can be restated.
 
-At the top end `+VSYS` is the input (<= 5.25 V USB / ~5 V barrel), inside
-5.5 V but with only ~0.25 V margin against a high USB source plus ringing.
-A regulator removes that concern too.
+The other reasons for a regulator still hold. On wall power `+VSYS` is now set by
+the charger, not by the ~5 V input: 1S VSYSMIN 3.5/3.7/4.1 V, and with charging
+disabled VSYSMAX_REG 4.268/4.40/4.55 V (SLUSDV2C s6.5; which step applies is a
+register choice, firmware default unconfirmed), so it stays under 5.5 V with
+more margin than the old rail. On battery it still follows the pack voltage
+down toward the 3.0 V floor, so a direct jumper would again put the LTE PA's
+3.2 V recommendation on the discharge curve's knee. A regulator removes both
+concerns.
+
 
 **Decision: U40 TPS63802 buck-boost, 3.59 V.** Reasons for the part
 (SLVSEU9D): VIN 1.3-5.5 V (start-up > 1.8 V) covers both battery and wall
@@ -106,7 +113,7 @@ Full table (per load, typ/peak, rail, source) is in
 |---|---|---|---|---|
 | `+3V3` | ~325 mA (4 anchors in RX) | ~356 mA; ~446 mA with nRF9151 `VDD_GPIO` at its 100 mA momentary ceiling | TPS62A02 2 A | >= 4.5x |
 | `+VBAT_LTE` | 41 mA LTE-M RX avg (3.7 V, 25 C) | 505 mA LTE-M TX subframe (B1, 3.0 V, 85 C, VSWR 3:1) | TPS63802 2 A (VI >= 2.3 V) | ~4x |
-| `+VSYS` (input to both) | ~0.3 A at 5 V | ~1.2 A at 3.0 V battery / ~0.75 A at 5 V (both converters at peak, 90% efficiency assumed) | MCP73871 1.8 A input limit (SEL high) on wall power | OK; on battery the cell supplies it |
+| `+VSYS` (input to both) | ~0.3 A at 5 V | ~1.2 A at 3.0 V battery / ~0.75 A at 5 V (both converters at peak, 90% efficiency assumed) | BQ25798 input limit **500 mA** (ILIM_HIZ, static) on either input | Peaks above 500 mA at 5 V rely on the NVDC power path drawing the rest from the pack; confirm supplement behaviour against SLUSDV2C and on the bench. Charge current gets only what is left under the limit |
 
 Which numbers are datasheet figures and which are allowances is marked
 row by row in the handoff table. The four estimate rows are: BT840 total
@@ -171,8 +178,8 @@ Consequence of R308/R309: below `+VSYS` = 2.91 V the whole board shuts off
 cleanly instead of cycling through LTE-burst resets. It also means a cell
 below ~3.2 V will not restart the board until external power returns.
 
-**Pending requirement (design review 2026-12-23, W1; not drawn): raise U40's
-EN off-threshold to about 3.25 V `+VSYS` after the MCP73871 -> BQ25798 swap**
+**Pending requirement (design review 2026-12-23, W1; NOT done -- the BQ25798 swap
+was drawn without it): raise U40's EN off-threshold to about 3.25 V `+VSYS`**
 (R308/R309 re-pick). Reason: at low battery `+3V3` (U8 at 100 % duty, tracking
 `+VSYS`) falls below 3.135 V (3V3 -5 %) before U40 shuts down at 2.91 V, so
 the rail spends a stretch out of tolerance. With the same EN-divider
@@ -183,8 +190,7 @@ on VEN); the board then restarts only once `+VSYS` is back above ~3.6 V.
 That hysteresis is a consequence to confirm, not a measured figure. The
 ~0.115 V margin above 3.135 V at the off point must also cover U8's
 dropout at its peak load; check against TPS62A02 Rds(on) + L1 DCR (10.8-11.9
-mOhm) when re-picking. The current 191k/100k values stay until the charger
-redesign is drawn.
+mOhm) when re-picking. The current 191k/100k values stay until this is done as a separate step.
 
 **U8 PG** (net `PG_3V3`): open drain, R301 100k pull-up to `+3V3_REG`, to
 TP405. **It gates nothing**: every `+3V3` consumer shares the one rail, so
@@ -310,9 +316,8 @@ power connected) -- comfortably *below* the TPS563201's 4.5V minimum input.
 TPS62A02's 2.5V-5.5V input range is explicitly designed for exactly this
 single-cell-Li-Ion-powered scenario (TI markets the whole TPS62A0x family for
 "Battery-powered applications"), while its 6.5V absolute-max VIN still gives
-headroom over the documented ~5V-class wall/USB-present condition (and over
-MCP73871's own 7.0V IN absolute-max, so the buck won't be the first thing to
-fail if the input creeps toward that ceiling). **2A rated output gives ~5.6x
+headroom over the documented ~5V-class wall/USB-present condition (and the
+buck is fed from the charger's `SYS` output, which the BQ25798 holds at about 4.3-4.5 V, not directly from the input). **2A rated output gives ~5.6x
 headroom** over the ~358 mA worst-case combined peak budget above -- chosen
 deliberately generous since this board isn't size-constrained, prioritizing a
 modern, well-documented TI part with a straightforward datasheet-verified
@@ -401,11 +406,13 @@ no TP range -- confirm with the coordinator.**
   bracket it (Sec 4: 16-80 ms nominal). Measure the actual EN_3V3 crossing
   (TP404 vs TP400) on the first article.
 - **C22 value** at 3.3 V is not verified (DNP until measured).
-- **UVLO at 2.91 V `+VSYS`** includes the BAT-to-OUT and Q1 drops, so the
-  cell-side cut-off under LTE bursts is ~0.2-0.3 V higher (~3.1-3.2 V
-  cell). Tune R308 once the cell and its protection IC are chosen.
-- **`+VSYS` high side** still rests on the "~5 V-class input" assumption
-  from `power_bms_notes.md`; both converters are 5.5 V-recommended / 6 V
+- **UVLO at 2.91 V `+VSYS`** (W1 above would raise it) is measured at `SYS`, so the
+  pack-side cut-off under LTE bursts is higher by the BATFET and pack-ESR drops,
+  not yet re-derived for the BQ25798. The pack (GlobTek) has its own protection
+  and gauge; tune R308/R309 against its cut-off.
+- **`+VSYS` high side** now rests on the BQ25798 holding `SYS` at
+  VSYSMAX_REG or below (4.55 V worst step, SLUSDV2C s6.5; see `power_bms_notes.md`),
+  not on the input voltage; both converters are 5.5 V-recommended / 6 V
   (TPS63802) or 6.5 V (TPS62A02) abs max.
 - **0R jumper current rating** (0805, ~2 A typical) to be confirmed for
   the chosen part.

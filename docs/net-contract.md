@@ -39,8 +39,8 @@ Rules:
 | Net | Source sheet | Notes |
 |---|---|---|
 | `GND` | -- | Single ground. |
-| `+VSYS` | power_bms (MCP73871 OUT) | Unregulated system rail, existing. |
-| `+5V_IN` | power_bms (barrel jack / USB-C input) | MCP73871 IN. Also the D6 (`nPG`) LED rail on indicators, because PG must not be pulled above VIN (MCP73871 DS20002090E sec 5.2.4). 0 V on battery. |
+| `+VSYS` | power_bms (BQ25798 SYS) | Unregulated system rail, existing. |
+| `+VBUS_CHG` | power_bms (shared VBUS after the barrel and USB-C input FET pairs) | BQ25798 VBUS (replaces `+5V_IN`). The old `nPG` LED on this rail is gone: the BQ25798 has no PG pin, and firmware reads PG_STAT in REG1B over I2C. 0 V with no input. |
 | `+3V3` | regulation (U8 TPS62A02) | DW3210 x4, clock tree, BT840, sensors, and nRF9151 **`VDD_GPIO`** (1.7-3.6 V, PS *Operating conditions*). Comes up >= 6 ms after `+VBAT_LTE` and goes first (U8 EN gated by U40 PG; nRF9151 HDG *ENABLE sequence*). The nRF9151's `VIO` pin (29) is a different thing -- a 1.8 V MIPI RFFE output, unused. Break point R300/J30. |
 | `+VBAT_LTE` | regulation (U40 TPS63802 buck-boost, 3.59 V) | nRF9151 **`VDD`** pin 14 (3.0-5.5 V including ripple and spikes; ~500 mA peak at 3.7 V, 505 mA worst-case TX subframe; nRF9151 HDG) and, through R101 10k, ENABLE. Net name kept although the pin is `VDD`, not VBAT. Break point R302/J31. Why a regulator and not a jumper: `regulation_notes.md` section 1. |
 
@@ -74,10 +74,10 @@ links).
 
 | Net | Dir | Notes |
 |---|---|---|
-| `I2C_SCL`, `I2C_SDA` | od | One bus: IIS2MDC 0x1E, IIS2DLPC 0x19, MAX17048 0x36. Replaces the old `FG_SCL`/`FG_SDA` names (done on power_bms). Pull-ups R37/R38 3.3k on connectivity (`decisions.md`, pull-ups). |
-| `MAG_INT` | in | IIS2MDC INT/DRDY, one pin. Not driven until `INT_on_PIN` or `DRDY_on_PIN` is set in `CFG_REG_C` (62h). `MAG_DRDY` was removed 2026-11-18; P0.24 is spare. |
+| `I2C_SCL`, `I2C_SDA` | od | One bus: IIS2MDC 0x1E, IIS2DLPC 0x19, BQ25798 0x6B, pack BQ27742 0x55 (via J500; the pack has no pull-ups). MAX17048 0x36 is gone. Replaces the old `FG_SCL`/`FG_SDA` names (done on power_bms). Pull-ups R37/R38 3.3k on connectivity (`decisions.md`, pull-ups). |
+| `MAG_INT` | in | IIS2MDC INT/DRDY, one pin. Not driven until `INT_on_PIN` or `DRDY_on_PIN` is set in `CFG_REG_C` (62h). `MAG_DRDY` was removed 2026-11-18; that pin (P0.24) has since gone to `CHG_EN`. |
 | `ACC_INT1`, `ACC_INT2` | in | IIS2DLPC. INT1 = knock/move detect. |
-| `FG_ALRT` | in | MAX17048 (existing name). |
+| `CHG_INT` | in | BQ25798 /INT (pin 21, power_bms -> connectivity, also test pad TP146). Active-low 256 us pulse, not a level (SLUSDV2C s7.3.11.2), so firmware needs a falling-edge interrupt. R39 2.2k pull-up to +3V3 on connectivity. Replaces `FG_ALRT`. |
 
 ## 5. BLE bridge (connectivity, nRF9151 <-> BT840)
 
@@ -98,11 +98,12 @@ links).
 | `DBG_UART_TX`, `DBG_UART_RX` | nRF9151 log/shell UART to a header (TX from the nRF9151). |
 | `BTN_USER` | User button, active low. |
 
-## 7. Status (power_bms / indicators <-> connectivity)
+## 7. Charger control and status (power_bms / indicators <-> connectivity)
 
 | Net | Notes |
 |---|---|
-| `nSTAT1_LBO`, `nSTAT2`, `nPG` | MCP73871 (existing names). LEDs on indicators only -- **not routed to any GPIO** (out of pins, and the off-state node idles near `+VSYS`, above `VDD_GPIO`). |
+| `CHG_EN` | out | Connectivity -> power_bms. Gates Q502, which pulls the BQ25798 /CE low: high = charging allowed (also needs EN_CHG=1 in REG0F). R506 pulls /CE up to REGN, so charging is off through reset, brown-out or a dead +3V3. |
+| `CHG_STAT` | -- | BQ25798 STAT (pin 1, open-drain), power_bms -> indicators only. Drives the D5 green LED via R30. Replaces `nSTAT2`. Low = charging, high = done/HIZ/disabled, 1 Hz blink = charge-suspend fault (SLUSDV2C s7.3.11.1). **Not routed to any GPIO.** `nSTAT1_LBO` and `nPG` are removed (no such pins on the BQ25798). |
 | `LED_SYS` | nRF9151 status LED. |
 | `LED_LINK` | BT840 BLE-link LED (BT840 GPIO). |
 | `LED_LTE` | nRF9151 LTE status LED. |

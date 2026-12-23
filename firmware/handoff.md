@@ -15,6 +15,14 @@ touched. Nothing was built with `west` -- no NCS in this environment.
   `uwbrl,uwb-array-ctrl`, `uwbrl,bridge-ctrl`, `uwbrl,gpio-set`.
 - `firmware/bay-station/nrf9151-app/`, `ble-bridge/`: NCS skeletons +
   `bringup` shell.
+- BQ25798 charger redesign (2026-12-23): `FG_ALRT` is now `CHG_INT` (P0.27,
+  falling edge, external pull-up R39); P0.24 is `CHG_EN` (output, default
+  LOW). The MAX17048 node is gone; `bq25798` (0x6B) and the pack's `bq27742`
+  (0x55, only with a pack on J500) are address-only DT nodes, and the shell
+  has `bringup chg ...` and `bringup gauge`. **No charger driver exists**:
+  the safety requirements in `firmware-pinout-and-scope.md` ("Charger
+  bring-up and safety requirements") are unimplemented, so do not enable
+  charging with the 4.2 V power-on VREG on a pack limited to 4.125 V.
 - Docs: `firmware/README.md`, `firmware/CLAUDE.md`,
   `firmware/bay-station/README.md`, `wristband/README.md`, `tools/README.md`,
   new `docs/verification-plan.md`.
@@ -84,7 +92,7 @@ New Open:
   primary; the station must run fully with no SIM. Who receives LTE
   reports, and what rate, is undecided.
 - **No rail-sense ADC net in the contract.** Firmware can only see rails
-  indirectly (MAX17048 VCELL, modem `%XVBAT`). Consider a `VSYS_SENSE`
+  indirectly (pack BQ27742 `Voltage()`, modem `%XVBAT`). Consider a `VSYS_SENSE`
   divider net into an nRF9151 AIN if pins allow (net-contract change).
 - **Multi-instance DW3000 driver approach.** The trimmed Qorvo 08.02.02 API
   is implicitly single-instance. Find the per-chip selector in the untrimmed
@@ -122,9 +130,12 @@ New Open:
    `CONFIG_TFM_LOG_LEVEL_SILENCE`, `CONFIG_BT_NUS`, ...), the
    `SPI_DT_SPEC_GET` arity, NUS callback signatures and SoC dtsi include
    paths are from docs/upstream `main`, not from a pinned NCS tree.
-2. **IIS2MDC WHO_AM_I (0x40, expected from the LIS2MDL) and every MAX17048 register/address** are
-   unverified -- the full PDFs could not be downloaded (ST/ADI blocked or
-   truncated mirrors). Marked UNVERIFIED in code and plan.
+2. **IIS2MDC WHO_AM_I (0x40, expected from the LIS2MDL)** is unverified -- the
+   full PDF could not be downloaded (ST blocked or truncated mirrors). Marked
+   UNVERIFIED in code and plan. The BQ25798 and BQ27742 facts used by the
+   shell are from SLUSDV2C and SLUSBV9D, but their 16-bit byte order is not
+   stated in the text read (BQ25798 assumed high byte first, BQ27742 low byte
+   first) and the shell has never run against hardware.
 3. **DW3210 DEV_ID 0xDECA0302** is from Qorvo's driver source, not the
    DW3000 User Manual (not obtained). The repo's DW3000 datasheet citations
    elsewhere are v1.3; the copy read here is v1.1, so table numbers may

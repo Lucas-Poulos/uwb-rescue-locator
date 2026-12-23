@@ -816,7 +816,7 @@
 		)
 		(uuid "0ac79b23-d505-47fe-a9dc-ed329663cba0")
 	)
-	(text "Adapter / USB input = MCP73871 IN (also D6 PG..."
+	(text "Charger input = BQ25798 VBUS, after the ACFE..."
 		(exclude_from_sim no)
 		(at 53.34 90.805 0)
 		(effects
@@ -1151,7 +1151,7 @@
 		)
 		(uuid "89236c47-c0dc-4903-b603-5a12bb985134")
 	)
-	(text "Unregulated system rail out of the MCP73871 p..."
+	(text "System rail out of the BQ25798 power path (p..."
 		(exclude_from_sim no)
 		(at 53.34 64.135 0)
 		(effects
@@ -1240,7 +1240,7 @@
 		)
 		(uuid "b4a7b506-8d21-4e06-8877-9cfcd2f4380b")
 	)
-	(text "Shared I2C SCL (MAX17048 0x36, IIS2MDC 0x1E, ..."
+	(text "Shared I2C SCL (BQ25798 0x6B, BQ27742 0x55, ..."
 		(exclude_from_sim no)
 		(at 129.54 169.545 0)
 		(effects
@@ -1363,7 +1363,7 @@
 		)
 		(uuid "f5741a5e-db6f-486f-9bf2-de6d9b783262")
 	)
-	(text "MAX17048 ALRT (open-drain, R39 pull-up)."
+	(text "BQ25798 /INT (open-drain, R39 pull-up)."
 		(exclude_from_sim no)
 		(at 129.54 222.885 0)
 		(effects
@@ -2035,7 +2035,7 @@
 		)
 		(uuid "97f5262a-4720-433f-9cbe-d088b67527fa")
 	)
-	(hierarchical_label "FG_ALRT"
+	(hierarchical_label "CHG_INT"
 		(shape passive)
 		(at 106.68 223.52 0)
 		(effects
@@ -2167,7 +2167,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V_IN"
+		(property "Value" "+VBUS_CHG"
 			(at 34.544 91.186 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2794,7 +2794,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "FG_ALRT"
+		(property "Value" "CHG_INT"
 			(at 101.6 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -2827,7 +2827,7 @@
 				)
 			)
 		)
-		(property "Description" "MAX17048 ALRT (open-drain, R39 pull-up). PLACE: near power_bms BRING-UP: idle 3.3 V; low on SOC/voltage alert"
+		(property "Description" "BQ25798 /INT (open-drain, R39 pull-up). PLACE: near power_bms BRING-UP: idle 3.3 V; 256 us low pulses on charger events (SLUSDV2C s7.3.11.2)"
 			(at 101.6 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -3765,7 +3765,7 @@
 				)
 			)
 		)
-		(property "Description" "Ground: power_bms area. PLACE: near MCP73871 / battery connector BRING-UP: 0 V"
+		(property "Description" "Ground: power_bms area. PLACE: near U1 BQ25798 / J500 pack connector BRING-UP: 0 V"
 			(at 25.4 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -4156,7 +4156,7 @@
 				)
 			)
 		)
-		(property "Description" "Unregulated system rail out of the MCP73871 power path (power_bms). PLACE: at MCP73871 OUT caps BRING-UP: ~4.5-5.0 V on adapter; = VBAT (3.0-4.2 V) on battery"
+		(property "Description" "System rail out of the BQ25798 NVDC power path (power_bms). PLACE: at the U1 SYS caps BRING-UP: 3.5-4.1 V while VBAT < VSYSMIN, ~VBAT above it, 4.55 V max (SLUSDV2C s6.5)"
 			(at 25.4 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -5330,7 +5330,7 @@
 				)
 			)
 		)
-		(property "Description" "Shared I2C SCL (MAX17048 0x36, IIS2MDC 0x1E, IIS2DLPC 0x19). PLACE: mid-bus BRING-UP: idle 3.3 V; 100/400 kHz bursts; rise time < 300 ns @400k"
+		(property "Description" "Shared I2C SCL (BQ25798 0x6B, pack BQ27742 0x55, IIS2MDC 0x1E, IIS2DLPC 0x19). PLACE: mid-bus BRING-UP: idle 3.3 V; 100/400 kHz bursts; rise time < 300 ns @400k"
 			(at 101.6 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -6159,7 +6159,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "+5V_IN"
+		(property "Value" "+VBUS_CHG"
 			(at 25.4 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -6192,7 +6192,7 @@
 				)
 			)
 		)
-		(property "Description" "Adapter / USB input = MCP73871 IN (also D6 PG LED rail). PLACE: after D2 TVS, at MCP73871 IN cap BRING-UP: 4.75-5.25 V with adapter, 0 V on battery"
+		(property "Description" "Charger input = BQ25798 VBUS, after the ACFET/RBFET mux (power_bms). PLACE: at the U1 VBUS caps BRING-UP: follows the selected input (barrel 5-12 V or USB 5 V), 0 V on battery"
 			(at 25.4 91.44 0)
 			(hide yes)
 			(show_name no)

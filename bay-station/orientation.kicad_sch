@@ -1571,7 +1571,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "I2C BUS (shared with MAX17048 on power_bms; pull-ups R37/R38 3.3k on connectivity):\n  MAX17048  0x36  fixed       (19-6171 Rev 7, \"Slave Address\": 0110110b)\n  IIS2MDC   0x1E  fixed       (DocID030986 Rev 1 Table 21, default address 0011110b; no address pin)\n  IIS2DLPC  0x19  SA0 = VddIO (DocID031788 Rev 4: SAD 001100xb, SA0 to supply = 0011001b, to GND = 0011000b)\nNo collisions. Both CS pins tied to Vdd_IO = I2C mode, as both datasheets require\n(IIS2MDC sec 5 \"CS must be tied high\"; IIS2DLPC sec 4).\nREWORK: R407-R410 isolate each sensor from SCL/SDA; R414/R415 re-strap U11's address;\nR411 is the sensor-rail current break (TP121 on +3V3_SNS); if R411 is removed, also remove R407-R410.\nIIS2DLPC INT1/2 are push-pull by default; IIS2MDC INT/DRDY is high-Z until CFG_REG_C sets INT_on_PIN (firmware pull on MAG_INT); both sensors run\nVdd = Vdd_IO = 3.3V (IIS2MDC Vdd 1.71-3.6V, IIS2DLPC 1.62-3.6V, Vdd_IO <= Vdd+0.1V,\nTable 5 of each datasheet). The IIS2MDC has ONE INT/DRDY pin (MAG_INT); the old LIS3MDL's\nseparate MAG_DRDY line is gone."
+	(text "I2C BUS (shared with power_bms; pull-ups R37/R38 3.3k on connectivity):\n  BQ25798   0x6B  fixed       (SLUSDV2C s7.3.14.5)\n  BQ27742   0x55  fixed       (on the GlobTek pack, via J500; pack spec Rev A4)\n  IIS2MDC   0x1E  fixed       (DocID030986 Rev 1 Table 21, default address 0011110b; no address pin)\n  IIS2DLPC  0x19  SA0 = VddIO (DocID031788 Rev 4: SAD 001100xb, SA0 to supply = 0011001b, to GND = 0011000b)\nNo collisions. Both CS pins tied to Vdd_IO = I2C mode, as both datasheets require\n(IIS2MDC sec 5 \"CS must be tied high\"; IIS2DLPC sec 4).\nREWORK: R407-R410 isolate each sensor from SCL/SDA; R414/R415 re-strap U11's address;\nR411 is the sensor-rail current break (TP121 on +3V3_SNS); if R411 is removed, also remove R407-R410.\nIIS2DLPC INT1/2 are push-pull by default; IIS2MDC INT/DRDY is high-Z until CFG_REG_C sets INT_on_PIN (firmware pull on MAG_INT); both sensors run\nVdd = Vdd_IO = 3.3V (IIS2MDC Vdd 1.71-3.6V, IIS2DLPC 1.62-3.6V, Vdd_IO <= Vdd+0.1V,\nTable 5 of each datasheet). The IIS2MDC has ONE INT/DRDY pin (MAG_INT); the old LIS3MDL's\nseparate MAG_DRDY line is gone."
 		(exclude_from_sim no)
 		(at 20.32 50.8 0)
 		(effects
@@ -1664,7 +1664,7 @@
 		)
 		(uuid "e5307542-914b-4264-a838-4c83638ed62c")
 	)
-	(text "MAGNETOMETER LAYOUT KEEP-OUT (U10) -- this decides heading accuracy, not the part.\nST: \"Keep currents higher than 10 mA a few millimeters away from the sensor IC\"\n(IIS2MDC DocID030986 Rev 1 sec 5.2). This board has three much bigger sources:\n  1. BUCK INDUCTOR (TPS62A02 L1, regulation sheet): switching AC field + DC bias.\n     Keep U10 >= 25 mm from L1 and its SW node loop; never on the opposite side under it.\n  2. LTE ANTENNA FEED (nRF9151, connectivity): up to ~23 dBm TX and the PA supply\n     current bursts on +VBAT_LTE. Keep U10 >= 20 mm from the LTE feed / matching network\n     and from the +VBAT_LTE trace and its bulk caps.\n  3. BATTERY CURRENT LOOPS (power_bms): cell, AO3401A Q1, MCP73871 VBAT/OUT and\n     charge paths carry 0.5-1 A. Keep U10 out of the loop area; route those\n     out-and-return pairs tightly so their fields cancel.\nAlso: no steel near U10 (screws, standoffs, SMA bodies are often nickel-plated brass,\nwhich is fine; plated steel is not), no ground-plane splits that force return\ncurrents under it. U11 sits beside U10 -- tilt compensation assumes the two share\none rigid frame, and its axes must be documented relative to U10 in firmware.\nHard/soft-iron calibration is per build and IN the enclosure (decisions.md, Open).\nDistances above are engineering guidance, not ST figures -- verify by logging\nheading with the LTE modem and charger cycling at bring-up."
+	(text "MAGNETOMETER LAYOUT KEEP-OUT (U10) -- this decides heading accuracy, not the part.\nST: \"Keep currents higher than 10 mA a few millimeters away from the sensor IC\"\n(IIS2MDC DocID030986 Rev 1 sec 5.2). This board has three much bigger sources:\n  1. BUCK INDUCTOR (TPS62A02 L1, regulation sheet): switching AC field + DC bias.\n     Keep U10 >= 25 mm from L1 and its SW node loop; never on the opposite side under it.\n  2. LTE ANTENNA FEED (nRF9151, connectivity): up to ~23 dBm TX and the PA supply\n     current bursts on +VBAT_LTE. Keep U10 >= 20 mm from the LTE feed / matching network\n     and from the +VBAT_LTE trace and its bulk caps.\n  3. BATTERY CURRENT LOOPS (power_bms): pack lead, BQ25798 BAT/SYS and the\n     L500 switch loop carry up to 3 A. Keep U10 out of the loop area; route those\n     out-and-return pairs tightly so their fields cancel.\nAlso: no steel near U10 (screws, standoffs, SMA bodies are often nickel-plated brass,\nwhich is fine; plated steel is not), no ground-plane splits that force return\ncurrents under it. U11 sits beside U10 -- tilt compensation assumes the two share\none rigid frame, and its axes must be documented relative to U10 in firmware.\nHard/soft-iron calibration is per build and IN the enclosure (decisions.md, Open).\nDistances above are engineering guidance, not ST figures -- verify by logging\nheading with the LTE modem and charger cycling at bring-up."
 		(exclude_from_sim no)
 		(at 20.32 200.66 0)
 		(effects
@@ -2735,7 +2735,7 @@
 				)
 			)
 		)
-		(property "Description" "I2C isolation link for U11 SCL: lift to take this device off the shared bus (MAX17048 + IIS2MDC + IIS2DLPC) when a stuck/NAKing part needs to be found. Pull-ups are NOT here -- R37/R38 on connectivity."
+		(property "Description" "I2C isolation link for U11 SCL: lift to take this device off the shared bus (BQ25798 + pack gauge + IIS2MDC + IIS2DLPC) when a stuck/NAKing part needs to be found. Pull-ups are NOT here -- R37/R38 on connectivity."
 			(at 124.46 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -2814,7 +2814,7 @@
 				)
 			)
 		)
-		(property "Description" "I2C isolation link for U10 SDA: lift to take this device off the shared bus (MAX17048 + IIS2MDC + IIS2DLPC) when a stuck/NAKing part needs to be found. Pull-ups are NOT here -- R37/R38 on connectivity."
+		(property "Description" "I2C isolation link for U10 SDA: lift to take this device off the shared bus (BQ25798 + pack gauge + IIS2MDC + IIS2DLPC) when a stuck/NAKing part needs to be found. Pull-ups are NOT here -- R37/R38 on connectivity."
 			(at 124.46 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -3607,7 +3607,7 @@
 				)
 			)
 		)
-		(property "Description" "I2C isolation link for U10 SCL: lift to take this device off the shared bus (MAX17048 + IIS2MDC + IIS2DLPC) when a stuck/NAKing part needs to be found. Pull-ups are NOT here -- R37/R38 on connectivity."
+		(property "Description" "I2C isolation link for U10 SCL: lift to take this device off the shared bus (BQ25798 + pack gauge + IIS2MDC + IIS2DLPC) when a stuck/NAKing part needs to be found. Pull-ups are NOT here -- R37/R38 on connectivity."
 			(at 124.46 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -5173,7 +5173,7 @@
 				)
 			)
 		)
-		(property "Description" "I2C isolation link for U11 SDA: lift to take this device off the shared bus (MAX17048 + IIS2MDC + IIS2DLPC) when a stuck/NAKing part needs to be found. Pull-ups are NOT here -- R37/R38 on connectivity."
+		(property "Description" "I2C isolation link for U11 SDA: lift to take this device off the shared bus (BQ25798 + pack gauge + IIS2MDC + IIS2DLPC) when a stuck/NAKing part needs to be found. Pull-ups are NOT here -- R37/R38 on connectivity."
 			(at 124.46 195.58 0)
 			(hide yes)
 			(show_name no)

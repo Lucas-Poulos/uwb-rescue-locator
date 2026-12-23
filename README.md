@@ -90,7 +90,7 @@ architecture status below was last updated 2026-11-18.
 wristband.** On branch `redesign/nrf9151-host` every bay-station sheet has
 been wired against one net contract (`docs/net-contract.md`). Neither board
 is fab-ready: the bay station still has placeholder footprints on the TCXO,
-SMA launch, MAX17048 and DNP eSIM (below). If you're an agent or a new teammate picking this
+SMA launch, the Molex pack connector J500 (pin numbering unverified), the custom CSD87503Q3E footprint and DNP eSIM (below); the PCB also needs Update from Schematic for the 2026-12-23 charger change. If you're an agent or a new teammate picking this
 up cold, read this whole section before touching anything -- it's written to
 be a complete handoff.
 
@@ -132,13 +132,13 @@ collisions) -- see each `libs/components.csv` for the full part-by-part BOM.
 `bay-station/*_notes.md`; sheet-by-sheet summary in `bay-station/README.md`:
 | Sheet | Status | Contents |
 |---|---|---|
-| Power BMS | **Wired** | Barrel jack + USB-C -> MCP73871 power-path charger -> MAX17048 fuel gauge; backup cell with AO3401A + TVS. THERM window sized for cold-charge cutoff |
+| Power BMS | **Wired** (BQ25798 charger drawn 2026-12-23, ERC 0 errors); **PCB needs Update from Schematic** (37 new footprints, 20 removed) | Barrel jack + USB-C -> CSD87503Q3E ACFET pairs -> TI BQ25798 NVDC buck-boost charger -> `+VSYS`; GlobTek 1S3P pack on J500 (power + I2C to the pack's own BQ27742 gauge), NTC on J501 feeds TS; charging off until firmware sets CHG_EN. Detail: `bay-station/power_bms_notes.md` |
 | Regulation | **Wired** | U8 TPS62A02 -> `+3V3`; **U40 TPS63802 buck-boost -> `+VBAT_LTE`** (nRF9151 VDD, 3.59 V); `+3V3` sequenced >= 6 ms after it; PPK2 break links on both rails |
 | Connectivity | **Wired** | **nRF9151 (U20)** host with Nordic's HDG decoupling, LTE + GNSS (BGA524N6 LNA) on u.FL, nano-SIM (+ DNP eSIM); **BT840 (U3)** as UART BLE bridge |
 | UWB Array | **Wired** | 4x DW3210 (U4=A0 center, U5-U7=A1-A3 outer), Qorvo Fig 32 decoupling, per-anchor 0R rework links, pi-match pads, SMA J20-J23 (proposed CONSMA020.042-G) with TPD1E0B04 RF ESD diodes D20-D23, per-anchor VDD2b decoupling (2026-12-23). Schematic changes of 2026-12-23 are not on the PCB yet: run Update PCB from Schematic |
 | Clock Distribution | **Wired** | Proposed Rakon RPT1490LN TCXO -> TI LMK1C1104 1:4 buffer -> 2200 pF -> each XTI |
 | Orientation (was GNSS / Orientation) | **Wired** | IIS2MDC magnetometer (U10, 0x1E) + IIS2DLPC accelerometer (U11, 0x19) |
-| Indicators | **Wired** | D4-D6 charger status, D7 `LED_SYS`, D400 `LED_LTE`, D401 `LED_LINK`, resistors computed per rail |
+| Indicators | **Wired** | D5 charger status (BQ25798 STAT), D7 `LED_SYS`, D400 `LED_LTE`, D401 `LED_LINK`, resistors computed per rail |
 | Programming/Debug | **Wired** | J3 nRF9151 SWD, J32 BT840 SWD, DNP Tag-Connect pads, J33 debug UART, SW2/SW11 resets, SW12 user button |
 | Test Points | **Wired** | 64 pads covering every net-contract net (+ local pads on each sheet); index in `docs/verification-plan.md` |
 | Mechanical | Placement only | 4x M3 mounting holes, 3 fiducials |
@@ -147,7 +147,7 @@ Whole-project ERC after the merge (2026-11-17, `kicad-cli` 10.0.5,
 `--severity-all`): **7 warnings, 0 errors**, down from 596, with 432
 components loaded (so not the silent `extends` failure). All 7 are
 library-copy warnings, none connectivity: six `lib_symbol_mismatch` on
-flattened stock symbols (BT1, Q1, J2, TH1, J3, J32) and, since the U8 lib_id
+flattened stock symbols (BT1, Q1, J2, TH1, J3, J32 -- BT1, Q1 and TH1 left with the old charger on 2026-12-23) and, since the U8 lib_id
 was renamed to `TPS62A02PDDC` on 2026-11-18, U8 (same count: the former
 `lib_symbol_issues` became a seventh `lib_symbol_mismatch`; see
 `docs/decisions.md`). The 97 `unconnected-*` nets
@@ -165,12 +165,13 @@ in `bay-station/handoff/`.
 | Microchip **MCP73831** | LiPo linear battery charger | Wristband | 1 |
 | Fortune Semiconductor **DW01A** | Battery protection IC | Wristband | 1 |
 | Fortune Semiconductor **FS8205** (commonly sold as "FS8205A" -- see `wristband/libs/README.md`) | Protection dual MOSFET, DW01A's partner IC | Wristband | 1 |
-| AOS **AO3401A** | Reverse-battery-polarity protection P-MOSFET ("ideal diode") | Wristband + Bay Station | 2 |
-| onsemi **ESD5B5.0ST1G** | TVS diode, battery/power-input protection | Wristband (1) + Bay Station (2) | 3 |
+| AOS **AO3401A** | Reverse-battery-polarity protection P-MOSFET ("ideal diode") | Wristband | 1 |
+| onsemi **ESD5B5.0ST1G** | TVS diode, battery/power-input protection | Wristband | 1 |
 | Nordic **nRF9151** (nRF9151-LACA-R7) | Host SiP: LTE-M/NB-IoT modem + GNSS + Cortex-M33. Replaced the BT840 as host 2026-11-17. Footprint from Nordic's DK files (2026-11-18) | Bay Station | 1 |
 | Fanstel **BT840** (Nordic nRF52840) | UART BLE bridge to the laptop (host until 2026-11-17; replaced ESP32-S3-WROOM-1 before that) | Bay Station | 1 |
-| Microchip **MCP73871** | Charge management + power-path IC | Bay Station | 1 |
-| Maxim/Analog Devices **MAX17048** | Battery fuel gauge (SOC monitor) | Bay Station | 1 |
+| TI **BQ25798RQMR** | 1S buck-boost charger with NVDC power path and dual-input mux, I2C 0x6B (SLUSDV2C). Replaced the MCP73871 + MAX17048 on 2026-12-23; the fuel gauge now lives in the pack | Bay Station | 1 |
+| TI **CSD87503Q3E** | Dual common-source 30 V NexFET, barrel / USB-C input ACFET-RBFET pairs (custom footprint, unconfirmed) | Bay Station | 2 |
+| Vishay **SMAJ15A** | 15 V input TVS on the barrel and USB-C VBUS | Bay Station | 2 |
 | TI **TPS7A0233PDBVR** | LDO regulator (3.3V) -- battery rail can hit 4.2V, which exceeds the DWM3001C's 3.6V operating max without this. Replaced the MCP1700 on 2026-09-23 | Wristband | 1 |
 | Analog Devices (Maxim) **MAX30101** | Heart-rate / SpO2 optical sensor, bottom side, I2C 0x57, red + IR only (green LED out of spec at 3.3 V). User-requested addition 2026-12-23; alternate MAX30102 (no green LED, pin-identical) | Wristband | 1 |
 | TI **TPS7A0218PDBVR** | 1.8 V LDO (25 nA Iq) for the MAX30101's VDD, fed from `+3V3`. Added 2026-12-23 | Wristband | 1 |
@@ -181,11 +182,11 @@ in `bay-station/handoff/`.
 | TI **TPD3F303** | SIM ESD/EMI filter | Bay Station | 1 |
 | Rakon **RPT1490LN** / TI **LMK1C1104** | 38.4 MHz CMOS TCXO / 1:4 clock buffer -- **PROPOSED**; the TCXO looks quote-only | Bay Station | 1 + 1 |
 
-Footprint caveats: MAX17048 is flagged `_PLACEHOLDER` in its footprint file
--- pin/electrical data is fully verified, but one land-pattern dimension
-needs re-checking against the real datasheet figure before fab (see
-`bay-station/libs/README.md`). The same caveat applies to the DWM3000
-footprint retained in `shared/`, though nothing uses it now. On the bay
+Footprint caveats: the bay station's custom `TI_DTD0008A` CSD87503Q3E footprint
+(from the SLPS661 drawing) and the stock Molex Mini-Fit footprint for J500 are
+unconfirmed against TI's land pattern and the Molex drawing (see
+`bay-station/power_bms_notes.md`). The DWM3000
+footprint retained in `shared/` is a placeholder too, though nothing uses it now. On the bay
 station, the nRF9151 (U20), BT840 (U3) and TPS63802 (U40) footprints were
 replaced on 2026-11-18 with vendor-sourced geometry (`docs/decisions.md`,
 Resolved); the Rakon TCXO, the SMA edge launch (needs EM simulation) and the
@@ -307,7 +308,7 @@ Done since the last update, for the record: the anchor rework onto four
 discrete DW3210s, the decoupling audit (`docs/passives-reference.md`), the
 two-USB-C item (deleted with the ESP32), the antenna-matching task (deleted
 with the wristband's antenna sheet), the L1 and SW2 footprints, the
-cold-charge THERM sizing, and the bay station's GPIO allocation.
+cold-charge TS sizing (now the BQ25798's), and the bay station's GPIO allocation.
 
 ## System overview
 
@@ -342,8 +343,8 @@ cold-charge THERM sizing, and the bay station's GPIO allocation.
 - **Bay station**: four UWB receivers in two roles (one center, three outer)
   on a single PCB sharing one TCXO, an nRF9151 host (LTE-M + GNSS) with a
   Fanstel BT840 bridging to a laptop over BLE, and a BMS designed for long
-  runtime rather than small size (MCP73871 power-path charger + MAX17048 fuel
-  gauge), since the bay station isn't worn. The four antennas sit on ~1-2 m coax runs to a rigid frame --
+  runtime rather than small size (BQ25798 NVDC charger on a GlobTek 1S3P pack
+  with its own gauge), since the bay station isn't worn. The four antennas sit on ~1-2 m coax runs to a rigid frame --
   that's what buys the baseline the bearing measurement needs.
 
 There's no physical connector between the wristband and the bay station --

@@ -75,14 +75,20 @@ adjacency could not be read. Pin **numbers** 44-50 (P0.26-P0.31) follow GPS
 slow signals there. The 8 MHz SPI went to P0.13-P0.15 (pins 73-75), which
 I assumed is the far side. **Re-check against the PS pinout figure.**
 
-**Not enough pins.** 35 GPIO-type signals compete for 32 P0 pins. Following
-the priority order, the three charger-status nets `nSTAT1_LBO`, `nSTAT2`
-and `nPG` were dropped. They go to LEDs only (indicators sheet). They also
-must not touch a GPIO directly: they are open-drain with LEDs pulled to
-+VSYS/+5V_IN, so the off-state node sits near +VSYS, above VDD_GPIO
-(io agent). Charge state is still visible through the MAX17048 on I2C.
-`LED_LINK` is on the BT840, per the contract. **One spare GPIO remains (P0.24, freed 2026-11-18 by the IIS2MDC re-pick)**, and
-the ETM trace pins (P0.21-P0.25) are used as GPIO, so trace is SWO/RTT only.
+**Not enough pins, and now none spare.** 35 GPIO-type signals compete for 32 P0
+pins. Following the priority order, the charger status line `CHG_STAT`
+(BQ25798 STAT) is not routed to a GPIO: it drives the D5 charge LED only
+(indicators sheet). It is open-drain with 6 V abs max (SLUSDV2C s6.1) and its
+off-state node sits near +VSYS, above VDD_GPIO, so it must not touch a GPIO
+directly. The old MCP73871 nets `nSTAT1_LBO`, `nSTAT2` (now `CHG_STAT`) and
+`nPG` are gone; the BQ25798 has no PG/LBO pin, and firmware reads PG_STAT
+(REG1B bit 3) over I2C. Charge state is also visible over I2C from the
+BQ25798 and from the pack's BQ27742 gauge. `LED_LINK` is on the BT840, per
+the contract. **No spare GPIO remains.** P0.24 (freed 2026-11-18 by the
+IIS2MDC re-pick) became `CHG_EN` on 2026-12-23, and P0.27 (freed when the
+MAX17048 ALRT went away) became `CHG_INT`. `decisions.md` had an open item
+saying "route INT to P0.24"; as drawn, INT took P0.27 and P0.24 took CHG_EN.
+The ETM trace pins (P0.21-P0.25) are used as GPIO, so trace is SWO/RTT only.
 
 | nRF9151 pin | Port | Net (contract) | Dir | Peripheral / config | Notes |
 |---|---|---|---|---|---|
@@ -110,10 +116,10 @@ the ETM trace pins (P0.21-P0.25) are used as GPIO, so trace is SWO/RTT only.
 | 5 | P0.21 | `UWB_SYNC` | out | GPIO (/TIMER+PPI) | shared SYNC/OSTR |
 | 6 | P0.22 | `DBG_UART_TX` | out | UARTE0 TXD | log/shell |
 | 8 | P0.23 | `DBG_UART_RX` | in | UARTE0 RXD | pull-up |
-| 11 | P0.24 | -- spare -- | -- | no-connect flag on the sheet | was `MAG_DRDY`; freed 2026-11-18 (the IIS2MDC has one INT/DRDY pin) |
+| 11 | P0.24 | `CHG_EN` | out | GPIO, push-pull, **default LOW** | -> Q502 gate (R507 100k pull-down). High -> Q502 on -> BQ25798 /CE low -> charging allowed (also needs EN_CHG=1 in REG0F). Low, reset, brown-out or dead +3V3 leaves /CE pulled to REGN = charging disabled. Was `MAG_DRDY`, then spare 2026-11-18 (the IIS2MDC has one INT/DRDY pin); no spare GPIO is left |
 | 12 | P0.25 | `MAG_INT` | in | GPIOTE | IIS2MDC INT/DRDY. High-Z until firmware sets INT_on_PIN/DRDY_on_PIN in CFG_REG_C (62h) (DocID030986 Rev 1 Table 14): keep the nRF pull enabled on this pin. |
 | 44 | P0.26 | `ACC_INT2` | in | GPIOTE | IIS2DLPC INT2 |
-| 45 | P0.27 | `FG_ALRT` | in | GPIOTE | MAX17048 ALRT, pull-up R39 2.2k |
+| 45 | P0.27 | `CHG_INT` | in | GPIOTE, **falling edge** | BQ25798 /INT (pin 21), open-drain, active-low **256 us pulse**, not a level (SLUSDV2C s7.3.11.2); external pull-up R39 2.2k to +3V3, so no internal pull; test pad TP146. Was `FG_ALRT` (MAX17048) |
 | 47 | P0.28 | `RESET_BLE_N` | od | GPIO, S0D1 | via R145 0R; **open-drain only** (SW11 + BT840 header share it) |
 | 48 | P0.29 | `BTN_USER` | in | GPIOTE | active low; internal pull-up unless programming_debug fits one |
 | 49 | P0.30 | `LED_SYS` | out | GPIO | active high, ~1.1 mA via 1.2k (io) |
@@ -124,7 +130,7 @@ the ETM trace pins (P0.21-P0.25) are used as GPIO, so trace is SWO/RTT only.
 | 52 | COEX0 | (local `GNSS_LNA_EN`) | out | `AT%XCOEX0` | GNSS LNA LDO enable, active high; **R156 100k pull-down** (HDG *COEX*, see GNSS Supply) |
 | 53 | COEX1 | no-connect (TP44 deleted 2026-11-18) | out | modem | GNSS 1PPS |
 | 54 | COEX2 | no-connect (TP45 deleted 2026-11-18) | out | modem | LTE/GNSS RF-activity indicator |
-| -- | -- | `nSTAT1_LBO`, `nSTAT2`, `nPG` | -- | **not routed** | LEDs only (out of pins; also over-voltage) |
+| -- | -- | `CHG_STAT` | -- | **not routed** | BQ25798 STAT -> D5 LED via R30 from +VSYS (LOW = charging, HIGH = done/HIZ/disabled, 1 Hz blink = charge-suspend fault, SLUSDV2C s7.3.11.1 Table 7-11); out of pins, and over VDD_GPIO when off. `nPG` and `nSTAT1_LBO` no longer exist |
 | BT840 pin 5 | P0.02 | `LED_LINK` | out | BT840 GPIO | active high |
 
 **LED drive check (io agent asked).** VDD_GPIO = +3V3, so GPIO high is
@@ -331,8 +337,13 @@ IOL,SD >= 1 mA at 0.4 V (PS *GPIO*), so Rp(min) = (3.3-0.4)/1 mA = 2.9k.
 The old 2.2k was sized for the nRF52840 and would need high-drive TWIM
 pins. With 3.3k, the rise-time budget (NXP UM10204, tr = 0.8473*Rp*Cb,
 300 ns) allows about 107 pF at 400 kHz. If the bus measures above that,
-run 100 kHz. R39 (FG_ALRT) stays 2.2k: the MAX17048 sinks it and the
-nRF9151 only reads it.
+run 100 kHz. The bus now also leaves the board on the pack lead (J500 pins
+3/4) to the pack's BQ27742, which adds cable capacitance and has no pull-ups of
+its own, so check the rise time with a pack attached. The devices on the bus
+are BQ25798 0x6B (SLUSDV2C s7.3.14.5; VIH 1.3 V / VIL 0.4 V, so 3.3 V pull-ups
+are fine), pack BQ27742 0x55 via J500 (SLUSBV9D s7.6.2; SDA/SCL abs max 5.5 V),
+IIS2MDC 0x1E and IIS2DLPC 0x19. The MAX17048 (0x36) is gone. R39 (CHG_INT)
+stays 2.2k: the BQ25798 /INT sinks it and the nRF9151 only reads it.
 
 ## 7. Footprint status
 

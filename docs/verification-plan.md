@@ -20,7 +20,7 @@ temperature. RF numbers taken on different modem FW are not comparable.
 
 | Check | Pass |
 |---|---|
-| Polarity / pin-1 of every IC, LED, diode, cell connector | Matches assembly drawing |
+| Polarity / pin-1 of every IC, LED, diode, pack connector J500 | Matches assembly drawing. **J500 (Molex 39-28-1043) footprint and pin numbering are UNVERIFIED** (pins 1 P+, 2 P-, 3 SCL, 4 SDA per the GlobTek spec Rev A4): meter the connector against the pack's mating harness before the first plug-in -- reversed pack polarity has no Q1 protection any more |
 | nRF9151 (LGA) and DW3210 x4 (QFN40 EP) solder joints | X-ray if available: no bridges, EP voids within the assembler's IPC class; otherwise optical at the edges + Stage 1 resistance checks |
 | SMA connectors (UWB x4) and u.FL (J10 LTE, J11 GNSS, J13 DNP) | Centre pin soldered, body grounded, no flux on dielectric |
 | DNP parts actually not placed (pi-match shunts, alternates) | Matches BOM `DNP` flags |
@@ -48,8 +48,9 @@ Bench supply into the main input, **current limit set low** (start at
 bring-up with expected values: `bay-station/handoff/power.md`, "Bring-up
 tests".
 
-1. Power the input only. Current should be the charger/power-path quiescent
-   draw. Any limit hit = stop.
+1. Power the input only (barrel 5-12 V or USB-C). Current should be the BQ25798
+   quiescent draw plus the converters, with `/CE` high so charging is off
+   (Stage 3b). Any limit hit = stop.
 2. Close break points **one rail at a time**: `+3V3`, then `+VBAT_LTE`, then
    local rails. Watch current at each step; raise the limit only as each
    rail proves sane.
@@ -66,10 +67,36 @@ DMM at the rail test pads, oscilloscope for ripple and start-up.
 | `+3V3` ripple | `PLACEHOLDER` -- set from the DW3210 supply guidance on the uwb sheet | DW3000 DS v1.1 power section (to cite when set) |
 | `+VBAT_LTE` | 3.55-3.62 V at rest; **>= 3.2 V during LTE TX bursts** (scope, AC-coupled single-shot, trigger on the drop during `bringup modem` attach), and never below the 3.0 V absolute floor | U40 FB 562k/91k with VFB 500 mV +/-1 % (TI SLVSEU9D Table 10-5). nRF9151 `VDD` 3.0-5.5 V "including all voltage drops, ripple, and spikes", 3.2 V recommended for LTE (nRF9151 PS *Operating conditions* / HDG *VDD*, **HTML renditions** -- PDF not obtained) |
 | `+VBAT_LTE` current | TX subframe average <= 505 mA worst case (LTE-M PC3 23 dBm, B1, 3.0 V, 85 C, VSWR 3:1); ~345 mA at 3.7 V / 25 C / 50 ohm; peak about 500 mA at 3.7 V; LTE-M RX 41 mA | nRF9151 HDG *TX current consumption, Power Class 3*, *Maximum output power*, RX table (HTML) |
-| `+VSYS` | Tracks the MCP73871 power-path behaviour | `bay-station/power_bms_notes.md` |
+| `+VSYS` | Set by the BQ25798 (`SYS`), not by the input: with an input present and charging off it sits at VSYSMAX_REG (1S 4.268/4.40/4.55 V by register step); on battery alone it follows the pack minus the BATFET drop. Record the value at TP2 for each case | SLUSDV2C s6.5; `bay-station/power_bms_notes.md` |
 | Start-up sequence | `+3V3` (= nRF9151 `VDD_GPIO`) starts rising **>= 6 ms** after `+VBAT_LTE` is in regulation and falls first at power-down; no overshoot above 3.6 V on either rail; nRF9151 and BT840 come out of reset | nRF9151 HDG *ENABLE sequence* (HTML); `bay-station/regulation_notes.md` section 4; load abs-max tables |
 | `EN_3V3` delay (C303 2.2 uF, R303 100k), **measured** | Two-channel single-shot, trigger on `PG_LTE` (TP409) rising; measure to `+3V3` (TP1) at 10 % of its final value. **>= 6 ms on every board and at both temperature extremes available**; the design estimate is ~16-80 ms nominal, 12-99 ms with +/-25 % RC, because the U8 EN threshold is only bounded 0.4-1.2 V (decisions.md, "Design-review fixes, 2026-12-23"). Record the delay and the threshold it implies (`EN_3V3` voltage when `+3V3` starts) -- the threshold is the unknown. An upper bound is not a requirement, but a delay near 100 ms is worth a note | TI SLUSEG9E Table 6.5; nRF9151 HDG *VDD_GPIO* (>= 6 ms). The 6 ms was the failing corner at the old 1 uF |
-| UVLO | Both rails off below `+VSYS` 2.82-3.00 V, back on above 3.11-3.29 V (battery input, slow ramp) | TPS63802 EN thresholds (TI SLVSEU9D s8.5) with R308/R309 191k/100k |
+| UVLO (**W1 still pending**) | Both rails off below `+VSYS` 2.82-3.00 V, back on above 3.11-3.29 V (battery input, slow ramp). These are the as-built 191k/100k figures; the design review (W1) wants ~3.25 V off, which needs an R308/R309 change that has **not** been made -- re-derive this row when it is | TPS63802 EN thresholds (TI SLVSEU9D s8.5) with R308/R309 191k/100k; `bay-station/regulation_notes.md` (W1) |
+
+## Stage 3b -- Charger (BQ25798, U1)
+
+Charging is **off by default**: `/CE` is pulled to REGN (R506) and only the
+firmware-driven `CHG_EN` (nRF9151 P0.24 -> Q502) pulls it low. Bring-up follows
+that order. Pack on J500, NTC on J501 bonded to the pack, unless a step says
+otherwise; for steps 1-4 use a bench supply on the barrel (5-12 V) with a
+500 mA limit and **no pack**. Sources: TI SLUSDV2C (BQ25798, rev. June 2026),
+`bay-station/power_bms_notes.md`, the firmware-requirements block on the
+power_bms sheet.
+
+| Step | Pass | Source |
+|---|---|---|
+| 1. Barrel on, USB off | TP104 `+VBUS_CHG` = adapter voltage minus the Q500 drop; TP417 `CHG_REGN` ~4.8 V (the ILIM divider was sized for 4.6-5.2 V); TP2 `+VSYS` per Stage 3 | SLUSDV2C; R501/R502 sizing on the sheet |
+| 2. I2C probe | Address **0x6B** ACKs (BQ25798). With the pack plugged in, **0x55** (pack BQ27742) ACKs too. Record SCL/SDA rise time on a scope: the bus now leaves the board on the pack lead and the pack has no pull-ups, so capacitance is higher than before | SLUSDV2C s7.3.14.5; GlobTek spec Rev A4 |
+| 3. Input status | Read PG_STAT (REG1B): set with a valid input. Unplug the barrel, plug USB-C: PG_STAT again set, and the active input follows (port 1 wins a tie, otherwise first-valid). `/INT` (TP146 `CHG_INT`) shows a **256 us low pulse** on each plug event -- trigger the scope on a falling edge, it is a pulse, not a level | SLUSDV2C s7.3.11.2 |
+| 4. Default input limit | On USB-C only, IINDPM / the ILIM_HIZ clamp holds the input at ~500 mA (427-646 mA over REGN 4.6-5.2 V): load `+VSYS` above that and confirm the input current stops near 500 mA. Repeat on the barrel while EN_EXTILIM is still set (POR): same clamp, since it applies to both inputs | SLUSDV2C (ILIM_HIZ, EN_EXTILIM, REG14 bit 1); R501/R502 |
+| 5. Charging stays off | With the pack fitted and an input present, **`/CE` stays high** (REGN) and `CHG_STAT` (D5) is not lit: no charge current into J500 pin 1 (TP415 `+VBAT`) until firmware writes EN_CHG and drives `CHG_EN`. Also check after an nRF9151 reset: `/CE` returns high | R506/Q502/R507; power_bms sheet text |
+| 6. Settings before enable | Firmware writes **VREG = 4.12 V** (POR default is 4.2 V, above the pack's 4.125 V maximum), ICHG, ITERM 0.75 A, IINDPM 500 mA and sets STOP_WD_CHG, **then** CHG_EN. Read the registers back before enabling; scope TP415 on the first charge and confirm it never exceeds 4.125 V | SLUSDV2C Table 7-2; GlobTek spec Rev A4 |
+| 7. Watchdog | Stop kicking the watchdog: after ~40 s the settings reset (VREG back to 4.2 V per s7.3.2) and, with STOP_WD_CHG set, EN_CHG clears. Confirm firmware re-applies the step 6 settings on a watchdog fault and that a hung MCU (nRF9151 watchdog) drops `CHG_EN` | SLUSDV2C s7.3.2, REG09 bit 5 |
+| 8. Stat LED | D5 on while charging, off when done / disabled, **1 Hz blink** on a charge-suspend fault (force one with the NTC cold, step 9) | SLUSDV2C s7.3.11.1, Table 7-11 |
+| 9. TS cut-off | TP416 `CHG_TS` at room temperature: record. Cool the NTC (freeze spray, thermocouple alongside): charging stops near **~1.6 C** (design cold cut-off; the pack itself has **no** under-temperature protection). Warm it: stops near **~44.8 C** (pack over-temperature in charge is 45 C). Both are B-model estimates, not measured | R503/R504 sheet text; GlobTek spec Rev A4 |
+| 10. Firmware JEITA | Between 0-5 C and 35-45 C firmware rewrites VREG to 4.000 V; 5-35 C it uses 4.12 V; ICHG 1.125 A below 10 C. The BQ25798's own JEITA lowers VREG only on the warm side, so this is firmware's job | GlobTek spec Rev A4; power_bms sheet text |
+
+Test points: TP104 `+VBUS_CHG`, TP415 `+VBAT`, TP416 `CHG_TS`, TP417
+`CHG_REGN`, TP146 `CHG_INT`.
 
 Current-measurement break point on `+VBAT_LTE` is R302 (PPK2 across J31,
 pin 1 regulator side); `+3V3` is R300/J30. Use them for all modem and anchor
@@ -94,12 +121,12 @@ ones above it.
 | Block | Command | Pass | Source / status |
 |---|---|---|---|
 | LEDs, button | `bringup led sys on`, `led lte on`, `btn` | Visual; press detected | -- |
-| Sensor lines | `bringup lines` | Idle levels sane (e.g. `FG_ALRT` high via R39 pull-up) | -- |
-| I2C | `bringup i2c scan` | Exactly 3 ACKs: 0x1E, 0x19, 0x36 | IIS2MDC 0x1E fixed (ST DocID030986 Rev 1, Table 21); IIS2DLPC 0x19 as strapped (SA0 high via R414; ST DocID031788 Rev 4, "SAD ... 001100xb"); MAX17048 fixed (19-6171 Rev 7, "Slave Address") |
+| Sensor lines | `bringup lines` | Idle levels sane (e.g. `CHG_INT` high via R39 pull-up; `CHG_EN` low) | -- |
+| I2C | `bringup i2c scan` | Exactly 4 ACKs: 0x1E, 0x19, 0x6B, plus 0x55 with the pack plugged in (3 without) | IIS2MDC 0x1E fixed (ST DocID030986 Rev 1, Table 21); IIS2DLPC 0x19 as strapped (SA0 high via R414; ST DocID031788 Rev 4, "SAD ... 001100xb"); BQ25798 0x6B (SLUSDV2C s7.3.14.5); pack BQ27742 0x55 (GlobTek spec Rev A4) |
 | I2C IDs | `bringup i2c id` | IIS2DLPC WHO_AM_I = 0x44 | Verified: DocID031788 Rev 4, s8.3 |
 | | | IIS2MDC WHO_AM_I = 0x40 | **UNVERIFIED** -- the copy obtained stops before the register pages; 0x40 is the LIS2MDL value (DocID030621 Rev 5) |
-| | | MAX17048 VERSION | **UNVERIFIED** -- datasheet 19-6171 not obtained |
-| Rails x-check | `bringup rails` | Gauge VCELL and modem VBAT agree with the DMM within the gauge's spec | MAX17048 accuracy `PLACEHOLDER` |
+| | | BQ25798 Part Information register | **UNVERIFIED** -- expected value not extracted from SLUSDV2C; read it and record it |
+| Rails x-check | `bringup rails` | BQ25798 VBAT_ADC (and the pack gauge's voltage over 0x55) agree with the DMM at TP415 within the ADC's spec; modem VBAT agrees with `+VBAT_LTE` | BQ25798 ADC accuracy `PLACEHOLDER` (SLUSDV2C table not extracted) |
 | UWB SPI | `bringup uwb id` | All four anchors 0xDECA0302 | `DWT_DW3000_DEV_ID`, Qorvo dwt_uwb_driver 08.02.02; not cross-checked against the DW3000 User Manual. Proves SPI/CS/power/reset only -- runs on the RC oscillator |
 | UWB IRQ, reset | `bringup uwb irq`, `uwb reset` | IRQ lines low at idle; DEV_ID reads again after reset | -- |
 | Reference clock | Fit R402 and R403, scope `TCXO_OUT` (TP5) and `UWB_CLK0` at A0 (TP6) | 38.4 MHz at the TCXO and at A0's XTI, amplitude 0.8 V to VDD2 Vpp, duty 40-60 % (A1-A3 clock presence is covered by `bringup uwb clock`, PLL lock on all four -- the per-anchor scope pads TP7-TP9 were cut 2026-11-18) | DW3000 DS Table 10 via `docs/positioning.md` ("TCXO selection spec"). There is no `TCXO_EN`, so no `tcxo off/on` test: the TCXO has no enable pin (Rakon RPT1490LN originally; now Epson TG2520CEN, replacement chosen 2026-12-22, not yet placed -- confirm the enable situation on the part actually fitted). Quantitative phase noise and duty cycle are the first-article test below |
@@ -220,7 +247,7 @@ set; `firmware/common/include/uwbrl/calib.h`, `frame_serial`):
 | LTE attach + PSM | Attaches; PSM current on `+VBAT_LTE` break point within `PLACEHOLDER` | nRF9151 PS |
 | LTE TX vs UWB | Skew and residual unchanged with LTE transmitting during exchanges | Judgement: rail/ground coupling check |
 | Battery life | Meets target `PLACEHOLDER` (target not yet set) | -- |
-| Cold charge | Charging suspended on the way down between +1.1 and +5.3 degC (THERM 1.20-1.26 V, NTC 22.6-26.8k), i.e. never below 0 degC; resumes on warming. Requires the NTC on the cell | MCP73871 DS20002090E sec 1.0; `bay-station/power_bms_notes.md`, "THERM cold-charge window" |
+| Cold charge | Charging suspended on the way down near ~1.6 degC (BQ25798 TS cut-off with the R503/R504 network), i.e. never below 0 degC; resumes on warming. Requires the NTC bonded to the pack. Measured value to replace the estimate | Stage 3b step 9; SLUSDV2C; `bay-station/power_bms_notes.md` |
 
 ## Wristband first-article: PPG sensor (MAX30101, U6)
 
@@ -266,10 +293,10 @@ signals D1.0.
 | TP1 (3V3 MAIN) | `+3V3` | Main 3.3V rail from TPS62A02 (regulation). Check first when anything misbehaves. | 3.22-3.38 V (Stage 3); io design target ripple < 30 mVpp | 1, 3 |
 | TP101 (3V3 UWB) | `+3V3` | +3V3 at the far end of the UWB array: IR drop across four DW3210. | within 50 mV of TP1 during TX bursts | 1, 3 |
 | TP102 (3V3 HOST) | `+3V3` | +3V3 at the nRF9151 / BT840 end. | within 50 mV of TP1 | 1, 3 |
-| TP2 (VSYS) | `+VSYS` | Unregulated system rail out of the MCP73871 power path (power_bms). | ~4.5-5.0 V on adapter; = VBAT (3.0-4.2 V) on battery | 1, 3 |
+| TP2 (VSYS) | `+VSYS` | System rail out of the BQ25798 `SYS` (power_bms). | With an input: VSYSMAX_REG step (4.268/4.40/4.55 V) while charging is off; on battery = pack voltage minus the BATFET drop | 1, 3 |
 | TP103 (VSYS REG) | `+VSYS` | +VSYS at the regulator inputs: drop along the system feed. | within 100 mV of TP2 | 1, 3 |
 | TP100 (VBAT LTE) | `+VBAT_LTE` | nRF9151 `VDD` supply, far-end pad. The break point R302/J31 and its pads TP406/TP407 are on regulation. | 3.55-3.62 V (U40 FB 562k/91k, VFB +/-1 %, TI SLVSEU9D); stays >= 3.2 V during LTE TX bursts (Nordic recommendation; 3.0 V floor incl. ripple, nRF9151 HDG *VDD*) -- scope single-shot | 1, 3 |
-| TP104 (5V IN) | `+5V_IN` | Adapter / USB input = MCP73871 IN (also D6 PG LED rail). | 4.75-5.25 V with adapter, 0 V on battery | 1, 3 |
+| TP104 (VBUS CHG) | `+VBUS_CHG` | Shared VBUS after the Q500/Q501 ACFET pairs = BQ25798 VBUS. | Adapter (5-12 V) or USB voltage minus the ACFET drop; 0 V with neither | 1, 3b |
 | TP3 (GND CLK1) | `GND` | Clock scope ground #1: short ground-spring next to TCXO/clock pads. | 0 V | 1, 3 (scope ground) |
 | TP110 (GND CLK2) | `GND` | Clock scope ground #2: second spring point at the anchor clock pads. | 0 V | 1, 3 (scope ground) |
 | TP111 (GND SPI) | `GND` | SPI scope ground: spring ground beside UWB_SCK / UWB_MISO. | 0 V | 1, 3 (scope ground) |
@@ -290,12 +317,12 @@ signals D1.0.
 | TP21 (A3 IRQ) | `UWB_IRQ3` | IRQ from A3. | as TP19 | 5 |
 | TP14 (UWB RSTN) | `UWB_RST_N` | Shared DW3210 RSTn (open-drain). | low during reset, then released high by the DW3210s | 5 |
 | TP130 (UWB WAKE) | `UWB_WAKEUP` | Shared DW3210 WAKEUP. | low idle; high pulse to wake from sleep | 5 |
-| TP140 (I2C SCL) | `I2C_SCL` | Shared I2C SCL (MAX17048 0x36, IIS2MDC 0x1E, IIS2DLPC 0x19). | idle 3.3 V; 100/400 kHz bursts; rise time < 300 ns @400k | 5 |
-| TP141 (I2C SDA) | `I2C_SDA` | Shared I2C SDA. | idle 3.3 V; ACKs from 0x19, 0x1E, 0x36 on a bus scan | 5 |
+| TP140 (I2C SCL) | `I2C_SCL` | Shared I2C SCL (BQ25798 0x6B, pack 0x55, IIS2MDC 0x1E, IIS2DLPC 0x19). | idle 3.3 V; 100/400 kHz bursts; rise time < 300 ns @400k | 5 |
+| TP141 (I2C SDA) | `I2C_SDA` | Shared I2C SDA. | idle 3.3 V; ACKs from 0x19, 0x1E, 0x6B (and 0x55 with the pack) on a bus scan | 5 |
 | TP143 (MAG INT) | `MAG_INT` | IIS2MDC INT/DRDY (one pin; replaced `MAG_DRDY` + `MAG_INT`, TP142 deleted). | not driven until `INT_on_PIN` / `DRDY_on_PIN` is set in `CFG_REG_C` (62h), then push-pull | 5 |
 | TP144 (ACC INT1) | `ACC_INT1` | IIS2DLPC INT1 (knock / move detect). | pulses when the board is tapped (after config) | 5 |
 | TP145 (ACC INT2) | `ACC_INT2` | IIS2DLPC INT2. | low unless configured | 5 |
-| TP146 (FG ALRT) | `FG_ALRT` | MAX17048 ALRT (open-drain, R39 pull-up). | idle 3.3 V; low on SOC/voltage alert | 5 |
+| TP146 (CHG INT) | `CHG_INT` | BQ25798 /INT (open-drain, R39 pull-up) to nRF9151 P0.27. | idle 3.3 V; **256 us low pulse** per event (plug-in, status change), not a level | 3b, 5 |
 | TP5 (TCXO OUT) | `TCXO_OUT` | Raw TCXO output before the 1:4 buffer. (behind DNP R402; net `Net-(R402-Pad1)`, not on the CLK-class net) | fit R402 first; 38.4 MHz CMOS, VOL <= 0.4 V / VOH >= 2.7 V, duty 49-51 % (Rakon RPT1490LN Issue B) | 5, 6 |
 | TP6 (CLK A0) | `UWB_CLK0` | Buffer output to A0 (center) XTI, after AC coupling. (behind DNP R403; net `Net-(R403-Pad1)`) | fit R403 first; 38.4 MHz, 0.8 V to VDD2 Vpp at XTI (DW3000 DS Table 10) | 5, 6 |
 | TP150 (BR TXD) | `BRIDGE_TXD` | nRF9151 TX -> BT840 RX. | idle high 3.3 V; UART frames at the bridge baud | 5 |
@@ -324,9 +351,9 @@ inductor pad instead.
 | TP408 (EN LTE) | `EN_LTE` | U40 EN = battery UVLO divider | `+VSYS` x 0.344 (~1.72 V at 5 V); rails off below `+VSYS` 2.82-3.00 V, on above 3.11-3.29 V | 3 |
 | TP409 (PG LTE) | `PG_LTE` | U40 power good, releases `EN_3V3` | high once VOUT >= 95 % | 3 |
 | TP410 (FB LTE) | `FB_LTE` | U40 feedback | 0.495-0.505 V (TI SLVSEU9D) | 3 |
-| TP415 (VBAT PROT) | `+VBATT_PROT` | Cell after the Q1 reverse-polarity FET | = cell voltage (3.0-4.2 V) | 3 |
-| TP416 (THERM) | `THERM` | MCP73871 THERM / NTC | ~0.5 V at 25 C (10k x ~50 uA); charging stops at 1.20-1.26 V, i.e. +1.1..+5.3 C | 7 |
-| TP417 (BATT RAW) | `BATT_RAW` | Raw cell at the connector | record at each UVLO event | 3 |
+| TP415 (VBAT) | `+VBAT` | BQ25798 `BAT` = pack + (J500 pin 1) | = pack voltage (3.0-4.125 V); never above 4.125 V while charging (VREG 4.12 V) | 3, 3b |
+| TP416 (CHG TS) | `CHG_TS` | BQ25798 TS (R503/R504 bias from REGN + pack NTC) | Record at 25 C; charging stops at the cold (~1.6 C) and hot (~44.8 C) design cut-offs | 3b, 7 |
+| TP417 (REGN) | `CHG_REGN` | BQ25798 REGN (also bias for ILIM_HIZ, TS and `/CE`) | ~4.8 V with an input present (ILIM was sized for 4.6-5.2 V); 0 V with no input | 3b |
 
 ### Clock local pads (TP528-TP530)
 
@@ -378,11 +405,11 @@ links. Refs of kept pads were not renumbered.
 | TP160, TP161, TP163, TP164: SWD | 4 | SWD headers J3/J34 (nRF9151) and J32/J35 (BT840) |
 | TP165, TP166: `DBG_UART_TX/RX` | 2 | Pins 2 and 3 of J33 |
 | TP167 `BTN_USER` | 1 | The button pad (short to GND to fake a press) |
-| TP170-TP172 `nSTAT1_LBO`, `nSTAT2`, `nPG` | 3 | Pad 1 of D4, D5, D6 (the LED pad on that net) |
+| TP170-TP172 (were `nSTAT1_LBO`, `nSTAT2`, `nPG`; D4/D6 and the MCP73871 are gone) | 3 | `CHG_STAT` at the D5 pad that is not on `+VSYS`; input-present and low-battery come from PG_STAT / VBAT_ADC over I2C |
 | TP173-TP175 `LED_SYS/LTE/LINK` | 3 | Pad 1 of the series resistors R32, R400, R401 (LED anode side net) |
 | TP131 `UWB_SYNC` | 1 | R216-R219 DNP link pads (use of SYNC still open, decisions.md) |
 | TP401, TP407: load side of the R300/R302 breaks | 2 | J30 / J31 pin 2 (the PPK2 pins); same nets as TP1 and TP100 |
-| TP414 `+5V_IN` (second pad) | 1 | TP104 |
+| TP414 (was `+5V_IN`, second pad) | 1 | TP104 `+VBUS_CHG` |
 | TP402, TP411, TP412 switch nodes; TP413 `MODE_LTE` | 4 | Inductor pads L1 / L300 and R311/R312 pads |
 | TP40-TP43 `SIM_*` | 4 | J12 socket pads / U22 pins. HDG *UICC* asks for RST/CLK/IO pads; the socket pads are the probe points (not read from the HDG PDF, which was HTML only) |
 | TP44, TP45 COEX1/COEX2 | 2 | None: both pins are now no-connect flags; no stage reads them |

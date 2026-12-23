@@ -36,15 +36,14 @@ Branch `worktree-agent-ac7d58e612def7be5`, based on `redesign/nrf9151-host`
 
 ### power_bms.kicad_sch
 
-- `FG_SCL` -> **`I2C_SCL`**, `FG_SDA` -> **`I2C_SDA`** (contract Sec 4).
-  `FG_ALRT` unchanged. Nothing else in the wired circuit touched.
-- Test pads TP414 `+5V_IN`, TP415 `+VBATT_PROT`, TP416 `THERM`, TP417
-  `BATT_RAW`.
-- **THERM cold-charge cutoff sized** (MCP73871 DS20002090E Sec 1.0): a plain
-  10k NTC with B25/50 = 3380-3435 K stops charging between +1.1 and +5.3 C
-  cold and +40 and +49 C hot across all ITHERM/VT1/VT2 tolerances. **No trim
-  resistors needed.** The NTC must be on the cell (3-wire pack NTC). TH1's
-  part is not changed (pack not chosen).
+- 2026-11-17 wiring: `FG_SCL`/`FG_SDA` renamed to `I2C_SCL`/`I2C_SDA` (contract
+  Sec 4). The MCP73871 / MAX17048 circuit that wiring served was **replaced on
+  2026-12-23 by the TI BQ25798** (U1, NVDC charger, two ACFET pairs, pack on J500
+  with its own BQ27742 gauge, NTC on J501 into TS). `FG_ALRT` became `CHG_INT`
+  (P0.27); the old THERM cold-charge sizing is superseded by the TS network
+  (R503/R504, cold cut-off ~1.6 C, hot ~44.8 C). Design and open items:
+  `bay-station/power_bms_notes.md`. Local test pads: TP415 `+VBAT`, TP416
+  `CHG_TS`, TP417 `CHG_REGN`; `+5V_IN` is now `+VBUS_CHG` on TP104.
 
 ### programming_debug.kicad_sch (rebuilt, A4 -> A3)
 
@@ -83,7 +82,7 @@ Header: `Reference/Role,Part,Symbol lib:name,Footprint lib:name,Datasheet URL,No
 
 ```csv
 "Power inductor (regulation.kicad_sch, L1)","Coilcraft XFL4020-102MEC, 1.0uH",Device:L (KiCad default),Inductor_SMD:L_Coilcraft_XxL4020 (KiCad default),https://www.coilcraft.com/pdfs/xfl4020.pdf,"Replaces XGL3520-102MEC (no KiCad footprint). Coilcraft Doc 745-1 (rev 03/10/26): DCR 10.80/11.90 mOhm, Isat 4.5 A (10% drop) / 5.1 A (20%), Irms 5.4 A (20 C rise). Above TPS62A02 IHS(OC) 3.4 A max (SLUSEG9E Table 6.5). 1uH/22uF is the '++' pair in Table 8-3. Confidence: high."
-NTC thermistor (MCP73871 THERM pin),"10k NTC, B25/50 3380-3435 K, thermally bonded to the cell (prefer the battery pack's own NTC); e.g. Murata NCP18XH103F03RB (B25/50 3380 K) if board-mounted",Device:Thermistor_NTC (KiCad default),Resistor_SMD:R_0603_1608Metric,https://www.murata.com/en-us/products/productdetail?partno=NCP18XH103F03RB,"Sized 2026-11-17 from MCP73871 DS20002090E Sec 1.0 (ITHERM 47/50/53 uA, VT1 1.20/1.24/1.26 V, VT2 0.23/0.25/0.27 V): cold cut-off +1.1..+5.3 C, hot +40..+49 C, no trim resistors. NCP18XH103F03RB B value read from a Murata-generated sheet (TI E2E copy), not Murata's own PDF; DigiKey marks it Not For New Designs -- re-check whatever part is bought. power_bms_notes.md 'THERM cold-charge window'."
+"NTC thermistor (power_bms.kicad_sch, TH500, on_board=no)","Semitec 103AT-2, 10k, B25/85 3435, leaded, bonded to the pack",Device:Thermistor_NTC (KiCad default),n/a (off-board, lead via J501 JST S2B-PH-K),n/a,"Replaces the 2026-11-17 MCP73871 THERM row (TH1, Murata NCP18XH103F03RB, sized from DS20002090E). Feeds BQ25798 TS through R503/R504; cold cut-off ~1.6 C, hot ~44.8 C (B-model estimate). The pack has no under-temperature charge protection, so this NTC is the only cold-charge guard. power_bms_notes.md."
 ```
 
 **Add:**
@@ -95,7 +94,7 @@ NTC thermistor (MCP73871 THERM pin),"10k NTC, B25/50 3380-3435 K, thermally bond
 "Regulator bulk caps (regulation.kicad_sch, C300 10uF, C301/C302 22uF, C303 1uF)","Generic X5R/X7R ceramic: 10uF 0805 10V, 22uF 0805 10V (C302 DNP), 1uF 0603",Device:C (KiCad default),Capacitor_SMD:C_0805_2012Metric / C_0603_1608Metric,n/a (generic passive),"C300/C301 per SLVSEU9D Sec 10.2.2.3-10.2.2.4 (10uF in, single 22uF out for VO <= 3.6 V); 0805/10 V for DC-bias derating at ~5 V. C303 = EN_3V3 delay cap (tau 100 ms with R303)."
 "Current-measurement break links (regulation.kicad_sch, R300 +3V3, R302 +VBAT_LTE)",0R jumper 0805,Device:R (KiCad default),Resistor_SMD:R_0805_2012Metric,n/a (generic),"Remove to insert a PPK2 (ampere-meter mode, 1 A max) across J30/J31. 0805 for ~2 A jumper rating (check the chosen part); +VBAT_LTE carries 0.5 A TX subframes."
 "PPK2 / ammeter headers (regulation.kicad_sch, J30, J31) -- DNP",1x2 2.54 mm pin header,Connector_Generic:Conn_01x02 (KiCad default),Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,n/a (generic),"DNP footprints across R300/R302. Pin 1 = regulator side (PPK VIN), pin 2 = load side (PPK VOUT)."
-"Local test pads (regulation TP400-TP413, power_bms TP414-TP417)",Bare copper test pad,Connector:TestPoint (KiCad default),TestPoint:TestPoint_Pad_D1.0mm,n/a,"Rails both sides of each break link, FB/EN/PG/SW of U8 and U40, MCP73871 THERM, +5V_IN, +VBATT_PROT, BATT_RAW. Switch-node pads (TP402/411/412) only if they can sit on existing copper."
+"Local test pads (regulation TP400-TP413, power_bms TP414-TP417)",Bare copper test pad,Connector:TestPoint (KiCad default),TestPoint:TestPoint_Pad_D1.0mm,n/a,"Rails both sides of each break link, FB/EN/PG/SW of U8 and U40, and on power_bms the BQ25798 nets +VBAT, CHG_TS, CHG_REGN (TP415-TP417). Switch-node pads (TP402/411/412) only if they can sit on existing copper."
 "SWD headers (programming_debug.kicad_sch, J3 nRF9151, J32 BT840)",ARM Cortex 10-pin 2x05 1.27 mm header (Samtec FTSH-105 series or equivalent -- pick PN at BOM time),Connector:Conn_ARM_JTAG_SWD_10 (KiCad default),Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical,https://www.tag-connect.com/wp-content/uploads/bsk-pdf-manager/TC2030-CTX_1.pdf,"J3 had no row (decisions.md Open). Pinout per the Tag-Connect TC2030-CTX datasheet Cortex column. VTref = +3V3."
 "Tag-Connect SWD footprints (programming_debug.kicad_sch, J34, J35) -- DNP",Tag-Connect TC2030-IDC-NL footprint (no part fitted; cable TC2030-CTX-NL),Connector:Conn_ARM_SWD_TagConnect_TC2030 (KiCad default),Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical (KiCad default),https://www.tag-connect.com/wp-content/uploads/bsk-pdf-manager/TC2030-CTX_1.pdf,"Pinout verified: 1 VCC 2 SWDIO 3 nRESET 4 SWCLK 5 GND 6 SWO. Pads only -- nothing to buy for the board."
 "Debug UART header (programming_debug.kicad_sch, J33)",1x4 2.54 mm pin header,Connector_Generic:Conn_01x04 (KiCad default),Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,n/a (generic),"1 GND, 2 DBG_UART_TX, 3 DBG_UART_RX, 4 DBG_VREF (to +3V3 only via DNP R314). 3.3 V logic."
@@ -121,13 +120,13 @@ item -- keep its U8-symbol paragraph Open, resolve the rest):
 ```
 
 ```markdown
-- **Li-Ion charging below 0 degC (MCP73871 THERM)** -- resolved 2026-11-17.
-  With the MCP73871's own tolerances (DS20002090E Sec 1.0: ITHERM
-  47-53 uA, VT1 1.20-1.26 V, VT2 0.23-0.27 V) a plain 10k NTC with
-  B25/50 = 3380-3435 K suspends charging below +1.1..+5.3 C and above
-  +40..+49 C. No trim resistors. The remaining requirement is mechanical:
-  the NTC must sit on the cell (use the pack's NTC). See
-  `bay-station/power_bms_notes.md`.
+- **Li-Ion charging below 0 degC (BQ25798 TS)** -- first resolved 2026-11-17
+  for the MCP73871, re-resolved 2026-12-23. The BQ25798 TS network (R503
+  9.31k / R504 590k from REGN with the 103AT-2 NTC) cuts charging at ~1.6 C
+  cold and ~44.8 C hot (B-model estimate; not measured). The GlobTek pack
+  has no under-temperature protection, so the NTC must be bonded to the pack.
+  JEITA lowers VREG only on the warm side, so firmware tracks pack temperature
+  and rewrites VREG/ICHG. See `bay-station/power_bms_notes.md`.
 ```
 
 ```markdown
@@ -143,17 +142,18 @@ item -- keep its U8-symbol paragraph Open, resolve the rest):
 
 ```markdown
 - **nRF9151 VDD gets its own buck-boost (`+VBAT_LTE`, TI TPS63802, 3.59 V)**
-  -- 2026-11-17. On battery `+VSYS` is the cell minus Q1 and the MCP73871
-  BAT-to-OUT FET (200 mOhm typ, DS20002090E), ~0.3 V at board peak, so a
-  direct feed falls under Nordic's 3.2 V LTE recommendation (3.0 V floor
-  "includes all voltage drops, ripple, and spikes", nRF9151 HDG) for the
-  last part of the discharge, and the path impedance already exceeds the
-  HDG's 0.2 Ohm (3.75-50 kHz) target. TPS63802 regulates through the whole
+  -- 2026-11-17. The case was made on the MCP73871 path (cell minus Q1 minus
+  the 200 mOhm BAT-to-OUT FET, ~0.3 V at board peak). Both FETs are gone with
+  the 2026-12-23 BQ25798 swap and the BATFET/pack-ESR drop is **not
+  re-derived** (see `regulation_notes.md` Sec 1); the 3.2 V LTE recommendation
+  (3.0 V floor "includes all voltage drops, ripple, and spikes", nRF9151 HDG)
+  and the HDG's 0.2 Ohm (3.75-50 kHz) target are what the regulator protects.
   2.9-5.25 V input range and its PG sequences `+3V3` (nRF9151 VDD_GPIO)
   >= 6 ms later. Rejected: direct jumper (above); TPS63000 (800 mA boost
   rating too close to 505 mA). `bay-station/regulation_notes.md` Sec 1.
 - **Board-level battery UVLO at `+VSYS` = 2.91 V** (TPS63802 EN divider,
-  191k/100k; on again at 3.20 V). Turns both rails off together.
+  191k/100k; on again at 3.20 V). Turns both rails off together. **W1
+  (raise to ~3.25 V, R308/R309) is still NOT done** after the BQ25798 swap.
 ```
 
 **New Open:**
@@ -210,8 +210,8 @@ item -- keep its U8-symbol paragraph Open, resolve the rest):
   `+VBAT_LTE` if you want it on the TP sheet too (I placed TP401/TP407
   locally). **I used TP400-TP417** -- outside your TP100-TP399 block because
   the power block had no TP range; renumber if the coordinator prefers.
-- **indicators (io):** MCP73871 status LEDs D4-D6 pull-up rail still open
-  (`+3V3` vs `+VSYS`); either is fine for the budget (~1.3 mA each with 1k).
+- **indicators (io):** resolved: D5 (BQ25798 STAT) pulls up to `+VSYS` through
+  R30 1.5k; D4/D6 left with the MCP73871.
 - **uwb / clock_dist:** send me the TCXO and fan-out buffer currents when
   chosen; they are the last estimate lines on `+3V3`.
 
@@ -252,7 +252,7 @@ Brief v2.3. "est" = allowance, not a datasheet figure.
 | IIS2DLPC (was LIS2DH) | `+3V3` | 0.011 mA | 0.011 mA | As above; not re-read for IIS2DLPC. |
 | 38.4 MHz TCXO (Epson TG2520CEN) | `+3V3` | 6.0 mA max | 6.0 mA max | Epson datasheet ICC max, 26 < f <= 39 MHz (2026-12-23 review REG-06). |
 | 1:4 clock fan-out buffer (LMK1C1104) | `+3V3` | <= 40 mA | <= 40 mA | LMK1C1104 Table 7.5: 33 typ / 40 max at 100 MHz, 4 x 5 pF; lower at 38.4 MHz (2026-12-23 review REG-06). |
-| LEDs on indicators.kicad_sch (five LED symbols, 1k series) | `+3V3` (rail TBD for D4-D6) | 0-6.5 mA | 6.5 mA | (3.3 - ~2.0 V)/1k = 1.3 mA each, five LEDs. |
+| LEDs on indicators.kicad_sch (D7, D400, D401 GPIO-sourced) | `+3V3` | 0-3.3 mA | 3.3 mA | ~1.1 mA each via 1.2k. D5 (BQ25798 STAT) is on `+VSYS` via R30 1.5k, ~1-1.5 mA, not on this rail. The `+3V3` total below still carries the older 6.5 mA allowance (conservative). |
 | I2C pull-ups R37-R39 (2.2k) | `+3V3` | ~0 | 4.5 mA | Only while a line is low. |
 | U8 PG pull-up R301 | `+3V3_REG` | 0.03 mA | 0.03 mA | 3.3 V / 100k. |
 | **`+3V3` total** | | **~325 mA** (anchors listening) / ~110 mA (anchors idle) | **~356 mA; ~446 mA at the VDD_GPIO ceiling** | TPS62A02: 2 A -> >= 4.5x headroom. |
@@ -262,7 +262,7 @@ Brief v2.3. "est" = allowance, not a datasheet figure.
 | nRF9151 GNSS / PSM / app core | `+VBAT_LTE` | not read | -- | GNSS-only and PSM figures not fetched this pass; both well under TX. |
 | U40 EN divider | `+VSYS` | 0.012 mA | 0.012 mA | 3.5 V / 291k. |
 | **`+VBAT_LTE` total** | | 41 mA RX | **505 mA** | TPS63802: 2 A (VI >= 2.3 V) -> ~4x. |
-| **`+VSYS` (both converters, eta 0.9)** | | ~0.3 A at 5 V | 0.75 A at 5 V; **1.2 A at 3.0 V battery** | (0.446 x 3.318 + 0.505 x 3.588) / 0.9 = 3.65 W. MCP73871 SEL-high input limit 1.8 A covers 0.75 A + 0.5 A charge on wall power; on battery the cell + Q1 (4 A) supply it. |
+| **`+VSYS` (both converters, eta 0.9)** | | ~0.3 A at 5 V | 0.75 A at 5 V; **1.2 A at 3.0 V battery** | (0.446 x 3.318 + 0.505 x 3.588) / 0.9 = 3.65 W. The BQ25798 input limit is a static **500 mA** (ILIM_HIZ, R501/R502), so a 0.75 A peak at 5 V is not covered by the input alone: the pack supplies the excess through the NVDC power path (to confirm against SLUSDV2C and on the bench). The old 1.8 A MCP73871 limit no longer applies. |
 
 ## Bring-up tests
 
@@ -271,11 +271,11 @@ ground spring), Nordic PPK2, J-Link (or nRF DK as debugger), 3.3 V USB-UART.
 
 **0. Before power.** Fit nothing on J30/J31. Confirm R300, R302 fitted;
 R305, R310, R312, R314, C22, C302 not fitted. Ohm-check `+3V3`,
-`+VBAT_LTE`, `+VSYS`, `+5V_IN` to GND (no shorts; expect kOhm-range on the
+`+VBAT_LTE`, `+VSYS`, `+VBUS_CHG` to GND (no shorts; expect kOhm-range on the
 regulator side from the FB dividers).
 
 **1. Regulators unloaded.** Remove R300 and R302 (both loads disconnected).
-Bench supply 5.0 V / 200 mA limit into the barrel jack (no cell).
+Bench supply 5.0 V / 200 mA limit into the barrel jack (no pack).
 - TP406 `+VBAT_LTE_REG` = 3.55-3.62 V; TP410 `FB_LTE` = 0.495-0.505 V;
   TP409 `PG_LTE` high; TP408 `EN_LTE` ~1.72 V; TP413 MODE = 0 V.
 - TP400 `+3V3_REG` = 3.28-3.35 V; TP403 = 0.594-0.606 V; TP405 PG high.
@@ -290,10 +290,10 @@ switch the 5 V supply on.
 - Power-down: switch off; `+3V3_REG` must fall before `+VBAT_LTE_REG`
   (PG_LTE pulls EN_3V3 low).
 
-**3. UVLO.** Battery input instead (bench supply on BT1 pads, 4.0 V, 1.5 A
+**3. UVLO.** Battery input instead (bench supply on the J500 pack pads, pin 1 P+ / pin 2 P-, pin numbering unverified, 4.0 V, 1.5 A
 limit, no 5 V). Ramp down slowly: both rails turn off at `+VSYS` (TP on
 testpoints sheet) = 2.82-3.00 V. Ramp up: on at 3.11-3.29 V. Record the
-cell-side voltage (TP417 `BATT_RAW`) at each event.
+pack-side voltage (TP415 `+VBAT`) at each event. (W1 would move these thresholds; not done.)
 
 **4. Loaded rails.** Refit R300/R302. On 5 V input, then on 3.6 V battery:
 - DC: TP401 `+3V3` and TP407 `+VBAT_LTE` within the step-1 limits.
@@ -316,10 +316,11 @@ to J30/J31 pin 1, VOUT to pin 2.
   idle. Compare TX current against the HDG PC3 table for the band used.
 - Refit the 0R after each measurement.
 
-**6. Charger / THERM.** With a cell fitted and 5 V applied: TP416 `THERM`
-~0.5 V at 25 C (10k NTC x 50 uA). Cool the NTC (freeze spray) until
-charging stops (STAT LEDs / charge current); THERM should read 1.20-1.26 V
-and the NTC 22.6-26.8k -- i.e. somewhere between +1 and +5 C.
+**6. Charger / TS.** Full step list in `docs/verification-plan.md` Stage 3b.
+Short form: I2C probe 0x6B (and 0x55 with the pack), `/CE` high until firmware
+writes VREG 4.12 V and drives `CHG_EN`, TP416 `CHG_TS` read at room
+temperature, then charging stops with the NTC cooled to ~1.6 C (freeze spray)
+and warmed to ~44.8 C.
 
 **7. Debug.** J3: J-Link connects to the nRF9151 (allow 100-500 ms after
 power for SWD, HDG ENABLE). SW2 resets it; with a scope on `RESET_MCU_N`

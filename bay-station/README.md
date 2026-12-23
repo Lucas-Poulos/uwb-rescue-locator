@@ -30,8 +30,8 @@ Target performance: **10-30 cm at ~10 m, on Channel 5 (6489.6 MHz)**.
 > placed and outlined but nothing is routed (`../docs/layout-notes.md`), and
 > the board is not fab-ready.** The nRF9151, BT840 and TPS63802
 > footprints now come from vendor files (2026-11-18; `libs/README.md`). Still
-> blocking fab: the TCXO, SMA-launch, MAX17048 and DNP eSIM footprints are
-> placeholders, FB1-FB4's land pattern is unverified, and all Nordic facts
+> blocking fab: the TCXO, SMA-launch and DNP eSIM footprints are
+> placeholders, the J500 pack connector's pin numbering and the custom CSD87503Q3E footprint are unverified, the PCB needs Update from Schematic for the 2026-12-23 charger change, FB1-FB4's land pattern is unverified, and all Nordic facts
 > were read from Nordic's HTML pages, not the PDFs. Full list:
 > `../docs/decisions.md`, Open.
 >
@@ -53,13 +53,13 @@ unchanged from `../docs/net-contract.md` (2026-12-23).
 
 | Sheet | Status | Contents | Notes |
 |---|---|---|---|
-| `power_bms` | **Wired** | Barrel jack + USB-C in (`+5V_IN`) -> MCP73871 power-path -> `+VSYS`; MAX17048 gauge on `I2C_SCL/SDA`; backup cell with AO3401A + TVS; THERM window sized (+1..+5 degC cold cutoff) | `power_bms_notes.md` |
+| `power_bms` | **Wired** (BQ25798 drawn 2026-12-23; PCB not updated) | Barrel jack + USB-C in -> CSD87503Q3E ACFETs -> `+VBUS_CHG` -> BQ25798 -> `+VSYS`; pack on J500 (`+VBAT`, I2C to the pack's BQ27742); NTC on J501 -> `CHG_TS`; `CHG_INT` to P0.27, `CHG_EN` from P0.24 (charging off until firmware enables) | `power_bms_notes.md` |
 | `regulation` | **Wired** | U8 TPS62A02 -> `+3V3`; U40 TPS63802 buck-boost -> `+VBAT_LTE` 3.59 V (nRF9151 VDD); `+3V3` sequenced >= 6 ms after it; UVLO 2.91 V; R300/R302 PPK2 break links | `regulation_notes.md` |
 | `connectivity` | **Wired** | U20 nRF9151 + HDG decoupling; LTE (J10) and GNSS (J11, BGA524N6 LNA) on u.FL; nano-SIM + DNP eSIM; U3 BT840 bridge; I2C pull-ups R37/R38 3.3k, R39 2.2k | `connectivity_notes.md` |
 | `uwb_array` | **Wired** | 4x DW3210 (U4 = A0 center, U5-U7 = A1-A3 outer), Fig 32 decoupling, per-anchor 0R links, SPI-mode-0 straps, pi-match pads, SMA J20-J23 with TPD1E0B04 RF ESD diodes D20-D23, per-anchor VDD2b banks C216-C227, XTO caps C28-C31, DNP A0 fallback crystal | `uwb_array_notes.md` |
 | `clock_dist` | **Wired** | Proposed RPT1490LN TCXO -> LMK1C1104 -> 22R -> 2200 pF -> `UWB_CLK0..3`; no `TCXO_EN` | `clock_dist_notes.md` |
 | `orientation` (was `gnss`) | **Wired** | IIS2MDC (U10, 0x1E) + IIS2DLPC (U11, 0x19) on `+3V3_SNS`; MAX-M10S removed | sheet notes; `components.csv` |
-| `indicators` | **Wired** | D4/D5 (STAT1/STAT2, from `+VSYS`), D6 (PG, from `+5V_IN`), D7 `LED_SYS`, D400 `LED_LTE`, D401 `LED_LINK` | `../docs/decisions.md`, LED drive rails |
+| `indicators` | **Wired** | D5 (`CHG_STAT`, BQ25798 STAT, from `+VSYS`), D7 `LED_SYS`, D400 `LED_LTE`, D401 `LED_LINK` | `../docs/decisions.md`, LED drive rails |
 | `programming_debug` | **Wired** | J3 nRF9151 SWD, J32 BT840 SWD, DNP Tag-Connect J34/J35, J33 debug UART, SW2/SW11 resets, SW12 `BTN_USER` | `programming_debug_notes.md` |
 | `testpoints` | **Wired** | 62 pads project-wide (cut from 127 on 2026-11-18: 42 on this sheet, the other 20 local to regulation 8, connectivity 5, power_bms 3, clock_dist 3, orientation 1): rails incl. far ends, shared SPI, per-anchor CSn/IRQ, interrupts, resets, 7 GND springs; clock pads TP5/TP6 behind DNP 0R. Labels and function groups: `../scripts/layout/testpoint_labels.json` | `../docs/verification-plan.md`, Test-point index and "Cut pads and why" |
 | `mechanical` | Placement only | H1-H4 (M3, NPTH), FID1-FID3 | grounding the holes is Open |
@@ -97,8 +97,8 @@ mating faces, BT840 antenna side) are in `../docs/layout-notes.md`. The SMA foot
 
 Every part now has a footprint (U3, U20, U40 and FB1-FB4 were assigned
 2026-11-18). Placeholders that must be replaced before fab: **U30** (Rakon
-TCXO), **J20-J23** (SMA launch, needs EM simulation), **U23** (DNP eSIM),
-the MAX17048 fuel gauge. FB1-FB4 use stock 0201 pads pending Murata's land table.
+TCXO), **J20-J23** (SMA launch, needs EM simulation), **U23** (DNP eSIM).
+Real but unverified: the Molex J500 and CSD87503Q3E footprints. FB1-FB4 use stock 0201 pads pending Murata's land table.
 See `../docs/decisions.md`.
 
 ### Sheet detail

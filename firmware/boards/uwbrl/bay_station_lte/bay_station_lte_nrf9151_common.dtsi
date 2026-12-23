@@ -73,8 +73,20 @@
 		gpios = <&gpio0 PIN_MAG_INT GPIO_ACTIVE_HIGH>,   /* MAG_INT (IIS2MDC INT/DRDY) */
 			<&gpio0 PIN_ACC_INT1 GPIO_ACTIVE_HIGH>,  /* ACC_INT1 */
 			<&gpio0 PIN_ACC_INT2 GPIO_ACTIVE_HIGH>,  /* ACC_INT2 */
-			<&gpio0 PIN_FG_ALRT GPIO_ACTIVE_LOW>;    /* FG_ALRT (open-drain, R39 pull-up) */
-		gpio-names = "MAG_INT", "ACC_INT1", "ACC_INT2", "FG_ALRT";
+			<&gpio0 PIN_CHG_INT GPIO_ACTIVE_LOW>;    /* CHG_INT (BQ25798 /INT; R39 pull-up is external) */
+		gpio-names = "MAG_INT", "ACC_INT1", "ACC_INT2", "CHG_INT";
+	};
+
+	/* Charger enable (net-contract; BQ25798 redesign 2026-12-23). CHG_EN
+	 * drives Q502, which pulls the BQ25798 /CE low; low or Hi-Z (reset,
+	 * brown-out) = charging disabled. Reuses the uwbrl,gpio-set binding
+	 * (its description says "inputs" but it only carries a phandle-array);
+	 * the app must configure it GPIO_OUTPUT_INACTIVE -- see
+	 * bringup_shell.c. Not an interrupt line: CHG_INT stays in sensor_irqs. */
+	chg_ctrl: chg-ctrl {
+		compatible = "uwbrl,gpio-set";
+		gpios = <&gpio0 PIN_CHG_EN GPIO_ACTIVE_HIGH>; /* CHG_EN (output, default LOW) */
+		gpio-names = "CHG_EN";
 	};
 };
 
@@ -113,8 +125,10 @@
 	pinctrl-0 = <&i2c2_default>;
 	pinctrl-1 = <&i2c2_sleep>;
 	pinctrl-names = "default", "sleep";
-	/* 100 kHz until the 2.2k pull-ups (R37/R38) are checked against bus
-	 * capacitance on the real board; then try I2C_BITRATE_FAST. */
+	/* 100 kHz until the 3.3k pull-ups (R37/R38) are checked against bus
+	 * capacitance on the real board; then try I2C_BITRATE_FAST. The bus now
+	 * also leaves the board on the pack lead (J500), which adds capacitance:
+	 * check the rise time with a pack attached. */
 	clock-frequency = <I2C_BITRATE_STANDARD>;
 	status = "okay";
 
@@ -128,9 +142,19 @@
 		compatible = "st,iis2dlpc";
 		reg = <I2C_ADDR_IIS2DLPC>;
 	};
-	max17048: max17048@I2C_UNIT_MAX17048 {
-		compatible = "maxim,max17048";
-		reg = <I2C_ADDR_MAX17048>;
+	/* No upstream Zephyr driver is assumed for either part below; the
+	 * bring-up shell reads them with plain i2c_write_read(). The nodes
+	 * carry no compatible on purpose (nothing may probe or configure the
+	 * charger behind the firmware's back) and exist only to hold the
+	 * address for DT_REG_ADDR(). TODO(fw-chg): if a driver is adopted,
+	 * check its binding against the pinned NCS tree first. */
+	bq25798: bq25798@I2C_UNIT_BQ25798 {
+		reg = <I2C_ADDR_BQ25798>;
+	};
+	/* Pack gauge, reached through J500 pins 3/4. ACKs only while a pack is
+	 * connected; the pack has no SDA/SCL pull-ups (R37/R38 serve it). */
+	bq27742: bq27742@I2C_UNIT_BQ27742 {
+		reg = <I2C_ADDR_BQ27742>;
 	};
 };
 

@@ -63,7 +63,9 @@ Removed 2026-12-22 with R2, R3 and C1: the cell is now a protected pouch cell
 (Pkcell LP552035, PCM S-8261AAJMD) and the on-board stage could not start on
 battery alone. See `docs/decisions.md` and `wristband/power_bms_notes.md`.
 
-## AOS AO3401A (both boards, reverse-polarity "ideal diode" FET)
+## AOS AO3401A (wristband only, reverse-polarity "ideal diode" FET)
+
+Removed from the bay station 2026-12-23 with the BQ25798 swap (the pack is keyed and protected).
 
 Not a datasheet-specified reference circuit (this is a general-purpose
 technique, not an AOS application note) -- gate-pulldown value is a design
@@ -71,9 +73,11 @@ choice, not derived from a table.
 
 | Passive | Value | Role | Status |
 |---|---|---|---|
-| Gate pull-down (wristband R1; bay-station R1) | 100k | Biases the FET off if the gate is ever undriven; value not critical, just needs to be much larger than the FET's own gate leakage | Placed |
+| Gate pull-down (wristband R1) | 100k | Biases the FET off if the gate is ever undriven; value not critical, just needs to be much larger than the FET's own gate leakage | Placed |
 
-## onsemi ESD5B5.0ST1G (TVS, both boards -- 1x wristband, 3x bay-station)
+## onsemi ESD5B5.0ST1G (TVS, wristband D1 only)
+
+The bay-station D2/D3 were removed 2026-12-23; its inputs now use SMAJ15A (above).
 
 Standalone protection part -- no supporting passives required by its own
 datasheet; used directly across the rail it protects.
@@ -221,33 +225,37 @@ separate ESP32-S3 Hardware Design Guidelines "Schematic Checklist".
 | R22 + C23 | 10k / 1uF | EN pin RC delay, exact values from Espressif's own recommendation | Placed |
 | SW1, SW2 | -- | BOOT / RESET tactile buttons | Placed |
 
-## Microchip MCP73871 (bay-station charge/power-path, U1)
+## TI BQ25798 + CSD87503Q3E input mux (bay-station charger, U1, Q500/Q501)
 
-Real typical application circuit + Sections 3-5, DS20002090E, page 2.
-
-| Passive | Value | Role | Status |
-|---|---|---|---|
-| R2 (PROG1) | 2.00k | Sets 500mA fast-charge current (`IREG[mA] = 1000/RPROG1[kΩ]`, Eq. 4-1) | Placed |
-| R3 (PROG3) | 20.0k | Sets 50mA termination current, 10:1 ratio (Eq. 4-2) | Placed |
-| R4/R5 (VPCC divider) | 330k / 110k | Power-path priority threshold, datasheet's own worked example (Section 3.3) | Placed |
-| TH1 | 10k NTC | THERM battery-temperature bias (typical application circuit) | Placed |
-| C1 | 10uF | IN decoupling (datasheet diagram's shown value; Section 3.1's stated *minimum* is 4.7uF) | Placed -- flagged: 10uF in an 0603 case may be tight to source at a real working voltage rating, verify at BOM time |
-| C2 | 4.7uF | OUT/+VSYS decoupling | Placed |
-| C3 | 4.7uF | VBAT/+VBATT_PROT decoupling | Placed |
-
-Strap pins (SEL, PROG2, TE, CE) are tied directly to logic rails, not through
-passives -- see `bay-station/power_bms_notes.md` for the full reasoning.
-
-## Maxim/ADI MAX17048 (bay-station fuel gauge, U2)
-
-Per the datasheet's "Simplified Operating Circuit."
+Replaced the MCP73871 and MAX17048 on 2026-12-23 (`decisions.md`; the pack carries its own BQ27742 gauge). Values follow
+SLUSDV2C Fig 8-2 (dual input, no ship FET) unless noted. Capacitor minimums in SLUSDV2C s6.3 are **effective**
+capacitance after bias derating: VBUS 2 uF, PMID 4 uF, SYS 6 uF, BAT 3 uF; the data sheet gives no derating curves, and
+none of the bank has been checked against Samsung's DC-bias data. Detail and math: `bay-station/power_bms_notes.md`.
 
 | Passive | Value | Role | Status |
 |---|---|---|---|
-| C4 | 0.1uF | VDD decoupling (datasheet's typical operating circuit value) | Placed |
+| R500 | 3.0k 1 %, RC0603FR-073KL | PROG to GND: 1S at 1.5 MHz (Table 7-1). The figures show 6.04 k, which is the 2S row; not copied. 1 uH allowed only at 1.5 MHz (s8.2.2.2) | Placed |
+| R501 / R502 | 255k / 105k 1 % | ILIM_HIZ divider from REGN. V = 1 V + 0.8 Ohm x I, so 1.400 V = 500 mA at REGN 4.8 V; REGN 4.6-5.2 V gives 427-646 mA (1 % parts add about +/-25 mA). Clamps IINDPM on **both** ports until EN_EXTILIM is cleared; firmware also writes IINDPM = 500 mA. Fed from REGN, not +3V3, so it works at cold start | Placed |
+| R503 / R504 | 9.31k / 590k 1 % | TS bias, REGN to TS / TS to GND, NTC in parallel with R504 (Fig 7-12). Cold suspend about 0.5-1.6 C, hot suspend about 45 C. Open NTC reads 98.4 % of REGN and a shorted NTC 0 %, both of which suspend charging | Placed. Edges are +/-1 C before resistor/NTC tolerance; cold edge could land just under 0 C. Needs a chilled-pack test |
+| TH500 | Semitec 103AT-2, 10k, B25/85 3435 K, leaded | Pack NTC on J501 (pack has no under-temperature protection and no NTC wire) | Placed, `on_board=no`; must be bonded to the pack |
+| R505 | 100R | BATP series resistor to the pack + ("place 100 ohm", Table 5-1). Optional 47 nF BATP cap not fitted | Placed |
+| R506 | 10k | /CE pull-up to REGN: charging off by default. EN_CHG POR is 1 (Table 7-25), so /CE is the only hardware default-off | Placed |
+| Q502 / R507 | 2N7002LT1G / 100k | Q502 pulls /CE low when nRF9151 P0.24 (CHG_EN) is high. R507 holds the gate low in reset, brown-out or with +3V3 dead | Placed |
+| C500 / C501 | 100nF | VAC1 / VAC2 bypass at the connector nodes (Fig 8-2) | Placed |
+| C502 / C503 | 47nF | BTST1 / BTST2 to SW1 / SW2 (Table 5-1: 10 V or higher) | Placed |
+| C504-C506 | 100nF + 2x 10uF 25 V 0805 | VBUS (Fig 8-2). 25 V because the barrel can be 12 V (s8.2.2.3) | Placed. 12 V bias derating unchecked |
+| C507-C510 | 100nF + 3x 10uF 25 V 0805 | PMID (Fig 8-2; "up to 3.3 A input current"). Backup-mode 2x33 uF POSCAP not fitted | Placed. Same caveat |
+| C511-C516 | 100nF + 5x 10uF, 0603 10 V | SYS (Fig 8-2; "up to 5 A charging"). The 100 nF at PMID and SYS is the pair s8.4.2 calls critical: same layer, closest to the pins | Placed. SYS reaches 4.55 V with charging disabled; derating unchecked |
+| C517 / C518 | 2x 10uF | BAT (Table 5-1: "2 pieces of 10uF") | Placed |
+| C519 | 4.7uF 10 V | REGN to power ground (Table 5-1) | Placed |
+| C520 | 1nF 50 V 0402 | SDRV to GND when no ship FET (Table 5-1). `SFET_PRESENT` stays 0 | Placed |
+| L500 | 1uH, Coilcraft XFL4020-102MEC | Same part as U8's L1. DCR 11.9 mOhm max, Isat 4.5 A, against ICHG up to 3 A plus about 0.9 A half-ripple | Placed |
+| D500 / D501 | SMAJ15A-E3/61 | Input TVS per port; VRWM 15 V clears a 12 V adapter, VC 24.4 V stays under the 30 V abs max of VAC/VBUS and Q500/Q501 | Placed. Cathode band vs footprint not checked |
+| R30 | 1.5k | Charge LED D5 on STAT; see Status LEDs below | Placed |
+| R39 | 2.2k to +3V3 | **CHG_INT** pull-up (was FG_ALRT). INT is an active-low 256 us pulse; 1.5 mA only while low, under the 5 mA VOL limit. TI suggests 10k; left at 2.2k since it was already placed. Never pull to `+VSYS`/`+VBAT` | Placed on `connectivity.kicad_sch`; firmware needs a falling-edge interrupt |
 
-CTG tied to GND, QSTRT tied to GND, CELL left unconnected (correct for the
-single-cell MAX17048 variant) -- no passives involved in any of those three.
+QON and D+/D- are left unconnected (QON has an internal pull-up about 200 k; D+/D- serve BC1.2 on VAC1 only and the
+barrel has no data lines). No SDRV FET, no BATP cap, no input snubber, no gate zener: reasons in `power_bms_notes.md`.
 
 ## TI TPS7A0233PDBVR (wristband LDO, U5)
 
@@ -361,7 +369,7 @@ LIS3MDL / LIS2DH on 2026-11-18.
 | R414 / R415 | 0R / 0R DNP | IIS2DLPC SA0 strap: high = 0x19 (DNP GND = 0x18), DocID031788 Rev 4 sec 6 | Placed |
 | R407-R410 | 0R | Per-sensor SCL/SDA isolation links | Placed |
 
-## Status LEDs (bay-station indicators, D4-D7, D400, D401)
+## Status LEDs (bay-station indicators)
 
 Series resistors computed from each Kingbright datasheet's VF at IF = 2 mA and
 the real drive rail (replaces the indicative 1k); reasoning in `decisions.md`,
@@ -369,8 +377,7 @@ the real drive rail (replaces the indicative 1k); reasoning in `decisions.md`,
 
 | Passive | Value | Drive | Current |
 |---|---|---|---|
-| R29 / R30 | 1.5k | `+VSYS` -> D4 / D5 -> MCP73871 STAT1 / STAT2 (open-drain sink) | ~2 mA on adapter, ~1.1 mA on battery |
-| R31 | 1k | `+5V_IN` -> D6 -> ~PG. PG must not be pulled above VIN (DS20002090E sec 5.2.4) | ~2.2 mA |
+| R30 | 1.5k | `+VSYS` -> D5 -> BQ25798 STAT (open-drain sink). R29/D4 (STAT1/LBO) and R31/D6 (PG) removed 2026-12-23: the BQ25798 has one STAT pin and no PG | ~1-2 mA (not recomputed for the BQ25798) |
 | R32 / R400 / R401 | 1.2k | GPIO (nRF9151 P0.30 / P0.31, BT840 P0.02) -> R -> LED -> GND, active high | ~1.1 mA (0.7-1.5 mA); standard drive IOH >= 1 mA (nRF9151 PS *GPIO*) |
 
 ## Summary: what changed this pass

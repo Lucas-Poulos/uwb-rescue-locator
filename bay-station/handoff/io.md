@@ -5,7 +5,8 @@ Branch: `worktree-agent-a7426cfbb677d0e64` (merged `redesign/nrf9151-host` for
 Python emitters kept in the session scratchpad (not committed -- this board's
 sheets are hand-edited, and the emitters only reproduce the existing KiCad 10
 s-expression format). Existing symbol UUIDs were kept for every surviving part
-(U10, U11, C35, C36, D4-D7, R29-R32, TP1-TP21, H1-H4).
+(U10, U11, C35, C36, D4-D7, R29-R32, TP1-TP21, H1-H4; D4, D6, R29 and R31
+were removed again on 2026-12-23, see Indicators).
 
 ## 1. Summary of changes
 
@@ -52,9 +53,11 @@ untouched. Component count did not drop to zero (no `extends` failure).
   has an internal pull-up; C36 100nF + C403 10uF at pin 8 (sec 3: "100 nF
   ceramic, 10 uF aluminum"); C404 100nF Vdd_IO (extra); INT1 -> `ACC_INT1`,
   INT2 -> `ACC_INT2`.
-- **Addresses vs MAX17048:** MAX17048 is fixed **0x36** (19-6171 Rev 7,
-  "Slave Address": `0110110`, 0x6C/0x6D with R/W). 0x36 / 0x1C / 0x19 are
-  distinct, and so are both alternate strap positions (0x1E, 0x18).
+- **I2C addresses:** sensors as strapped here (0x1C / 0x19 at the time;
+  now IIS2MDC 0x1E and IIS2DLPC 0x19, see `orientation.kicad_sch`) must stay
+  distinct from the charger, BQ25798 **0x6B** (SLUSDV2C s7.3.14.5), and the
+  pack's BQ27742 **0x55** (GlobTek spec Rev A4). The MAX17048 (0x36) this
+  note once checked against is gone.
 - **Rework:** R407/R408 (U10 SCL/SDA) and R409/R410 (U11 SCL/SDA) 0R links
   from `I2C_SCL`/`I2C_SDA`; R411 0R `+3V3` -> `+3V3_SNS` current-measure break
   with local test pad TP121 and a PWR_FLAG (#FLG400, ERC only).
@@ -68,33 +71,30 @@ untouched. Component count did not drop to zero (no `extends` failure).
 
 ### `indicators.kicad_sch`
 
-Wired. Drive topology decided from the MCP73871 datasheet (DS20002090E):
+Wired. Charger status LED topology from the BQ25798 datasheet (SLUSDV2C,
+2026-12-23; the MCP73871 three-LED scheme is gone):
 
 | LED | Net / drive | Rail | Part | R | I (typ, range) |
 |---|---|---|---|---|---|
-| D4 | `nSTAT1_LBO` sinks | `+VSYS` | Kingbright APT2012LSECK/J3-PRV hyper red | R29 1.5k | 2.0 mA adapter; 1.1 mA at VBAT 3.6 V |
-| D5 | `nSTAT2` sinks | `+VSYS` | Kingbright APTD2012LCGCK green | R30 1.5k | 1.9 mA (1.6 at VF max) |
-| D6 | `nPG` sinks | `+5V_IN` | Kingbright APT2012LVBC/D blue | R31 1k | 2.2 mA (1.6 at VIN 4.75 / VF 3.0) |
+| D5 | `CHG_STAT` sinks (BQ25798 STAT, U1 pin 1) | `+VSYS` | Kingbright APTD2012LCGCK green | R30 1.5k | ~1-1.5 mA over VSYS 3.5-4.4 V |
 | D7 | `LED_SYS` sources (active high) | nRF9151 GPIO | APTD2012LCGCK green | R32 1.2k | 1.1 mA (0.7-1.5) |
 | D400 | `LED_LTE` sources | nRF9151 GPIO | APT2012LSYCK/J3-PRV yellow | R400 1.2k | 1.1 mA (0.7-1.5) |
 | D401 | `LED_LINK` sources | BT840 GPIO | APT2012LSECK/J3-PRV hyper red | R401 1.2k | 1.2 mA (0.7-1.5) |
 
 Why those rails:
-- STAT1/STAT2/PG are open-drain sinks, ISINK max 35 mA, VOL 0.4 V typ @
-  4 mA (DC table "Status Indicators"; sec 3.10-3.12). Abs max for all pins is
-  -0.3 V to VDD+0.3 V, VDD = VIN or VBAT -- `+VSYS` (MCP73871 OUT) never
-  exceeds that, `+3V3` would be marginal at a 3.0 V cell.
-- **PG must not be pulled above VIN** -- sec 5.2.4: "there is a diode path
-  back to VIN". So D6 hangs off `+5V_IN`; an LED from `+VSYS` would back-feed
-  the input and glow on battery.
+- STAT is open-drain, 6 V abs max (SLUSDV2C s6.1). LOW = charging, HIGH = done /
+  HIZ / disabled, 1 Hz blink = charge-suspend fault (s7.3.11.1, Table 7-11).
+  `+VSYS` stays below 6 V in 1S operation. D4 (STAT1/LBO) and D6 (PG) are gone:
+  the BQ25798 has no PG or LBO pin, so input-present and low-battery come
+  from PG_STAT (REG1B) and VBAT_ADC over I2C.
 - GPIO LEDs source from the pin to GND so an unpowered MCU is never back-fed
   through an LED from +3V3, and are sized for <= 1.5 mA so standard drive is
   enough.
-- VF values are the Kingbright datasheet values at IF = 2 mA (all four parts
-  are specified at 2 mA): LSECK 1.5/1.8/2.1 V (DSAN8393 V.8A), LSYCK
+- VF values are the Kingbright datasheet values at IF = 2 mA (all parts are
+  specified at 2 mA): LSECK 1.5/1.8/2.1 V (DSAN8393 V.8A), LSYCK
   1.5/1.85/2.1 V (DSAN8395 V.5B), APTD2012LCGCK 1.5/1.9/2.1 V (DSAO7908
-  V.7B), LVBC/D 2.2/2.65/3.0 V (DSAN8396 V.8B). All 0805 (2.0 x 1.25 mm),
-  -40..+85 degC, IF(DC) max 30 mA. Downloaded from kingbrightusa.com and read.
+  V.7B). All 0805 (2.0 x 1.25 mm), -40..+85 degC, IF(DC) max 30 mA.
+  Downloaded from kingbrightusa.com and read.
 
 ### `testpoints.kicad_sch` (A4 -> A3)
 
@@ -108,7 +108,7 @@ Why those rails:
   TP13 `IRQ_A0` -> `UWB_IRQ0`, TP14 `ANCHOR_RSTn` -> `UWB_RST_N`, TP15-18
   `CS_A0..3` -> `UWB_CS0_N..3_N`, TP19-21 `IRQ_A1..3` -> `UWB_IRQ1..3`.
 - Added TP100-TP175: every net in net-contract sections 1-7, extra rail pads
-  at far ends of `+3V3` and `+VSYS`, `+5V_IN`, two GND probe-spring pairs
+  at far ends of `+3V3` and `+VSYS`, `+VBUS_CHG` (was `+5V_IN`), two GND probe-spring pairs
   (TP3+TP110 at the clock, TP111+TP112 at the SPI bus) and one GND pad per
   functional area (TP113-TP119). 66 pads on the sheet + TP121 on orientation.
 - Footprints: rails/GND `TestPoint_Pad_D1.5mm`, signals
@@ -166,11 +166,10 @@ Replace rows 26, 27, 30, 31 and add the rest:
 "Accelerometer (orientation.kicad_sch, U11)",ST LIS2DH,Sensor_Motion:LIS2DH (KiCad default),Package_LGA:LGA-14_2x2mm_P0.35mm_LayoutBorder3x4y (KiCad default),https://www.st.com/resource/en/datasheet/lis2dh.pdf,"Tilt compensation for U10 + knock/move detect on INT1. WIRED 2026-11-17. Pinout verified vs Doc ID 022516 Rev 1 Table 2 (matches KiCad stock symbol; pins 10-14 Res -> GND). I2C 0x19: SDO/SA0 to Vdd_IO via R414 (DNP R415 for 0x18), sec 5.1.1 / Table 14. CS tied high for I2C (sec 3). Decoupling 100nF C36 + 10uF C403 at pin 8 (sec 3). LIFECYCLE UNVERIFIED: a Farnell listing marks LIS2DH no longer manufactured; LIS2DH12 is a different (LGA-12) part -- check ST status before ordering."
 "Orientation decoupling (orientation.kicad_sch, C35 C36 C400-C404)","Ceramic 0603: C35 C36 C400 C402 C404 = 100nF; C401 = 1uF; C403 = 10uF X5R",Device:C (KiCad default),Capacitor_SMD:C_0603_1608Metric (KiCad default),n/a (generic passive -- values from ST),"Values from the ST datasheets, not defaults: LIS3MDL sec 4.1 (C1 100nF, Vdd 100nF + 1uF) and LIS2DH sec 3 (100nF + 10uF at pin 8; ST says aluminium, X5R ceramic used -- check DC-bias derating). C402/C404 on Vdd_IO are extra insurance, DNP-able. MPNs not chosen."
 "Orientation rework 0R links (orientation.kicad_sch, R407-R415)","Generic 0603 0R; R413 and R415 DNP",Device:R (KiCad default),Resistor_SMD:R_0603_1608Metric (KiCad default),n/a (generic passive),"R407/R408 = U10 SCL/SDA isolation, R409/R410 = U11 SCL/SDA isolation, R411 = +3V3 -> +3V3_SNS sensor-rail current break, R412/R413 = U10 SA1 strap (fitted GND / DNP high), R414/R415 = U11 SA0 strap (fitted high / DNP GND)."
-"Status LEDs, red (indicators.kicad_sch, D4 D401)",Kingbright APT2012LSECK/J3-PRV,Device:LED (KiCad 10 default),LED_SMD:LED_0805_2012Metric (KiCad default),https://www.kingbrightusa.com/images/catalog/SPEC/APT2012LSECK-J3-PRV.pdf,"Hyper red AlGaInP 0805, low-current part: VF 1.5/1.8/2.1 V min/typ/max @ IF=2mA, IF(DC) max 30mA, -40..+85 degC (Spec DSAN8393 Rev V.8A, read from the PDF). D4 = charging/LBO (MCP73871 STAT1, from +VSYS), D401 = LED_LINK (BT840 GPIO). Verify cathode mark vs KiCad pad 1 = K at footprint time."
-"Status LEDs, green (indicators.kicad_sch, D5 D7)",Kingbright APTD2012LCGCK,Device:LED (KiCad 10 default),LED_SMD:LED_0805_2012Metric (KiCad default),https://www.kingbrightusa.com/images/catalog/SPEC/APTD2012LCGCK.pdf,"Green AlGaInP 0805 (2.0x1.25mm), VF 1.5/1.9/2.1 V @ IF=2mA, IF(DC) max 30mA, 40deg viewing angle (Spec DSAO7908 Rev V.7B). D5 = charge complete (STAT2), D7 = LED_SYS (nRF9151 GPIO). Chosen over APT2012CGCK because CGCK is only specified at 20mA."
+"Status LED, red (indicators.kicad_sch, D401)",Kingbright APT2012LSECK/J3-PRV,Device:LED (KiCad 10 default),LED_SMD:LED_0805_2012Metric (KiCad default),https://www.kingbrightusa.com/images/catalog/SPEC/APT2012LSECK-J3-PRV.pdf,"Hyper red AlGaInP 0805, low-current part: VF 1.5/1.8/2.1 V min/typ/max @ IF=2mA, IF(DC) max 30mA, -40..+85 degC (Spec DSAN8393 Rev V.8A, read from the PDF). D401 = LED_LINK (BT840 GPIO). D4 (charge/LBO) was removed 2026-12-23. Verify cathode mark vs KiCad pad 1 = K at footprint time."
+"Status LEDs, green (indicators.kicad_sch, D5 D7)",Kingbright APTD2012LCGCK,Device:LED (KiCad 10 default),LED_SMD:LED_0805_2012Metric (KiCad default),https://www.kingbrightusa.com/images/catalog/SPEC/APTD2012LCGCK.pdf,"Green AlGaInP 0805 (2.0x1.25mm), VF 1.5/1.9/2.1 V @ IF=2mA, IF(DC) max 30mA, 40deg viewing angle (Spec DSAO7908 Rev V.7B). D5 = charger status (BQ25798 STAT via CHG_STAT, from +VSYS), D7 = LED_SYS (nRF9151 GPIO). Chosen over APT2012CGCK because CGCK is only specified at 20mA."
 "Status LED, yellow (indicators.kicad_sch, D400)",Kingbright APT2012LSYCK/J3-PRV,Device:LED (KiCad 10 default),LED_SMD:LED_0805_2012Metric (KiCad default),https://www.kingbrightusa.com/images/catalog/SPEC/APT2012LSYCK-J3-PRV.pdf,"Super-bright yellow AlGaInP 0805, VF 1.5/1.85/2.1 V @ IF=2mA, IF(DC) max 30mA (Spec DSAN8395 Rev V.5B). D400 = LED_LTE (nRF9151 GPIO)."
-"Status LED, blue (indicators.kicad_sch, D6)",Kingbright APT2012LVBC/D,Device:LED (KiCad 10 default),LED_SMD:LED_0805_2012Metric (KiCad default),https://www.kingbrightusa.com/images/catalog/SPEC/APT2012LVBC-D.pdf,"Blue InGaN 0805, VF 2.2/2.65/3.0 V @ IF=2mA, IF(DC) max 30mA (Spec DSAN8396 Rev V.8B). D6 = power good (MCP73871 ~PG) driven from +5V_IN, where VF headroom is ample; too high a VF for any 3.3V GPIO LED on this board."
-"LED series resistors (indicators.kicad_sch, R29-R32 R400 R401)","0603 1%: R29 R30 = 1.5k, R31 = 1k, R32 R400 R401 = 1.2k",Device:R (KiCad default),Resistor_SMD:R_0603_1608Metric (KiCad default),n/a (generic passive -- values computed),"Computed from Kingbright VF at the real drive rail (replaces the indicative 1k): R29/R30 +VSYS -> LED -> STAT1/STAT2, (5.0-VF-0.2)/R ~= 2mA on adapter; R31 +5V_IN -> LED -> ~PG, (5.0-2.65-0.2)/1k = 2.2mA (PG must not be pulled above VIN, DS20002090E sec 5.2.4); R32/R400/R401 GPIO -> R -> LED -> GND, ~1.1mA typ, 0.7-1.5mA over VF/VOH spread, assuming 3.3V GPIO."
+"LED series resistors (indicators.kicad_sch, R30 R32 R400 R401)","0603 1%: R30 = 1.5k, R32 R400 R401 = 1.2k",Device:R (KiCad default),Resistor_SMD:R_0603_1608Metric (KiCad default),n/a (generic passive -- values computed),"Computed from Kingbright VF at the real drive rail (replaces the indicative 1k): R30 +VSYS -> D5 -> STAT, ~1-1.5mA over VSYS 3.5-4.4V (BQ25798 STAT abs max 6 V, SLUSDV2C s6.1); R32/R400/R401 GPIO -> R -> LED -> GND, ~1.1mA typ, 0.7-1.5mA over VF/VOH spread, assuming 3.3V GPIO."
 "Test pads (testpoints.kicad_sch TP1-TP21 TP100-TP175, orientation.kicad_sch TP121)","Bare SMD copper pad, no part",Connector:TestPoint (KiCad default),"TestPoint:TestPoint_Pad_D1.5mm (rails, GND) / TestPoint:TestPoint_Pad_D1.0mm (signals) (KiCad default)",n/a (copper only),"67 pads: every net in docs/net-contract.md sections 1-7, extra rail pads at far rail ends, two GND spring pairs (clock TP3/TP110, SPI TP111/TP112), one GND per functional area (TP113-TP119). Index with expected bring-up values in bay-station/handoff/io.md. in_bom yes in KiCad's symbol but nothing is purchased."
 "Clock probe isolation links (testpoints.kicad_sch, R402-R406)",0402 0R -- DNP by default,Device:R (KiCad default),Resistor_SMD:R_0402_1005Metric (KiCad default),n/a (generic passive),"Keep TP5-TP9 off the TCXO_OUT / UWB_CLK0-3 nets in the default build: the unfitted 0402 pad on the clock trace is the only stub. Fit a 0R only while probing. 0402 (not the 0603 standard) because this sits on the precision clock path, same reasoning as the RF-path 0402 exception."
 "Fiducials (mechanical.kicad_sch, FID1-FID3)","Copper dot, no part",Mechanical:Fiducial (KiCad 10 default),Fiducial:Fiducial_1mm_Mask2mm (KiCad default),n/a,"3 global fiducials, top side, non-collinear at three corners. 1.0mm copper / 2.0mm mask opening. Not in BOM."
@@ -181,20 +180,15 @@ Replace rows 26, 27, 30, 31 and add the rest:
 Move from **Open -> Resolved** ("LED drive rails and GPIO allocation", Critical path section -- resistor half only; GPIO allocation stays with connectivity):
 
 ```markdown
-- **Status LED drive rails and series resistors -- resolved 2026-11-17.**
-  Replaces the indicative 1k. MCP73871 STAT1/STAT2/PG are open-drain sinks
-  (DS20002090E sec 3.10-3.12; ISINK max 35 mA, VOL 0.4 V typ @ 4 mA), so the
-  LED anode rail is a choice, and it is constrained two ways: every pin's
-  abs max is -0.3 V to VDD+0.3 V with VDD = VIN or VBAT, and **PG "must not
-  be pulled up higher than VIN because there is a diode path back to VIN"**
-  (sec 5.2.4). Hence D4 (STAT1, red) and D5 (STAT2, green) from `+VSYS`
-  through 1.5k (~2 mA on adapter, ~1.1 mA on battery), D6 (PG, blue) from
-  `+5V_IN` through 1k (~2.2 mA). The host/radio LEDs D7 `LED_SYS`, D400
-  `LED_LTE`, D401 `LED_LINK` are GPIO-sourced, active high, 1.2k for
+- **Status LED drive rails and series resistors -- resolved 2026-11-17,
+  reworked 2026-12-23.** The charger's status output is an open-drain sink,
+  so the LED anode rail is a choice. With the BQ25798 (STAT, 6 V abs max,
+  SLUSDV2C s6.1) D5 hangs off `+VSYS` through R30 1.5k (~1-1.5 mA); D4 and D6
+  (MCP73871 STAT1/LBO and PG) are removed. The host/radio LEDs D7 `LED_SYS`,
+  D400 `LED_LTE`, D401 `LED_LINK` are GPIO-sourced, active high, 1.2k for
   ~1.1 mA (0.7-1.5 mA spread) so standard drive suffices. Parts are
   Kingbright low-current 0805s specified at IF = 2 mA (APT2012LSECK/J3-PRV,
-  APTD2012LCGCK, APT2012LSYCK/J3-PRV, APT2012LVBC/D), VF read from each
-  datasheet. Open caveat: assumes the nRF9151 GPIO runs at 3.3 V.
+  APTD2012LCGCK, APT2012LSYCK/J3-PRV), VF read from each datasheet. Open caveat: assumes the nRF9151 GPIO runs at 3.3 V.
 - **Clock test pads behind DNP 0R -- 2026-11-17.** Supersedes "keep TP5-TP9
   as minimal pads on the existing routing". TP5-TP9 now reach `TCXO_OUT` /
   `UWB_CLK0-3` only through DNP 0402 0R links R402-R406 whose pad sits on
@@ -208,7 +202,7 @@ Move from **Open -> Resolved** ("LED drive rails and GPIO allocation", Critical 
   shorted unrelated test points together on the schematic.
 - **Orientation sheet (was GNSS / Orientation), 2026-11-17.** MAX-M10S U9 and
   its C32-C34 removed (GNSS now from the nRF9151). LIS3MDL 0x1C and LIS2DH
-  0x19 strapped, distinct from MAX17048 0x36 (19-6171 Rev 7); each sensor
+  0x19 strapped, distinct from the other devices on the bus; each sensor
   has its own SCL/SDA 0R and a shared `+3V3_SNS` current break.
 ```
 
@@ -223,35 +217,33 @@ New **Open** items:
 - **Mounting holes: ground or not.** H1-H4 are NPTH with no net. Recommended:
   plated `MountingHole_3.2mm_M3_Pad_Via` to GND, optionally via a 0R per hole
   to break a ground loop through a metal frame. Decide with the enclosure.
-- **MCP73871 orderable variant / LBO.** D4 doubles as a low-battery LED only
-  if the ordered suffix enables LBO (sec 3.13, third option character).
-  Variant not yet chosen.
 ```
 
 ## 4. net-contract.md changes requested
 
-- **Add `+5V_IN` to section 1 (Rails).** It already exists as a global label
-  on power_bms (MCP73871 IN, barrel/USB-C input), and indicators now uses it
-  for D6 because PG must not be pulled above VIN. It also has a test pad
-  (TP104). No rename.
+- **`+5V_IN` was renamed `+VBUS_CHG` on 2026-12-23** (shared VBUS after the two
+  ACFET pairs, BQ25798 VBUS; test pad TP104). Indicators no longer uses it
+  (D6 is gone). Section 1 (Rails) of the contract should list `+VBUS_CHG`,
+  `+VIN_BARREL`, `+VBUS_USB` and `+VBAT` instead of `+5V_IN`.
 - No other new cross-sheet nets. Sheet-local only: `+3V3_SNS`,
   `U10_SCL/SDA/SA1/C1`, `U11_SCL/SDA/SA0` (orientation).
 
 ## 5. For other sheet owners
 
-- **power**: rename `FG_SCL`/`FG_SDA` -> `I2C_SCL`/`I2C_SDA` (contract). Keep
-  `+5V_IN` spelled exactly (indicators + TP104 use it). Add local test pads on
-  `+VBATT_PROT`, `BATT_RAW`, `VPCC`, `THERM` if you want them -- not contract
-  nets, so I did not. `+VBAT_LTE` needs its current break; TP100 is the rail pad.
+- **power**: rename `FG_SCL`/`FG_SDA` -> `I2C_SCL`/`I2C_SDA` (contract).
+  (2026-12-23: local pads TP415 `+VBAT`, TP416 `CHG_TS`, TP417 `CHG_REGN` are
+  on power_bms; TP104 is `+VBUS_CHG`.) `+VBAT_LTE` needs its current break;
+  TP100 is the rail pad.
 - **regulation**: the rail must be labelled `+3V3` (TP1 previously read
   `+3V3_SYS` and the regulation title still says `+3V3_SYS`).
 - **connectivity**: allocate GPIOs for `LED_SYS`, `LED_LTE` (nRF9151) and
-  `LED_LINK` (BT840) -- active high, ~1.1 mA each. If `nSTAT1_LBO`/`nSTAT2`/
-  `nPG` go to GPIOs, do not tap them raw: when the output is off the node
+  `LED_LINK` (BT840) -- active high, ~1.1 mA each. If `CHG_STAT` ever goes to
+  a GPIO, do not tap it raw: when the output is off the node
   floats up to ~`+VSYS - VF` (~3.2 V, more with VF at min) -- add a series R
   or a divider/clamp. Confirm the nRF9151 GPIO voltage is 3.3 V (VIO =
-  `+3V3`) -- the LED resistors assume it. Pull-ups R37/R38 now serve
-  LIS3MDL + LIS2DH + MAX17048 only.
+  `+3V3`) -- the LED resistors assume it. Pull-ups R37/R38 serve the
+  magnetometer, accelerometer, BQ25798 and the pack gauge on the shared bus
+  (R39 is the `CHG_INT` pull-up).
 - **uwb / clock**: the clock pads TP5-TP9 are behind R402-R406; place each
   0402 pad directly on the respective trace (at the TCXO output and at each
   DW3210 XTI after the AC-coupling cap) and include the pad in the
@@ -299,10 +291,10 @@ Clock pads read nothing until their DNP 0R is fitted.
 | TP1 | `+3V3` | Main 3.3V rail from TPS62A02 (regulation). Check first when anything misbehaves. | 3.30 V +/-3% with load; ripple < 30 mVpp |
 | TP101 | `+3V3` | +3V3 at the far end of the UWB array: IR drop across four DW3210. | within 50 mV of TP1 during TX bursts |
 | TP102 | `+3V3` | +3V3 at the nRF9151 / BT840 end. | within 50 mV of TP1 |
-| TP2 | `+VSYS` | Unregulated system rail out of the MCP73871 power path (power_bms). | ~4.5-5.0 V on adapter; = VBAT (3.0-4.2 V) on battery |
+| TP2 | `+VSYS` | System rail out of the BQ25798 `SYS` (power_bms). | With an input and charging off: VSYSMAX_REG step (4.268/4.40/4.55 V); on battery = pack voltage minus the BATFET drop |
 | TP103 | `+VSYS` | +VSYS at the regulator inputs: drop along the system feed. | within 100 mV of TP2 |
 | TP100 | `+VBAT_LTE` | nRF9151 VBAT supply (LTE PA peaks). Pair with the regulation sheet current break. | per regulation sheet (nRF9151 VBAT range, verify PS); droop during LTE TX burst on a scope |
-| TP104 | `+5V_IN` | Adapter / USB input = MCP73871 IN (also D6 PG LED rail). | 4.75-5.25 V with adapter, 0 V on battery |
+| TP104 | `+VBUS_CHG` | Shared VBUS after the Q500/Q501 ACFET pairs = BQ25798 VBUS. | Adapter (5-12 V) or USB voltage minus the ACFET drop; 0 V with neither |
 | TP3 | `GND` | Clock scope ground #1: short ground-spring next to TCXO/clock pads. | 0 V |
 | TP110 | `GND` | Clock scope ground #2: second spring point at the anchor clock pads. | 0 V |
 | TP111 | `GND` | SPI scope ground #1: spring ground beside UWB_SCK. | 0 V |
@@ -329,13 +321,13 @@ Clock pads read nothing until their DNP 0R is fitted.
 | TP14 | `UWB_RST_N` | Shared DW3210 RSTn (open-drain). | low during reset, then released high by the DW3210s |
 | TP130 | `UWB_WAKEUP` | Shared DW3210 WAKEUP. | low idle; high pulse to wake from sleep |
 | TP131 | `UWB_SYNC` | Shared SYNC/OSTR (use still open in decisions.md). | low unless firmware uses SYNC |
-| TP140 | `I2C_SCL` | Shared I2C SCL (MAX17048 0x36, LIS3MDL 0x1C, LIS2DH 0x19). | idle 3.3 V; 100/400 kHz bursts; rise time < 300 ns @400k |
-| TP141 | `I2C_SDA` | Shared I2C SDA. | idle 3.3 V; ACKs from 0x19, 0x1C, 0x36 on a bus scan |
+| TP140 | `I2C_SCL` | Shared I2C SCL (BQ25798 0x6B, pack 0x55, plus the orientation sensors). | idle 3.3 V; 100/400 kHz bursts; rise time < 300 ns @400k |
+| TP141 | `I2C_SDA` | Shared I2C SDA. | idle 3.3 V; ACKs from 0x6B, the sensors, and 0x55 with the pack on a bus scan |
 | TP142 | `MAG_DRDY` | LIS3MDL DRDY. | toggles at the set ODR once U10 is running |
 | TP143 | `MAG_INT` | LIS3MDL INT. | low unless threshold interrupt configured |
 | TP144 | `ACC_INT1` | LIS2DH INT1 (knock / move detect). | pulses when the board is tapped (after config) |
 | TP145 | `ACC_INT2` | LIS2DH INT2. | low unless configured |
-| TP146 | `FG_ALRT` | MAX17048 ALRT (open-drain, R39 pull-up). | idle 3.3 V; low on SOC/voltage alert |
+| TP146 | `CHG_INT` | BQ25798 /INT (open-drain, R39 pull-up) to nRF9151 P0.27. | idle 3.3 V; 256 us low pulse per event, not a level |
 | TP5 | `TCXO_OUT` | Raw TCXO output before the 1:4 buffer. (behind DNP R402) | fit R402 first; 38.4 MHz, amplitude per TCXO datasheet (clipped sine) |
 | TP6 | `UWB_CLK0` | Buffer output to A0 (center) XTI, after AC coupling. (behind DNP R403) | fit R403 first; 38.4 MHz, 0.8 V to VDD2 Vpp at XTI (DW3000 DS Table 10) |
 | TP7 | `UWB_CLK1` | Buffer output to A1 XTI. (behind DNP R404) | as TP6; compare skew to TP6 |
@@ -356,9 +348,7 @@ Clock pads read nothing until their DNP 0R is fitted.
 | TP165 | `DBG_UART_TX` | nRF9151 log/shell UART TX. | idle high; boot banner at power-up |
 | TP166 | `DBG_UART_RX` | nRF9151 log/shell UART RX. | idle high |
 | TP167 | `BTN_USER` | User button (active low). | 3.3 V released, 0 V pressed; short to GND to fake a press |
-| TP170 | `nSTAT1_LBO` | MCP73871 STAT1/LBO (open-drain, D4). | low while charging; else ~VSYS-VF through D4 |
-| TP171 | `nSTAT2` | MCP73871 STAT2 (open-drain, D5). | low when charge complete |
-| TP172 | `nPG` | MCP73871 ~PG (pseudo open-drain, D6). | low with adapter present |
+| TP170 | `CHG_STAT` | BQ25798 STAT (open-drain, D5). | low while charging; high (via D5) when done / disabled; 1 Hz blink = fault. (Pad cut 2026-11-18: probe D5 instead; TP171/TP172 `nSTAT2`/`nPG` no longer exist.) |
 | TP173 | `LED_SYS` | nRF9151 system LED drive (D7). | 3.3 V = LED on (active high) |
 | TP174 | `LED_LTE` | nRF9151 LTE LED drive (D400). | 3.3 V = LED on |
 | TP175 | `LED_LINK` | BT840 BLE-link LED drive (D401). | 3.3 V = LED on |

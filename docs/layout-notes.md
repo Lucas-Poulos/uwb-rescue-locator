@@ -52,10 +52,10 @@ y 0  +-J21 SMA-+ H1 +-J23 SMA-+ +--BT840--+ J35        GNSS LNA     D7 D400 D401
      | A1 (15,14)   A3 (37,14)| | antenna | J32  J11 (82.5,14) GNSS u.FL   SW12  J1 jack (edge)
      |  TL cluster   TR cluster| +---------+      SW11              U2  D1
 y 28 |                         |  nRF9151 U20 (66,28)  J10 (79.5,25.5) LTE u.FL   U40 L300 J31  U1   J2 USB-C (edge)
-y 36 | U30 TCXO  U31 buf  U10 U11  SWD J3 J34 J33  SIM J12 (80,48)  U23   Q1 D3
-y 48 |                         |  SW2                  J30   U8 (104,48) L1       BT1 (edge)
+y 36 | U30 TCXO  U31 buf  U10 U11  SWD J3 J34 J33  SIM J12 (80,48)  U23   (old Q1 D3)
+y 48 |                         |  SW2                  J30   U8 (104,48) L1       (old BT1, edge)
 y 54 | A2 (15,54)    A0 (37,54)|                                 R/C
-y 68 +-J22 SMA-+ H2 +-J20 SMA-+------ test pad bank ------- D4 D5 D6 -- H4  <- south edge
+y 68 +-J22 SMA-+ H2 +-J20 SMA-+------ test pad bank ------- D5 -- H4  <- south edge
 ```
 
 * **West (x 0-52): the UWB block**, a 2 x 2 array of DW3210 clusters. South chips U4 (A0) at
@@ -68,8 +68,8 @@ y 68 +-J22 SMA-+ H2 +-J20 SMA-+------ test pad bank ------- D4 D5 D6 -- H4  <- s
   programming headers south of the nRF. The two u.FL connectors are *not* on an edge any more: they sit
   beside the nRF9151 RF pins (J10 LTE at (79.5, 25.5), J11 GNSS at (82.5, 14)); see "Host" for why that is
   allowed. The sketch above is schematic, not to scale; the renders are the reference.
-* **East (x 96-128): power.** Barrel jack J1 and USB-C J2 on the east edge, charger U1, 3V3 buck
-  U8 and the battery connector BT1.
+* **East (x 96-128): power.** Barrel jack J1 and USB-C J2 on the east edge, charger U1 (BQ25798; not yet
+  placed), 3V3 buck U8 and the pack connector J500 (replaces BT1; not yet placed).
 
 ## Block rationale
 
@@ -182,11 +182,12 @@ engineering guidance, not ST numbers. Moving U10/U11 east to shorten the 80-97 m
 
 ### Power (`power_bms_notes.md`, `regulation_notes.md`)
 
-Flow runs east edge -> west: J1/J2 (east edge) -> D1/D2 -> U1 charger (112, 34) -> +VSYS -> U8
-(104, 48) and U40 (84.5, 33) -> +3V3 west to the array. BT1 JST is on the east edge (battery cable
-leaves the board), Q1/D3/U2 next to it. U8: SW pin -> L1 is 3.6 mm and L1 -> C21 2.4 mm (pad centres; 8.8 mm total in the first pass), input cap C20 2.4 mm from
-VIN; the feedback divider R8 is by the output, not adjacent to the SW pin (its FB distance was not re-measured). Charger LEDs D4-D6 are on
-the south edge with their resistors. LEDs D7/D400/D401 and SW12 are on the north edge east of
+Flow runs east edge -> west: J1/J2 (east edge) -> D500/D501 and Q500/Q501 -> U1 BQ25798 (112, 34, the old
+MCP73871 position, not re-placed) -> +VSYS -> U8 (104, 48) and U40 (84.5, 33) -> +3V3 west to the array.
+The pack connector J500 is meant for the east edge (battery cable leaves the board); its placement is
+not done. The old Q1/D3/U2 next to BT1 are removed. U8: SW pin -> L1 is 3.6 mm and L1 -> C21 2.4 mm (pad centres; 8.8 mm total in the first pass), input cap C20 2.4 mm from
+VIN; the feedback divider R8 is by the output, not adjacent to the SW pin (its FB distance was not re-measured). The charger status LED D5
+(BQ25798 STAT, via R30) is on the south edge; D4/D6 are removed. LEDs D7/D400/D401 and SW12 are on the north edge east of
 the GNSS parts where a lid can show them (**enclosure not designed: all UI positions are
 provisional**).
 
@@ -218,7 +219,7 @@ footprint; a rotation of 90 turns +Y toward east):
 |---|---|---|---|
 | J1 barrel jack CUI/Same Sky PJ-063AH | Drawing p.2: recommended PCB layout has pin 1 (centre pin) slot at the top, pin 2 at 6 mm, the shield slots at 7 mm and the 1.6 mm locating hole 3 mm from the bottom of a 12 mm layout; the isometric view (read by eye) shows the barrel opening on the face away from the solder tails. Fab outline y -1.05..12.05, so the plug enters at +Y (jack insertion depth 8.3 mm). | confirmed from the drawing; not from the 3D model | rot 90 on the east edge, front face at x = 127.8 (edge 128): the cable exits outward |
 | J2 USB-C GCT USB4125-xx-x (6P power-only, top-mount horizontal) | Drawing p.1: the six contact pads (B12 B9 B5 A5 A9 A12) and the two rear shield tails are at the top of the recommended layout, two more shield tails 3.8 mm in front, and the plug-and-receptacle view shows the plug entering the face opposite the contact pads. Footprint: signal pads y = -3.08, shield tails y = -3.0 / +0.8, fab y -3.45..3.45, so the opening is the +Y end. | confirmed from the drawing (opening inferred from the mating view) | rot 90 on the east edge, shell front at x = 127.95 |
-| BT1 JST PH S2B-PH-K (side entry) | JST's datasheet could not be fetched here (`jst-mfg.com` blocked the download). Footprint geometry only: pads at y = 0, a solder-tail block y -1.35..0.25 and the housing y 0.25..6.25 with the pin-1 marker inside it, so the plug is assumed to enter at the +Y end. | **unverified** | rot 90 on the east edge, housing front at x = 127.95; check against the JST drawing before ordering |
+| J500 Molex 39-28-1043 pack connector (2026-12-23; replaces BT1 JST PH S2B-PH-K) | Mating direction and footprint not verified: the Molex drawing could not be fetched, and the old JST geometry (pads at y = 0, housing y 0.25..6.25, plug assumed at +Y) no longer applies. | **unverified** | not placed yet; the east-edge spot is the old BT1 position. Check the Molex drawing before ordering |
 | J12 nano-SIM GCT SIM8060-6-0-14-00 | **Hinged** socket (footprint description and drawing p.1/2: "Hinged Type, SMT, 6 Pin, 1.43 mm profile"; steps: slide lid LOCK -> OPEN, open lid, card chip-face down, close, slide to LOCK). The card is loaded from above, so there is no insertion edge and the first pass's assumption is moot. The hinge side was not determined (read from neither the drawing nor a model: the part's STEP file is not in the installed KiCad library). | confirmed hinged/top-loaded; hinge side unverified | rot 0, contact row toward the nRF; needs ~14 x 12.4 mm clear above it for the lid |
 | J10/J11 u.FL (Hirose U.FL-R-SMT-1, vertical) | Footprint name and symmetric courtyard say vertical (top) mating; the Hirose drawing was not opened. | footprint name only | interior, beside the nRF RF pins |
 
@@ -244,7 +245,7 @@ f0beef2. All figures from `scripts/layout/layout_metrics.py` on the final board.
 
 Largest remaining nets (MST): +3V3 ~235 mm (34 pads), the six shared UWB nets (70-102 mm), I2C (SDA 85, SCL 79 mm: the gauge U2
 is at the battery and the sensors are in the array centre), +VSYS 69, LED_LINK 53 (LED row on the north edge,
-50 mm from the nRF pin), FG_ALRT 43.
+50 mm from the nRF pin), CHG_INT 43 (the old FG_ALRT figure, not re-measured).
 
 ### Worst parts by distance to their connections (farthest pad to nearest connection / mean)
 
@@ -253,10 +254,10 @@ at its north side x ~ 66; UI positions are provisional, an enclosure decision, s
 R217-R219/R150-R154 (0R/DNP series legs of the per-anchor and shared bus nets: one pad is at the chip, the other
 at the nRF, so ~21-36 mm is the bus length itself, not a misplacement); R225 32.2 (+3V3 -> TCXO feed, the far end is the
 3V3 rail); R143/R144/R145/R314 (BT840 UART/IRQ series legs, 20-23 mm: U3's UART pins are on its far side); U20 30.0
-(its bus pins to the DW3210 array); U1 26.6 (charger to the far end of the +VSYS/+5V rails); U4-U7 22 (the bus);
+(its bus pins to the DW3210 array); U1 26.6 (charger to the far end of the +VSYS/+VBUS rails); U4-U7 22 (the bus);
 R231/R233/C24/C26 show 20-21 mm because the R -> C leg of the clock link is itself ~20 mm (deliberate, it is the
-buffer-to-chip run); J33 20.8 (debug UART header at the south edge, nRF at north), D4/D6/R31 19.6-19.7 (charger LEDs on the
-south edge, by design). The DNP load-switch parts around U21 (U21, R102-R104, C105, C106, R155) were 13-23 mm from the nRF
+buffer-to-chip run); J33 20.8 (debug UART header at the south edge, nRF at north), D4/D6/R31 19.6-19.7 (old charger LEDs on the
+south edge, by design; now D5/R30, figure not re-measured). The DNP load-switch parts around U21 (U21, R102-R104, C105, C106, R155) were 13-23 mm from the nRF
 in the first pass (they did not fit their region); they are now a compact cluster at (52-59, 18-30), 2-4 mm between
 members, 6-10 mm from U20's west pin 65 (+3V3_NRF) (they are placed with the pin-critical host
 parts, before the test pads).
@@ -279,15 +280,15 @@ polarity convention will have to flip pad 2/pad 1 explicitly, which the placemen
 * copper_edge_clearance: **20 errors, all four SMA footprints x 5 pads**: the Linx pads start at
   the board edge by design (footprint origin on the edge line) and `.kicad_pro` requires 0.5 mm.
   Expected until the SMA launch is redesigned/simulated.
-* silk_edge_clearance 6 (BT1 silk at the edge), silk_overlap 199, silk_over_copper 199: reference
+* silk_edge_clearance 6 (old BT1 silk at the edge), silk_overlap 199, silk_over_copper 199: reference
   text and silk outlines; the silk script owns these.
 * unconnected items: 499 (no routing).
 * The stackup, netclass set (only `Default` exists in this project) and `.kicad_pro` are unchanged.
 
 ## Not verified / assumptions to check (flag, not invention)
 
-1. **BT1 (JST PH side entry) mating direction** is from the footprint geometry only (JST's PDF was not
-   reachable). J1 and J2 are confirmed from the vendor drawings (see "Connectors"); J12 is hinged, so there is no
+1. **J500 pack connector (replaces the JST PH BT1) mating direction** is unverified: the Molex 39-28-1043
+   drawing could not be fetched. J1 and J2 are confirmed from the vendor drawings (see "Connectors"); J12 is hinged, so there is no
    edge to point at, but its lid hinge side and the clearance above it are unverified.
 2. **SMA footprint is a PLACEHOLDER** (`SMA_Linx_CONSMA020.042-G_EdgeMount_PLACEHOLDER`): the
    1.52 mm centre pad is far wider than a 50 ohm line and the connector is rated for 1.07 mm
@@ -297,7 +298,7 @@ polarity convention will have to flip pad 2/pad 1 explicitly, which the placemen
    10 mm side clearance; Fanstel's drawing was not re-read here.
 4. **DW3210 land pattern and the Fig 35 keep-out** are still the unresolved items in decisions.md;
    the 4 x 4 mm rule area is a placement-stage guard, not the verified copper rule.
-5. **TCXO, MAX17048 and eSIM footprints are placeholders**, so their courtyards (and U30's ~7 mm
+5. **TCXO and eSIM footprints are placeholders** (the MAX17048 placeholder was removed 2026-12-23), so their courtyards (and U30's ~7 mm
    output run) may change.
 6. **Clock-path spread of 4.8 mm** (28.1 / 26.9 / 28.8 / 24.0) still needs a meander on A3 and A1 at routing; nothing
    was routed to prove the equal-length goal, and the numbers are straight pad-centre estimates.

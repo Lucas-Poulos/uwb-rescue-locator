@@ -104,9 +104,11 @@ Raised by the five sheet/firmware handoffs (`bay-station/handoff/*.md`,
   input is 0 dBm abs max. Choose between an LTE-to-GNSS antenna isolation
   budget, a verified 1575 MHz SAW footprint, or an active antenna with an
   integrated SAW and the U24 bypass (R124).
-- **One spare nRF9151 GPIO (P0.24), and all four serial instances are used.** 35
-  GPIO-type signals competed for 32 pins (P0.24 was freed on 2026-11-18, below); the charger status nets were
-  dropped to LEDs only (Resolved below). Anything new -- a second button, a
+- **No spare nRF9151 GPIO, and all four serial instances are used.** 35
+  GPIO-type signals competed for 32 pins. P0.24 was freed on 2026-11-18 and spent on `CHG_EN` on
+  2026-12-23, and P0.27 (the MAX17048 `FG_ALRT` pin) became `CHG_INT` (Resolved, "BQ25798 charger drawn
+  on Power BMS"). Charger status reaches a GPIO only through `CHG_INT`; the STAT pin drives one LED and
+  PG_STAT is read over I2C. Anything new -- a second button, a
   per-anchor reset, the `VSYS_SENSE` divider firmware asked for, a TCXO
   enable -- needs a pin freed elsewhere, an expander, or a move to the BT840.
   ETM trace pins are in use as GPIO, so trace is SWO/RTT only. Candidate ways
@@ -117,8 +119,9 @@ Raised by the five sheet/firmware handoffs (`bay-station/handoff/*.md`,
      `MAG_DRDY` (P0.24) is gone and `MAG_INT` stays. P0.25 could still be freed
      by polling the magnetometer over I2C at the heading rate.
   2. `ACC_INT2` (P0.26, 1 pin): INT1 alone covers knock/move.
-  3. `FG_ALRT` (P0.27, 1 pin): poll the MAX17048 over I2C; the alert is a
-     convenience, not a safety path (the MCP73871 terminates charge itself).
+  3. `CHG_INT` (P0.27, 1 pin): the BQ25798 /INT is a 256 us pulse, and every flag behind it is also
+     in the I2C status registers, so firmware could poll instead. It costs fault latency, not
+     safety: the charger terminates and faults on its own, and `CHG_EN` / the watchdog act in hardware.
   4. `UWB_WAKEUP` (P0.20, 1 pin): DW3000 DS v1.1 Table 2 says SPICSn "can
      also act as a wake-up signal ... out of either SLEEP or DEEPSLEEP", so
      the shared WAKEUP line is redundant if sleep is used at all.
@@ -183,9 +186,6 @@ Raised by the five sheet/firmware handoffs (`bay-station/handoff/*.md`,
 - **RF small parts not chosen:** the active-antenna bias-tee values
   (R122/L100/C122, estimates) and the L101 8.2 nH LQW MPN. (The ESD diodes are chosen:
   TPD1E0B04DPYR, DNP D100/D101 on the LTE/GNSS inputs and fitted D20-D23 on the UWB SMAs.)
-- **MCP73871 orderable variant / LBO.** D4 doubles as a low-battery LED only
-  if the ordered suffix enables LBO (DS20002090E sec 3.13, third option
-  character). Variant not yet chosen. Moot once the BQ25798 swap below is drawn.
 - **Mounting holes: ground or not.** H1-H4 are NPTH with no net. Recommended
   on the mechanical sheet: plated `MountingHole_3.2mm_M3_Pad_Via` to GND,
   optionally through a 0R per hole to break a ground loop through a metal
@@ -198,25 +198,36 @@ From the schematic-only review (warnings W1-W13). The schematic-side fixes are i
 only partly fixed. The TCXO measurement (W8) is the first-article item under "nRF9151 redesign --
 open risks" above.
 
-- **BQ25798 charger redesign -- requirements the review adds (not drawn yet).** The swap itself is
-  decided (Resolved, "Bay-station component calls made 2026-12-22"); the MCP73871 / MAX17048 / Q1
-  circuit is still what the schematic shows. When it is drawn:
-  - **W9, one status pin.** BQ25798 has a single STAT pin, so the two charger LEDs D5/D6 cannot both
-    be driven: drop them, or keep one on STAT. Route **INT to nRF9151 P0.24**, the one spare GPIO
-    (`connectivity_notes.md` section 2, row 11; free as of 2026-12-23). INT is open-drain, so pull it
-    up to `+3V3`, never to `+VSYS` -- the same over-voltage rule as the MCP73871 status nets
-    ("Level shifting and pull-ups" below). That spends the last spare pin.
-  - **W10, input limit and OR-ing.** The USB-C input is Rd-only (no PD, no BC1.2), so the charger
-    cannot learn what the source can supply. Set a **static USB-safe input current limit**
-    (500 mA, the USB 2.0 / Type-C default) through ILIM_HIZ or the register; the exact setting is for
-    the designer to confirm in the BQ25798 datasheet (SLUSDV2C), not read here. VBUS is also not
-    OR-ed with the barrel input in the current circuit: use the BQ25798 dual-input ACDRV1/ACDRV2
-    selection (already the reason it was chosen).
-  - **W1, `+3V3` out of tolerance at low battery.** `+3V3` sags below 3.135 V (3V3 -5 %) as the cell
-    runs down. After the swap, **raise U40's EN off-threshold to about 3.25 V VSYS** (the R308/R309 EN
-    divider, currently 2.91 V off / 3.20 V on) so both rails shut down before `+3V3` leaves tolerance.
-    Re-derive the divider against the TPS63802 EN thresholds (SLVSEU9D s8.5) and re-check the
-    `regulation_notes.md` UVLO paragraph and the Stage 3 UVLO row in `verification-plan.md`.
+- **W1, `+3V3` out of tolerance at low battery (not done).** `+3V3` sags below 3.135 V (3V3 -5 %) as
+  the cell runs down. The BQ25798 swap is now drawn (Resolved, "BQ25798 charger drawn on Power BMS"), so
+  this is the next separate step: **raise U40's EN off-threshold to about 3.25 V VSYS** (the R308/R309
+  EN divider, currently 2.91 V off / 3.20 V on) so both rails shut down before `+3V3` leaves tolerance.
+  Re-derive the divider against the TPS63802 EN thresholds (SLVSEU9D s8.5) and re-check the
+  `regulation_notes.md` UVLO paragraph and the Stage 3 UVLO row in `verification-plan.md`.
+- **J500 (Molex 39-28-1043) footprint and pin numbering unverified.** The part is the 4-pin Mini-Fit Jr
+  2x2 the GlobTek spec (Rev A4) calls for, wired 1 P+, 2 P-, 3 SCL, 4 SDA, but Molex's drawing could not
+  be fetched. The footprint is the stock `Molex_Mini-Fit_Jr_5566-04A_2x02_P4.20mm_Vertical`. Confirm the
+  pad numbering against the Molex drawing **and** the pack's mating-plug pinout before fab: a swapped
+  pin would put up to 4.2 V of pack + on the shared I2C bus, above the nRF9151's 3.6 V VDD_GPIO, or
+  short the pack through a logic line.
+- **Reverse-polarity barrel adapter is not current-limited.** D500 (SMAJ15A, unidirectional) forward-
+  conducts and holds VAC1 to one diode drop below ground; whether that stays inside the BQ25798's -2 V
+  VAC abs max (SLUSDV2C s6.1) at the adapter's short-circuit current was not checked against the SMAJ15A
+  forward curve. There is no fuse or series element, so a reversed adapter is shorted through D500.
+  Accept for a centre-positive keyed jack, or add a PTC/fuse ahead of D500.
+- **CSD87503Q3E (Q500, Q501) footprint is custom -- confirm against TI's land pattern.**
+  `bay_station:TI_DTD0008A_VSON-8_3.3x3.3mm_P0.65mm_DualCommonSource` was built from the SLPS661
+  (Sept 2017) s7.2 drawing as read from the rendered page, because the stock `VSON-8_..._NexFET`
+  footprint merges the two drains. Which of pads 9/10 is Drain 1 versus Drain 2 comes from the drawing,
+  not from words in Table 1. Check it against TI's recommended land pattern (and the symbol's pin 1/3
+  gate assignment) before fab.
+- **BQ25798 D+/D- left no-connect; the datasheet instruction was not found.** SLUSDV2C was searched
+  for how to treat the unused D+/D- pins and no statement turned up, so they are NC (as are QON, which has
+  an internal ~200 k pull-up). BC1.2 runs only on VAC1 and firmware clears AUTO_INDET_EN anyway. Confirm
+  against the datasheet pin table / TI's EVM schematic before fab.
+- **BQ25798 3D model not installed; PCB not updated.** The footprint
+  `Package_DFN_QFN:Texas_RQM0029A_VQFN-29_4x4mm_P0.4mm` matches the datasheet but has no 3D model here.
+  The hand-routed board still needs "Update PCB from Schematic" (37 new footprints, 20 removed).
 - **Wristband VDD 7.0 V abs max against the TVS clamp (W12 follow-up, open).** D3 is now a Vishay
   SMF5V0A-E3-08 (Resolved below), but its VBR max is 7.1 V and VC 9.2 V at 21.7 A, both above the
   MCP73831 VDD absolute maximum of 7.0 V (DS20001984H p2). The TVS limits the surge; it does not
@@ -327,14 +338,14 @@ not settle:
 - **LTE-M service: endpoint, SIM/operator, data budget.** The laptop stays
   primary and the station must run fully with no SIM. Who receives LTE
   reports, at what rate, and on which operator/bands is undecided.
-- **No rail-sense ADC net.** Firmware sees rails only indirectly (MAX17048
-  VCELL, modem `%XVBAT`). A `VSYS_SENSE` divider into an nRF9151 AIN would be a
+- **No rail-sense ADC net.** Firmware sees rails only indirectly (the BQ25798's ADC and the pack's
+  BQ27742, both over I2C, and modem `%XVBAT`; neither register map has been read for this). A `VSYS_SENSE` divider into an nRF9151 AIN would be a
   net-contract change and needs a pin that does not exist today (see "No spare
   nRF9151 GPIOs" above).
 - **Never built.** The NCS skeletons (`firmware/bay-station/`) were not built
   with `west`; Kconfig names, `SPI_DT_SPEC_GET` arity, NUS callback signatures
   and SoC dtsi paths come from docs/upstream `main`, not a pinned NCS tree.
-  IIS2MDC WHO_AM_I, every MAX17048 register/address, and the DW3210 DEV_ID
+  IIS2MDC WHO_AM_I, every BQ25798 (0x6B) and pack BQ27742 (0x55) register, and the DW3210 DEV_ID
   (from Qorvo driver source, not the User Manual) are unverified.
   `firmware/handoff.md`.
 
@@ -392,7 +403,7 @@ not settle:
 - **No level shifters are needed anywhere in this design, on either board.**
   Audited in answer to a direct question, and re-checked for the nRF9151 host.
   The result depends on one choice, recorded here so it does not get reversed
-  by accident: **pull the I2C bus up to `+3V3`, never to `VBATT_PROT`.**
+  by accident: **pull the I2C bus up to `+3V3`, never to `+VBAT` or `+VSYS`.**
 
   Every digital part is 3.3 V-native or 3.3 V-tolerant: DW3210 (VDD1
   1.62-3.6 V, and VDD1 supplies the I/O), nRF9151 (`VDD_GPIO` 1.7-3.6 V, fed
@@ -401,42 +412,39 @@ not settle:
   LMK1C1104 (CLKIN 3.3 V-tolerant at every VDD). The nRF9151's only sub-3.3 V I/O -- the 1.8 V SIM, MAGPIO and
   MIPI RFFE pins -- are sheet-local and talk to 1.8 V parts or nothing.
 
-  The one part that looked like a problem is the **MAX17048 fuel gauge**,
-  whose VDD *is* the battery rail (2.5-4.5 V) because it senses cell voltage
-  through that pin. It is not a problem, for three reasons, all from
-  datasheet 19-6171 Rev 7:
-  - I2C is **open-drain**. No device drives the bus high; the bus voltage is
-    set entirely by the pull-up rail. A part on a 4.2 V supply still sees a
-    3.3 V bus.
-  - Its **VIH is a fixed 1.4 V**, not the usual 0.7*VDD. A 3.3 V bus is read
-    correctly even at full charge.
-  - **SDA/SCL/ALRT are rated -0.3 V to +5.5 V absolute max**, so 3.3 V is
-    well inside.
+  Two parts hang off the battery rail and so look like a problem: the **BQ25798 charger** (BAT is
+  its supply side) and the **pack's BQ27742 gauge** on the `J500` lead. Neither is, from SLUSDV2C and
+  the GlobTek spec (Rev A4):
+  - I2C is **open-drain**. No device drives the bus high; the bus voltage is set entirely by the
+    pull-up rail. A part on a 4.2 V supply still sees a 3.3 V bus.
+  - The BQ25798 reads **VIH 1.3 V / VIL 0.4 V**, so 3.3 V is read correctly, and its logic pins are
+    rated -0.3 to 6 V absolute max (s6.1). The pack's SDA/SCL are rated 5.5 V absolute max and the
+    pack has **no pull-ups of its own**, so the board's pull-ups are the only ones.
 
-  The hazard runs the *other* way: pulling the bus to `VBATT_PROT` would be
-  fine for the MAX17048 but would put ~4.2 V on Nordic GPIO rated to 3.6 V.
+  The hazard runs the *other* way: pulling the bus to `+VBAT` (up to 4.2 V, 4.125 V at the pack's CV)
+  would put that voltage on Nordic GPIO rated to 3.6 V.
 
-  The same over-voltage reasoning is why the MCP73871 status outputs are
-  **not** routed to a GPIO: they are open-drain with LEDs pulled to `+VSYS` /
-  `+5V_IN`, so the off-state node sits near `+VSYS`, above `VDD_GPIO`
-  (`connectivity_notes.md` section 2).
+  The same over-voltage reasoning is why charger status is **not** routed to a GPIO as a level:
+  STAT (open-drain, 6 V abs max) drives D5 through R30 from `+VSYS` and nothing else, and the one
+  line that does reach the nRF9151, `CHG_INT`, is an open-drain pulse pulled up to `+3V3` by R39.
+  (`connectivity_notes.md` section 2.)
 
 - **Pull-ups: three are required.** Placed 2026-09-28 as R37 (SDA), R38
-  (SCL), R39 (ALRT) to `+3V3` on `connectivity.kicad_sch`; before that the
-  bay station had **zero** I2C pull-ups while carrying three devices (MAX17048
-  0x36, then LIS3MDL 0x1C and LIS2DH 0x19, now IIS2MDC 0x1E and IIS2DLPC 0x19).
-  I2C is open-drain and cannot return high
-  without them; ALRT is separately open-drain and needs its own.
+  (SCL), R39 (the interrupt line, `CHG_INT` since 2026-12-23) to `+3V3` on `connectivity.kicad_sch`;
+  before that the bay station had **zero** I2C pull-ups. The bus now carries four devices: BQ25798 0x6B,
+  the pack's BQ27742 0x55, IIS2MDC 0x1E and IIS2DLPC 0x19. I2C is open-drain and cannot return high
+  without pull-ups; `CHG_INT` is separately open-drain and needs its own.
 
   **R37/R38 are 3.3k, R39 is 2.2k -- derived, not defaulted** (changed from
   2.2k on 2026-11-17 for the nRF9151):
   - Lower bound, from the weakest sink on the bus: the nRF9151 standard-drive
     IOL is >= 1 mA at 0.4 V (PS *GPIO*, HTML), so Rp(min) = (3.3 - 0.4)/1 mA =
-    **2.9k**. The old 2.2k was sized for the MAX17048's 4 mA and the nRF52840.
+    **2.9k**. The old 2.2k was sized for the nRF52840.
   - Upper bound, from the I2C-bus specification (NXP UM10204,
-    tr = 0.8473 x Rp x Cb, 300 ns): 3.3k allows **~107 pF** at 400 kHz. If the
-    bus from `power_bms` to `orientation` measures above that, run 100 kHz.
-  - R39 stays 2.2k: the MAX17048 sinks ALRT and the nRF9151 only reads it.
+    tr = 0.8473 x Rp x Cb, 300 ns): 3.3k allows **~107 pF** at 400 kHz. The bus
+    now also leaves the board on the pack lead, which adds capacitance nobody has measured: check the
+    rise time at bring-up, and run 100 kHz if it is above that.
+  - R39 stays 2.2k: only the BQ25798 sinks `CHG_INT` and the nRF9151 only reads it.
 
   The existing pulls elsewhere are all correct and unrelated: R10-R17 (10k
   DW3210 SPI-mode straps), R25-R28 (100k DW3210 IRQ pull-downs, Qorvo
@@ -556,6 +564,60 @@ not settle:
   Moot for the bay station, which uses discrete ICs with remote antennas.
 
 ## Resolved
+
+### BQ25798 charger drawn on Power BMS (2026-12-23)
+
+- **What was drawn.** `bay-station/power_bms.kicad_sch` now holds the 2026-12-22 charger decision.
+  Removed: U1 MCP73871, U2 MAX17048, Q1 AO3401A, BT1, D1-D3, TH1, C1-C4, R1-R5, and on Indicators
+  D4/R29 and D6/R31. New (500-series refs, U1 reused): **U1 BQ25798RQMR** (SLUSDV2C, QFN-29 RQM),
+  **Q500 / Q501 CSD87503Q3E** (TI SLPS661; barrel and USB-C ACFET/RBFET pairs), **L500** XFL4020-102MEC
+  1 uH (DCR 11.9 mOhm max, Isat 4.5 A; 1 uH is only allowed at 1.5 MHz, s8.2.2.2), **D500 / D501**
+  SMAJ15A-E3/61 TVS (VRWM 15 V, VC 24.4 V; VAC/VBUS abs max is 30 V, s6.1), **Q502** 2N7002LT1G,
+  R500-R507, C500-C520, **J500** Molex 39-28-1043 (pack: 1 P+, 2 P-, 3 SCL, 4 SDA), **J501** JST
+  S2B-PH-K-S(LF)(SN) and **TH500** Semitec 103AT-2 (leaded, bonded to the pack, feeds TS). J1, J2, R6, R7
+  and TP415-TP417 are kept. Parts and values: `bay-station/libs/components.csv`.
+  - **Programming resistors.** R500 3.0k sets 1S and 1.5 MHz (Table 7-1). R501/R502 255k/105k divide
+    REGN into ILIM_HIZ: V = 1 V + 0.8 Ohm x I, so 500 mA at REGN 4.8 V (427-646 mA over REGN 4.6-5.2 V).
+    R503/R504 9.31k/590k bias TS with the 103AT-2 (cold cut-off about 1.6 C, hot about 44.8 C). R505 100R
+    takes BATP to the pack +.
+- **`/CE` fail-safe.** R506 pulls /CE to REGN (charging disabled by default); Q502, gated by `CHG_EN`
+  through a 100k pull-down (R507), pulls it low. CHG_EN high allows charging (EN_CHG=1 in REG0F is also
+  needed). A reset, brown-out or dead `+3V3` leaves /CE high. The reason is the 4.2 V POR / watchdog
+  default VREG (Table 7-2) against the pack's 4.125 V maximum.
+- **INT / CHG_EN pin assignment -- differs from the earlier plan.** The review's open item said to
+  route INT to P0.24. As drawn, **/INT (pin 21) took P0.27** (U20 pin 45), freed by the MAX17048 ALRT,
+  with R39 2.2k to `+3V3` (net `CHG_INT`, was `FG_ALRT`), and **P0.24 (U20 pin 11) became `CHG_EN`**.
+  Why: the charger must default off, so the enable needs its own pin (a register bit alone
+  would leave charging on after a reset at the 4.2 V POR VREG). This spends the last spare GPIO.
+  /INT is an active-low **256 us pulse** (s7.3.11.2), not a level, so firmware needs a falling-edge
+  interrupt. STAT (`CHG_STAT`, was `nSTAT2`) drives the one remaining charger LED, D5, through R30
+  from `+VSYS`: low = charging, high = done / HIZ / disabled, 1 Hz blink = charge-suspend fault
+  (Table 7-11). `nPG` and `nSTAT1_LBO` are gone: the BQ25798 has no PG or LBO pin, so firmware reads
+  PG_STAT in REG1B. Net renames: `+5V_IN` -> `+VBUS_CHG`, `+VBATT_PROT` -> `+VBAT`, `THERM` -> `CHG_TS`;
+  POWER_HI patterns updated in `.kicad_pro` and `scripts/layout/hs_nets.json`.
+- **W9 and W10 (design review 2026-12-23) are closed.** W9 (one STAT pin, INT to a GPIO): D5 stays on
+  STAT, D4/D6 are gone, INT is `CHG_INT` as above. W10 (input limit, OR-ing): the static 500 mA
+  USB-safe limit is the R501/R502 ILIM_HIZ divider, and ACDRV1/ACDRV2 drive the Q500/Q501 pairs to
+  select between barrel (VAC1) and USB-C (VAC2). Port 1 wins a tie, otherwise first-valid wins.
+  ILIM_HIZ clamps IINDPM on **both** inputs until firmware clears EN_EXTILIM (REG14 bit 1). W1 is not
+  part of this change (Open).
+- **Firmware requirements recorded on the sheet** (GlobTek spec Rev A4: CV 4.000 V at 0-5 C and
+  35-45 C, 4.125 V at 5-35 C; CC 1.125 A at 0-10 C, 3.0 A at 10-45 C; termination 0.75 A; no
+  under-temperature protection): (1) write VREG = 4.12 V (10 mV steps), ICHG, ITERM 0.75 A and
+  IINDPM = 500 mA, then drive `CHG_EN` high; (2) set STOP_WD_CHG (REG09 bit 5), kick the 40 s watchdog
+  and run the nRF9151 hardware watchdog, so a hung MCU drops `CHG_EN`; (3) JEITA only lowers VREG on
+  the warm side, so firmware reads TS temperature and rewrites VREG/ICHG for the cold CV and the CC
+  steps; (4) for barrel input above 500 mA, clear EN_EXTILIM and then raise IINDPM, and clear
+  AUTO_INDET_EN (BC1.2 runs only on VAC1); (5) registers reset on watchdog expiry (s7.3.2 resets VREG
+  to 4.2 V, while the REG01 table lists only REG_RST, so treat 4.2 V as the worst case): re-apply
+  1-4 after any watchdog fault.
+- **Checks.** ERC: 0 errors, 3 baseline `lib_symbol_mismatch` warnings. The exported netlist was
+  diffed pin-by-pin. I2C bus is now BQ25798 0x6B, pack BQ27742 0x55, IIS2MDC 0x1E, IIS2DLPC 0x19
+  (MAX17048 0x36 gone). Library changes (MAX17048 symbol and footprint deleted; `CSD87503Q3E`,
+  `2N7002L`, `TI_DTD0008A_..._DualCommonSource` added): `bay-station/libs/README.md`.
+  Not closed, in Open: W1, J500 footprint/pinout, the CSD87503Q3E land pattern, the D+/D- pins, the
+  BQ25798 3D model and the PCB update.
+- **MCP73871 orderable variant / LBO item is moot** -- the part is removed.
 
 ### Bay-station top sheet shows the sheet connections (2026-12-23)
 
@@ -694,7 +756,7 @@ not settle:
   replacement; BGA525N6 is "Active and preferred", fits the same TSNP-6-2 land, and the existing
   pin 4 = GND / pin 6 = +2V8 wiring selects Standard mode (BGA525N6 DS Table 10). L101 -> 11 nH.
 
-- **Bay-station component calls made 2026-12-22, schematic edits still to do.**
+- **Bay-station component calls made 2026-12-22 (charger drawn 2026-12-23, see above; TCXO, SMA and SYNC edits still to do).**
   - Battery: GlobTek BL5000C21701S3PFTM104IBC1NN (1S3P 21700, 15 Ah, protection + BQ27742 gauge on
     I2C, 4-pin Mini-Fit Jr, no NTC wire; GlobTek spec Rev A4) for multi-day runtime. Parallel cells
     only, so no balancing. Charger: TI BQ25798 (SLUSDV2C) with its dual-input ACDRV selection, which
@@ -702,7 +764,7 @@ not settle:
     (Table 7-2) but the pack allows 4.125 V max (OV trip 4.225 +/- 0.05 V)**, so CE defaults to
     charging-disabled and firmware enables charging only after setting VREG; a leaded 10k NTC bonded
     to the pack feeds TS because the pack has no under-temperature charge protection. MAX17048 and
-    Q1 are removed (pack gauge; keyed connector, single specified pack).
+    Q1 are removed (pack gauge; keyed connector, single specified pack); drawn 2026-12-23.
   - TCXO: Epson TG2520CEN 38.4000M-KFGNNMB (CMOS, +/-2 ppm -40..+85 C) replaces the unorderable
     RPT1490LN; phase noise -136 / -149 dBc/Hz at 1 / 10 kHz is a 39 MHz **typical**, against
     DW3000 Table 10's -132 / -145, so measure it on first articles. No Vc pin: the TCXO_VC divider goes.

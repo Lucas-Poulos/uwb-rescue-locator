@@ -31,7 +31,7 @@
 		)
 		(uuid "3656c474-6c78-47bb-b420-bbd37874dd4b")
 	)
-	(text "HOST: Nordic nRF9151 SiP (LTE-M/NB-IoT modem + GNSS + Cortex-M33 app core) on the Connectivity\nsheet. It owns everything: the UWB SPI bus, the I2C sensor bus, the status LEDs, the debug UART,\nand the LTE-M uplink. GNSS is the nRF9151's own receiver, time-shared with LTE (MAX-M10S removed).\n\nBLE BRIDGE: Fanstel BT840 (nRF52840), demoted to a UART BLE bridge to the laptop (BRIDGE_TXD/RXD/\nRTS/CTS/IRQ, RESET_BLE_N). The nRF9151 has no Bluetooth radio -- same split as Nordic Thingy:91 X.\n\nUWB: 4x Qorvo DW3210 on ONE shared SPI bus and ONE shared 38.4 MHz TCXO (1:4 buffer, Clock Distribution),\nantennas remote on 1-2 m coax via SMA (CH5, 6489.6 MHz). The anchors are NOT peers:\n    A0 = CENTRE anchor (UWB_CS0_N / UWB_IRQ0 / UWB_CLK0): two-way ranging with the tag -> RANGE\n    A1-A3 = OUTER anchors: TDoA against A0 on the same tag frame -> DIRECTION\n    range + direction = 3D position, relative to the array frame (docs/positioning.md)\n\nGEOREFERENCE: nRF9151 GNSS (where) + IIS2MDC heading and IIS2DLPC tilt on Orientation (which way).\nPOWER: MCP73871 charger/power-path + MAX17048 gauge (Power BMS) -> +VSYS -> TPS62A02 buck +3V3 and\nTPS63802 buck-boost +VBAT_LTE (Regulation). MCP73871 -> BQ25798 swap decided 2026-12-22, not yet drawn.\nCross-sheet net names are fixed by docs/net-contract.md."
+	(text "HOST: Nordic nRF9151 SiP (LTE-M/NB-IoT modem + GNSS + Cortex-M33 app core) on the Connectivity\nsheet. It owns everything: the UWB SPI bus, the I2C sensor bus, the status LEDs, the debug UART,\nand the LTE-M uplink. GNSS is the nRF9151's own receiver, time-shared with LTE (MAX-M10S removed).\n\nBLE BRIDGE: Fanstel BT840 (nRF52840), demoted to a UART BLE bridge to the laptop (BRIDGE_TXD/RXD/\nRTS/CTS/IRQ, RESET_BLE_N). The nRF9151 has no Bluetooth radio -- same split as Nordic Thingy:91 X.\n\nUWB: 4x Qorvo DW3210 on ONE shared SPI bus and ONE shared 38.4 MHz TCXO (1:4 buffer, Clock Distribution),\nantennas remote on 1-2 m coax via SMA (CH5, 6489.6 MHz). The anchors are NOT peers:\n    A0 = CENTRE anchor (UWB_CS0_N / UWB_IRQ0 / UWB_CLK0): two-way ranging with the tag -> RANGE\n    A1-A3 = OUTER anchors: TDoA against A0 on the same tag frame -> DIRECTION\n    range + direction = 3D position, relative to the array frame (docs/positioning.md)\n\nGEOREFERENCE: nRF9151 GNSS (where) + IIS2MDC heading and IIS2DLPC tilt on Orientation (which way).\nPOWER: BQ25798 1S buck-boost charger, barrel + USB-C inputs, GlobTek 1S3P pack with on-pack BQ27742\ngauge (Power BMS) -> +VSYS -> TPS62A02 buck +3V3 and TPS63802 buck-boost +VBAT_LTE (Regulation).\nCross-sheet net names are fixed by docs/net-contract.md."
 		(exclude_from_sim no)
 		(at 25.4 22.86 0)
 		(effects
@@ -255,16 +255,6 @@
 			(type default)
 		)
 		(uuid "69964204-585b-47c1-8131-5b3d9b319699")
-	)
-	(wire
-		(pts
-			(xy 209.55 332.74) (xy 250.19 332.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6ae24e4f-1f6c-4715-9894-fe28aa02ac90")
 	)
 	(wire
 		(pts
@@ -628,16 +618,6 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 337.82) (xy 250.19 337.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f84d68e7-ac04-4d22-a1ce-4fbed5722bb4")
-	)
-	(wire
-		(pts
 			(xy 289.56 134.62) (xy 289.56 160.02)
 		)
 		(stroke
@@ -810,7 +790,7 @@
 			)
 		)
 	)
-	(global_label "nSTAT2"
+	(global_label "CHG_STAT"
 		(shape input)
 		(at 250.19 342.9 180)
 		(effects
@@ -1360,7 +1340,7 @@
 			)
 		)
 	)
-	(global_label "FG_ALRT"
+	(global_label "CHG_INT"
 		(shape passive)
 		(at 400.05 224.79 180)
 		(effects
@@ -1448,7 +1428,7 @@
 			)
 		)
 	)
-	(global_label "FG_ALRT"
+	(global_label "CHG_INT"
 		(shape input)
 		(at 185.42 284.48 270)
 		(effects
@@ -1636,28 +1616,6 @@
 		(uuid "9e7aa0a2-a8ae-4fc1-b6dc-cb7a165c024b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 400.05 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "nSTAT1_LBO"
-		(shape input)
-		(at 250.19 337.82 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "9f239207-645e-4184-96f4-05d3d5c35568")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 250.19 337.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2130,28 +2088,6 @@
 			)
 		)
 	)
-	(global_label "nPG"
-		(shape input)
-		(at 250.19 332.74 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f0c692b2-2dfd-45a8-8b71-a2deb285be31")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 250.19 332.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "UWB_CS1_N"
 		(shape passive)
 		(at 400.05 128.27 180)
@@ -2330,27 +2266,7 @@
 				(justify right)
 			)
 		)
-		(pin "nPG" input
-			(at 250.19 332.74 180)
-			(uuid "96f11f35-ecb0-45e0-8012-0bd07df011c9")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "nSTAT1_LBO" input
-			(at 250.19 337.82 180)
-			(uuid "5e103bd1-d0ef-49b5-81af-8f242c9af728")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "nSTAT2" input
+		(pin "CHG_STAT" input
 			(at 250.19 342.9 180)
 			(uuid "e2f92982-084b-4b66-811e-a2c45f8cea4f")
 			(effects
@@ -2450,6 +2366,16 @@
 					(size 1.27 1.27)
 				)
 				(justify left top)
+			)
+		)
+		(pin "CHG_EN" output
+			(at 190.5 284.48 270)
+			(uuid "99e5d7e0-d965-46f5-9f0e-9f4856396d1a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "SWDCLK_MCU" input
@@ -2782,7 +2708,7 @@
 				(justify left)
 			)
 		)
-		(pin "FG_ALRT" input
+		(pin "CHG_INT" input
 			(at 185.42 284.48 270)
 			(uuid "9dff8899-3460-43c2-96cb-9a6059da4d32")
 			(effects
@@ -3556,7 +3482,7 @@
 				(justify left)
 			)
 		)
-		(pin "FG_ALRT" passive
+		(pin "CHG_INT" passive
 			(at 400.05 224.79 180)
 			(uuid "b329a811-2632-491a-b203-bbb4a36190e3")
 			(effects
@@ -3794,6 +3720,16 @@
 				(justify left top)
 			)
 		)
+		(pin "CHG_EN" input
+			(at 190.5 325.12 90)
+			(uuid "e6626f72-66d6-4853-8e72-0b21ed6bfde4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(pin "I2C_SDA" bidirectional
 			(at 180.34 325.12 90)
 			(uuid "43ef3a14-7fee-498f-9bd4-c73b4bb5d7ed")
@@ -3814,7 +3750,7 @@
 				(justify right)
 			)
 		)
-		(pin "FG_ALRT" output
+		(pin "CHG_INT" output
 			(at 185.42 325.12 90)
 			(uuid "2a016099-a61f-43fb-857e-3d3dbbeeefc2")
 			(effects
@@ -3824,27 +3760,7 @@
 				(justify right)
 			)
 		)
-		(pin "nPG" output
-			(at 209.55 332.74 0)
-			(uuid "52876b4c-8a0c-497c-ae53-111a882faa21")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "nSTAT1_LBO" output
-			(at 209.55 337.82 0)
-			(uuid "ed0e83ee-1393-45de-a3ee-4fd5128a6906")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "nSTAT2" output
+		(pin "CHG_STAT" output
 			(at 209.55 342.9 0)
 			(uuid "82bd156f-a4ec-429d-a054-a090ad04d450")
 			(effects
@@ -3858,6 +3774,38 @@
 			(project "bay-station"
 				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c"
 					(page "2")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 190.5 284.48) (xy 190.5 325.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd5d15fd-2628-4ff8-b26e-bcd43a32f2b3")
+	)
+	(global_label "CHG_EN"
+		(shape input)
+		(at 190.5 325.12 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ab304637-8dfc-44d9-a0b3-1a6a1e196e25")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 190.5 325.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)

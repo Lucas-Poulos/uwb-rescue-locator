@@ -47,9 +47,9 @@
    "net": "+VSYS"
   },
   "TP104": {
-   "label": "5V IN",
+   "label": "VBUS CHG",
    "group": "power",
-   "net": "+5V_IN"
+   "net": "+VBUS_CHG"
   },
   "TP400": {
    "label": "3V3 REG",
@@ -92,19 +92,19 @@
    "net": "FB_LTE"
   },
   "TP415": {
-   "label": "VBAT PROT",
+   "label": "VBAT",
    "group": "power",
-   "net": "+VBATT_PROT"
+   "net": "+VBAT"
   },
   "TP416": {
-   "label": "THERM",
+   "label": "CHG TS",
    "group": "power",
-   "net": "THERM"
+   "net": "CHG_TS"
   },
   "TP417": {
-   "label": "BATT RAW",
+   "label": "REGN",
    "group": "power",
-   "net": "BATT_RAW"
+   "net": "CHG_REGN"
   },
   "TP3": {
    "label": "GND CLK1",
@@ -292,9 +292,9 @@
    "net": "ACC_INT2"
   },
   "TP146": {
-   "label": "FG ALRT",
+   "label": "CHG INT",
    "group": "sensors",
-   "net": "FG_ALRT"
+   "net": "CHG_INT"
   },
   "TP46": {
    "label": "LNA EN",

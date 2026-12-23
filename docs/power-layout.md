@@ -19,7 +19,7 @@ re-placed in fixed order). `.kicad_pro` is restored by `pcbutil.save_board`. Zon
 1. **Placement tweak** (only power-stage passives; ICs/connectors never move). Each part goes to the legal pose
    (courtyard + 0.3 mm per side, so >= 0.6 mm to every other part; outside no-track rule areas and 0.8 mm from the edge)
    that minimises the distance from its loop pad to the IC pin it serves. Moved: L1, C20, C21, R8, R9, C22, R301 (U8
-   cell); L300, C300, C301, C302, R302, R306, R307 (U40 cell); C1-C4 (charger), C102/C103 (nRF9151 VDD), C107/C108
+   cell); L300, C300, C301, C302, R302, R306, R307 (U40 cell); C1-C4 (old charger, removed 2026-12-23), C102/C103 (nRF9151 VDD), C107/C108
    (VDD_GPIO), C210/C211 (TCXO), C213/C214 (clock buffer), C40-C44, C48-C52, C56-C60, C64-C68 (DW3210 VDD). Every
    move is printed by the script and stored in the `--report` JSON (`moves`); the biggest are C300 (33 mm, it sat 27 mm
    from U40), C1 (28 mm), C2 (17 mm), C20/C21 (15 mm), C102 (18 mm).
@@ -74,7 +74,7 @@ their area is not tabulated. The output loops (L - Cout - GND) carry triangular,
 `power_nets.json`: `routed_nets` (pads connected in the largest component), `left_unconnected`.
 Stage 6 (`route_manhattan.py`) must skip every net in `routed_nets`. **Left unconnected** (A* found no path within the
 class ladder or the corridors/keep-outs blocked it; to be finished by hand or by `route_manhattan.py --only`):
-+5V_IN (the whole net: U1 IN pins, J2, D2, C1, R4, R31, TP104), +3V3_SNS (orientation sensors), most of
++VBUS_CHG (formerly +5V_IN; the whole net, with the pre-redesign pin list U1 IN, J2, D2, C1, R4, R31, TP104 to be re-derived from the netlist), +3V3_SNS (orientation sensors), most of
 +3V3_A0..A3 (FB1.1 and DW3210 VDD pins 26/29 on A0/A1/A2/A3 are not tied to the caps on four anchors), +2V8_GNSS (U24),
 +3V3 sinks C212, R104, R202, R203, R411, +3V3_TCXO C211. Ground-via failures: C211.2, C60.2, C67.2. Pads of test
 points on routed nets are connected only when the net routing reaches them (see the JSON). Several hot-loop sub-connections

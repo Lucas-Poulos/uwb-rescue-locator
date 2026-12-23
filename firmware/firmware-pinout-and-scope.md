@@ -20,10 +20,10 @@ This is a working inventory from the current schematic and pin-allocation notes.
 | 2 | P0.20 | UWB_WAKEUP | GPIO output | Shared wake line |
 | 5 | P0.21 | UWB_SYNC | GPIO/timer output | Shared SYNC/OSTR; timing implementation open |
 | 6, 8 | P0.22–23 | DBG_UART_TX/RX | UARTE0 | Bring-up console |
-| 11 | P0.24 | — | Spare | No-connect in schematic |
+| 11 | P0.24 | CHG_EN | GPIO output, default LOW | Drives Q502 -> BQ25798 /CE; high allows charging (also needs EN_CHG=1). Reset leaves it disabled. Last spare GPIO: none remain |
 | 12 | P0.25 | MAG_INT | GPIO interrupt | IIS2MDC data-ready/interrupt |
 | 44 | P0.26 | ACC_INT2 | GPIO interrupt | IIS2DLPC second interrupt |
-| 45 | P0.27 | FG_ALRT | GPIO interrupt | MAX17048 alert |
+| 45 | P0.27 | CHG_INT | GPIO interrupt, falling edge | BQ25798 /INT: active-low 256 µs pulse, not a level; external pull-up R39 |
 | 47 | P0.28 | RESET_BLE_N | GPIO output | Open-drain BT840 reset |
 | 48 | P0.29 | BTN_USER | GPIO input | Active low |
 | 49–50 | P0.30–31 | LED_SYS/LED_LTE | GPIO outputs | Active high |
@@ -36,7 +36,7 @@ This is a working inventory from the current schematic and pin-allocation notes.
 
 - Configure SPIM3 and manage four DW3210 instances: A0 two-way ranging, A1–A3 reception timestamps, per-chip CS and IRQ, shared reset/wakeup/SYNC.
 - Implement and validate external SYNC/OSTR startup and per-anchor timing calibration. Shared clock alone does not align timestamp counters.
-- Implement TWIM2 sensor and fuel-gauge reads, interrupt handling, and heading/tilt compensation.
+- Implement TWIM2 sensor, charger (BQ25798 0x6B) and pack-gauge (BQ27742 0x55) access, interrupt handling, and heading/tilt compensation; own the charger bring-up and safety sequence below.
 - Implement LTE/GNSS scheduling, survey-in state, GNSS LNA control, and no-SIM operation.
 - Implement UARTE1 bridge framing, flow control and reset/attention behavior; implement UARTE0 bring-up shell/logging.
 - Drive user/system/LTE indicators and button input.
@@ -107,9 +107,21 @@ Things the schematic cannot do for firmware; each one is a silent failure if ski
 | DW3210 x4 (SPIM3) | SPI clock **at or below 4 MHz until the chip reaches IDLE_RC**, then raise it. | Partly handled: `CONFIG_UWBRL_UWB_SPI_SLOW_HZ` defaults to 2 MHz and is used for the DEV_ID read in `bay-station/nrf9151-app/src/uwb_array.c`; the DTS `spi-max-frequency` is 8 MHz (nRF91 SPIM ceiling). The switch from slow to fast after IDLE_RC belongs to the multi-instance driver, not yet written. Limit is **7 MHz in INIT_RC** (DW3000 DS v1.1 Table 21, "SPI comms @ 7MHz"; IDLE_RC allows full speed), as the repo already cites; "4 MHz" is just the nearest nRF SPIM setting below it (fixed steps are 8 / 4 MHz). The 2 MHz default satisfies it. |
 | Wristband I2C (nRF52833 TWIM to the on-module LIS2DH12) | Run at **100 kHz**. | Not yet implemented: no wristband firmware or board definition exists. The bay station's TWIM2 is already 100 kHz (`I2C_BITRATE_STANDARD` in `bay_station_lte_nrf9151_common.dtsi`), a different bus. The wristband bus has external 4.7 k pull-ups R14/R15 (`wristband/regulation_notes.md`, 2026-12-22 update); the MAX30101 (0x57) shares it, 400 kHz max, so 100 kHz suits both. |
 | MAX30101 (U6, 0x57) | Wait for **PWR_RDY** after power-up and clear it by reading the interrupt status register; keep the part in **shutdown** when idle; configure **red + IR only**. | Not yet implemented (no wristband firmware). Power-up order VDD vs VLED+ is an open first-article check (`docs/verification-plan.md`). Source: MAX30101 data sheet 19-8453 Rev 2 (10/18); the PWR_RDY / sequencing wording is from the MAX30102 Rev 1 data sheet (same family), not re-checked in the MAX30101 copy. |
-| Inputs that are undriven in some states | Enable an internal pull, or confirm an external one, on every input that can float. | Partly handled. Done: UARTE0/UARTE1 RX and CTS `bias-pull-up` in `bay_station_lte_nrf9151-pinctrl.dtsi`; BT840 UART RX/CTS in `bay_station_ble.dts`; `BTN_USER` `GPIO_PULL_UP`. External: `UWB_IRQn` 100 k pull-downs R25-R28, `FG_ALRT` R39. **Not yet handled:** `MAG_INT` (floats until `CFG_REG_C` is written, row above) and `BRIDGE_IRQ` on the nRF9151 (BT840 output is Hi-Z while the BT840 is in reset); the `sensor_irqs` and `bridge_ctrl` nodes carry no pull flags. Charger STAT lines are not routed to any MCU today (`connectivity_notes.md` section 2), so there is nothing to configure until the BQ25798 redesign picks its INT pin. |
+| Inputs that are undriven in some states | Enable an internal pull, or confirm an external one, on every input that can float. | Partly handled. Done: UARTE0/UARTE1 RX and CTS `bias-pull-up` in `bay_station_lte_nrf9151-pinctrl.dtsi`; BT840 UART RX/CTS in `bay_station_ble.dts`; `BTN_USER` `GPIO_PULL_UP`. External: `UWB_IRQn` 100 k pull-downs R25-R28, `CHG_INT` R39 (2.2 k to +3V3; the `sensor_irqs` node carries no internal pull for it, and `CHG_EN` has the external R507 100 k pull-down). **Not yet handled:** `MAG_INT` (floats until `CFG_REG_C` is written, row above) and `BRIDGE_IRQ` on the nRF9151 (BT840 output is Hi-Z while the BT840 is in reset); the `sensor_irqs` and `bridge_ctrl` nodes carry no pull flags. `CHG_STAT` is not routed to any MCU (`connectivity_notes.md` section 2). |
 | DW3210 x4 GPIO0-4 (pins 3,4,6,7,8, no-connect) | Enable the **internal pull-downs** at init. DS v1.1 s4.9.5 makes them software-controllable, not default-on (review UWB-04). | Not yet implemented (multi-instance driver not written). |
 | BTN_USER (P0.29, SW12) | Internal pull-up, **20 ms firmware debounce**: the B3U bounce is 5 ms max and the DNP R315/C304 RC (1 ms) would not cover it (review PER-05). | `GPIO_PULL_UP` already set; debounce not yet implemented. |
+
+## Charger bring-up and safety requirements (BQ25798 redesign 2026-12-23)
+
+The bay station now charges its pack through a BQ25798 (U1, I2C 0x6B) instead of a stand-alone MCP73871, so charging is **firmware-controlled and unsafe by default** until these are done. The charger defaults (SLUSDV2C Table 7-2) are for a generic 1S cell: VREG **4.2 V**, ICHG 1 A, IINDPM 3 A, watchdog 40 s. The pack (GlobTek BL5000C21701S3PFTM104IBC1NN, spec Rev A4) allows CV 4.125 V maximum, **4.000 V at 0-5 C and 35-45 C**, CC 1.125 A at 0-10 C and 3.0 A at 10-45 C, termination 0.75 A, and has **no under-temperature protection**. Hardware that backs this up: R506 holds /CE high (charging disabled) and `CHG_EN` (P0.24, default LOW) must be driven high to allow charging, so a reset, brown-out or dead +3V3 leaves charging off.
+
+1. **Program the charger before enabling it.** Write VREG = 4.12 V (REG01, 10 mV steps; pack max is 4.125 V), ICHG (REG03), ITERM = 0.75 A (REG09), and IINDPM = 500 mA (REG06); only then drive `CHG_EN` high (EN_CHG, REG0F bit 5, is also required).
+2. **Watchdog.** Set STOP_WD_CHG (REG09 bit 5) so an expiry clears EN_CHG, and kick the 40 s I2C watchdog (REG10 WD_RST). Run the nRF9151 hardware watchdog so a hung MCU drops `CHG_EN`. SLUSDV2C s7.3.2 says expiry resets VREG to 4.2 V while the REG01 table lists only REG_RST, so treat 4.2 V as the worst case.
+3. **Temperature profile.** The BQ25798's JEITA lowers VREG only on the warm side, but the pack needs 4.000 V below 5 C and above 35 C and a reduced CC below 10 C, while the TS network (R503/R504, TH500) cuts charging off in hardware at about 1.6 C cold and 44.8 C hot. Firmware reads the TS temperature (TH500 on the pack, via the BQ25798 TS ADC, REG3F) and rewrites VREG/ICHG, or sets `CHG_EN` low.
+4. **Barrel input (VAC1) above 500 mA.** The ILIM_HIZ divider (R501/R502) clamps IINDPM to ~500 mA on both inputs unless EN_EXTILIM (REG14 bit 1) is cleared; clear it first, then raise IINDPM. BC1.2 detection runs only on VAC1 (the barrel), so clear AUTO_INDET_EN.
+5. **Re-apply after any fault.** Registers reset on watchdog expiry, so repeat 1-4 whenever `WD_STAT` (REG1B bit 5) is set or `PG_STAT` (REG1B bit 3) drops and returns.
+
+`CHG_INT` is a 256 µs active-low pulse (SLUSDV2C s7.3.11.2), so use a falling-edge GPIO interrupt and read the flag registers over I2C; it is not a level that can be polled. Status for these: the bring-up shell reads the charger and pack gauge (`bringup chg ...`, `bringup gauge`) and forces `CHG_EN` low at boot, but **no charger driver exists**, so requirements 1-5 are unimplemented, and the shell's register offsets are the only ones used so far (REG01, 03, 06, 09, 0F, 10, 14, 1B, 48, from SLUSDV2C Table 7-12). AUTO_INDET_EN, the temperature registers and the ADC are not yet looked up. The pack gauge (BQ27742, SLUSBV9D) must not be sent standard commands more than twice a second.
 
 ## Existing source files
 

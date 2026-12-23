@@ -848,7 +848,23 @@
       },
       {
         "netclass": "POWER_HI",
-        "pattern": "+5V_IN"
+        "pattern": "+VBUS_USB"
+      },
+      {
+        "netclass": "POWER_HI",
+        "pattern": "+VBUS_CHG"
+      },
+      {
+        "netclass": "POWER_HI",
+        "pattern": "*CHG_PMID"
+      },
+      {
+        "netclass": "POWER_HI",
+        "pattern": "*CHG_SW1"
+      },
+      {
+        "netclass": "POWER_HI",
+        "pattern": "*CHG_SW2"
       },
       {
         "netclass": "POWER_HI",
@@ -856,11 +872,7 @@
       },
       {
         "netclass": "POWER_HI",
-        "pattern": "+VBATT_PROT"
-      },
-      {
-        "netclass": "POWER_HI",
-        "pattern": "BATT_RAW"
+        "pattern": "+VBAT"
       },
       {
         "netclass": "POWER_HI",

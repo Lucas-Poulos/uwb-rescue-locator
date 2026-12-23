@@ -233,7 +233,7 @@ groups with citations). Summary:
 | ordinary, fast | BLE bridge UART (TXD/RXD/RTS/CTS/IRQ) | FASTDIG | 0.2 | plane | no |
 | ordinary, fast | SWDIO/SWDCLK x2, debug UART | FASTDIG | 0.2 | plane | no |
 | ordinary | I2C_SCL/SDA, interrupts, LEDs, straps | Default | 0.2 | plane | no |
-| power | +5V_IN, +VSYS, +VBATT_PROT, BATT_RAW, +VIN_BARREL, SW_3V3, L1/L2_LTE | POWER_HI | 1.0 | | no |
+| power | +VBUS_USB, +VBUS_CHG, +VIN_BARREL, +VSYS, +VBAT, CHG_PMID, CHG_SW1/CHG_SW2, SW_3V3, L1/L2_LTE | POWER_HI | 1.0 | | no |
 | power | +3V3, +VBAT_LTE, regulator outputs, +VBAT_LTE_NRF | POWER_MID | 0.5 | | no |
 | power | +3V3_A0-A3, +3V3_TCXO, +3V3_CLKBUF, +3V3_SNS, LNA VCC, +3V3_NRF | POWER_LO | 0.3 | | no |
 
@@ -274,9 +274,9 @@ Tolerances and where they come from:
 Power widths (IPC-2221A s6.2, external 35 um, dT = 10 C; IPC-2152 is less
 conservative; `stackup.ipc2221_width_mm`): 0.5 A -> 0.12 mm, 1.2 A -> 0.39, 1.8 A -> 0.68,
 3.4 A -> 1.62 mm. Currents from `handoff/power.md` (+3V3 ~356 mA peak, +VBAT_LTE 505 mA,
-+VSYS 1.2 A, MCP73871 input limit 1.8 A, inductor peak 3.4 A on the switch node).
++VSYS 1.2 A, BQ25798 input limit 500 mA (ILIM_HIZ, the static limit; the old MCP73871 1.8 A figure is gone), inductor peak 3.4 A on the switch node).
 POWER_HI is 1.0 mm (about 2.4 A at 10 C) and the switch-node nets (SW_3V3, L1/L2_LTE)
-are in it: keep them short and stub-free (regulation_notes.md). Pad escapes on power
+are in it, as are the charger switch nodes CHG_SW1/CHG_SW2 (L500): keep them short and stub-free (regulation_notes.md). Pad escapes on power
 nets are 0.2 mm for at most 2 mm (router) -- noted, not hidden.
 
 ## 3. Rules adopted

@@ -48,11 +48,20 @@
 /* ---- net-contract s4: sensors (TWIM2) --------------------------------- */
 #define PIN_I2C_SCL      5       /* P0.05 */
 #define PIN_I2C_SDA      6       /* P0.06 */
-/* P0.24 is spare since 2026-11-18: the IIS2MDC has one INT/DRDY pin, so MAG_DRDY is gone. */
 #define PIN_MAG_INT      25      /* P0.25 -- IIS2MDC INT/DRDY */
 #define PIN_ACC_INT1     7       /* P0.07 */
 #define PIN_ACC_INT2     26      /* P0.26 */
-#define PIN_FG_ALRT      27      /* P0.27 */
+
+/* ---- charger (BQ25798, redesign 2026-12-23; connectivity_notes.md s2) --- */
+/* CHG_INT: BQ25798 /INT, open-drain, ACTIVE-LOW 256 us PULSE (SLUSDV2C
+ * s7.3.11.2), not a level: use a falling-edge GPIO interrupt. R39 2.2k to
+ * +3V3 is external, so no internal pull is needed. */
+#define PIN_CHG_INT      27      /* P0.27 */
+/* CHG_EN: output to Q502 gate. High -> Q502 on -> /CE low -> charging
+ * allowed (also needs EN_CHG=1 in REG0F). Reset/brown-out leaves /CE pulled
+ * to REGN = charging disabled, so the firmware default is LOW. This took the
+ * last spare GPIO (P0.24, no spare remains). */
+#define PIN_CHG_EN       24      /* P0.24 */
 
 /*
  * 7-bit I2C addresses. Set by address-strap pins on the orientation sheet,
@@ -61,7 +70,10 @@
  *             -- ST DocID030986 Rev 1, Table 21 (default address 0011110b)
  *   IIS2DLPC: 0x18 (SA0 = GND) or 0x19 (SA0 = VDD)
  *             -- ST DocID031788 Rev 4, "SAD associated to the IIS2DLPC is 001100xb"
- *   MAX17048: 0x36 fixed -- Maxim 19-6171 Rev 7, "Slave Address"
+ *   BQ25798:  0x6B fixed -- TI SLUSDV2C s7.3.14.5 ("1101 011", 0x6B)
+ *   BQ27742:  0x55 fixed -- TI SLUSBV9D s7.6.2 (ADDR fixed 1010101). This is
+ *             the PACK's gauge, reached through J500 pins 3/4 (GlobTek spec
+ *             Rev A4); it ACKs only while a pack is connected.
  */
 /* Devicetree needs each address twice: as a cell (0x..) and as the node's
  * unit address (bare hex). Keep each pair in step. */
@@ -69,8 +81,10 @@
 #define I2C_UNIT_IIS2MDC  1e
 #define I2C_ADDR_IIS2DLPC 0x19 /* SA0 -> Vdd_IO via R414 (orientation sheet) */
 #define I2C_UNIT_IIS2DLPC 19
-#define I2C_ADDR_MAX17048 0x36 /* fixed, 19-6171 Rev 7 "Slave Address" 0110110 (io handoff) */
-#define I2C_UNIT_MAX17048 36
+#define I2C_ADDR_BQ25798  0x6b /* fixed, SLUSDV2C s7.3.14.5 */
+#define I2C_UNIT_BQ25798  6b
+#define I2C_ADDR_BQ27742  0x55 /* pack gauge via J500, SLUSBV9D s7.6.2 */
+#define I2C_UNIT_BQ27742  55
 
 /* ---- net-contract s5: BLE bridge (UARTE1) ----------------------------- */
 #define PIN_BRIDGE_TXD   0       /* P0.00 -- nRF9151 TX -> BT840 RX. */
@@ -88,8 +102,9 @@
 /* ---- net-contract s7: status ------------------------------------------ */
 #define PIN_LED_SYS      30      /* P0.30 */
 #define PIN_LED_LTE      31      /* P0.31 */
-/* MCP73871 status: LEDs only, never a GPIO -- all 32 GPIOs are used, and the
- * open-drain LED nodes idle near +VSYS (connectivity_notes.md s2). */
+/* CHG_STAT (BQ25798 STAT) drives the D5 charge LED only, never a GPIO: it is
+ * open-drain with 6 V abs max and idles near +VSYS. Charge state comes from
+ * the BQ25798 over I2C (REG1B PG_STAT etc.) plus CHG_INT. */
 #define HAS_CHG_STATUS   0
 
 /* LED polarity depends on the indicators sheet (sink vs source). */

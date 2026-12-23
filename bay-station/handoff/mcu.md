@@ -46,7 +46,7 @@ kicad-cli netlist, gives 0 mismatches.
 - **Series links on the nRF side**: R150-R152 (UWB SPI), R153/R154 (I2C),
   R145 (RESET_BLE_N).
 - **R37/R38 changed 2.2k -> 3.3k.** The nRF9151 standard-drive IOL is
-  1 mA min. R39 stays 2.2k. They connect to `I2C_SDA`/`I2C_SCL`/`FG_ALRT`.
+  1 mA min. R39 stays 2.2k. They connect to `I2C_SDA`/`I2C_SCL`; R39 is now the `CHG_INT` pull-up (BQ25798 /INT).
 - **Libraries**: `bay_station.kicad_sym` gained nRF9151, BGA524N6,
   TPS7A0228PDBVR and eSIM_MFF2. `bay_station.pretty` gained:
   - `Infineon_TSNP-6-2_0.7x1.1mm_P0.4mm` (verified)
@@ -102,8 +102,9 @@ Resolved:
 
 - **nRF9151 GPIO allocation** is fixed in `connectivity_notes.md` section 2.
   The four serial IDs: UARTE0 debug, UARTE1 bridge, TWIM2 I2C, SPIM3 UWB.
-  The charger STAT/PG nets go to LEDs only; the chip is out of pins and the
-  nodes idle near +VSYS.
+  The charger STAT net (`CHG_STAT`) goes to the D5 LED only; the chip is out of
+  pins and the node idles near +VSYS. `CHG_INT` (P0.27, falling-edge GPIOTE)
+  and `CHG_EN` (P0.24, default low) are the two charger GPIOs.
 - **UWB SPI is 8 MHz max.** That is every nRF91 SPIM instance (nrfx MDK
   nrf9120 `SPIMn_MAX_DATARATE 8`). The 32 MHz/SPIM3 note in
   `docs/positioning.md` and `docs/system-overview.md` was for the nRF52840
@@ -142,9 +143,11 @@ New Open:
 - **`RESET_MCU_N`**: "no pull-up anywhere (HDG nRESET); 1k series is R313;
   100 nF C110 at the pin".
 - **`UWB_RST_N`, `RESET_BLE_N`**: "driven open-drain only".
-- **Section 7 status nets**: "not routed to any GPIO (out of pins; nodes idle
-  near +VSYS)".
-- No new cross-sheet nets. I do not use `+5V_IN`.
+- **Section 7 status net** (`CHG_STAT`): "not routed to any GPIO (out of pins;
+  node idles near +VSYS)".
+- No new cross-sheet nets at this handoff. (2026-12-23: the BQ25798 swap adds
+  `CHG_INT` on P0.27 and `CHG_EN` on P0.24; see `connectivity_notes.md`
+  section 2.)
 
 ## 5. For other sheet owners
 
@@ -231,11 +234,11 @@ slow signals there. The 8 MHz SPI went to P0.13-P0.15 (pins 73-75), which
 I assumed is the far side. **Re-check against the PS pinout figure.**
 
 **Not enough pins.** 35 GPIO-type signals compete for 32 P0 pins. Following
-the priority order, the three charger-status nets `nSTAT1_LBO`, `nSTAT2`
-and `nPG` were dropped. They go to LEDs only (indicators sheet). They also
-must not touch a GPIO directly: they are open-drain with LEDs pulled to
-+VSYS/+5V_IN, so the off-state node sits near +VSYS, above VDD_GPIO
-(io agent). Charge state is still visible through the MAX17048 on I2C.
+the priority order, the charger status net `CHG_STAT` (BQ25798 STAT; was
+three nets, `nSTAT1_LBO`/`nSTAT2`/`nPG`, on the MCP73871) was dropped. It goes
+to the D5 LED only (indicators sheet) and must not touch a GPIO directly: it is
+open-drain with the LED pulled to +VSYS, so the off-state node sits near
++VSYS, above VDD_GPIO (io agent). Charge state is read over I2C (PG_STAT, REG1B).
 `LED_LINK` is on the BT840, per the contract. **No spare GPIOs remain**, and
 the ETM trace pins (P0.21-P0.25) are used as GPIO, so trace is SWO/RTT only.
 
@@ -265,10 +268,10 @@ the ETM trace pins (P0.21-P0.25) are used as GPIO, so trace is SWO/RTT only.
 | 5 | P0.21 | `UWB_SYNC` | out | GPIO (/TIMER+PPI) | shared SYNC/OSTR |
 | 6 | P0.22 | `DBG_UART_TX` | out | UARTE0 TXD | log/shell |
 | 8 | P0.23 | `DBG_UART_RX` | in | UARTE0 RXD | pull-up |
-| 11 | P0.24 | `MAG_DRDY` | in | GPIOTE | LIS3MDL |
+| 11 | P0.24 | `CHG_EN` | out | GPIO, push-pull, default LOW | Q502 gate -> BQ25798 /CE; high allows charging (also needs EN_CHG=1). Was `MAG_DRDY` until the IIS2MDC re-pick freed it |
 | 12 | P0.25 | `MAG_INT` | in | GPIOTE | LIS3MDL |
 | 44 | P0.26 | `ACC_INT2` | in | GPIOTE | LIS2DH INT2 |
-| 45 | P0.27 | `FG_ALRT` | in | GPIOTE | MAX17048 ALRT, pull-up R39 2.2k |
+| 45 | P0.27 | `CHG_INT` | in | GPIOTE, falling edge | BQ25798 /INT, 256 us active-low pulse, pull-up R39 2.2k. Was `FG_ALRT` (MAX17048) |
 | 47 | P0.28 | `RESET_BLE_N` | od | GPIO, S0D1 | via R145 0R; **open-drain only** (SW11 + BT840 header share it) |
 | 48 | P0.29 | `BTN_USER` | in | GPIOTE | active low; internal pull-up unless programming_debug fits one |
 | 49 | P0.30 | `LED_SYS` | out | GPIO | active high, ~1.1 mA via 1.2k (io) |
@@ -279,6 +282,6 @@ the ETM trace pins (P0.21-P0.25) are used as GPIO, so trace is SWO/RTT only.
 | 52 | COEX0 | (local `GNSS_LNA_EN`) | out | `AT%XCOEX0` | GNSS LNA LDO enable, active high |
 | 53 | COEX1 | (local, TP44) | out | modem | GNSS 1PPS |
 | 54 | COEX2 | (local, TP45) | out | modem | LTE/GNSS RF-activity indicator |
-| -- | -- | `nSTAT1_LBO`, `nSTAT2`, `nPG` | -- | **not routed** | LEDs only (out of pins; also over-voltage) |
+| -- | -- | `CHG_STAT` | -- | **not routed** | D5 LED only (out of pins; also over-voltage). Was `nSTAT1_LBO`/`nSTAT2`/`nPG` |
 | BT840 pin 5 | P0.02 | `LED_LINK` | out | BT840 GPIO | active high |
 

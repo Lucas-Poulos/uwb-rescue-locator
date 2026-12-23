@@ -2,7 +2,7 @@
 
 Rough build cost for **one prototype pair** (one wristband + one bay station),
 at quantity-one hobbyist pricing. Compiled 2026-09-19; bay station revised
-2026-11-17 for the nRF9151 host.
+2026-11-17 for the nRF9151 host and 2026-12-23 for the BQ25798 charger.
 
 ## How to read this
 
@@ -48,27 +48,33 @@ lines are visible early.
 | UWB antennas (Taoglas UWC.01 class) | 4 | $8 | $32 | [E] |
 | Rigid antenna frame (fabrication) | 1 | $30 | $30 | [E] |
 | SMA board connectors | 4 | $2.50 | $10 | [E] |
-| Li-Ion cell | 1 | $10 | $10 | [E] |
+| GlobTek 1S3P 15 Ah pack, BL5000C21701S3PFTM104IBC1NN (replaces the Li-Ion cell line; the pack has its own BQ27742 gauge) | 1 | TBD | TBD | [--] |
 | Nordic nRF9151 SiP (host, LTE-M + GNSS) | 1 | -- | -- | [--] |
 | Fanstel BT840 (nRF52840), now the BLE bridge | 1 | $6.88 | $6.88 | **[V]** Fanstel, Sept 2026 -- replaced ESP32-S3-WROOM-1 (~$3.50) |
-| MAX17048 fuel gauge | 1 | $3 | $3 | [E] |
 | 38.4 MHz TCXO, Rakon RPT1490LN (proposed) | 1 | -- | -- | [--] -- looks quote-only; likely far above the old $3 guess |
 | 1:4 clock buffer, TI LMK1C1104 (proposed) | 1 | $2.50 | $2.50 | [E] |
-| MCP73871 power-path charger | 1 | $2 | $2 | [E] |
+| TI BQ25798RQMR charger (U1) | 1 | TBD | TBD | [--] |
+| TI CSD87503Q3E, barrel and USB-C FET pairs (Q500, Q501) | 2 | TBD | TBD | [--] |
+| Coilcraft XFL4020-102MEC 1 uH charger inductor (L500) | 1 | TBD | TBD | [--] |
+| Vishay SMAJ15A input TVS (D500, D501) | 2 | TBD | TBD | [--] |
+| onsemi 2N7002LT1G, /CE gate (Q502) | 1 | TBD | TBD | [--] |
+| Molex 39-28-1043 pack connector (J500; footprint unverified) | 1 | TBD | TBD | [--] |
+| JST S2B-PH-K-S NTC lead connector (J501) | 1 | TBD | TBD | [--] |
+| Semitec 103AT-2 NTC, bonded to the pack (TH500) | 1 | TBD | TBD | [--] |
+| Power BMS passives (R500-R507, C500-C520; recount from `components.csv`) | -- | TBD | TBD | [--] |
 | TPS62A02PDDCR + XFL4020 inductor | 2 | $1.20 | $2.40 | [E] |
 | TPS63802 buck-boost + XFL4020 inductor | 2 | -- | -- | [--] |
 | Barrel jack, USB-C | 2 | $1 | $2 | [E] |
-| AO3401A, 2x ESD5B5.0ST1G | 3 | $0.35 | $1.05 | [E] |
 | Tactile buttons (SW2, SW11, SW12) | 3 | $0.30 | $0.90 | [E] |
-| Status LEDs 0805 (D4-D7, D400, D401) | 6 | $0.15 | $0.90 | [E] |
+| Status LEDs 0805 (D5, D7, D400, D401) | 4 | $0.15 | $0.60 | [E] |
 | GNSS antenna, u.FL pigtail | 1 | $10 | $10 | [E] -- not yet selected |
 | LTE-M antenna, u.FL pigtail | 1 | -- | -- | [--] -- not yet selected |
 | GNSS LNA + LDO, SIM holder + ESD filter, 2x U.FL | 6 | -- | -- | [--] |
 | IIS2MDC magnetometer + IIS2DLPC accelerometer | 2 | $2 | $4 | [E] |
 | Passives, ~55x 0603/0805 | 55 | $0.05 | $2.75 | [E] -- now well over 55; recount from `components.csv` |
-| | | | **~$263 + [--] rows** | |
+| | | | **~$246 + TBD and [--] rows** | |
 
-**System total: roughly $330 for one prototype pair, before the unpriced
+**System total: roughly $315 for one prototype pair, before the TBD and unpriced
 rows** -- the nRF9151 and the Rakon TCXO are the two that could move it
 materially. The MAX-M10S (~$12) is gone.
 

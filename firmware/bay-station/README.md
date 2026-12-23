@@ -54,7 +54,10 @@ The application lifecycle starts in [`src/station_sm.h`](nrf9151-app/src/station
   exchange scheduling, timestamp collection.
 - Calibration table: store, ship to laptop, stamp every record with its CRC.
 - Sensors on one I2C bus: IIS2MDC (heading), IIS2DLPC (tilt, knock
-  detect on `ACC_INT1`), MAX17048 (battery).
+  detect on `ACC_INT1`), BQ25798 charger (0x6B, firmware-controlled
+  charging, see `../firmware-pinout-and-scope.md` "Charger bring-up and
+  safety requirements"; `CHG_INT` falling-edge IRQ on P0.27, `CHG_EN` output
+  on P0.24), pack BQ27742 gauge (0x55, via J500, present only with a pack).
 - Modem: LTE-M attach / PSM, GNSS fixes in LTE idle windows, survey-in
   averaging.
 - Bridge link to the BT840 (`BRIDGE_*`), `RESET_BLE_N` control.
@@ -348,9 +351,12 @@ per block, in the order `docs/verification-plan.md` uses them:
 
 | Command | Checks | Expected (source) |
 |---|---|---|
-| `bringup rails` | MAX17048 VCELL, modem `AT%XVBAT` | Cross-check only; DMM at test pads is the real test. MAX17048 registers **UNVERIFIED** |
-| `bringup i2c scan` | ACKs on the sensor bus | 3 devices at the strapped addresses |
-| `bringup i2c id` | WHO_AM_I / VERSION | IIS2DLPC 0x44 (ST DocID031788 Rev 4, s8.3, verified). IIS2MDC 0x40 **UNVERIFIED** (register pages missing from the copy obtained; the LIS2MDL, same family, reads 0x40 at 4Fh per DocID030621 Rev 5). MAX17048 VERSION **UNVERIFIED** |
+| `bringup rails` | Pack BQ27742 `Voltage()`, modem `AT%XVBAT` | Cross-check only; DMM at test pads is the real test. BQ27742 command code verified (SLUSBV9D Table 8), byte order **UNVERIFIED** |
+| `bringup i2c scan` | ACKs on the sensor bus | IIS2MDC 0x1E, IIS2DLPC 0x19, BQ25798 0x6B on the board (pass/fail); BQ27742 0x55 also ACKs while a pack is on J500 (reported, not required) |
+| `bringup i2c id` | WHO_AM_I / VERSION | IIS2DLPC 0x44 (ST DocID031788 Rev 4, s8.3, verified). IIS2MDC 0x40 **UNVERIFIED** (register pages missing from the copy obtained; the LIS2MDL, same family, reads 0x40 at 4Fh per DocID030621 Rev 5). BQ25798 REG48 PN = 3 (SLUSDV2C Table 7-70, verified from the PDF text) |
+| `bringup chg id` / `status` | BQ25798 part ID; PG_STAT, EN_CHG, VREG/ICHG/IINDPM, watchdog, EN_EXTILIM, `CHG_EN` pin | PN 3. Power-on defaults per SLUSDV2C Table 7-2: VREG 4.2 V, ICHG 1 A, IINDPM 3 A, watchdog 40 s. The 16-bit decode assumes high byte first -- **UNVERIFIED**, trust it only if the POR values read right |
+| `bringup chg en <0\|1>`, `chg rd/wr` | Drive `CHG_EN` (forced LOW at boot); raw 8-bit register access | No safety net: follow the charger requirements in `firmware-pinout-and-scope.md` before enabling charging. Pack max is 4.125 V, so do not leave VREG at the 4.2 V default |
+| `bringup gauge` | Pack BQ27742: DEVICE_TYPE, `Voltage()`, `StateofCharge()`, `Temperature()`, `Flags()` | DEVICE_TYPE 0x0742 (SLUSBV9D Table 9); command codes from Table 8, byte order and subcommand write order **UNVERIFIED**. Needs a pack attached. Commands spaced 500 ms (gauge must see at most two per second) |
 | `bringup uwb id [n]` | Raw DEV_ID read per anchor | 0xDECA0302 (`DWT_DW3000_DEV_ID`, Qorvo driver 08.02.02; non-PDoA). Header octet 0x00 = short-addressed read of base 0 (DW3000 DS v1.1 s4.9.4, Figure 16). Works on the RC oscillator -- **does not prove the clock** |
 | `bringup uwb clock` | PLL lock per anchor = reference clock present | TODO (needs driver). Until then, scope the clock test pads |
 | `bringup uwb irq` / `uwb reset` | IRQ line levels, shared reset pulse | IRQ low at idle (pulldowns R25-R28) |
