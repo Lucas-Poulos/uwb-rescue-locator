@@ -198,12 +198,6 @@ From the schematic-only review (warnings W1-W13). The schematic-side fixes are i
 only partly fixed. The TCXO measurement (W8) is the first-article item under "nRF9151 redesign --
 open risks" above.
 
-- **W1, `+3V3` out of tolerance at low battery (not done).** `+3V3` sags below 3.135 V (3V3 -5 %) as
-  the cell runs down. The BQ25798 swap is now drawn (Resolved, "BQ25798 charger drawn on Power BMS"), so
-  this is the next separate step: **raise U40's EN off-threshold to about 3.25 V VSYS** (the R308/R309
-  EN divider, currently 2.91 V off / 3.20 V on) so both rails shut down before `+3V3` leaves tolerance.
-  Re-derive the divider against the TPS63802 EN thresholds (SLVSEU9D s8.5) and re-check the
-  `regulation_notes.md` UVLO paragraph and the Stage 3 UVLO row in `verification-plan.md`.
 - **J500 (Molex 39-28-1043) footprint and pin numbering unverified.** The part is the 4-pin Mini-Fit Jr
   2x2 the GlobTek spec (Rev A4) calls for, wired 1 P+, 2 P-, 3 SCL, 4 SDA, but Molex's drawing could not
   be fetched. The footprint is the stock `Molex_Mini-Fit_Jr_5566-04A_2x02_P4.20mm_Vertical`. Confirm the
@@ -565,6 +559,33 @@ not settle:
 
 ## Resolved
 
+### W1 closed by a firmware cut-off, not the U40 EN divider (2026-12-23)
+
+- **Why the divider re-pick was dropped.** W1 asked to raise U40's EN off point from 2.91 V to about
+  3.25 V `+VSYS` so `+3V3` (U8 at 100 % duty, tracking `+VSYS`) never sinks below 3.135 V. That floor is
+  real: the LMK1C1104 clock buffer is specified at 3.135-3.465 V on a 3.3 V supply (SNAS791D s7.3), and
+  it is on the precision clock path. But the TPS63802 EN comparator has a fixed ~10 % hysteresis
+  (rising 1.07/1.10/1.13 V, falling 0.97/1.00/1.03 V, SLVSEU9D s8.5), so the restart point moves with
+  the off point: a 3.25 V off point restarts at 3.58 V typ and up to ~3.73 V with 1 % resistors. With
+  a flat pack on external power the BQ25798 holds VSYS at its POR VSYSMIN (3.5 V setting for 1S,
+  regulated 3.5/3.7/4.1 V, SLUSDV2C s6.5 and REG00), and charging stays off until firmware drives
+  `CHG_EN`. Above 3.5 V the board could stay off for good with a flat pack, and so never charge it.
+  No ratio satisfies both ends: an off point high enough for the buffer at worst case (~3.22 V, with U8's
+  ~0.1 V dropout at its 446 mA peak) forces a restart point near 3.8 V.
+- **What was done instead.** R308/R309 stay 191k/100k (off 2.82-3.00 V, on 3.11-3.29 V, comfortably
+  under 3.5 V, so a flat pack on external power always boots). The 3V3-tolerance job moves to
+  firmware: the station leaves ranging (lifecycle `LOW_POWER`, `firmware/state-machines.md` s1.2) when
+  the BQ25798 VSYS ADC (REG3D, 1 mV LSB; ADC on via REG2E ADC_EN) reads below **3.30 V**, and resumes
+  above **3.45 V**. Margin: 3.135 V + ~0.095 V U8 dropout (0.446 A x (HS FET, 100 mOhm at VIN 5 V and
+  higher at 3.2 V, assumed 150 mOhm) + L1 DCR 11.9 mOhm + R300) = ~3.23 V, plus ~70 mV for ADC error and
+  ripple. Both numbers are starting points, to be set at bring-up against `+3V3` measured at a load-side
+  pad. On battery, firmware disables the TS ADC channel (REG2F TS_ADC_DIS), because with it on the ADC
+  stops below VBAT 3.2 V (SLUSDV2C s7.3.10). A stale or missing VSYS reading counts as low.
+- **What this costs.** Between 3.30 V and the 2.91 V hardware cut the station is alive but not ranging
+  (bridge, STATUS and LTE keep working), and the clock buffer is out of spec only while nothing uses it.
+  A dead or hung MCU does not enforce the cut-off, so a hung station near empty could produce
+  out-of-spec timestamps. The nRF9151 hardware watchdog bounds that.
+
 ### BQ25798 charger drawn on Power BMS (2026-12-23)
 
 - **What was drawn.** `bay-station/power_bms.kicad_sch` now holds the 2026-12-22 charger decision.
@@ -600,7 +621,7 @@ not settle:
   USB-safe limit is the R501/R502 ILIM_HIZ divider, and ACDRV1/ACDRV2 drive the Q500/Q501 pairs to
   select between barrel (VAC1) and USB-C (VAC2). Port 1 wins a tie, otherwise first-valid wins.
   ILIM_HIZ clamps IINDPM on **both** inputs until firmware clears EN_EXTILIM (REG14 bit 1). W1 is not
-  part of this change (Open).
+  part of this change (closed separately, "W1 closed by a firmware cut-off" above).
 - **Firmware requirements recorded on the sheet** (GlobTek spec Rev A4: CV 4.000 V at 0-5 C and
   35-45 C, 4.125 V at 5-35 C; CC 1.125 A at 0-10 C, 3.0 A at 10-45 C; termination 0.75 A; no
   under-temperature protection): (1) write VREG = 4.12 V (10 mV steps), ICHG, ITERM 0.75 A and
@@ -615,7 +636,7 @@ not settle:
   diffed pin-by-pin. I2C bus is now BQ25798 0x6B, pack BQ27742 0x55, IIS2MDC 0x1E, IIS2DLPC 0x19
   (MAX17048 0x36 gone). Library changes (MAX17048 symbol and footprint deleted; `CSD87503Q3E`,
   `2N7002L`, `TI_DTD0008A_..._DualCommonSource` added): `bay-station/libs/README.md`.
-  Not closed, in Open: W1, J500 footprint/pinout, the CSD87503Q3E land pattern, the D+/D- pins, the
+  Not closed, in Open: J500 footprint/pinout, the CSD87503Q3E land pattern, the D+/D- pins, the
   BQ25798 3D model and the PCB update.
 - **MCP73871 orderable variant / LBO item is moot** -- the part is removed.
 

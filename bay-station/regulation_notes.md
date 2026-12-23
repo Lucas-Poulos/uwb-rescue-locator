@@ -178,19 +178,23 @@ Consequence of R308/R309: below `+VSYS` = 2.91 V the whole board shuts off
 cleanly instead of cycling through LTE-burst resets. It also means a cell
 below ~3.2 V will not restart the board until external power returns.
 
-**Pending requirement (design review 2026-12-23, W1; NOT done -- the BQ25798 swap
-was drawn without it): raise U40's EN off-threshold to about 3.25 V `+VSYS`**
-(R308/R309 re-pick). Reason: at low battery `+3V3` (U8 at 100 % duty, tracking
-`+VSYS`) falls below 3.135 V (3V3 -5 %) before U40 shuts down at 2.91 V, so
-the rail spends a stretch out of tolerance. With the same EN-divider
-topology (falling 1.00 V / rising 1.10 V, SLVSEU9D Sec 8.5) a 3.25 V falling point
-needs ratio 3.25 (e.g. 225k/100k, ratio checked against standard E-series
-values at the redesign), which puts the rising point at about 3.58 V (+/-3 %
-on VEN); the board then restarts only once `+VSYS` is back above ~3.6 V.
-That hysteresis is a consequence to confirm, not a measured figure. The
-~0.115 V margin above 3.135 V at the off point must also cover U8's
-dropout at its peak load; check against TPS62A02 Rds(on) + L1 DCR (10.8-11.9
-mOhm) when re-picking. The current 191k/100k values stay until this is done as a separate step.
+**W1 (design review 2026-12-23): closed by a firmware cut-off; R308/R309 unchanged.**
+At low battery `+3V3` (U8 at 100 % duty, tracking `+VSYS`) falls below
+3.135 V before U40 shuts down at 2.91 V. That floor is the LMK1C1104's
+(3.135-3.465 V on a 3.3 V supply, SNAS791D s7.3), so it matters for the clock
+path. Raising the EN off point to fix it in hardware does not work: the EN
+comparator's ~10 % hysteresis (falling 1.00 V / rising 1.10 V, SLVSEU9D s8.5)
+drags the restart point to 3.58 V typ (~3.73 V worst case) for a 3.25 V off
+point, above the 3.5 V minimum VSYS the BQ25798 holds with a flat pack
+(VSYSMIN, SLUSDV2C s6.5). Charging needs firmware to drive `CHG_EN`, so a
+board that cannot restart at 3.5 V could never charge its own flat pack.
+Instead firmware stops ranging when the BQ25798 VSYS ADC reads below 3.30 V
+and resumes above 3.45 V, so the buffer is out of spec only while nothing
+uses it (`docs/decisions.md`, Resolved, "W1 closed by a firmware cut-off";
+`firmware/state-machines.md` s1.2). The 3.30 V figure is 3.135 V plus about
+0.095 V of U8 dropout at its 446 mA peak (HS FET 100 mOhm at VIN 5 V and
+higher at 3.2 V, assumed 150 mOhm, + L1 DCR 11.9 mOhm + R300) plus ~70 mV
+for ADC error. Set it at bring-up against `+3V3` measured at a load-side pad.
 
 **U8 PG** (net `PG_3V3`): open drain, R301 100k pull-up to `+3V3_REG`, to
 TP405. **It gates nothing**: every `+3V3` consumer shares the one rail, so
@@ -406,10 +410,11 @@ no TP range -- confirm with the coordinator.**
   bracket it (Sec 4: 16-80 ms nominal). Measure the actual EN_3V3 crossing
   (TP404 vs TP400) on the first article.
 - **C22 value** at 3.3 V is not verified (DNP until measured).
-- **UVLO at 2.91 V `+VSYS`** (W1 above would raise it) is measured at `SYS`, so the
+- **UVLO at 2.91 V `+VSYS`** (kept by the W1 decision above) is measured at `SYS`, so the
   pack-side cut-off under LTE bursts is higher by the BATFET and pack-ESR drops,
   not yet re-derived for the BQ25798. The pack (GlobTek) has its own protection
-  and gauge; tune R308/R309 against its cut-off.
+  and gauge. Any future R308/R309 change must keep the restart point (worst
+  case ~3.29 V today) under the BQ25798's 3.5 V minimum VSYS.
 - **`+VSYS` high side** now rests on the BQ25798 holding `SYS` at
   VSYSMAX_REG or below (4.55 V worst step, SLUSDV2C s6.5; see `power_bms_notes.md`),
   not on the input voltage; both converters are 5.5 V-recommended / 6 V

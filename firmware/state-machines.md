@@ -136,10 +136,17 @@ the lifecycle: `NO_CALIB` (raw stream continues, CRC = 0), `NO_LAPTOP`,
 | `FAULT` | Stop UWB RX; keep the shell, bridge, STATUS and LEDs alive | Recovery timer as above; laptop `CMD retry` | Recovery or command -> `SELF_TEST` |
 | `LOW_POWER` | Stop UWB RX; LTE to `RADIO_OFF`; send a last STATUS; charger region **keeps running** (input may be present) | Wait | `EV_POWER_RESTORED` (charger reports PG + SOC above the restore threshold) |
 
-**Battery thresholds (TBD).** `EV_BATT_CRITICAL` comes from the pack gauge SOC
-(BQ27742, at most 2 reads/s) or, with no pack, never. It must fire before U40's
-EN UVLO cuts the nRF9151 (2.91 V today; W1 in `../docs/decisions.md` raises it
-to about 3.25 V). Pick the threshold after W1 is drawn.
+**Battery thresholds.** `EV_BATT_CRITICAL` fires when the BQ25798 VSYS ADC
+(REG3D, 1 mV LSB) reads below **3.30 V**, or when the reading is stale or missing.
+`EV_POWER_RESTORED` needs it back above **3.45 V**. Both values are starting points,
+to retune at bring-up. This is the W1 fix (`../docs/decisions.md`, Resolved, "W1 closed
+by a firmware cut-off"). Below about 3.23 V, `+3V3` takes the LMK1C1104 clock buffer
+out of its 3.135 V spec, so ranging must stop first. The hardware UVLO stays at
+2.91 V off / 3.20 V on so a flat pack on external power still boots. Keep the
+ADC running in continuous mode (REG2E ADC_EN). On battery, set TS_ADC_DIS
+(REG2F), because with the TS channel on the ADC stops below VBAT 3.2 V
+(SLUSDV2C s7.3.10). The pack gauge SOC (BQ27742, at most 2 reads/s) is for
+reporting, not for this decision.
 
 ### 1.3 Exchange region (UWB, highest-priority thread)
 
@@ -216,7 +223,7 @@ stateDiagram-v2
 | `SAFE_OFF` | LOW | Initial state and the target of every error path |
 | `PROBE` | LOW | Read part info at 0x6B; read PG_STAT (REG1B bit 3); look for the gauge at 0x55 |
 | `UNAVAILABLE` | LOW | Report `CHG_UNAVAILABLE`; retry every **TBD** (start 30 s) |
-| `NO_INPUT` | LOW | On battery. Read gauge SOC/voltage at the rate the lifecycle needs (no more than 2 reads/s); post `EV_BATT_CRITICAL` / `EV_POWER_RESTORED` |
+| `NO_INPUT` | LOW | On battery. Set TS_ADC_DIS so the ADC keeps working down to VBAT 2.9 V; watch VSYS_ADC and post `EV_BATT_CRITICAL` / `EV_POWER_RESTORED` (1.2); read gauge SOC for STATUS (no more than 2 reads/s) |
 | `NO_PACK` | LOW | Running from the input with no pack: never enable charging |
 | `CONFIGURE` | LOW | In order: STOP_WD_CHG (REG09 bit 5); VREG and ICHG for the temperature band; ITERM 0.75 A; IINDPM 500 mA; clear AUTO_INDET_EN; on the barrel input, clear EN_EXTILIM (REG14 bit 1) and then raise IINDPM. **Read every register back.** All offsets from SLUSDV2C Table 7-12, as already used in `bringup_shell.c` |
 | `CHARGING` | **HIGH** (EN_CHG = 1) | Kick the BQ25798 watchdog (REG10 WD_RST) every **10 s** (its timeout is 40 s); re-read temperature every **TBD** (start 10 s); kick the nRF9151 watchdog from this same loop, so a hung MCU drops `CHG_EN` through reset |
@@ -347,7 +354,7 @@ stateDiagram-v2
 | `EV_ANCHOR_FAILED(idx)` | exchange region | lifecycle (recompute capability) |
 | `EV_CAP_LOST(what)` / `EV_CAP_RESTORED(what)` | any region | lifecycle |
 | `EV_CHG_INT` | `CHG_INT` falling-edge ISR (256 µs pulse, not a level) | charger |
-| `EV_BATT_CRITICAL` / `EV_POWER_RESTORED` | charger (gauge SOC + PG) | lifecycle |
+| `EV_BATT_CRITICAL` / `EV_POWER_RESTORED` | charger (BQ25798 VSYS ADC < 3.30 V / > 3.45 V, stale counts as low) | lifecycle |
 | `EV_KNOCK` | `ACC_INT1` ISR | georef, exchange (moving flag) |
 | `EV_MAG_DRDY` | `MAG_INT` ISR | georef |
 | `EV_GNSS_PVT`, `EV_LTE_REG(state)`, `EV_PSM` | modem library callbacks | modem, georef |
@@ -534,5 +541,5 @@ What has to be frozen in `common/` before either side codes beyond bring-up
 
 Update rate and multi-tag scheduling; UWB link parameters; the vitals frame
 format; SOS behaviour; whether SYNC/OSTR is needed; wristband motion-interrupt
-wiring; battery thresholds (after W1); BLE security level; LTE endpoint. All are
+wiring; tuning the 3.30/3.45 V cut-off; BLE security level; LTE endpoint. All are
 tracked in `../docs/decisions.md` or `handoff.md`. None blocks steps 1-3.

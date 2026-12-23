@@ -364,8 +364,8 @@ with `kicad-cli sch erc` only.
 - **Reverse-plugged barrel**: no fuse; D500 forward-conducts.
 - **Pack recovery after a protection trip**, and **I2C rise time** with the pack cable: first-article tests.
 - **Input snubber** and **gate zener/resistor** of Fig 8-2: not fitted; reasoning above.
-- **W1** (separate step, not done): raise U40's EN off-threshold to about 3.25 V `+VSYS` (R308/R309).
-  Derivation in `regulation_notes.md`.
+- **W1** closed in firmware (2026-12-23): the U40 EN divider stays, because a higher off point would
+  restart above the 3.5 V VSYSMIN this charger holds with a flat pack (`regulation_notes.md`).
 - The PCB needs "Update PCB from Schematic" (hand-routed board): 37 new footprints, 20 removed.
 
 Test pads: TP415 `+VBAT`, TP416 `CHG_TS`, TP417 `CHG_REGN`; TP104 `+VBUS_CHG` and `+VSYS` are on

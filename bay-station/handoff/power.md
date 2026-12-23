@@ -152,8 +152,10 @@ item -- keep its U8-symbol paragraph Open, resolve the rest):
   >= 6 ms later. Rejected: direct jumper (above); TPS63000 (800 mA boost
   rating too close to 505 mA). `bay-station/regulation_notes.md` Sec 1.
 - **Board-level battery UVLO at `+VSYS` = 2.91 V** (TPS63802 EN divider,
-  191k/100k; on again at 3.20 V). Turns both rails off together. **W1
-  (raise to ~3.25 V, R308/R309) is still NOT done** after the BQ25798 swap.
+  191k/100k; on again at 3.20 V). Turns both rails off together. Kept
+  on purpose: W1 (`+3V3` below 3.135 V at low battery) is closed by a firmware
+  cut-off at VSYS 3.30 V, because a higher EN point would restart above the
+  BQ25798's 3.5 V flat-pack VSYS (`regulation_notes.md`).
 ```
 
 **New Open:**
@@ -293,7 +295,7 @@ switch the 5 V supply on.
 **3. UVLO.** Battery input instead (bench supply on the J500 pack pads, pin 1 P+ / pin 2 P-, pin numbering unverified, 4.0 V, 1.5 A
 limit, no 5 V). Ramp down slowly: both rails turn off at `+VSYS` (TP on
 testpoints sheet) = 2.82-3.00 V. Ramp up: on at 3.11-3.29 V. Record the
-pack-side voltage (TP415 `+VBAT`) at each event. (W1 would move these thresholds; not done.)
+pack-side voltage (TP415 `+VBAT`) at each event. These are final: W1 was closed in firmware, not by moving them.
 
 **4. Loaded rails.** Refit R300/R302. On 5 V input, then on 3.6 V battery:
 - DC: TP401 `+3V3` and TP407 `+VBAT_LTE` within the step-1 limits.
