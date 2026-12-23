@@ -56,6 +56,7 @@ lines are visible early.
 | UWB antennas (Taoglas UWC.01 class) | 4 | $8 | $32 | [E] |
 | Rigid antenna frame (fabrication) | 1 | $30 | $30 | [E] |
 | SMA board connectors | 4 | $2.50 | $10 | [E] |
+| Hirose MS-156C3 RF test switches (J24-J27) | 4 | $0.18 | $0.72 | **[V]** LCSC C424673, ~14k stock, 2026-12-23 |
 | GlobTek 1S3P 15 Ah pack, BL5000C21701S3PFTM104IBC1NN (replaces the Li-Ion cell line; the pack has its own BQ27742 gauge) | 1 | TBD | TBD | [--] |
 | Nordic nRF9151 SiP (host, LTE-M + GNSS) | 1 | -- | -- | [--] |
 | Fanstel BT840 (nRF52840), now the BLE bridge | 1 | $6.88 | $6.88 | **[V]** Fanstel, Sept 2026 -- replaced ESP32-S3-WROOM-1 (~$3.50) |

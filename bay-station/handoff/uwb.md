@@ -21,6 +21,11 @@ file is what the coordinator needs to merge.
 - RF per anchor: RF1 -> 2.0pF (existing C47/55/63/71) -> DNP shunt
   (C200/202/204/206) -> 0R series (R220-R223) -> DNP shunt (C201/203/205/207)
   -> SMA J20-J23 (Linx/TE CONSMA020.042-G). RF parts 0402 (in-track pads).
+  **Update 2026-12-23:** a Hirose MS-156C3 RF test switch J24-J27 (A0-A3) now
+  sits between R220-R223 and the SMA side (R22x -> J24/J25/J26/J27 -> ESD
+  D20-D23 -> SMA J20-J23; C terminal = chip side, A terminal = SMA side); the
+  C201/203/205/207 pads were replaced by D20-D23. See
+  `bay-station/uwb_array_notes.md`.
 - XTI <- `UWB_CLKn`. XTO 1pF C28-C31 **moved here from clock_dist** (same refs).
 - A0-only DNP fallback crystal Y1 (TXC 8Y38472012) + C208/C209.
 - Test pads TP500-TP527 (+3V3_An, EXTON, GPIO0-4 per anchor). PWR_FLAGs on

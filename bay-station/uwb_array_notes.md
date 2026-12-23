@@ -98,11 +98,14 @@ rail this is automatic.
 ## RF front end (per anchor, identical)
 
 ```
-RF1 --[C47 2.0pF]--+--[R220 0R]--+-- J20 SMA
-                 C200 DNP      D20 TPD1E0B04
-                   |             |
-                  GND           GND
+RF1 --[C47 2.0pF]--+--[R220 0R]--[J24 MS-156C3]--+-- J20 SMA
+                 C200 DNP         test switch    D20 TPD1E0B04
+                   |            (C = chip side,     |
+                  GND            A = SMA side)     GND
 ```
+
+Per anchor the switch is J24 (A0), J25 (A1), J26 (A2), J27 (A3), between
+R220-R223 and the D20-D23 / SMA J20-J23 side.
 
 - **Single-ended 50 Ω, no balun** (Table 2). No filter: the Fig 32 note says a
   BPF "may be required for certification in some regions that mandate
@@ -156,8 +159,48 @@ RF1 --[C47 2.0pF]--+--[R220 0R]--+-- J20 SMA
   that edit. The placeholder's centre pad is drawn 1.52 mm wide as the figure
   shows, which is far wider than the 50 Ω line and needs a tapered launch /
   ground cut-back sized by EM simulation at 6.5 GHz. PROPOSED.
-- **Conducted test:** the SMA is the conducted port. A u.FL/MMCX tap is not
-  allowed on this path (rated to 6 GHz).
+- **Conducted test:** the SMA is the conducted port, and (2026-12-23) each
+  anchor also has a Hirose **MS-156C3** RF test switch, J24 (A0), J25 (A1),
+  J26 (A2), J27 (A3), between R220-R223 and the D20-D23 / SMA side (C terminal =
+  chip side, A terminal = SMA side, G = GND). A plain u.FL/MMCX tap is still
+  not allowed on this path (rated to 6 GHz, below CH5); the MS-156C3 is allowed
+  because it is rated to 11 GHz unmated and 8 GHz mated.
+- **RF test switches J24-J27 (2026-12-23):** symbol
+  `Connector:CoaxialSwitch_Testpoint`, footprint
+  `Connector_Coaxial:CoaxialSwitch_Hirose_MS-156C3_Horizontal` (both KiCad
+  stock; checked against Hirose's PCB mounting pattern: A/C pads 0.48 x 0.5 mm
+  at 1.92 mm centres, includes the no-copper area under the part). MPN
+  MS-156C3 (Hirose), HRS No. 358-0346-0; LCSC C424673 (~14k stock, ~$0.18,
+  2026-12-23). The R22x-to-switch nets are new: `Net-(J24-PadC)` ..
+  `Net-(J27-PadC)`; `bay-station.kicad_pro` got an RF50 netclass pattern
+  `Net-(J2?-PadC)`. The A-side net keeps its name `Net-(D2x-A2)`. Source:
+  Hirose MS-156C Series catalog dated Jun 1 2023
+  (`~/kicad-projects/uwb-rescue-locator-datasheets/Hirose_MS-156C.pdf`;
+  https://www.hirose.com/en/product/series/MS-156C).
+  - **Unmated** (normal operation, A-C through): DC-11 GHz; insertion loss
+    0.4 dB max and VSWR 1.5 max at 6-11 GHz (0.2 dB / 1.3 at 2.5-6 GHz).
+    Isolation 12 dB min at 6-11 GHz.
+  - **Mated** with the MS-156-HRMJ-3 plug (SMA conversion adapter): DC-8 GHz;
+    IL 0.9 dB max at 6-8 GHz, VSWR 1.8 max at 3-8 GHz. The plug
+    connects to C and opens A, so the analyser sees RF1 + 2.0pF + shunt pad +
+    0R and the antenna side is disconnected.
+  - CH5 (6489.6 MHz) is inside both ratings; CH9 (7987.2 MHz) is just inside
+    the mated 8 GHz.
+  - Operating temperature -40..+85 C; rated power 2 W; durability 100 mating
+    cycles.
+  - Hirose precautions (p5): test use only, "cannot be used as an interface";
+    "refrain from using the product in environments ... such as outdoor
+    equipment" (vibration, dust, high humidity, temperature extremes); no hand
+    soldering (reflow only); keep away from panel web tabs; no washing.
+  - Because isolation is only 12 dB min, while probing terminate the SMA in
+    50 ohm (or disconnect the antenna) so the antenna side does not couple
+    back into the measurement.
+  - Layout: all four switches are placed identically (same position in each RF
+    path) to keep the four paths identical (length matching rule). The switch
+    adds ~2.3 mm of path and up to 0.4 dB per direction.
+  - **OPEN:** Hirose's outdoor/humidity precaution vs an outdoor-deployed bay
+    station. Decide after first article whether production boards keep the
+    switch; it is in the always-on RF path.
 
 ### Length matching -- precision-critical
 
@@ -237,8 +280,10 @@ testpoints.kicad_sch.
    pulse `UWB_RST_N` and confirm all four re-enumerate. Repeat with each
    R212-R215 open to prove per-anchor isolation.
 5. **Conducted TX power:** continuous-frame TX test mode on each anchor in
-   turn into a spectrum analyser at its SMA. All four within ~1 dB; a
-   lagging one points at its pi network or SMA launch.
+   turn into a spectrum analyser through its J24-J27 test switch (mate the
+   MS-156-HRMJ-3 plug; mated IL 0.9 dB max to de-embed; the SMA side is then
+   disconnected). All four within ~1 dB; a lagging one points at its pi network
+   or switch/launch.
 6. **Loopback:** An TX -> 30-40 dB attenuator -> Am RX by cable, for each
    pair. Confirms every RX path and gives a first RX power comparison.
 7. **Inter-anchor timestamp skew:** one tag at a fixed, surveyed position;

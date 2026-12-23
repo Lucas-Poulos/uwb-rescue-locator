@@ -84,7 +84,9 @@ Consequences an agent must not "simplify" away:
   but only if the leaded NTC (TH500) is actually bonded to the pack.
 - **Channel 5 (6489.6 MHz) is chosen.** It sets antenna selection, cable-loss
   budget, and connector rating. Connectors on the UWB path must be SMA --
-  U.FL/MMCX are rated only to 6 GHz and CH5 is above that. The wristband has
+  U.FL/MMCX are rated only to 6 GHz and CH5 is above that. The one exception
+  is the Hirose MS-156C3 RF test switch (J24-J27; 11 GHz unmated / 8 GHz
+  mated), the approved conducted-test point. The wristband has
   no RF connectors at all -- the DWM3001C carries both antennas on-module.
 
 ## Hard rules

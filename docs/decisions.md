@@ -5,6 +5,13 @@ relitigate them. Keep this updated as the team decides things.
 
 ## Open
 
+### UWB RF test switches J24-J27 in an outdoor bay station (2026-12-23)
+
+- Hirose says the MS-156C3 is for testing only and to avoid outdoor, high-humidity and
+  temperature-extreme environments (catalog Jun 1 2023, p5), but it sits in the always-on RF path of
+  each anchor. Decide after first articles whether production boards keep it. Details in Resolved,
+  "UWB RF test switches J24-J27 (2026-12-23)".
+
 ### nRF9151 redesign -- open risks (2026-11-17)
 
 Raised by the five sheet/firmware handoffs (`bay-station/handoff/*.md`,
@@ -569,6 +576,35 @@ not settle:
   Moot for the bay station, which uses discrete ICs with remote antennas.
 
 ## Resolved
+
+### UWB RF test switches J24-J27 (2026-12-23)
+
+- **Each anchor's RF path now has a Hirose MS-156C3 RF test switch** (J24 = A0, J25 = A1, J26 = A2,
+  J27 = A3): RF1 -> 2.0pF (C47/C55/C63/C71) -> DNP shunt (C200/C202/C204/C206) -> 0R (R220-R223) ->
+  **J24-J27** -> ESD D20-D23 -> SMA J20-J23. C terminal is the chip side, A terminal the SMA side, G is
+  GND. Drawn in `bay-station/uwb_array.kicad_sch`; details in `bay-station/uwb_array_notes.md`.
+- **Parts.** Symbol `Connector:CoaxialSwitch_Testpoint` and footprint
+  `Connector_Coaxial:CoaxialSwitch_Hirose_MS-156C3_Horizontal`, both KiCad stock; the footprint was checked
+  against Hirose's PCB mounting pattern (A/C pads 0.48 x 0.5 mm at 1.92 mm centres, includes the no-copper
+  area under the part). MPN MS-156C3, HRS No. 358-0346-0, LCSC C424673 (~14k stock, ~$0.18, 2026-12-23).
+  New nets `Net-(J24-PadC)` .. `Net-(J27-PadC)`; `bay-station.kicad_pro` got an RF50 netclass pattern
+  `Net-(J2?-PadC)`; the A-side net keeps its name `Net-(D2x-A2)`.
+- **Why a plain u.FL/MMCX tap is still not allowed but this is.** Those are rated to 6 GHz, below CH5. The
+  MS-156C3 is rated DC-11 GHz unmated and DC-8 GHz mated (Hirose MS-156C Series catalog, Jun 1 2023):
+  unmated IL 0.4 dB max and VSWR 1.5 max at 6-11 GHz, isolation 12 dB min; mated with the MS-156-HRMJ-3
+  plug (SMA conversion adapter) IL 0.9 dB max and VSWR 1.8 max at 6-8 GHz. CH5 (6489.6 MHz) is inside both;
+  CH9 (7987.2 MHz) is just inside the mated 8 GHz. The mated plug connects to C and opens A, so the analyser
+  sees RF1 + 2.0pF + shunt pad + 0R with the antenna side disconnected. While probing, terminate the SMA in
+  50 ohm (or disconnect the antenna): 12 dB isolation is not much.
+- **Layout.** All four switches are placed identically so the four paths stay identical (length-matching
+  rule). The switch adds ~2.3 mm of path and up to 0.4 dB per direction.
+- **OPEN: Hirose's outdoor/humidity precaution vs an outdoor-deployed bay station.** The catalog (p5) says
+  test use only ("cannot be used as an interface") and to refrain from use in environments such as outdoor
+  equipment (vibration, dust, high humidity, temperature extremes); also reflow only, no hand soldering,
+  keep away from panel web tabs, no washing. Operating temperature is -40..+85 C, rated power 2 W, 100
+  mating cycles. The switch is in the always-on RF path, so decide after first article whether production
+  boards keep it.
+- **PCB:** not updated yet; run Update PCB from Schematic.
 
 ### MPNs for every fitted part; bay decoupling caps to 0402 (2026-12-23)
 

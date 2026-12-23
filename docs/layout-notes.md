@@ -109,6 +109,9 @@ y 68 +-J22 SMA-+ H2 +-J20 SMA-+------ test pad bank ------- D5 -- H4  <- south e
   13 gets its 49R9 (R33-R36) directly below/above the pin. Nothing but the 0402s sits in the
   1.5 mm channel between chip and SMA, so a 50 ohm line of the stackup calculator's width fits.
   The chain stays 4.25 mm from the chip centre outward so no part touches the chip courtyard.
+  **Schematic change 2026-12-23, not in this placement:** a Hirose MS-156C3 RF test switch (J24 = A0 ... J27 = A3) now sits
+  between R220-R223 and the D20-D23 / SMA side; all four are to be placed identically so the paths stay identical, and each
+  adds ~2.3 mm of path (`uwb_array_notes.md`, "RF front end").
 * **Clock tree (`clock_dist_notes.md` "Layout").** R231-R234 (22R) sit at the buffer output pins and C24-C27
   (2200 pF) at each XTI pin, placed *first* (before any other decoupling) so they get the free copper at the
   pins. U31 was moved from (26, 37) to (24.5, 35) (rot 90 as before) by a pose search: the straight-line

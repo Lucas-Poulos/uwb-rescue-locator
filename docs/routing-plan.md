@@ -225,7 +225,7 @@ groups with citations). Summary:
 
 | Tier | Group | Class | Width | Reference | Length match |
 |---|---|---|---|---|---|
-| **hand first** | RF1 -> C47 2 pF -> R220 0R -> SMA, x4; RF2 stub to 49R9 x4 | RF50 | 0.35 (0.24 neck) | In1 | **RF_PATH** x4, +/-0.5 mm (3.1 ps) |
+| **hand first** | RF1 -> C47 2 pF -> R220 0R -> J24 MS-156C3 test switch (since 2026-12-23) -> D20/SMA, x4; RF2 stub to 49R9 x4 | RF50 | 0.35 (0.24 neck) | In1 | **RF_PATH** x4, +/-0.5 mm (3.1 ps) |
 | hand first | LTE ANT -> pi -> J10 u.FL; GNSS pin -> pi -> BGA524N6 -> J11 u.FL | RF50 | 0.35 | In1 | no |
 | hand first | CLK_Yn -> R231-234 -> CLK_Tn -> C24-27 -> UWB_CLKn (buffer to XTI) x4 | CLK | 0.35 | In1 | **CLK_PATH** x4, +/-0.5 mm (3.1 ps) |
 | hand first | TCXO_OUT, TCXO_RF (TCXO -> buffer) | CLK | 0.35 | In1 | no (common to all four) |
@@ -352,7 +352,7 @@ when the shortfall is large), `lock`.  GND tracks inside a tie area (section 6) 
 netlist, footprint geometry and `hs_nets.json`; every hop that cannot be routed is reported
 (exit code 2) instead of aborting:
 
-1. `rf`: the four DW3210 chains RF1 -> C -> R -> SMA (+ RF2 stub), identical geometry, no vias; then
+1. `rf`: the four DW3210 chains RF1 -> C -> R -> test switch J24-J27 (added 2026-12-23) -> SMA (+ RF2 stub), identical geometry, no vias; then
    every DNP pad on those nets (pi-network shunts) as a short spur; then the GND fence.
 2. `ties`: all GND pads of the DW3210s (stub + via outside the cut-out, `stitch.py` section 6).
    Done before the clocks and host RF, which then route around them.

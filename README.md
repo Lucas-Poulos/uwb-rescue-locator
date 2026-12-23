@@ -135,7 +135,7 @@ collisions) -- see each `libs/components.csv` for the full part-by-part BOM.
 | Power BMS | **Wired** (BQ25798 charger drawn 2026-12-23, ERC 0 errors); **PCB needs Update from Schematic** (37 new footprints, 20 removed) | Barrel jack + USB-C -> CSD87503Q3E ACFET pairs -> TI BQ25798 NVDC buck-boost charger -> `+VSYS`; GlobTek 1S3P pack on J500 (power + I2C to the pack's own BQ27742 gauge), NTC on J501 feeds TS; charging off until firmware sets CHG_EN. Detail: `bay-station/power_bms_notes.md` |
 | Regulation | **Wired** | U8 TPS62A02 -> `+3V3`; **U40 TPS63802 buck-boost -> `+VBAT_LTE`** (nRF9151 VDD, 3.59 V); `+3V3` sequenced >= 6 ms after it; PPK2 break links on both rails |
 | Connectivity | **Wired** | **nRF9151 (U20)** host with Nordic's HDG decoupling, LTE + GNSS (BGA524N6 LNA) on u.FL, nano-SIM (+ DNP eSIM); **BT840 (U3)** as UART BLE bridge |
-| UWB Array | **Wired** | 4x DW3210 (U4=A0 center, U5-U7=A1-A3 outer), Qorvo Fig 32 decoupling, per-anchor 0R rework links, pi-match pads, SMA J20-J23 (proposed CONSMA020.042-G) with TPD1E0B04 RF ESD diodes D20-D23, per-anchor VDD2b decoupling (2026-12-23). Schematic changes of 2026-12-23 are not on the PCB yet: run Update PCB from Schematic |
+| UWB Array | **Wired** | 4x DW3210 (U4=A0 center, U5-U7=A1-A3 outer), Qorvo Fig 32 decoupling, per-anchor 0R rework links, pi-match pads, SMA J20-J23 (proposed CONSMA020.042-G) with TPD1E0B04 RF ESD diodes D20-D23, Hirose MS-156C3 RF test switches J24-J27 (one per anchor, between R220-R223 and the SMA side), per-anchor VDD2b decoupling (2026-12-23). Schematic changes of 2026-12-23 are not on the PCB yet: run Update PCB from Schematic |
 | Clock Distribution | **Wired** | Epson TG2520CEN TCXO -> TI LMK1C1104 1:4 buffer -> 2200 pF -> each XTI |
 | Orientation (was GNSS / Orientation) | **Wired** | IIS2MDC magnetometer (U10, 0x1E) + IIS2DLPC accelerometer (U11, 0x19) |
 | Indicators | **Wired** | D5 charger status (BQ25798 STAT), D7 `LED_SYS`, D400 `LED_LTE`, D401 `LED_LINK`, resistors computed per rail |
@@ -374,7 +374,7 @@ number is final.
 | UWB channel | Channel 5, 6489.6 MHz |
 | UWB IC, bay station | 4x Qorvo DW3210 (QFN40, non-PDoA) -- U4=A0 center, U5-U7=A1-A3 outer |
 | UWB IC, wristband | Qorvo DW3110 (WLCSP), inside the DWM3001C module |
-| UWB connectors | SMA -- CH5 is above U.FL/W.FL/MMCX/MCX's 6 GHz rating and SMB's 4 GHz rating |
+| UWB connectors | SMA -- CH5 is above U.FL/W.FL/MMCX/MCX's 6 GHz rating and SMB's 4 GHz rating. Exception: Hirose MS-156C3 RF test switches J24-J27 (11 GHz unmated / 8 GHz mated), the conducted-test point |
 | Link budget | 86 dB available (CH5, 850 kbps, 1024-symbol preamble); ~17 dB margin at 10 m |
 | Antennas (bay station) | Not yet selected -- candidates covering CH5: Taoglas UWC.01 / ILA.68 / UWCCP.01 |
 

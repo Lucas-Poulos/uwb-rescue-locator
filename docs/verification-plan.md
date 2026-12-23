@@ -23,6 +23,7 @@ temperature. RF numbers taken on different modem FW are not comparable.
 | Polarity / pin-1 of every IC, LED, diode, pack connector J500 | Matches assembly drawing. **J500 (Molex 39-28-1043) footprint and pin numbering are UNVERIFIED** (pins 1 P+, 2 P-, 3 SCL, 4 SDA per the GlobTek spec Rev A4): meter the connector against the pack's mating harness before the first plug-in -- reversed pack polarity has no Q1 protection any more |
 | nRF9151 (LGA) and DW3210 x4 (QFN40 EP) solder joints | X-ray if available: no bridges, EP voids within the assembler's IPC class; otherwise optical at the edges + Stage 1 resistance checks |
 | SMA connectors (UWB x4) and u.FL (J10 LTE, J11 GNSS, J13 DNP) | Centre pin soldered, body grounded, no flux on dielectric |
+| RF test switches J24-J27 (Hirose MS-156C3, one per UWB RF path, between R220-R223 and D20-D23; added 2026-12-23) | All four present, same orientation and position (C terminal chip side, A terminal SMA side). Reflow-soldered only (Hirose: no hand soldering); no washing residue on the switch |
 | DNP parts actually not placed (pi-match shunts, alternates) | Matches BOM `DNP` flags |
 | RF ESD diodes D20-D23 (TPD1E0B04DPYR, DPY0002A 0.6 x 1 mm) fitted at J20-J23; C201/C203/C205/C207 do not exist any more | All four present, none missing. Bidirectional, so no polarity to check; they are tiny and easily lost in reflow |
 | RF series 0R / steering links in the intended position | Matches assembly drawing |
@@ -198,11 +199,23 @@ Re-flash the LTE modem FW afterwards and confirm with `AT+CGMR`.
 Each anchor's SMA -> 6.5 GHz-rated attenuator -> spectrum analyser. UWB path
 is SMA throughout (`docs/positioning.md`, connectors).
 
+Since 2026-12-23 each anchor also has a Hirose MS-156C3 RF test switch (J24 =
+A0, J25 = A1, J26 = A2, J27 = A3; C terminal chip side, A terminal SMA side).
+Per-anchor VNA and TX power measurements can be taken through it: mate the
+MS-156-HRMJ-3 plug (SMA conversion adapter), which connects to C and opens A,
+so the analyser sees RF1 + 2.0pF + shunt pad + 0R and the antenna side is
+disconnected. Mated rating is DC-8 GHz, IL 0.9 dB max and VSWR 1.8 max at 6-8
+GHz: de-embed that 0.9 dB max (and use 6.5 GHz, CH5, inside the rating). For
+any measurement at the SMA with the switch unmated (A-C through; 0.4 dB max
+IL, VSWR 1.5 max at 6-11 GHz), terminate the SMA in 50 ohm or disconnect the
+antenna: unmated isolation is only 12 dB min at 6-11 GHz, so an attached
+antenna could couple back into the measurement. 100 mating cycles rated.
+
 | Test | Setup | Pass | Source |
 |---|---|---|---|
 | Spectrum / centre | Continuous-frame test mode (driver function names to be taken from dwt_uwb_driver source) | Centre 6489.6 MHz, 499.2 MHz channel bandwidth | DW3000 DS v1.1 channel table |
 | TX PSD | Same, RBW 1 MHz, average | Below -41.3 dBm/MHz EIRP after adding antenna gain and subtracting cable loss; max chip output -33 dBm/MHz for QFN | `docs/positioning.md` "Link budget" (Table 11). Regulatory mask itself: verify against the target region's rules before certification |
-| Per-anchor match | VNA at each SMA, **D20-D23 fitted**, pi-match populated as needed | Four anchors within 1 dB of each other in return loss at 6.5 GHz (judgement). Also record absolute RL at 6.5 GHz: the diodes' 0.15 pF typ is estimated to cost a reflection coefficient of ~0.15 and ~0.1 dB mismatch loss at CH5 (an estimate from TI SLVSDG9C, decisions.md; not measured). Compare one board with a diode lifted if RL is worse than expected -- the shunt sits at the connector, so it is a clean A/B | -- |
+| Per-anchor match | VNA at each SMA (switch unmated, **D20-D23 fitted**, other end of the coax terminated or antenna off) or through J24-J27 with the MS-156-HRMJ-3 plug (mated IL 0.9 dB max to de-embed; the SMA side, so D20-D23, is disconnected in that case), pi-match populated as needed | Four anchors within 1 dB of each other in return loss at 6.5 GHz (judgement). Also record absolute RL at 6.5 GHz: the diodes' 0.15 pF typ is estimated to cost a reflection coefficient of ~0.15 and ~0.1 dB mismatch loss at CH5 (an estimate from TI SLVSDG9C, decisions.md; not measured). Compare one board with a diode lifted if RL is worse than expected -- the shunt sits at the connector, so it is a clean A/B | -- |
 | Relative RX sensitivity | Reference transmitter (wristband / eval board) -> step attenuator -> each anchor in turn; packet error rate vs attenuation | All four anchors within 1 dB of each other at 1 % PER (judgement) | -- |
 
 ### UWB inter-anchor timestamp skew

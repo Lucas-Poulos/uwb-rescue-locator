@@ -268,6 +268,8 @@ than WLCSP.
 CH5 at 6489.6 MHz is **above** the DC-6 GHz rating of U.FL, W.FL, MMCX and
 MCX. Use **SMA** (DC-18 GHz). SMB (DC-4 GHz) is also out.
 
+Exception (2026-12-23): the bay station's Hirose MS-156C3 RF test switches J24-J27, rated DC-11 GHz unmated and DC-8 GHz mated, are the approved conducted-test point (`bay-station/uwb_array_notes.md`, "RF front end").
+
 The wristband has no RF connectors at all any more: the DWM3001C carries both
 its UWB and Bluetooth antennas on-module, so the U.FL and its matching network
 were deleted along with `antenna.kicad_sch`.

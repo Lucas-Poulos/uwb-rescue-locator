@@ -9,6 +9,241 @@
 		(comment 1 "4x DW3210 -- A0 CENTER (TWR) + A1-A3 OUTER (TDoA) -- wired 2026-11-17")
 	)
 	(lib_symbols
+		(symbol "Connector:CoaxialSwitch_Testpoint"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "CoaxialSwitch_Testpoint"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Subminiature Coaxial Switch testpoint"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Coaxial Switch RF testpoint"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "CoaxialSwitch*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "CoaxialSwitch_Testpoint_0_1"
+				(rectangle
+					(start -2.54 0)
+					(end -2.54 -2.54)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -2.54 -2.54)
+					(end 2.54 -2.54)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 2.54 0)
+					(end -2.54 0)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 2.54 0)
+					(end 2.54 -2.54)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "CoaxialSwitch_Testpoint_1_1"
+				(polyline
+					(pts
+						(xy -2.54 0.635) (xy 2.54 0.635)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -2.032 1.27)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0.635) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 1.27)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 5.08 1.27 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 1.27 0)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -1.27 180)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:Conn_Coaxial"
 			(pin_names
 				(offset 1.016)
@@ -2579,7 +2814,7 @@
 		)
 		(uuid "38ba4a05-eb1e-4791-aeb4-666026d1c316")
 	)
-	(text "BRING-UP TESTS FOR THIS SHEET (details in uwb_array_notes.md)\n 1. Rails: +3V3 at TP101 (array far end); per-anchor current by lifting R200-R203 (TP500-TP527 deleted 2026-11-18).\n 2. Clock at A0 XTI (TP6 on testpoints; TP7-TP9 deleted) BEFORE expecting SPI: the\n    core is held in reset until the oscillator is stable (DS v1.1 s6).\n 3. SPI DEV_ID read on each CS in turn, mode 0, start at 2MHz then raise.\n    A wrong-mode read returns shifted garbage on all four the same way.\n 4. Release UWB_RST_N; confirm every IRQ idles low (R25-R28).\n 5. CW / continuous-frame TX per anchor into a spectrum analyser at the SMA\n    (conducted). Compare the four: same power within ~1dB or a path is off.\n 6. Loopback: A0 TX -> attenuator -> A1 RX by cable; repeat each pair.\n 7. Skew: one tag at a fixed, surveyed position; log RX timestamps on all\n    four for N frames; per-anchor offsets must be stable to <~30ps over\n    temperature/time -- the absolute value calibrates out, drift does not."
+	(text "BRING-UP TESTS FOR THIS SHEET (details in uwb_array_notes.md)\n 1. Rails: +3V3 at TP101 (array far end); per-anchor current by lifting R200-R203 (TP500-TP527 deleted 2026-11-18).\n 2. Clock at A0 XTI (TP6 on testpoints; TP7-TP9 deleted) BEFORE expecting SPI: the\n    core is held in reset until the oscillator is stable (DS v1.1 s6).\n 3. SPI DEV_ID read on each CS in turn, mode 0, start at 2MHz then raise.\n    A wrong-mode read returns shifted garbage on all four the same way.\n 4. Release UWB_RST_N; confirm every IRQ idles low (R25-R28).\n 5. CW / continuous-frame TX per anchor into a spectrum analyser via the J24-J27\n    test switch (conducted; SMA side terminated). Compare the four: same power within ~1dB or a path is off.\n 6. Loopback: A0 TX -> attenuator -> A1 RX by cable; repeat each pair.\n 7. Skew: one tag at a fixed, surveyed position; log RX timestamps on all\n    four for N frames; per-anchor offsets must be stable to <~30ps over\n    temperature/time -- the absolute value calibrates out, drift does not."
 		(exclude_from_sim no)
 		(at 391.16 325.12 0)
 		(effects
@@ -2623,7 +2858,7 @@
 		)
 		(uuid "66666666-0000-4000-8000-000000000003")
 	)
-	(text "RF PATH, drawn IDENTICALLY for all four anchors (layout must match):\n  RF1 18 -> 2.0pF C47/C55/C63/C71 (part of the simulated line, do not swap)\n  -> DNP shunt -> 0R series -> ESD D20-D23  (pi-match, 0402 in-track)\n  -> J20-J23 SMA edge (Linx/TE CONSMA020.042-G, 0-18GHz, for 0.042in PCB;\n     this board is 1.048mm. 5-7.125GHz: IL 0.23dB, VSWR 1.1 max).\n  RF1 is 50 ohm single-ended (DS Table 2) -- NO balun. No filter: DS Fig 32\n  note says a BPF \"may be required for certification in some regions\";\n  the pi-match pads can take one. Qorvo shows no ESD part; D20-D23\n  TPD1E0B04DPYR (0.15 pF, -3 dB >30 GHz, SLVSDG9C) replace the connector-side shunt pad.\n  CONDUCTED TEST: the SMA IS the conducted port. No u.FL/MMCX on this path\n  (CH5 6489.6MHz is above their 6GHz rating).\n\nLENGTH MATCHING (precision-critical, docs/positioning.md):\n  1cm of differential path = ~10cm of position error at 10m.\n  - RF1 -> SMA: same geometry, same length, same via count on all four.\n    Mismatch calibrates out but only if it is stable; keep it small anyway.\n  - UWB_CLK0..3 buffer -> XTI: equal length (clock_dist).\n  - Coax + antenna: matched set, captive if possible.\nLAYOUT (DS s7.3): 50 ohm RF lines; 2pF pads at track width; ground removed\nunder the chip on F.Cu + In1.Cu; first solid ground on In2.Cu.\nEXPOSED PAD: the QFN footprint has an EP but the DW3210 symbol has 40 pins\nand DS v1.1 Table 2 does not name the EP. Resolve (Fig 38 / Qorvo) before\nlayout -- it is almost certainly GND but that is NOT verified."
+	(text "RF PATH, drawn IDENTICALLY for all four anchors (layout must match):\n  RF1 18 -> 2.0pF C47/C55/C63/C71 (part of the simulated line, do not swap)\n  -> DNP shunt -> 0R series (pi-match, 0402 in-track)\n  -> J24-J27 Hirose MS-156C3 RF test switch (C = chip side, A = SMA side)\n  -> ESD D20-D23 -> J20-J23 SMA edge (TE/Linx CONSMA020.062-G, 0-18GHz;\n     5-7.125GHz: IL 0.23dB, VSWR 1.1 max).\n  RF1 is 50 ohm single-ended (DS Table 2) -- NO balun. No filter: DS Fig 32\n  note says a BPF \"may be required for certification in some regions\";\n  the pi-match pads can take one. Qorvo shows no ESD part; D20-D23\n  TPD1E0B04DPYR (0.15 pF, -3 dB >30 GHz, SLVSDG9C) replace the connector-side shunt pad.\n  CONDUCTED TEST: plug a Hirose MS-156-HRMJ-3 into J24-J27 (mated DC-8GHz,\n  IL 0.9dB max 6-8GHz): it opens the antenna side and the analyser sees\n  RF1 + 2.0pF + shunt + 0R. Unmated the switch costs 0.4dB max (6-11GHz).\n  Isolation is only 12dB: terminate the SMA in 50 ohm while probing.\n  Plain u.FL/MMCX are still not allowed (6GHz rating, below CH5).\n\nLENGTH MATCHING (precision-critical, docs/positioning.md):\n  1cm of differential path = ~10cm of position error at 10m.\n  - RF1 -> SMA: same geometry, same length, same via count on all four.\n    Mismatch calibrates out but only if it is stable; keep it small anyway.\n  - UWB_CLK0..3 buffer -> XTI: equal length (clock_dist).\n  - Coax + antenna: matched set, captive if possible.\nLAYOUT (DS s7.3): 50 ohm RF lines; 2pF pads at track width; ground removed\nunder the chip on F.Cu + In1.Cu; first solid ground on In2.Cu.\nEXPOSED PAD: the QFN footprint has an EP but the DW3210 symbol has 40 pins\nand DS v1.1 Table 2 does not name the EP. Resolve (Fig 38 / Qorvo) before\nlayout -- it is almost certainly GND but that is NOT verified."
 		(exclude_from_sim no)
 		(at 391.16 24.13 0)
 		(effects
@@ -2678,7 +2913,7 @@
 		)
 		(uuid "bfa13787-eaba-41b1-8c83-956911e31984")
 	)
-	(text "REWORK / DFT OPTIONS ON THIS SHEET\n  R200-R203  0R   per-anchor +3V3 link: current measurement, isolate a dead anchor.\n  R204-R207  0R   CS links.   R208-R211 0R IRQ links.   R212-R215 0R RSTn links.\n  R216-R219  DNP  SYNC links (fit to enable OSTR on chosen anchors).\n  C200/C202/C204/C206 DNP chip-side shunts; R220-R223 0R series; D20-D23 ESD at SMA.\n  Y1, C208, C209 DNP  A0-only fallback crystal (TXC 8Y38472012, DS Fig 32\n                   X1 / Table 22). Remove C24 + C28 and fit these: A0 then\n                   ranges on its own crystal while the shared clock is\n                   debugged. TDoA is meaningless in that state.\n  TP500-TP527 test pads (per anchor +3V3_An, EXTON, GPIO0-GPIO4): DELETED 2026-11-18 to cut the\n     test-pad count. GPIO0-4 and EXTON are now no-connect flags; solder a wire to the DW3210 pad\n     (or the 0R link R20n for the rail) if a timing strobe is ever needed.\n     GPIO2/RXLED, GPIO3/TXLED, GPIO0/RXOKLED, GPIO1/SFDLED can be configured\n     as LED-style strobes (do not hang LEDs on them -- DS Table 2 note 2)."
+	(text "REWORK / DFT OPTIONS ON THIS SHEET\n  R200-R203  0R   per-anchor +3V3 link: current measurement, isolate a dead anchor.\n  R204-R207  0R   CS links.   R208-R211 0R IRQ links.   R212-R215 0R RSTn links.\n  R216-R219  DNP  SYNC links (fit to enable OSTR on chosen anchors).\n  C200/C202/C204/C206 DNP chip-side shunts; R220-R223 0R series; J24-J27 RF test switch; D20-D23 ESD at SMA.\n  Y1, C208, C209 DNP  A0-only fallback crystal (TXC 8Y38472012, DS Fig 32\n                   X1 / Table 22). Remove C24 + C28 and fit these: A0 then\n                   ranges on its own crystal while the shared clock is\n                   debugged. TDoA is meaningless in that state.\n  TP500-TP527 test pads (per anchor +3V3_An, EXTON, GPIO0-GPIO4): DELETED 2026-11-18 to cut the\n     test-pad count. GPIO0-4 and EXTON are now no-connect flags; solder a wire to the DW3210 pad\n     (or the 0R link R20n for the rail) if a timing strobe is ever needed.\n     GPIO2/RXLED, GPIO3/TXLED, GPIO0/RXOKLED, GPIO1/SFDLED can be configured\n     as LED-style strobes (do not hang LEDs on them -- DS Table 2 note 2)."
 		(exclude_from_sim no)
 		(at 20.32 325.12 0)
 		(effects
@@ -2701,7 +2936,7 @@
 		(uuid "fcaae60c-d483-47a4-8faa-48390eced10e")
 	)
 	(junction
-		(at 492.76 248.92)
+		(at 505.46 248.92)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "15801c36-b044-4d5f-9e01-b32490f8bca0")
@@ -2713,7 +2948,7 @@
 		(uuid "47d918ef-5bd0-499b-b7cb-c7677e6ded7a")
 	)
 	(junction
-		(at 213.36 248.92)
+		(at 226.06 248.92)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4b0603d8-0ce4-45e6-95ff-d3c418a6b015")
@@ -2731,7 +2966,7 @@
 		(uuid "8a90a24c-2507-455a-9c5b-9a0d371907e4")
 	)
 	(junction
-		(at 73.66 248.92)
+		(at 86.36 248.92)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8f8d7cbc-e675-4fe5-b48f-075c9671d960")
@@ -2743,7 +2978,7 @@
 		(uuid "b146a6e1-e5c7-424d-8b3d-caf01589c027")
 	)
 	(junction
-		(at 353.06 248.92)
+		(at 365.76 248.92)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "df596e97-c871-4759-b22d-16cfa68ece39")
@@ -3036,7 +3271,7 @@
 	)
 	(wire
 		(pts
-			(xy 353.06 256.54) (xy 353.06 259.08)
+			(xy 365.76 256.54) (xy 365.76 259.08)
 		)
 		(stroke
 			(width 0)
@@ -3146,7 +3381,7 @@
 	)
 	(wire
 		(pts
-			(xy 213.36 248.92) (xy 218.44 248.92)
+			(xy 226.06 248.92) (xy 231.14 248.92)
 		)
 		(stroke
 			(width 0)
@@ -3193,16 +3428,6 @@
 			(type default)
 		)
 		(uuid "14e996b7-88a6-4507-bc74-7a2793285532")
-	)
-	(wire
-		(pts
-			(xy 68.58 248.92) (xy 73.66 248.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "15fc8fe7-3b9c-4dbc-a10f-874665cfe37c")
 	)
 	(wire
 		(pts
@@ -3546,7 +3771,7 @@
 	)
 	(wire
 		(pts
-			(xy 502.92 254) (xy 502.92 256.54)
+			(xy 515.62 254) (xy 515.62 256.54)
 		)
 		(stroke
 			(width 0)
@@ -3906,16 +4131,6 @@
 	)
 	(wire
 		(pts
-			(xy 487.68 248.92) (xy 492.76 248.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4339ede2-8d87-4e47-b1b9-f02adf593520")
-	)
-	(wire
-		(pts
 			(xy 133.35 195.58) (xy 130.81 195.58)
 		)
 		(stroke
@@ -4086,7 +4301,7 @@
 	)
 	(wire
 		(pts
-			(xy 353.06 248.92) (xy 358.14 248.92)
+			(xy 365.76 248.92) (xy 370.84 248.92)
 		)
 		(stroke
 			(width 0)
@@ -4336,7 +4551,7 @@
 	)
 	(wire
 		(pts
-			(xy 492.76 248.92) (xy 497.84 248.92)
+			(xy 505.46 248.92) (xy 510.54 248.92)
 		)
 		(stroke
 			(width 0)
@@ -4546,7 +4761,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 256.54) (xy 73.66 259.08)
+			(xy 86.36 256.54) (xy 86.36 259.08)
 		)
 		(stroke
 			(width 0)
@@ -4606,7 +4821,7 @@
 	)
 	(wire
 		(pts
-			(xy 213.36 256.54) (xy 213.36 259.08)
+			(xy 226.06 256.54) (xy 226.06 259.08)
 		)
 		(stroke
 			(width 0)
@@ -4746,16 +4961,6 @@
 	)
 	(wire
 		(pts
-			(xy 347.98 248.92) (xy 353.06 248.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "86617294-61a5-4e50-b3b2-5959ffd2007f")
-	)
-	(wire
-		(pts
 			(xy 369.57 180.34) (xy 367.03 180.34)
 		)
 		(stroke
@@ -4836,7 +5041,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 248.92) (xy 78.74 248.92)
+			(xy 86.36 248.92) (xy 91.44 248.92)
 		)
 		(stroke
 			(width 0)
@@ -5186,7 +5391,7 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 254) (xy 83.82 256.54)
+			(xy 96.52 254) (xy 96.52 256.54)
 		)
 		(stroke
 			(width 0)
@@ -6026,7 +6231,7 @@
 	)
 	(wire
 		(pts
-			(xy 492.76 256.54) (xy 492.76 259.08)
+			(xy 505.46 256.54) (xy 505.46 259.08)
 		)
 		(stroke
 			(width 0)
@@ -6083,16 +6288,6 @@
 			(type default)
 		)
 		(uuid "dc55804b-fe43-48e7-8b75-e71f780c12ce")
-	)
-	(wire
-		(pts
-			(xy 208.28 248.92) (xy 213.36 248.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dcba9d89-8149-4ac6-a1e9-699f3a9dccbd")
 	)
 	(wire
 		(pts
@@ -6436,7 +6631,7 @@
 	)
 	(wire
 		(pts
-			(xy 363.22 254) (xy 363.22 256.54)
+			(xy 375.92 254) (xy 375.92 256.54)
 		)
 		(stroke
 			(width 0)
@@ -6486,7 +6681,7 @@
 	)
 	(wire
 		(pts
-			(xy 223.52 254) (xy 223.52 256.54)
+			(xy 236.22 254) (xy 236.22 256.54)
 		)
 		(stroke
 			(width 0)
@@ -9101,7 +9296,7 @@
 	)
 	(symbol
 		(lib_id "Device:D_TVS")
-		(at 73.66 252.73 90)
+		(at 86.36 252.73 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9111,7 +9306,7 @@
 		(dnp no)
 		(uuid "061f19f2-7caf-4c97-a494-ba6c90f06f9c")
 		(property "Reference" "D20"
-			(at 75.692 252.73 90)
+			(at 88.39 252.73 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9122,7 +9317,7 @@
 			)
 		)
 		(property "Value" "TPD1E0B04DPYR"
-			(at 77.47 254 0)
+			(at 90.17 254 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9134,7 +9329,7 @@
 			)
 		)
 		(property "Footprint" "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm"
-			(at 73.66 252.73 0)
+			(at 86.36 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9145,7 +9340,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/gpn/tpd1e0b04"
-			(at 73.66 252.73 0)
+			(at 86.36 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9156,7 +9351,7 @@
 			)
 		)
 		(property "Description" "UWB CH5 antenna-port ESD at J20 (replaces DNP shunt pad C201). TI TPD1E0B04: 0.15 pF, -3 dB > 30 GHz, IEC 61000-4-2 +/-8 kV contact, VRWM +/-3.6 V (SLVSDG9C). Bidirectional."
-			(at 73.66 252.73 0)
+			(at 86.36 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9167,7 +9362,7 @@
 			)
 		)
 		(property "MPN" "TPD1E0B04DPYR"
-			(at 73.66 252.73 0)
+			(at 86.36 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11312,7 +11507,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 363.22 256.54 0)
+		(at 375.92 256.54 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11322,7 +11517,7 @@
 		(dnp no)
 		(uuid "20ae0be5-6202-4d27-adc7-dbfc47da0714")
 		(property "Reference" "#PWR01094"
-			(at 363.22 256.54 0)
+			(at 375.92 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11333,7 +11528,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 363.22 256.54 0)
+			(at 375.92 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11344,7 +11539,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 363.22 256.54 0)
+			(at 375.92 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11355,7 +11550,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 363.22 256.54 0)
+			(at 375.92 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11366,7 +11561,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 363.22 256.54 0)
+			(at 375.92 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14466,7 +14661,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 502.92 256.54 0)
+		(at 515.62 256.54 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14476,7 +14671,7 @@
 		(dnp no)
 		(uuid "4073b062-7762-4036-a3d1-6a90c125c8f5")
 		(property "Reference" "#PWR01123"
-			(at 502.92 256.54 0)
+			(at 515.62 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14487,7 +14682,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 502.92 256.54 0)
+			(at 515.62 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14498,7 +14693,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 502.92 256.54 0)
+			(at 515.62 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14509,7 +14704,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 502.92 256.54 0)
+			(at 515.62 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14520,7 +14715,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 502.92 256.54 0)
+			(at 515.62 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15112,7 +15307,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 83.82 256.54 0)
+		(at 96.52 256.54 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15122,7 +15317,7 @@
 		(dnp no)
 		(uuid "47e89d9b-8e5a-4695-a0d4-420eed5c2fad")
 		(property "Reference" "#PWR01030"
-			(at 83.82 256.54 0)
+			(at 96.52 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15133,7 +15328,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 83.82 256.54 0)
+			(at 96.52 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15144,7 +15339,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 83.82 256.54 0)
+			(at 96.52 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15155,7 +15350,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 83.82 256.54 0)
+			(at 96.52 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15166,7 +15361,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 83.82 256.54 0)
+			(at 96.52 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17067,7 +17262,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 73.66 259.08 0)
+		(at 86.36 259.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17077,7 +17272,7 @@
 		(dnp no)
 		(uuid "5f3a8045-298a-4b11-a04f-3650a2847e19")
 		(property "Reference" "#PWR01029"
-			(at 73.66 259.08 0)
+			(at 86.36 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17088,7 +17283,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 73.66 259.08 0)
+			(at 86.36 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17099,7 +17294,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 73.66 259.08 0)
+			(at 86.36 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17110,7 +17305,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 73.66 259.08 0)
+			(at 86.36 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17121,7 +17316,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 73.66 259.08 0)
+			(at 86.36 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17612,7 +17807,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_Coaxial")
-		(at 83.82 248.92 0)
+		(at 96.52 248.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17622,7 +17817,7 @@
 		(dnp no)
 		(uuid "619c3648-1cb5-4cbe-bbf3-e92b866779ad")
 		(property "Reference" "J20"
-			(at 86.36 243.84 0)
+			(at 99.06 243.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17633,7 +17828,7 @@
 			)
 		)
 		(property "Value" "CONSMA020.062-G"
-			(at 86.36 255.27 0)
+			(at 99.06 255.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17644,7 +17839,7 @@
 			)
 		)
 		(property "Footprint" "bay_station:SMA_Linx_CONSMA020.042-G_EdgeMount_PLACEHOLDER"
-			(at 83.82 248.92 0)
+			(at 96.52 248.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17655,7 +17850,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.te.com/usa-en/product-CONSMA020.042-G.html"
-			(at 83.82 248.92 0)
+			(at 96.52 248.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17666,7 +17861,7 @@
 			)
 		)
 		(property "Description" "A0 antenna port. Linx/TE CONSMA020.042-G SMA jack edge-mount for 0.042in PCB, 0-18GHz; 5-7.125GHz IL 0.23dB max, VSWR 1.1 max (Linx DS21264 Table 3). Also the conducted-test port: unscrew the antenna cable and connect the analyser here."
-			(at 83.82 248.92 0)
+			(at 96.52 248.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17676,7 +17871,7 @@
 				)
 			)
 		)
-		(property "BOM Comments" "Footprint is still the PLACEHOLDER drawn for the .042-G; replace with the CONSMA020.062-G land pattern (C-CONSMA020.062-G Rev A) before fab. Thin stock: check lead time." (at 0 0 0)
+		(property "BOM Comments" "Footprint is still the PLACEHOLDER drawn for the .042-G; replace with the CONSMA020.062-G land pattern (C-CONSMA020.062-G Rev A) before fab. Thin stock: check lead time." (at 12.7 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17684,7 +17879,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C19188880" (at 0 0 0)
+		(property "LCSC" "C19188880" (at 12.7 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17692,7 +17887,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TE Connectivity (Linx)" (at 0 0 0)
+		(property "Manufacturer" "TE Connectivity (Linx)" (at 12.7 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17700,7 +17895,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CONSMA020.062-G" (at 0 0 0)
+		(property "MPN" "CONSMA020.062-G" (at 12.7 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22670,7 +22865,7 @@
 	)
 	(symbol
 		(lib_id "Device:D_TVS")
-		(at 492.76 252.73 90)
+		(at 505.46 252.73 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -22680,7 +22875,7 @@
 		(dnp no)
 		(uuid "76e1e5c1-83d6-435d-9db3-6f468033cd64")
 		(property "Reference" "D23"
-			(at 494.792 252.73 90)
+			(at 507.49 252.73 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22691,7 +22886,7 @@
 			)
 		)
 		(property "Value" "TPD1E0B04DPYR"
-			(at 496.57 254 0)
+			(at 509.27 254 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22703,7 +22898,7 @@
 			)
 		)
 		(property "Footprint" "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm"
-			(at 492.76 252.73 0)
+			(at 505.46 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22714,7 +22909,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/gpn/tpd1e0b04"
-			(at 492.76 252.73 0)
+			(at 505.46 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22725,7 +22920,7 @@
 			)
 		)
 		(property "Description" "UWB CH5 antenna-port ESD at J23 (replaces DNP shunt pad C207). TI TPD1E0B04: 0.15 pF, -3 dB > 30 GHz, IEC 61000-4-2 +/-8 kV contact, VRWM +/-3.6 V (SLVSDG9C). Bidirectional."
-			(at 492.76 252.73 0)
+			(at 505.46 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22736,7 +22931,7 @@
 			)
 		)
 		(property "MPN" "TPD1E0B04DPYR"
-			(at 492.76 252.73 0)
+			(at 505.46 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24148,7 +24343,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_Coaxial")
-		(at 502.92 248.92 0)
+		(at 515.62 248.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24158,7 +24353,7 @@
 		(dnp no)
 		(uuid "87c43a77-f3a4-4705-9767-a607fb53d979")
 		(property "Reference" "J23"
-			(at 505.46 243.84 0)
+			(at 518.16 243.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24169,7 +24364,7 @@
 			)
 		)
 		(property "Value" "CONSMA020.062-G"
-			(at 505.46 255.27 0)
+			(at 518.16 255.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24180,7 +24375,7 @@
 			)
 		)
 		(property "Footprint" "bay_station:SMA_Linx_CONSMA020.042-G_EdgeMount_PLACEHOLDER"
-			(at 502.92 248.92 0)
+			(at 515.62 248.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24191,7 +24386,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.te.com/usa-en/product-CONSMA020.042-G.html"
-			(at 502.92 248.92 0)
+			(at 515.62 248.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24202,7 +24397,7 @@
 			)
 		)
 		(property "Description" "A3 antenna port. Linx/TE CONSMA020.042-G SMA jack edge-mount for 0.042in PCB, 0-18GHz; 5-7.125GHz IL 0.23dB max, VSWR 1.1 max (Linx DS21264 Table 3). Also the conducted-test port: unscrew the antenna cable and connect the analyser here."
-			(at 502.92 248.92 0)
+			(at 515.62 248.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24212,7 +24407,7 @@
 				)
 			)
 		)
-		(property "BOM Comments" "Footprint is still the PLACEHOLDER drawn for the .042-G; replace with the CONSMA020.062-G land pattern (C-CONSMA020.062-G Rev A) before fab. Thin stock: check lead time." (at 0 0 0)
+		(property "BOM Comments" "Footprint is still the PLACEHOLDER drawn for the .042-G; replace with the CONSMA020.062-G land pattern (C-CONSMA020.062-G Rev A) before fab. Thin stock: check lead time." (at 12.7 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24220,7 +24415,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C19188880" (at 0 0 0)
+		(property "LCSC" "C19188880" (at 12.7 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24228,7 +24423,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TE Connectivity (Linx)" (at 0 0 0)
+		(property "Manufacturer" "TE Connectivity (Linx)" (at 12.7 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24236,7 +24431,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CONSMA020.062-G" (at 0 0 0)
+		(property "MPN" "CONSMA020.062-G" (at 12.7 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25237,7 +25432,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_Coaxial")
-		(at 363.22 248.92 0)
+		(at 375.92 248.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25247,7 +25442,7 @@
 		(dnp no)
 		(uuid "948188e7-f49d-4c38-b8c8-a63fc06f9485")
 		(property "Reference" "J22"
-			(at 365.76 243.84 0)
+			(at 378.46 243.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25258,7 +25453,7 @@
 			)
 		)
 		(property "Value" "CONSMA020.062-G"
-			(at 365.76 255.27 0)
+			(at 378.46 255.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25269,7 +25464,7 @@
 			)
 		)
 		(property "Footprint" "bay_station:SMA_Linx_CONSMA020.042-G_EdgeMount_PLACEHOLDER"
-			(at 363.22 248.92 0)
+			(at 375.92 248.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25280,7 +25475,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.te.com/usa-en/product-CONSMA020.042-G.html"
-			(at 363.22 248.92 0)
+			(at 375.92 248.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25291,7 +25486,7 @@
 			)
 		)
 		(property "Description" "A2 antenna port. Linx/TE CONSMA020.042-G SMA jack edge-mount for 0.042in PCB, 0-18GHz; 5-7.125GHz IL 0.23dB max, VSWR 1.1 max (Linx DS21264 Table 3). Also the conducted-test port: unscrew the antenna cable and connect the analyser here."
-			(at 363.22 248.92 0)
+			(at 375.92 248.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25301,7 +25496,7 @@
 				)
 			)
 		)
-		(property "BOM Comments" "Footprint is still the PLACEHOLDER drawn for the .042-G; replace with the CONSMA020.062-G land pattern (C-CONSMA020.062-G Rev A) before fab. Thin stock: check lead time." (at 0 0 0)
+		(property "BOM Comments" "Footprint is still the PLACEHOLDER drawn for the .042-G; replace with the CONSMA020.062-G land pattern (C-CONSMA020.062-G Rev A) before fab. Thin stock: check lead time." (at 12.7 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25309,7 +25504,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C19188880" (at 0 0 0)
+		(property "LCSC" "C19188880" (at 12.7 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25317,7 +25512,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TE Connectivity (Linx)" (at 0 0 0)
+		(property "Manufacturer" "TE Connectivity (Linx)" (at 12.7 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25325,7 +25520,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CONSMA020.062-G" (at 0 0 0)
+		(property "MPN" "CONSMA020.062-G" (at 12.7 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25507,7 +25702,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_Coaxial")
-		(at 223.52 248.92 0)
+		(at 236.22 248.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25517,7 +25712,7 @@
 		(dnp no)
 		(uuid "96c2cced-1c31-4455-9078-6ee95dfdc143")
 		(property "Reference" "J21"
-			(at 226.06 243.84 0)
+			(at 238.76 243.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25528,7 +25723,7 @@
 			)
 		)
 		(property "Value" "CONSMA020.062-G"
-			(at 226.06 255.27 0)
+			(at 238.76 255.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25539,7 +25734,7 @@
 			)
 		)
 		(property "Footprint" "bay_station:SMA_Linx_CONSMA020.042-G_EdgeMount_PLACEHOLDER"
-			(at 223.52 248.92 0)
+			(at 236.22 248.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25550,7 +25745,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.te.com/usa-en/product-CONSMA020.042-G.html"
-			(at 223.52 248.92 0)
+			(at 236.22 248.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25561,7 +25756,7 @@
 			)
 		)
 		(property "Description" "A1 antenna port. Linx/TE CONSMA020.042-G SMA jack edge-mount for 0.042in PCB, 0-18GHz; 5-7.125GHz IL 0.23dB max, VSWR 1.1 max (Linx DS21264 Table 3). Also the conducted-test port: unscrew the antenna cable and connect the analyser here."
-			(at 223.52 248.92 0)
+			(at 236.22 248.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25571,7 +25766,7 @@
 				)
 			)
 		)
-		(property "BOM Comments" "Footprint is still the PLACEHOLDER drawn for the .042-G; replace with the CONSMA020.062-G land pattern (C-CONSMA020.062-G Rev A) before fab. Thin stock: check lead time." (at 0 0 0)
+		(property "BOM Comments" "Footprint is still the PLACEHOLDER drawn for the .042-G; replace with the CONSMA020.062-G land pattern (C-CONSMA020.062-G Rev A) before fab. Thin stock: check lead time." (at 12.7 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25579,7 +25774,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C19188880" (at 0 0 0)
+		(property "LCSC" "C19188880" (at 12.7 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25587,7 +25782,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TE Connectivity (Linx)" (at 0 0 0)
+		(property "Manufacturer" "TE Connectivity (Linx)" (at 12.7 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25595,7 +25790,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CONSMA020.062-G" (at 0 0 0)
+		(property "MPN" "CONSMA020.062-G" (at 12.7 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -26427,7 +26622,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 213.36 259.08 0)
+		(at 226.06 259.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -26437,7 +26632,7 @@
 		(dnp no)
 		(uuid "a2f42aed-6679-4b4c-b4e3-4e7d0b81057e")
 		(property "Reference" "#PWR01064"
-			(at 213.36 259.08 0)
+			(at 226.06 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26448,7 +26643,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 213.36 259.08 0)
+			(at 226.06 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26459,7 +26654,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 213.36 259.08 0)
+			(at 226.06 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26470,7 +26665,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 213.36 259.08 0)
+			(at 226.06 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26481,7 +26676,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 213.36 259.08 0)
+			(at 226.06 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27942,7 +28137,7 @@
 	)
 	(symbol
 		(lib_id "Device:D_TVS")
-		(at 213.36 252.73 90)
+		(at 226.06 252.73 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -27952,7 +28147,7 @@
 		(dnp no)
 		(uuid "ae80ff3f-520b-4976-8b15-188ab2fbd98d")
 		(property "Reference" "D21"
-			(at 215.392 252.73 90)
+			(at 228.09 252.73 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27963,7 +28158,7 @@
 			)
 		)
 		(property "Value" "TPD1E0B04DPYR"
-			(at 217.17 254 0)
+			(at 229.87 254 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27975,7 +28170,7 @@
 			)
 		)
 		(property "Footprint" "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm"
-			(at 213.36 252.73 0)
+			(at 226.06 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27986,7 +28181,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/gpn/tpd1e0b04"
-			(at 213.36 252.73 0)
+			(at 226.06 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27997,7 +28192,7 @@
 			)
 		)
 		(property "Description" "UWB CH5 antenna-port ESD at J21 (replaces DNP shunt pad C203). TI TPD1E0B04: 0.15 pF, -3 dB > 30 GHz, IEC 61000-4-2 +/-8 kV contact, VRWM +/-3.6 V (SLVSDG9C). Bidirectional."
-			(at 213.36 252.73 0)
+			(at 226.06 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28008,7 +28203,7 @@
 			)
 		)
 		(property "MPN" "TPD1E0B04DPYR"
-			(at 213.36 252.73 0)
+			(at 226.06 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31497,7 +31692,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 223.52 256.54 0)
+		(at 236.22 256.54 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -31507,7 +31702,7 @@
 		(dnp no)
 		(uuid "cbd2ba7f-5fcb-45b6-8cd6-b51c734724fd")
 		(property "Reference" "#PWR01065"
-			(at 223.52 256.54 0)
+			(at 236.22 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31518,7 +31713,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 223.52 256.54 0)
+			(at 236.22 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31529,7 +31724,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 223.52 256.54 0)
+			(at 236.22 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31540,7 +31735,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 223.52 256.54 0)
+			(at 236.22 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31551,7 +31746,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 223.52 256.54 0)
+			(at 236.22 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31942,7 +32137,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 492.76 259.08 0)
+		(at 505.46 259.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -31952,7 +32147,7 @@
 		(dnp no)
 		(uuid "ceebdd35-ae5d-41ad-bf63-cfa83553cb63")
 		(property "Reference" "#PWR01122"
-			(at 492.76 259.08 0)
+			(at 505.46 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31963,7 +32158,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 492.76 259.08 0)
+			(at 505.46 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31974,7 +32169,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 492.76 259.08 0)
+			(at 505.46 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31985,7 +32180,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 492.76 259.08 0)
+			(at 505.46 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31996,7 +32191,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 492.76 259.08 0)
+			(at 505.46 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32399,7 +32594,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 353.06 259.08 0)
+		(at 365.76 259.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -32409,7 +32604,7 @@
 		(dnp no)
 		(uuid "d2302a79-3958-4786-9fb7-ee8e280834b9")
 		(property "Reference" "#PWR01093"
-			(at 353.06 259.08 0)
+			(at 365.76 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32420,7 +32615,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 353.06 259.08 0)
+			(at 365.76 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32431,7 +32626,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 353.06 259.08 0)
+			(at 365.76 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32442,7 +32637,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 353.06 259.08 0)
+			(at 365.76 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32453,7 +32648,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 353.06 259.08 0)
+			(at 365.76 259.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32829,7 +33024,7 @@
 	)
 	(symbol
 		(lib_id "Device:D_TVS")
-		(at 353.06 252.73 90)
+		(at 365.76 252.73 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -32839,7 +33034,7 @@
 		(dnp no)
 		(uuid "d4db4f91-89f2-45f3-a5f3-6699d9e76597")
 		(property "Reference" "D22"
-			(at 355.092 252.73 90)
+			(at 367.79 252.73 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -32850,7 +33045,7 @@
 			)
 		)
 		(property "Value" "TPD1E0B04DPYR"
-			(at 356.87 254 0)
+			(at 369.57 254 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32862,7 +33057,7 @@
 			)
 		)
 		(property "Footprint" "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm"
-			(at 353.06 252.73 0)
+			(at 365.76 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32873,7 +33068,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/gpn/tpd1e0b04"
-			(at 353.06 252.73 0)
+			(at 365.76 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32884,7 +33079,7 @@
 			)
 		)
 		(property "Description" "UWB CH5 antenna-port ESD at J22 (replaces DNP shunt pad C205). TI TPD1E0B04: 0.15 pF, -3 dB > 30 GHz, IEC 61000-4-2 +/-8 kV contact, VRWM +/-3.6 V (SLVSDG9C). Bidirectional."
-			(at 353.06 252.73 0)
+			(at 365.76 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32895,7 +33090,7 @@
 			)
 		)
 		(property "MPN" "TPD1E0B04DPYR"
-			(at 353.06 252.73 0)
+			(at 365.76 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37839,6 +38034,894 @@
 			(project "bay-station"
 				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/7a56b57e-fbec-43eb-be10-7a1a5f682193"
 					(reference "C71")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 68.58 248.92) (xy 71.12 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e031089f-9ba2-46d4-aae9-3d4ccbdec363")
+	)
+	(wire
+		(pts
+			(xy 81.28 248.92) (xy 86.36 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1bb69124-bc40-4986-952b-ef3b0485d912")
+	)
+	(wire
+		(pts
+			(xy 81.28 251.46) (xy 81.28 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f973edc-2941-491d-a8f0-b8da1a1f7d22")
+	)
+	(symbol
+		(lib_id "Connector:CoaxialSwitch_Testpoint")
+		(at 76.2 250.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "780e1b36-c25d-4c2c-81de-fc81826411df")
+		(property "Reference" "J24"
+			(at 76.2 243.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MS-156C3"
+			(at 76.2 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Coaxial:CoaxialSwitch_Hirose_MS-156C3_Horizontal"
+			(at 76.2 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.hirose.com/en/product/series/MS-156C"
+			(at 76.2 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "A0 RF test switch, inline between R220 (chip side, C terminal) and D20/J20 (antenna side, A terminal). Hirose MS-156C3: unmated DC-11 GHz, IL 0.4 dB max / VSWR 1.5 max 6-11 GHz; mated (MS-156-HRMJ-3) DC-8 GHz, IL 0.9 dB max 6-8 GHz, isolation 12 dB min 6-11 GHz (catalog Jun 1 2023 p2). A plug connects B to C and opens A: the analyser sees RF1 + C47 2.0pF + shunt pad + R220."
+			(at 76.2 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BOM Comments" "Test only (Hirose: not an interface; refrain from outdoor/high-humidity use). Reflow only, no hand soldering. Keep away from panel web tabs. Terminate the SMA in 50 ohm while probing (12 dB isolation). Fit identically on all four anchors." (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C424673" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Hirose" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MS-156C3" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "A"
+			(uuid "e2bfcb60-5945-49a0-b401-6ca164bdcef3")
+		)
+		(pin "C"
+			(uuid "4abc8d2a-72c9-4f14-9b5a-f63c0d76d165")
+		)
+		(pin "G"
+			(uuid "6883725b-0ad5-4df5-8f5c-dca7a7b4c00c")
+		)
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/7a56b57e-fbec-43eb-be10-7a1a5f682193"
+					(reference "J24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 81.28 254 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9f7f31cd-8cae-4cab-94a2-4d4e39dbecba")
+		(property "Reference" "#PWR09529"
+			(at 81.28 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 81.28 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 81.28 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 81.28 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cb63536d-6801-45b6-a7fc-9976ee61a25c")
+		)
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/7a56b57e-fbec-43eb-be10-7a1a5f682193"
+					(reference "#PWR09529")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 208.28 248.92) (xy 210.82 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c4674d29-261f-482e-9b2a-d87e4ae2c32c")
+	)
+	(wire
+		(pts
+			(xy 220.98 248.92) (xy 226.06 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d89bff12-c66a-4cb6-85b3-c240715d9d89")
+	)
+	(wire
+		(pts
+			(xy 220.98 251.46) (xy 220.98 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e9acb587-ad25-451f-8be9-76376dca1d98")
+	)
+	(symbol
+		(lib_id "Connector:CoaxialSwitch_Testpoint")
+		(at 215.9 250.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d9e95bf9-c536-4397-8279-0eae810157d0")
+		(property "Reference" "J25"
+			(at 215.9 243.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MS-156C3"
+			(at 215.9 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Coaxial:CoaxialSwitch_Hirose_MS-156C3_Horizontal"
+			(at 215.9 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.hirose.com/en/product/series/MS-156C"
+			(at 215.9 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "A1 RF test switch, inline between R221 (chip side, C terminal) and D21/J21 (antenna side, A terminal). Hirose MS-156C3: unmated DC-11 GHz, IL 0.4 dB max / VSWR 1.5 max 6-11 GHz; mated (MS-156-HRMJ-3) DC-8 GHz, IL 0.9 dB max 6-8 GHz, isolation 12 dB min 6-11 GHz (catalog Jun 1 2023 p2). A plug connects B to C and opens A: the analyser sees RF1 + C55 2.0pF + shunt pad + R221."
+			(at 215.9 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BOM Comments" "Test only (Hirose: not an interface; refrain from outdoor/high-humidity use). Reflow only, no hand soldering. Keep away from panel web tabs. Terminate the SMA in 50 ohm while probing (12 dB isolation). Fit identically on all four anchors." (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C424673" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Hirose" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MS-156C3" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "A"
+			(uuid "bb7a0c9b-8a3e-44fa-93d9-2c816203be7e")
+		)
+		(pin "C"
+			(uuid "6af135f4-5bce-46fc-8d2d-b4a0f5c572bf")
+		)
+		(pin "G"
+			(uuid "995b3c06-5357-4239-9abd-fea82aa914bc")
+		)
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/7a56b57e-fbec-43eb-be10-7a1a5f682193"
+					(reference "J25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 220.98 254 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5349c338-4689-4c2b-bd27-38d6a696d52f")
+		(property "Reference" "#PWR09530"
+			(at 220.98 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 220.98 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 220.98 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 220.98 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 220.98 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a4b2ac6c-a802-48ca-bc59-187777e7969f")
+		)
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/7a56b57e-fbec-43eb-be10-7a1a5f682193"
+					(reference "#PWR09530")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 347.98 248.92) (xy 350.52 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8ae01fe6-af0d-4373-b1b9-169515d9964e")
+	)
+	(wire
+		(pts
+			(xy 360.68 248.92) (xy 365.76 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33e0ff20-e7e5-4e42-87ea-2b4ad7d0412f")
+	)
+	(wire
+		(pts
+			(xy 360.68 251.46) (xy 360.68 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0b46812b-999c-4b00-8968-fca31c2cd11b")
+	)
+	(symbol
+		(lib_id "Connector:CoaxialSwitch_Testpoint")
+		(at 355.6 250.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bdcdb4b3-7c2f-47db-9945-b7c177dc5f09")
+		(property "Reference" "J26"
+			(at 355.6 243.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MS-156C3"
+			(at 355.6 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Coaxial:CoaxialSwitch_Hirose_MS-156C3_Horizontal"
+			(at 355.6 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.hirose.com/en/product/series/MS-156C"
+			(at 355.6 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "A2 RF test switch, inline between R222 (chip side, C terminal) and D22/J22 (antenna side, A terminal). Hirose MS-156C3: unmated DC-11 GHz, IL 0.4 dB max / VSWR 1.5 max 6-11 GHz; mated (MS-156-HRMJ-3) DC-8 GHz, IL 0.9 dB max 6-8 GHz, isolation 12 dB min 6-11 GHz (catalog Jun 1 2023 p2). A plug connects B to C and opens A: the analyser sees RF1 + C63 2.0pF + shunt pad + R222."
+			(at 355.6 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BOM Comments" "Test only (Hirose: not an interface; refrain from outdoor/high-humidity use). Reflow only, no hand soldering. Keep away from panel web tabs. Terminate the SMA in 50 ohm while probing (12 dB isolation). Fit identically on all four anchors." (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C424673" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Hirose" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MS-156C3" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "A"
+			(uuid "813d9784-8c2c-498c-b66b-4eeff0d49512")
+		)
+		(pin "C"
+			(uuid "68317862-2e57-4003-bf15-c3231c703125")
+		)
+		(pin "G"
+			(uuid "21326c68-15e9-4d61-a047-f3522fedf3dc")
+		)
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/7a56b57e-fbec-43eb-be10-7a1a5f682193"
+					(reference "J26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 360.68 254 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ee5a1029-1070-4d8a-8b56-74c4f5bdf5bb")
+		(property "Reference" "#PWR09531"
+			(at 360.68 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 360.68 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 360.68 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 360.68 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 360.68 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1bc81bae-f8d3-435a-a086-ef3c2d553fe3")
+		)
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/7a56b57e-fbec-43eb-be10-7a1a5f682193"
+					(reference "#PWR09531")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 487.68 248.92) (xy 490.22 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f0afbd1-89d1-4ddd-b2cf-63b03f23ccd3")
+	)
+	(wire
+		(pts
+			(xy 500.38 248.92) (xy 505.46 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a1531df-ccd6-4b6b-ab96-0091ccc23df9")
+	)
+	(wire
+		(pts
+			(xy 500.38 251.46) (xy 500.38 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2afe435b-8fd9-4456-adab-27d69521b355")
+	)
+	(symbol
+		(lib_id "Connector:CoaxialSwitch_Testpoint")
+		(at 495.3 250.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "68e772dd-0e7f-490a-8123-2d72a1ca67f2")
+		(property "Reference" "J27"
+			(at 495.3 243.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MS-156C3"
+			(at 495.3 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Coaxial:CoaxialSwitch_Hirose_MS-156C3_Horizontal"
+			(at 495.3 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.hirose.com/en/product/series/MS-156C"
+			(at 495.3 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "A3 RF test switch, inline between R223 (chip side, C terminal) and D23/J23 (antenna side, A terminal). Hirose MS-156C3: unmated DC-11 GHz, IL 0.4 dB max / VSWR 1.5 max 6-11 GHz; mated (MS-156-HRMJ-3) DC-8 GHz, IL 0.9 dB max 6-8 GHz, isolation 12 dB min 6-11 GHz (catalog Jun 1 2023 p2). A plug connects B to C and opens A: the analyser sees RF1 + C71 2.0pF + shunt pad + R223."
+			(at 495.3 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BOM Comments" "Test only (Hirose: not an interface; refrain from outdoor/high-humidity use). Reflow only, no hand soldering. Keep away from panel web tabs. Terminate the SMA in 50 ohm while probing (12 dB isolation). Fit identically on all four anchors." (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C424673" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Hirose" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MS-156C3" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "A"
+			(uuid "0c4a57c2-8b04-4f90-a4ce-e9e7cdf4843b")
+		)
+		(pin "C"
+			(uuid "92b0b5ad-a974-41b1-9565-b89d8318eec2")
+		)
+		(pin "G"
+			(uuid "3521e26d-b3a0-4129-bd46-dda0e30c0a17")
+		)
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/7a56b57e-fbec-43eb-be10-7a1a5f682193"
+					(reference "J27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 500.38 254 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d36aebbb-5040-40b5-b011-c994971055e6")
+		(property "Reference" "#PWR09532"
+			(at 500.38 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 500.38 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 500.38 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 500.38 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 500.38 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c7529fec-1583-4986-a31e-6d86fda4eba5")
+		)
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/7a56b57e-fbec-43eb-be10-7a1a5f682193"
+					(reference "#PWR09532")
 					(unit 1)
 				)
 			)
