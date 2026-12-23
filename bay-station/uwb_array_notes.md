@@ -35,7 +35,7 @@ identically.
 | 18 | RF1 | RF chain, below | "50 Ω single ended ... A 2pF is required on the pin." |
 | 21 | XTI | `UWB_CLKn` (2200pF AC cap on clock_dist) | Table 10 external reference; "external reference overdrive pin" (Table 2). |
 | 22 | XTO | 1pF to GND (C28-C31) | v1.3 pin table (see above). Moved from clock_dist to this sheet so it sits at the pin. |
-| 23/26/29 | VDD2b / VDD3 / VDD1 | `+3V3_An` | 3.3V is inside all three ranges (Table 4). |
+| 23/26/29 | VDD2b / VDD3 / VDD1 | `+3V3_An` | 3.3V is inside all three ranges (Table 4). VDD2b (pin 23) has its own 10 uF / 100 nF / 4.7 nF bank per anchor, see Power. |
 | 28 | VDD2a | FB1-FB4 from `+3V3_An` | "F-15 requires isolation with a ferrite from B-15" (Table 2); Fig 32 FB1 = BLM03PG330SN1D. |
 | 27 | VTX_D | 220nF to GND (C45/53/61/69) | Decoupling only (Fig 32 C9). |
 | 38 | VIO_D | 100nF to GND (C46/54/62/70) | Decoupling only (Fig 32 C21). |
@@ -74,6 +74,24 @@ values are the ones already placed from Fig 32; each cap now has a
 here and the schematic cannot show that on its own. C72-C74 (Fig 32
 C6/C7/C8) are the shared bank at the array entry.
 
+**VDD2b (pin 23) gets its own Fig 32 C6/C7/C8 set per anchor** (design
+review W3, 2026-12-23): 10 uF / 100 nF / 4.7 nF 0603 on `+3V3_An`, "A<n> VDD2b,
+pin 23 (DS Fig 32)", beside each anchor's existing VDD decoupling column. Source:
+DW3000 DS v1.1 Fig 32 C6/C7/C8, which places them at pin 23; the shared bank at
+the array entry is not at any anchor's pin. MPNs are blank, like the other
+anchor decoupling caps.
+
+| Anchor | 10 uF | 100 nF | 4.7 nF |
+|---|---|---|---|
+| A0 (`+3V3_A0`) | C216 | C217 | C218 |
+| A1 (`+3V3_A1`) | C219 | C220 | C221 |
+| A2 (`+3V3_A2`) | C222 | C223 | C224 |
+| A3 (`+3V3_A3`) | C225 | C226 | C227 |
+
+Layout requirement: all three must sit at pin 23, smallest value nearest the
+pin. The schematic cannot enforce that, and the PCB is hand-routed, so check
+it in the placement review.
+
 DS v1.1 s6: VDD2a/b and VDD3 must be stable within 10 ms of VDD1. On one
 rail this is automatic.
 
@@ -81,7 +99,7 @@ rail this is automatic.
 
 ```
 RF1 --[C47 2.0pF]--+--[R220 0R]--+-- J20 SMA
-                 C200 DNP      C201 DNP
+                 C200 DNP      D20 TPD1E0B04
                    |             |
                   GND           GND
 ```
@@ -93,9 +111,26 @@ RF1 --[C47 2.0pF]--+--[R220 0R]--+-- J20 SMA
 - The 2.0pF is part of Qorvo's simulated line ("C2 and C3 are not only a DC
   blocking capacitor ... this capacitance value was chosen as the result of
   the simulation"). Do not change it.
-- **ESD:** Qorvo shows none. The connector-side shunt (C201/203/205/207) is
-  the landing pad for an 0402 RF ESD diode if one proves necessary. No part
-  chosen.
+- **ESD (design review W4, 2026-12-23):** Qorvo's Fig 32 shows none, but
+  the SMA ports go to antennas on 1-2 m coax in an outdoor deployment, so each
+  connector side now has a fitted (not DNP) **TI TPD1E0B04DPYR** from the
+  J20-J23 centre pin to GND: **D20 at J20, D21 at J21, D22 at J22, D23 at
+  J23** (`Device:D_TVS`, bidirectional; footprint
+  `Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm`, same as D100/D101). They took
+  the place of the DNP connector-side shunt pads C201/C203/C205/C207, which
+  were **removed**. TI SLVSDG9C: CL 0.15 pF typ, "-3 dB bandwidth > 30 GHz",
+  IEC 61000-4-2 +/-8 kV contact / +/-9 kV air, VRWM +/-3.6 V. At CH5 that
+  capacitance is about |Gamma| 0.15 at 6.5 GHz and ~0.1 dB mismatch loss
+  (**estimate** from the 0.15 pF figure, not measured; the capacitance at
+  6.5 GHz was not read from the curves). The chip-side DNP shunt pads
+  C200/C202/C204/C206 remain for tuning. Same part on all four, so the
+  four paths stay identical. The RF net at each SMA was renamed by KiCad from
+  `Net-(J2x-In)` to `Net-(D2x-A2)`; netclass pattern `Net-(D2?-*)` -> RF50
+  was added to `bay-station.kicad_pro`. KiCad netclass patterns are
+  **wildcards, not regex**, so `?` and `*` are what make that pattern work.
+  The old `Net-(J2?-In)` pattern now matches nothing and was left in place
+  harmlessly. PCB: not yet updated, run Update PCB from Schematic, then place each
+  D2x on the J2x centre-pin side of R220 and re-check the RF50 stub length.
 - **0402 on the RF path**, not the repo's 0603: an 0402 pad is close to the
   ~0.45 mm 50 Ω track width on this stackup, so it can be "embedded into the
   track (have the same width)" as s7.3 requires. Exact track width comes from

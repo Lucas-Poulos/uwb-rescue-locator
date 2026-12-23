@@ -130,23 +130,36 @@ the BT840 reset at power-up.
 
 Implementation (U8 EN, net `EN_3V3`):
 
-- **R303 100k** from `+VBAT_LTE_REG` to `EN_3V3`, **C303 1 uF** to GND:
-  tau = 100 ms.
+- **R303 100k** from `+VBAT_LTE_REG` to `EN_3V3`, **C303 2.2 uF** to GND:
+  tau = 220 ms. (It was 1 uF, tau 100 ms, until the 2026-12-23 design review
+  W2: with the 0.16 V start below, the low-threshold corner came out under 6 ms
+  at -25 % RC; see the delay bullet.)
 - **R304 4.7k** from U40 PG to `EN_3V3`. While U40 PG is low, EN_3V3 =
   3.588 x 4.7/104.7 = 0.16 V, under U8's 0.4 V falling threshold
   (SLUSEG9E Table 6.5). Discharge current into PG <= 0.76 mA, inside its
   1 mA rating (SLVSEU9D Sec 9.3.10).
-- When U40 reaches 95% of VOUT, PG releases and EN_3V3 charges. U8's EN
-  rising threshold is **1.2 V** (Table 6.5; only one value is given):
-  t = 100 ms x ln(3.588/2.388) = **40.7 ms**. If the real threshold were as
-  low as the 0.4 V falling threshold, t = 11.8 ms. Either way >= 6 ms, then
-  U8's 1 ms soft start. ENABLE of the nRF9151 is assumed tied to
+- When U40 reaches 95% of VOUT, PG releases and EN_3V3 charges **from 0.16 V,
+  not from 0 V**: t = tau x ln((3.588 - 0.16)/(3.588 - Vth)). SLUSEG9E Table
+  6.5 gives VEN rising only as **1.2 V in the MIN column** and falling as
+  **0.4 V in the MAX column**, so the rising threshold is bounded 0.4-1.2 V,
+  not known. With C303 = 2.2 uF (tau 220 ms): **15.9 ms** (Vth 0.4 V) to
+  **79.5 ms** (Vth 1.2 V) nominal; 11.9-99.3 ms with +/-25 % on R303 x C303
+  (resistor + capacitor tolerance and X7R bias loss; the 25 % is an
+  assumption, not a datasheet figure). All of it clears Nordic's 6 ms (HDG
+  *VDD_GPIO*), then U8's 1 ms soft start. The old 1 uF / 100 ms value did
+  not: 100 ms x ln(3.428/3.188) = 7.2 ms nominal but **5.4 ms at -25 % RC**
+  at the 0.4 V corner, under 6 ms. (The earlier version of this note
+  integrated from 0 V, giving 11.8 ms / 40.7 ms; that ignored the R304 start
+  level.) A later +3V3 is harmless for the 6 ms rule (it
+  only needs to come after VDD/ENABLE). ENABLE of the nRF9151 is assumed tied to
   `+VBAT_LTE` (HDG *ENABLE*: "In products where nRF9151 is always enabled,
   the ENABLE pin can be connected to VDD ... with a series resistor") --
   **connectivity must do this**, or the 6 ms is measured from whatever
   drives ENABLE instead.
 - Power-down: U40 PG drops when VOUT < 90% or when U40 EN goes low (Table
-  9-1), discharging EN_3V3 through R304 in ~5 ms; U8 also has its own 2.3 V
+  9-1), discharging EN_3V3 through R304 (4.7k x 2.2 uF: ~11 ms to U8's 1.2 V
+  level, ~23 ms to 0.4 V; was ~5 ms with 1 uF, not re-simulated, so confirm
+  on the first article that `+3V3` still falls before `+VBAT_LTE`); U8 also has its own 2.3 V
   UVLO, while U40 keeps regulating down to 1.25 V in. `+3V3` therefore goes
   first.
 - Rework: remove R304 and fit **R305 (DNP 0R)** to tie EN_3V3 to `+VSYS`
@@ -157,6 +170,21 @@ Consequence of R308/R309: below `+VSYS` = 2.91 V the whole board shuts off
 (U40 off -> PG low -> U8 off). That is intended: a flat cell browns out
 cleanly instead of cycling through LTE-burst resets. It also means a cell
 below ~3.2 V will not restart the board until external power returns.
+
+**Pending requirement (design review 2026-12-23, W1; not drawn): raise U40's
+EN off-threshold to about 3.25 V `+VSYS` after the MCP73871 -> BQ25798 swap**
+(R308/R309 re-pick). Reason: at low battery `+3V3` (U8 at 100 % duty, tracking
+`+VSYS`) falls below 3.135 V (3V3 -5 %) before U40 shuts down at 2.91 V, so
+the rail spends a stretch out of tolerance. With the same EN-divider
+topology (falling 1.00 V / rising 1.10 V, SLVSEU9D Sec 8.5) a 3.25 V falling point
+needs ratio 3.25 (e.g. 225k/100k, ratio checked against standard E-series
+values at the redesign), which puts the rising point at about 3.58 V (+/-3 %
+on VEN); the board then restarts only once `+VSYS` is back above ~3.6 V.
+That hysteresis is a consequence to confirm, not a measured figure. The
+~0.115 V margin above 3.135 V at the off point must also cover U8's
+dropout at its peak load; check against TPS62A02 Rds(on) + L1 DCR (10.8-11.9
+mOhm) when re-picking. The current 191k/100k values stay until the charger
+redesign is drawn.
 
 **U8 PG** (net `PG_3V3`): open drain, R301 100k pull-up to `+3V3_REG`, to
 TP405. **It gates nothing**: every `+3V3` consumer shares the one rail, so
@@ -191,7 +219,7 @@ load-side net because the only `power_out` pin is behind the link.
 | C22 | 120 pF, **DNP** | -- | Feedforward across R8. **Bug fixed:** it was wired `+3V3`-to-GND, contradicting its own description. TI's 120 pF is for the 1.8 V example; at 3.3 V (R1 = 453k) the zero is at 2.9 kHz, unverified -- fit only after measuring PSM ripple. Table 8-3 note 4: requires Cout >= 22 uF (met). |
 | R8 / R9 | 453k / 100k | -- | Eq. 2: VOUT = 0.6 x (1 + 4.53) = **3.318 V**; with VFB 594-606 mV (0-125 C) -> 3.285-3.351 V before resistor tolerance. Under the 3.6 V maxima of DW3210 VDD1/2/3 (DW3000 DS v1.1 Table 4), BT840 and nRF9151 `VDD_GPIO` (1.7-3.6 V). |
 | R301 | 100k | -- | PG pull-up to `+3V3_REG`. |
-| R303/C303/R304/R305 | 100k / 1 uF / 4.7k / 0R DNP | -- | EN_3V3 delay, Sec 4. |
+| R303/C303/R304/R305 | 100k / 2.2 uF / 4.7k / 0R DNP | -- | EN_3V3 delay, Sec 4. |
 | R300 + J30 | 0R 0805 + DNP header | -- | Break point, Sec 5. |
 
 Low-battery behaviour: below ~3.45 V on `+VSYS` the TPS62A02 enters 100%
@@ -214,7 +242,7 @@ at ~0.45 A.
 | ~~TP401~~ | `+3V3` | 3.32 V (0 V with R300 removed) |
 | ~~TP402~~ | `SW_3V3` | 2.4 MHz switching (PWM) or bursts (PSM) |
 | TP403 | `FB_3V3` | 0.600 V |
-| TP404 | `EN_3V3` | RC ramp to 3.59 V, ~40 ms after PG_LTE |
+| TP404 | `EN_3V3` | RC ramp to 3.59 V; crosses U8's EN threshold 16-80 ms after PG_LTE |
 | TP405 | `PG_3V3` | high once +3V3 >= 96% |
 | TP406 | `+VBAT_LTE_REG` | 3.59 V |
 | ~~TP407~~ | `+VBAT_LTE` | 3.59 V (0 V with R302 removed) |
@@ -368,8 +396,10 @@ no TP range -- confirm with the coordinator.**
 - **nRF9151 ENABLE wiring is assumed** (tied to `+VBAT_LTE` through a
   series resistor). If connectivity drives ENABLE from something else, the
   `VDD_GPIO` sequencing argument in Sec 4 must be redone.
-- **U8 EN rising threshold** is given as a single 1.2 V figure; the delay
-  is checked against both 1.2 V and 0.4 V to bracket it.
+- **U8 EN rising threshold** is given only as 1.2 V (MIN column) with the
+  falling threshold 0.4 V (MAX column); the delay is checked against both to
+  bracket it (Sec 4: 16-80 ms nominal). Measure the actual EN_3V3 crossing
+  (TP404 vs TP400) on the first article.
 - **C22 value** at 3.3 V is not verified (DNP until measured).
 - **UVLO at 2.91 V `+VSYS`** includes the BAT-to-OUT and Q1 drops, so the
   cell-side cut-off under LTE bursts is ~0.2-0.3 V higher (~3.1-3.2 V

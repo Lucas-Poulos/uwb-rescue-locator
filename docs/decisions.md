@@ -65,36 +65,21 @@ Raised by the five sheet/firmware handoffs (`bay-station/handoff/*.md`,
   (ENFA0020) could not be fetched -- murata.com served a maintenance page and
   Mouser/alldatasheet/DigiKey refused automated fetches -- so Murata's own
   land-dimension table for BLM03PG was not read. Check it before layout.
-- **TCXO is quote-only, and a smaller CMOS part with a guaranteed 1 kHz
-  figure was not found (searched 2026-11-18).** The proposed Rakon RPT1490LN
-  (Resolved below) has no catalogue ordering code for 38.4 MHz -- one
-  distributor lists E8246LF, zero stock, RFQ -- and is 14.5 x 9.5 x 6 mm; its
-  -151 dBc/Hz at 1 kHz is a typical plot marker, not a limit. DW3000 Table 10
-  asks for -132 dBc/Hz at 1 kHz. Small parts seen in manufacturer documents,
-  all **clipped-sine, not CMOS**, so none drops into the LMK1C1104 (VIH
-  0.7 x VDD) without the LMK00105-style universal-input buffer already noted
-  in `clock_dist_notes.md`:
-  - Epson TG2016SLN, 38.4 MHz in the family table (X1G0057310602xx,
-    TG2016SLN_EN ver 2.0): 0.8-1.5 Vpp clipped sine, 3.3 V class. Its spec
-    table gives phase noise only at 26 MHz (-137 typ); the 38.4 MHz plot
-    reads **-133 dBc/Hz at 1 kHz, typical (n = 10)** -- not a guarantee.
-    Some 38.4 MHz option codes are marked "In preparation".
-  - RFM (Akoustis) XTC4001H, 2.0 x 1.6 mm, clipped sine: -133 dBc/Hz at
-    1 kHz **typ**; datasheet marked Preliminary (01/16/2024); the supply and
-    frequency fields did not extract.
-  - RFM XTC4000 (rev 12/13/2023), 38.4 MHz, 2.0 x 1.6 mm VCTCXO, clipped
-    sine, 2.8 V +/- 5 % only: **-130 dBc/Hz max** at 1 kHz -- a guaranteed
-    limit, but 2 dB short of Table 10.
-  - Epson TG2520SMN / TG2016SMN (clipped sine, 2.5 x 2.0 / 2.0 x 1.6 mm,
-    38.4 MHz, 1.8 V and 2.8-3.63 V options; distributor-listed codes
-    X1G005421030627 and X1G005441030625): PDF fetch timed out, phase noise
-    unverified.
-  The one lead for a CMOS part is Epson TG2520CEN / TG3225CEN (search
-  snippets: CMOS output, 38.4 MHz in the frequency list); its phase-noise
-  table could not be read, so it is **unverified -- read the Epson PDF before
-  counting on it**. Abracon ASTX-H11 (HCMOS), TXC 7Z and Raltron RTX-2520
-  are already ruled out at -130 dBc/Hz (`clock_dist_notes.md`). Next steps:
-  a Rakon quote, and the TG2520CEN / TG3225CEN datasheet.
+- **TCXO: part chosen 2026-12-22 (Epson TG2520CEN), phase noise unproven -- first-article
+  measurement required (review W8, 2026-12-23).** The Rakon RPT1490LN had no catalogue ordering
+  code for 38.4 MHz (one distributor listed E8246LF, zero stock, RFQ) and is 14.5 x 9.5 x 6 mm; its
+  -151 dBc/Hz at 1 kHz was a plot marker, not a limit. TG2520CEN 38.4000M-KFGNNMB replaces it (CMOS,
+  so it drops into the LMK1C1104, which wants VIH 0.7 x VDD); Resolved, "Bay-station component calls
+  made 2026-12-22". DW3000 DS Table 10 asks for -132 dBc/Hz at 1 kHz and -145 at 10 kHz; the Epson
+  figures (-136 / -149) are 3.3 V **typicals** off the datasheet plot, so the margin is only about
+  4 dB and nothing guarantees it. The schematic review also found duty cycle sitting at the 40-60 %
+  limit. **Not closed until measured**: phase noise at the DW3210 XTI pins and duty cycle on
+  **>= 3-5 boards** (one unit proves nothing about the typical-vs-limit gap), pass/fail against the
+  DW3000 clock-input requirements -- procedure in `verification-plan.md`, Stage 5, "TCXO first-article".
+  If it fails, the fallbacks are the other 38.4 MHz candidates read in 2026-11: Epson TG2016SLN
+  (-133 typ at 1 kHz, clipped sine, needs the LMK00105-style universal-input buffer in
+  `clock_dist_notes.md`), RFM XTC4000 (-130 max, 2 dB short of Table 10, 2.8 V only) and a Rakon quote.
+  Ruled out earlier at -130 dBc/Hz: Abracon ASTX-H11, TXC 7Z, Raltron RTX-2520.
 - **XTI drive amplitude -- on paper at the limit, not over it; bench-test
   still needed.** Qorvo DW3000 DS v1.1 Table 10 (`-raw`, p14): external
   reference amplitude 0.8 V min, **VDD2 max**, Vpp, AC coupled, 2200 pF
@@ -195,16 +180,55 @@ Raised by the five sheet/firmware handoffs (`bay-station/handoff/*.md`,
   from a mirror; its E6327/XTSA1 OPN seen only at distributors), IIS2MDC,
   IIS2DLPC and LIS2MDL (distributor mirrors; the IIS2MDC copy is truncated), Hirose U.FL (not read at all), MFF2 eSIM pad map
   (unverified, DNP part). Replace with manufacturer copies before ordering.
-- **RF small parts not chosen:** ESD diodes D100/D101 (DNP footprints), the
-  active-antenna bias-tee values (R122/L100/C122, estimates), and the L101
-  8.2 nH LQW MPN.
+- **RF small parts not chosen:** the active-antenna bias-tee values
+  (R122/L100/C122, estimates) and the L101 8.2 nH LQW MPN. (The ESD diodes are chosen:
+  TPD1E0B04DPYR, DNP D100/D101 on the LTE/GNSS inputs and fitted D20-D23 on the UWB SMAs.)
 - **MCP73871 orderable variant / LBO.** D4 doubles as a low-battery LED only
   if the ordered suffix enables LBO (DS20002090E sec 3.13, third option
-  character). Variant not yet chosen.
+  character). Variant not yet chosen. Moot once the BQ25798 swap below is drawn.
 - **Mounting holes: ground or not.** H1-H4 are NPTH with no net. Recommended
   on the mechanical sheet: plated `MountingHole_3.2mm_M3_Pad_Via` to GND,
   optionally through a 0R per hole to break a ground loop through a metal
   frame. Decide with the enclosure.
+
+### Design review 2026-12-23 -- items still open
+
+From the schematic-only review (warnings W1-W13). The schematic-side fixes are in Resolved
+("Design-review fixes, 2026-12-23"); what follows is not drawn, not verifiable from the schematic, or
+only partly fixed. The TCXO measurement (W8) is the first-article item under "nRF9151 redesign --
+open risks" above.
+
+- **BQ25798 charger redesign -- requirements the review adds (not drawn yet).** The swap itself is
+  decided (Resolved, "Bay-station component calls made 2026-12-22"); the MCP73871 / MAX17048 / Q1
+  circuit is still what the schematic shows. When it is drawn:
+  - **W9, one status pin.** BQ25798 has a single STAT pin, so the two charger LEDs D5/D6 cannot both
+    be driven: drop them, or keep one on STAT. Route **INT to nRF9151 P0.24**, the one spare GPIO
+    (`connectivity_notes.md` section 2, row 11; free as of 2026-12-23). INT is open-drain, so pull it
+    up to `+3V3`, never to `+VSYS` -- the same over-voltage rule as the MCP73871 status nets
+    ("Level shifting and pull-ups" below). That spends the last spare pin.
+  - **W10, input limit and OR-ing.** The USB-C input is Rd-only (no PD, no BC1.2), so the charger
+    cannot learn what the source can supply. Set a **static USB-safe input current limit**
+    (500 mA, the USB 2.0 / Type-C default) through ILIM_HIZ or the register; the exact setting is for
+    the designer to confirm in the BQ25798 datasheet (SLUSDV2C), not read here. VBUS is also not
+    OR-ed with the barrel input in the current circuit: use the BQ25798 dual-input ACDRV1/ACDRV2
+    selection (already the reason it was chosen).
+  - **W1, `+3V3` out of tolerance at low battery.** `+3V3` sags below 3.135 V (3V3 -5 %) as the cell
+    runs down. After the swap, **raise U40's EN off-threshold to about 3.25 V VSYS** (the R308/R309 EN
+    divider, currently 2.91 V off / 3.20 V on) so both rails shut down before `+3V3` leaves tolerance.
+    Re-derive the divider against the TPS63802 EN thresholds (SLVSEU9D s8.5) and re-check the
+    `regulation_notes.md` UVLO paragraph and the Stage 3 UVLO row in `verification-plan.md`.
+- **Wristband VDD 7.0 V abs max against the TVS clamp (W12 follow-up, open).** D3 is now a Vishay
+  SMF5V0A-E3-08 (Resolved below), but its VBR max is 7.1 V and VC 9.2 V at 21.7 A, both above the
+  MCP73831 VDD absolute maximum of 7.0 V (DS20001984H p2). The TVS limits the surge; it does not
+  guarantee VDD stays under 7.0 V at rated current. A hard guarantee needs a series element
+  (ferrite bead or resistor ahead of VDD) or an input OVP switch. Not done -- decide whether a
+  hand-plugged 5 V USB port justifies it, or accept the residual risk for the prototype.
+- **Wristband W13: reverse-cell protection is defeated while USB is present.** Not fixed in the
+  schematic; recorded as an assembly requirement instead: a **keyed battery connector** and a
+  **pack-polarity check before first connection** (meter on the pack leads against the connector
+  silk). The pack is the protected pouch cell chosen 2026-12-22, which does not help against a
+  reversed lead. Close this by confirming the connector part is keyed (check `wristband/libs/components.csv`)
+  and adding the check to the assembly notes.
 
 ### Environment and georeferencing -- what the enclosure does not cover
 
@@ -481,6 +505,51 @@ not settle:
   Moot for the bay station, which uses discrete ICs with remote antennas.
 
 ## Resolved
+
+- **Design-review fixes, 2026-12-23 (schematic only, from review W1-W13).** Schematic edits netlist-diffed
+  and ERC-checked (bay 0 errors / 7 warnings, wristband 0 / 2, both unchanged). **Not yet on the PCBs:**
+  both are hand-routed, so the team must run **Update PCB from Schematic** and place the new parts
+  (C132, R156, C216-C227, D20-D23, plus the footprint change on wristband D3). Open follow-ups are in
+  Open, "Design review 2026-12-23".
+  - **C132 68 pF 0402 C0G added** (Murata GRM1555C1H680JA01D), `+2V8_GNSS` to GND at U24 BGA525N6 pin 2.
+    Infineon BGA525N6 DS Rev 1.2 Table 11 lists "C2 68 pF 0402 bypass" and does not mark it optional
+    (only C1 is); C129 1 uF stays as bulk. Murata lists the part in production (datasheet as of
+    2026-06-17). W5.
+  - **R156 100k added**, `GNSS_LNA_EN` (nRF9151 COEX0) to GND. nRF9151 HDG *COEX*: COEX0 floats while the
+    modem is inactive and wants an external ~100 k pull-down, or U25 TPS7A0228 EN floats. W7.
+  - **C303 1 uF -> 2.2 uF** (EN_3V3 delay, R303 100k). EN sits at 0.16 V while U40 PG is low; U8 TPS62A02
+    SLUSEG9E Table 6.5 gives the rising threshold only as 1.2 V in the MIN column and the falling one as
+    0.4 V in the MAX column, so the real threshold is only bounded to 0.4-1.2 V. At 1 uF (tau 100 ms) the
+    delay to the 0.4 V corner was 100 ms x ln(3.428/3.188) = 7.3 ms nominal, ~5.4 ms at -25 % RC: under
+    the 6 ms HDG *VDD_GPIO* minimum. At 2.2 uF (tau 220 ms): ~16 ms (0.4 V) to ~80 ms (1.2 V) nominal,
+    12-99 ms with +/-25 % RC. W2. The 3.428 / 3.188 V terms are 3.588 V (U40 output feeding R303) minus the
+    0.16 V start and minus the 0.4 V threshold. (The earlier 11.8 / 40.7 ms figures charged from 0 V and
+    ignored the 0.16 V the R304 divider holds; `regulation_notes.md` section 4 is rewritten to match.)
+  - **Per-anchor VDD2b decoupling, C216-C227 (0603, no MPNs yet).** DW3000 DS Figure 32 C6/C7/C8 on pin 23:
+    10 uF + 100 nF + 4.7 nF on each anchor's `+3V3_An`. A0 C216-C218, A1 C219-C221, A2 C222-C224,
+    A3 C225-C227. Layout must put them at pin 23. W3.
+  - **RF ESD on the four UWB SMAs: D20-D23 TI TPD1E0B04DPYR (fitted) replace the DNP shunt pads
+    C201/C203/C205/C207.** Centre pin to GND at J20-J23 (D20 at J20 ... D23 at J23). TI SLVSDG9C: 0.15 pF
+    typ, -3 dB bandwidth > 30 GHz, IEC 61000-4-2 +/-8 kV contact / +/-9 kV air, VRWM +/-3.6 V, bidirectional.
+    My estimate of the load at CH5 is |Gamma| ~0.15 at 6.5 GHz, ~0.1 dB mismatch loss -- an estimate,
+    not a measurement; check return loss with the diodes fitted (`verification-plan.md`). The chip-side
+    DNP pads C200/C202/C204/C206 remain. KiCad renamed the RF net at each SMA from `Net-(J2x-In)` to
+    `Net-(D2x-A2)`; `Net-(D2?-*)` -> RF50 was added to `bay-station.kicad_pro` beside the old pattern,
+    which now matches nothing and was left in place. W4.
+  - **Wristband D3 ESD5B5.0ST1G -> Vishay SMF5V0A-E3-08** (unidirectional TVS, SMF / DO-219AB, KiCad
+    footprint `Diode_SMD:D_SOD-123F`, symbol `Device:D_Zener`, K on VBUS). Vishay DS 85881 Rev 2.4
+    (2023-07-04): VRWM 5 V, VBR 6.40-7.1 V at 10 mA, IR 5 uA max at 5 V, VC 9.2 V max at 21.7 A, 200 W
+    10/1000 us. Review W12. The caveat that even this part's clamp exceeds the MCP73831 VDD abs max is the
+    Open item above. Stock footprint is 1.1 x 1.1 mm pads
+    at 2.8 mm; Vishay's land is 1.3 x 1.4 mm at 2.9 mm -- workable for a prototype, make a custom
+    footprint if Vishay's land is wanted. Littelfuse SMF5.0A was the first idea but its datasheet could
+    not be fetched (403), so it was not used. D1 (battery rail) is unchanged.
+  - **Wristband C2/C3 CL10A475KO8NNNC -> Murata GRM188R61C475KE11** (4.7 uF, 16 V, X5R, 0603, +/-10 %).
+    The Samsung part is NRND (lifecycle audit); KE11 is in production per Murata (datasheet as of
+    2026-06-15). The Samsung part was already 16 V ("O" voltage code), so the review's "C2 needs a
+    >= 16 V rating" came from the CSV not listing a rating, not from a real under-rating.
+    GRM188R61C475KAAJ (first idea) is not in Murata's catalogue. Murata DC-bias data gives ~2.6 uF at 5 V
+    (about -48 %): read the MCP73831 "4.7 uF minimum" as nominal. A note, not a blocker.
 
 - **The 2026-12-16 rail names are restored; the 2026-12-21 revert was a stale KiCad window (2026-12-22).**
   The bay-station lock file was written at 2026-12-16 13:29 and 990ac09 was committed headless at

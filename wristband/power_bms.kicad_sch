@@ -9,6 +9,172 @@
 		(comment 1 "Wristband battery input, reverse-polarity protection, (cell protection is in the pouch pack), MCP73831 Li-Po charger")
 	)
 	(lib_symbols
+		(symbol "Device:D_Zener"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "D_Zener"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Zener diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "D_Zener_0_1"
+				(polyline
+					(pts
+						(xy -1.27 -1.27) (xy -1.27 1.27) (xy -0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "D_Zener_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:+BATT"
 			(power global)
 			(pin_numbers
@@ -4542,7 +4708,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_TVS")
+		(lib_id "Device:D_Zener")
 		(at 238.76 168.91 0)
 		(unit 1)
 		(body_style 1)
@@ -4562,7 +4728,7 @@
 				)
 			)
 		)
-		(property "Value" "ESD5B5.0ST1G"
+		(property "Value" "SMF5V0A-E3-08"
 			(at 238.76 172.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4572,7 +4738,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-523"
+		(property "Footprint" "Diode_SMD:D_SOD-123F"
 			(at 238.76 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -4583,7 +4749,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/en/product/85881/"
 			(at 238.76 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -4594,7 +4760,7 @@
 				)
 			)
 		)
-		(property "Description" "USB VBUS ESD/TVS protection at the J1 charging port -- the gap flagged by the analyzer (UC-002) and already listed as 'not yet placed' in libs/components.csv. Same part as the battery-line TVS D1: 5V reverse standoff, 5.8V clamp, SOD-523, which suits a 5V USB VBUS rail. Cathode to VBUS, anode to GND, placed as close to J1 as layout allows."
+		(property "Description" "USB VBUS surge TVS at J1 (replaces the ESD-only ESD5B5.0ST1G, design review 2026-12-23 W12). Vishay SMF5V0A, unidirectional, SMF (DO-219AB, SOD-123F-compatible): VRWM 5 V, VBR 6.40-7.1 V at 10 mA, IR 5 uA at 5 V, VC 9.2 V at 21.7 A, 200 W 10/1000 us (DS 85881 Rev 2.4). Pin 1 = cathode to VBUS, pin 2 = anode to GND; place at J1. VC exceeds the MCP73831 7.0 V abs max at rated current, see power_bms_notes."
 			(at 238.76 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -4605,7 +4771,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESD5B5.0ST1G"
+		(property "MPN" "SMF5V0A-E3-08"
 			(at 238.76 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -4616,7 +4782,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "onsemi"
+		(property "Manufacturer" "Vishay"
 			(at 238.76 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -5747,7 +5913,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R61C475KE11-01A-EN_PDF_CERAMICCAPACITORSMD"
 			(at 356.87 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -5768,7 +5934,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10A475KO8NNNC"
+		(property "MPN" "GRM188R61C475KE11"
 			(at 356.87 68.2 0)
 			(hide yes)
 			(show_name no)
@@ -5779,7 +5945,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "Murata"
 			(at 356.87 68.2 0)
 			(hide yes)
 			(show_name no)
@@ -6208,7 +6374,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R61C475KE11-01A-EN_PDF_CERAMICCAPACITORSMD"
 			(at 386.08 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -6229,7 +6395,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10A475KO8NNNC"
+		(property "MPN" "GRM188R61C475KE11"
 			(at 386.08 65.66 0)
 			(hide yes)
 			(show_name no)
@@ -6240,7 +6406,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "Murata"
 			(at 386.08 65.66 0)
 			(hide yes)
 			(show_name no)

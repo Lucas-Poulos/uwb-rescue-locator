@@ -33,7 +33,7 @@
 >   (Samsung, 2.2 uF X5R 16 V 0603, Mass Production per product.samsungsem.com,
 >   2026-12-22). The old MPN was a 1 uF part. **C7** (radio_mcu) is 4.7 uF per
 >   the sheet note; MPN **CL10A475KP8NNNC** (4.7 uF X5R 10 V 0603, Mass
->   Production; the CL10A475KO8NNN used elsewhere in the repo is NRND).
+>   Production; the CL10A475KO8NNN formerly on C2/C3 is NRND and was replaced 2026-12-23 by Murata GRM188R61C475KE11, see power_bms_notes).
 > - The cell is now a protected pouch cell; the DW01A/FS8205A stage was removed
 >   (see `power_bms_notes.md`). References to DW01A cutoffs below are historical;
 >   undervoltage cutoff is now the pack PCM's (Pkcell LP552035: PCM S-8261AAJMD).

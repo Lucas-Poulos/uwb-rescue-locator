@@ -24,6 +24,7 @@ temperature. RF numbers taken on different modem FW are not comparable.
 | nRF9151 (LGA) and DW3210 x4 (QFN40 EP) solder joints | X-ray if available: no bridges, EP voids within the assembler's IPC class; otherwise optical at the edges + Stage 1 resistance checks |
 | SMA connectors (UWB x4) and u.FL (J10 LTE, J11 GNSS, J13 DNP) | Centre pin soldered, body grounded, no flux on dielectric |
 | DNP parts actually not placed (pi-match shunts, alternates) | Matches BOM `DNP` flags |
+| RF ESD diodes D20-D23 (TPD1E0B04DPYR, DPY0002A 0.6 x 1 mm) fitted at J20-J23; C201/C203/C205/C207 do not exist any more | All four present, none missing. Bidirectional, so no polarity to check; they are tiny and easily lost in reflow |
 | RF series 0R / steering links in the intended position | Matches assembly drawing |
 
 ## Stage 1 -- Unpowered resistance
@@ -34,7 +35,7 @@ Meter on resistance, board unpowered, battery disconnected.
 |---|---|
 | Each rail (`+VSYS`, `+3V3`, `+VBAT_LTE`, every local rail) to `GND` | Not a short. **< 10 ohm = stop.** Record the value; compare board to board -- an outlier is the finding even if it is not a short (judgement, not datasheet) |
 | Rail to rail | Not shorted to each other |
-| Each UWB SMA centre to GND | DC open or the expected DC path of the match (2 pF series cap blocks DC -- `docs/positioning.md`) |
+| Each UWB SMA centre to GND | DC open or the expected DC path of the match (2 pF series cap blocks DC -- `docs/positioning.md`); the D20-D23 TVS does not conduct below its 3.6 V VRWM at a meter's test voltage (TI SLVSDG9C). A low reading means a damaged or mis-soldered D2x |
 | J10 (LTE) centre to GND | **Low ohms is correct**: the nRF9151 ANT pin is DC grounded (HDG *ANT*) and R130 is a 0R |
 | J11 (GNSS) centre to GND | DC open (C123 1 nF DC block ahead of the LNA), unless the DNP bias tee is fitted |
 | Continuity: each test pad to its net | Per Test-point index below. For a net whose pad was cut, probe the pin or header named in "Cut pads and why" |
@@ -66,7 +67,8 @@ DMM at the rail test pads, oscilloscope for ripple and start-up.
 | `+VBAT_LTE` | 3.55-3.62 V at rest; **>= 3.2 V during LTE TX bursts** (scope, AC-coupled single-shot, trigger on the drop during `bringup modem` attach), and never below the 3.0 V absolute floor | U40 FB 562k/91k with VFB 500 mV +/-1 % (TI SLVSEU9D Table 10-5). nRF9151 `VDD` 3.0-5.5 V "including all voltage drops, ripple, and spikes", 3.2 V recommended for LTE (nRF9151 PS *Operating conditions* / HDG *VDD*, **HTML renditions** -- PDF not obtained) |
 | `+VBAT_LTE` current | TX subframe average <= 505 mA worst case (LTE-M PC3 23 dBm, B1, 3.0 V, 85 C, VSWR 3:1); ~345 mA at 3.7 V / 25 C / 50 ohm; peak about 500 mA at 3.7 V; LTE-M RX 41 mA | nRF9151 HDG *TX current consumption, Power Class 3*, *Maximum output power*, RX table (HTML) |
 | `+VSYS` | Tracks the MCP73871 power-path behaviour | `bay-station/power_bms_notes.md` |
-| Start-up sequence | `+3V3` (= nRF9151 `VDD_GPIO`) starts rising **>= 6 ms** after `+VBAT_LTE` is in regulation (expect 12-41 ms) and falls first at power-down; no overshoot above 3.6 V on either rail; nRF9151 and BT840 come out of reset | nRF9151 HDG *ENABLE sequence* (HTML); `bay-station/regulation_notes.md` section 4; load abs-max tables |
+| Start-up sequence | `+3V3` (= nRF9151 `VDD_GPIO`) starts rising **>= 6 ms** after `+VBAT_LTE` is in regulation and falls first at power-down; no overshoot above 3.6 V on either rail; nRF9151 and BT840 come out of reset | nRF9151 HDG *ENABLE sequence* (HTML); `bay-station/regulation_notes.md` section 4; load abs-max tables |
+| `EN_3V3` delay (C303 2.2 uF, R303 100k), **measured** | Two-channel single-shot, trigger on `PG_LTE` (TP409) rising; measure to `+3V3` (TP1) at 10 % of its final value. **>= 6 ms on every board and at both temperature extremes available**; the design estimate is ~16-80 ms nominal, 12-99 ms with +/-25 % RC, because the U8 EN threshold is only bounded 0.4-1.2 V (decisions.md, "Design-review fixes, 2026-12-23"). Record the delay and the threshold it implies (`EN_3V3` voltage when `+3V3` starts) -- the threshold is the unknown. An upper bound is not a requirement, but a delay near 100 ms is worth a note | TI SLUSEG9E Table 6.5; nRF9151 HDG *VDD_GPIO* (>= 6 ms). The 6 ms was the failing corner at the old 1 uF |
 | UVLO | Both rails off below `+VSYS` 2.82-3.00 V, back on above 3.11-3.29 V (battery input, slow ramp) | TPS63802 EN thresholds (TI SLVSEU9D s8.5) with R308/R309 191k/100k |
 
 Current-measurement break point on `+VBAT_LTE` is R302 (PPK2 across J31,
@@ -100,13 +102,33 @@ ones above it.
 | Rails x-check | `bringup rails` | Gauge VCELL and modem VBAT agree with the DMM within the gauge's spec | MAX17048 accuracy `PLACEHOLDER` |
 | UWB SPI | `bringup uwb id` | All four anchors 0xDECA0302 | `DWT_DW3000_DEV_ID`, Qorvo dwt_uwb_driver 08.02.02; not cross-checked against the DW3000 User Manual. Proves SPI/CS/power/reset only -- runs on the RC oscillator |
 | UWB IRQ, reset | `bringup uwb irq`, `uwb reset` | IRQ lines low at idle; DEV_ID reads again after reset | -- |
-| Reference clock | Fit R402 and R403, scope `TCXO_OUT` (TP5) and `UWB_CLK0` at A0 (TP6) | 38.4 MHz at the TCXO and at A0's XTI, amplitude 0.8 V to VDD2 Vpp, duty 40-60 % (A1-A3 clock presence is covered by `bringup uwb clock`, PLL lock on all four -- the per-anchor scope pads TP7-TP9 were cut 2026-11-18) | DW3000 DS Table 10 via `docs/positioning.md` ("TCXO selection spec"). There is no `TCXO_EN`, so no `tcxo off/on` test: the RPT1490LN has no enable |
+| Reference clock | Fit R402 and R403, scope `TCXO_OUT` (TP5) and `UWB_CLK0` at A0 (TP6) | 38.4 MHz at the TCXO and at A0's XTI, amplitude 0.8 V to VDD2 Vpp, duty 40-60 % (A1-A3 clock presence is covered by `bringup uwb clock`, PLL lock on all four -- the per-anchor scope pads TP7-TP9 were cut 2026-11-18) | DW3000 DS Table 10 via `docs/positioning.md` ("TCXO selection spec"). There is no `TCXO_EN`, so no `tcxo off/on` test: the TCXO has no enable pin (Rakon RPT1490LN originally; now Epson TG2520CEN, replacement chosen 2026-12-22, not yet placed -- confirm the enable situation on the part actually fitted). Quantitative phase noise and duty cycle are the first-article test below |
 | | `bringup uwb clock` | PLL locked on all four | TODO in firmware (fw-m3) |
 | Bridge | `bringup bridge ping 1000` | 1000/1000, 0 CRC/COBS/len errors | Protocol: `firmware/common/include/uwbrl/bridge_proto.h` |
 | | `bringup bridge reset` | BT840 re-sends HELLO | -- |
 | Modem | `bringup modem` | `+CGMR` = pinned FW; `%XSYSTEMMODE` = 1,0,1,1; with SIM: registers (`+CEREG` 1 or 5), `%XMONITOR` shows a cell | nRF91x1 AT Commands Reference |
 | GNSS | `bringup gnss 600` outdoors | Fix within the timeout, LTE off | C/N0 criteria in Stage 6 |
 | BLE | Laptop connects; `LED_LINK` on | BLE_STATE reports connected; laptop decodes STATUS frames | -- |
+
+### TCXO first-article measurement (review W8)
+
+The Epson TG2520CEN's phase noise (-136 dBc/Hz at 1 kHz, -149 at 10 kHz) is a 3.3 V
+**typical** read from the datasheet plot; DW3000 DS v1.1 Table 10 requires -132 / -145, so the
+paper margin is about 4 dB and nothing guarantees it. The schematic review also found duty cycle at
+the Table 10 limit (40-60 %). The scope check in the Reference clock row above cannot resolve this;
+this test does. Rationale and instrument notes: `bay-station/clock_dist_notes.md`, "TCXO first-article
+verification".
+
+| Measure | Setup | Pass |
+|---|---|---|
+| SSB phase noise at 1 kHz and 10 kHz offset | Phase-noise analyser, or spectrum analyser with the phase-noise option; high-impedance or very short probe on the XTI side of the 2200 pF cap of **each** anchor (TP6 for A0, the cap itself for A1-A3), and once at `TCXO_OUT` (TP5, R402 fitted) to separate the TCXO from the buffer | <= -132 dBc/Hz at 1 kHz and <= -145 dBc/Hz at 10 kHz at every XTI, on every board (DW3000 DS v1.1 Table 10). **If the instrument floor cannot resolve -145 dBc/Hz at 10 kHz the result is "not measurable", not a pass** |
+| Duty cycle | Scope, threshold at mid-swing, same probe points | 40-60 % at every XTI (Table 10). Log anything outside 45-55 % as a risk (the 45-55 % band is a suggestion from `clock_dist_notes.md`, not a Qorvo figure) |
+| Amplitude | Same capture | 0.8 V to VDD2 Vpp (Table 10); also the overshoot check against VDD2 in decisions.md, "XTI drive amplitude" |
+| Sample size | **>= 3-5 boards**, TCXOs from different lots if the purchase allows | A single board says nothing about typical vs limit. Report the measured margin per board; a pass with < ~2 dB margin (a suggested threshold, not a Qorvo number) is logged as a risk, not signed off |
+
+Fail action: decisions.md, Open ("TCXO: part chosen 2026-12-22") lists the fallback parts. Record with
+every result the TCXO date/lot code and the buffer supply (`+3V3_CLKBUF` at TP529), since the
+datasheet figure is for a 3.3 V supply.
 
 ## Stage 6 -- RF tests
 
@@ -149,7 +171,7 @@ is SMA throughout (`docs/positioning.md`, connectors).
 |---|---|---|---|
 | Spectrum / centre | Continuous-frame test mode (driver function names to be taken from dwt_uwb_driver source) | Centre 6489.6 MHz, 499.2 MHz channel bandwidth | DW3000 DS v1.1 channel table |
 | TX PSD | Same, RBW 1 MHz, average | Below -41.3 dBm/MHz EIRP after adding antenna gain and subtracting cable loss; max chip output -33 dBm/MHz for QFN | `docs/positioning.md` "Link budget" (Table 11). Regulatory mask itself: verify against the target region's rules before certification |
-| Per-anchor match | VNA at each SMA, pi-match populated as needed | Four anchors within 1 dB of each other in return loss at 6.5 GHz (judgement) | -- |
+| Per-anchor match | VNA at each SMA, **D20-D23 fitted**, pi-match populated as needed | Four anchors within 1 dB of each other in return loss at 6.5 GHz (judgement). Also record absolute RL at 6.5 GHz: the diodes' 0.15 pF typ is estimated to cost a reflection coefficient of ~0.15 and ~0.1 dB mismatch loss at CH5 (an estimate from TI SLVSDG9C, decisions.md; not measured). Compare one board with a diode lifted if RL is worse than expected -- the shunt sits at the connector, so it is a clean A/B | -- |
 | Relative RX sensitivity | Reference transmitter (wristband / eval board) -> step attenuator -> each anchor in turn; packet error rate vs attenuation | All four anchors within 1 dB of each other at 1 % PER (judgement) | -- |
 
 ### UWB inter-anchor timestamp skew
@@ -277,7 +299,7 @@ inductor pad instead.
 |---|---|---|---|---|
 | TP400 (3V3 REG) | `+3V3_REG` | U8 output, regulator side of the R300 break | 3.28-3.35 V unloaded | 3 |
 | TP403 (FB 3V3) | `FB_3V3` | U8 feedback | 0.594-0.606 V (TI SLUSEG9E) | 3 |
-| TP404 (EN 3V3) | `EN_3V3` | U8 enable, RC-delayed from `PG_LTE` | RC ramp after PG_LTE releases; `+3V3` must start >= 6 ms after `+VBAT_LTE` (expect 12-41 ms) | 3 |
+| TP404 (EN 3V3) | `EN_3V3` | U8 enable, RC-delayed from `PG_LTE` | starts at ~0.16 V, then an RC ramp (tau 220 ms with C303 2.2 uF) after PG_LTE releases; `+3V3` must start >= 6 ms after `+VBAT_LTE` (measure; Stage 3) | 3 |
 | TP405 (PG 3V3) | `PG_3V3` | U8 power good (gates nothing) | high once `+3V3` >= 96 % | 3 |
 | TP406 (VBAT REG) | `+VBAT_LTE_REG` | U40 output, regulator side of the R302 break | 3.55-3.62 V | 3 |
 | TP408 (EN LTE) | `EN_LTE` | U40 EN = battery UVLO divider | `+VSYS` x 0.344 (~1.72 V at 5 V); rails off below `+VSYS` 2.82-3.00 V, on above 3.11-3.29 V | 3 |
@@ -307,7 +329,7 @@ Descriptions on `connectivity.kicad_sch`. TP40-TP45, TP52 and TP53 were deleted 
 
 | TP | Net | Purpose | Expect | Stage |
 |---|---|---|---|---|
-| TP46 (LNA EN) | `GNSS_LNA_EN` | COEX0 -> U25 LDO enable | high only during GNSS reception (`AT%XCOEX0`) | 5 |
+| TP46 (LNA EN) | `GNSS_LNA_EN` | COEX0 -> U25 LDO enable | high only during GNSS reception (`AT%XCOEX0`); **low (not floating) while the modem is inactive** -- R156 100k pull-down, per HDG *COEX*. Check with the modem off and `+2V8_GNSS` (TP47) at 0 V | 5 |
 | TP47 (LNA VCC) | `+2V8_GNSS` | BGA524N6 supply (U25 output) | 2.8 V during GNSS, else 0 V | 5 |
 | TP48 (NRF VDD) | `+VBAT_LTE_NRF` | nRF9151 VDD after FB10 | = `+VBAT_LTE` minus the bead drop (FB10 8 mOhm DCR) | 3 |
 | TP49 (VDD GPIO) | `+3V3_NRF` | nRF9151 VDD_GPIO pin side | = `+3V3`, rising >= 6 ms after `+VBAT_LTE_NRF` (HDG *ENABLE sequence*) | 3 |

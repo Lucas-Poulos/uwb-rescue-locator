@@ -121,7 +121,7 @@ the ETM trace pins (P0.21-P0.25) are used as GPIO, so trace is SWO/RTT only.
 | 4 | SWDIO | `SWDIO_MCU` | io | debug | J3 |
 | 3 | SWDCLK | `SWDCLK_MCU` | in | debug | J3 |
 | 9 | nRESET | `RESET_MCU_N` | io | reset | C110 100 nF at pin; 1k series is R313 (programming_debug); **no pull-up** |
-| 52 | COEX0 | (local `GNSS_LNA_EN`) | out | `AT%XCOEX0` | GNSS LNA LDO enable, active high |
+| 52 | COEX0 | (local `GNSS_LNA_EN`) | out | `AT%XCOEX0` | GNSS LNA LDO enable, active high; **R156 100k pull-down** (HDG *COEX*, see GNSS Supply) |
 | 53 | COEX1 | no-connect (TP44 deleted 2026-11-18) | out | modem | GNSS 1PPS |
 | 54 | COEX2 | no-connect (TP45 deleted 2026-11-18) | out | modem | LTE/GNSS RF-activity indicator |
 | -- | -- | `nSTAT1_LBO`, `nSTAT2`, `nPG` | -- | **not routed** | LEDs only (out of pins; also over-voltage) |
@@ -170,8 +170,8 @@ under load.
   supply impedance*).
 - **Sequencing:** VDD_GPIO must come >= 6 ms after VDD and ENABLE and go
   first at power-down. If ENABLE is low, VDD_GPIO must be low too (HDG
-  *ENABLE sequence*). The regulation sheet does this: +3V3 rises 12-41 ms
-  after +VBAT_LTE (power handoff). So R103 0R ties +3V3 straight to
+  *ENABLE sequence*). The regulation sheet does this: +3V3 rises 16-80 ms
+  (12-99 ms with RC tolerance) after +VBAT_LTE (power handoff). So R103 0R ties +3V3 straight to
   VDD_GPIO. The DNP fallback is U21 TPS22917 with an RC-delayed ON
   (R102 100k / C105 1 uF from +VBAT_LTE_NRF; R155 QOD tie; C106 CIN). The
   estimated delay with the 750k smart pull-down is ~10-12 ms to VIL(max)
@@ -191,7 +191,8 @@ antenna pigtail. HDG *ANT* says a matching network of at least three
 components is typically needed close to the antenna, tuned per design.
 **Place the pi at J10.** For conducted test, J10 itself serves, or move
 R130 to R131 to steer to J13 (DNP). D101 is a DNP ESD footprint (HDG *ANT*
-recommends extra ESD; part = TI TPD1E0B04DPYR, see GNSS below; its footprint is still the stock 0402 one). The 0402 RF parts give a smaller
+recommends extra ESD; part = TI TPD1E0B04DPYR, see GNSS below; footprint
+`Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm`). The 0402 RF parts give a smaller
 pad discontinuity on a 50-ohm line than 0603.
 
 **GNSS (GPS pin 42).** The pin is 50 ohm and DC grounded. Its line loss
@@ -223,15 +224,23 @@ external GNSS LNA, active high, configured with `AT%XCOEX0`.
   **L101 = 11 nH** 0402, Standard-mode match (DS Table 12), MPN
   **`LQW15AN11NG80D`** (Murata, 11 nH +/-2 %, Q 32 min, SRF 6.2 GHz min,
   1400 mA; spec JELF243A_0100K-01 p.6; the "80" series chosen over "00" for
-  higher Q and lower DCR). C129 1 uF VCC bypass stays. The DS BOM C2 is 68
-  pF 0402 (Table 11); an optional 68 pF at pin 2 for L1/L5 RF decoupling
-  was not added (not bench-verified).
+  higher Q and lower DCR). C129 1 uF VCC bypass stays as the bulk cap. **C132 68 pF 0402
+  C0G** (Murata GRM1555C1H680JA01D, in production per Murata, datasheet "as of
+  Jun.17,2026") sits from `+2V8_GNSS` to GND at U24 pin 2 (VCC): DS Rev 1.2
+  Table 11 lists "C2 68pF 0402 bypass" and, unlike C1, does not mark it
+  optional (review W5, 2026-12-23; the earlier note that left it off as
+  "optional" and "not bench-verified" misread the table). Place it at the pin,
+  closer than C129.
 - **Supply:** U25 TPS7A0228PDBVR, 2.8 V, EN = COEX0. It is kept because
   CTRL1 is limited to VCC + 0.3 V (Table 1), the same reason PON needed it
   on the BGA524N6: COEX0 at 3.3 V cannot drive CTRL1 on a 2.8 V LNA
   directly, and VCC max is 3.3 V. CTRL1 is tied to VCC. The
   DK also powers its LNA from an LDO switched by COEX0. The power appears
-  only during GNSS reception.
+  only during GNSS reception. **R156 100k, `GNSS_LNA_EN` (COEX0) to GND**
+  (design review W7, 2026-12-23): HDG *COEX* says COEX0 floats while the
+  modem is inactive and calls for an external ~100 kohm pull-down so that
+  U25's EN does not float and the LNA LDO state stays defined. The 100k is the
+  HDG's figure; the HDG page was read as HTML, so its revision is not quoted.
 - **Bias-tee for an active antenna (DNP):** R122 10R feed from the 2.8 V
   LNA rail, L100 choke, C122 bypass. The DK feeds an external active
   antenna 3.0 V through J2. My choke and resistor values are estimates,
@@ -245,10 +254,11 @@ external GNSS LNA, active high, configured with `AT%XCOEX0`.
   max at 1 MHz, 0 V (the value at 1.6 GHz was not read from the curves);
   bidirectional, VRWM 3.6 V. On the GNSS port the DNP bias-tee puts about
   2.8 V DC on the line (inside VRWM; an active antenna fed above 3.3 V
-  is not), and D100 should sit on the J11 side of C123/L101. **The
-  footprint is still the stock `D_0402_1005Metric`**: it was not changed
-  because TI's DPY0002A land pattern has not yet been compared with it
-  (pending).
+  is not), and D100 should sit on the J11 side of C123/L101. **Footprint:
+  `Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm`** (both D100 and D101, checked in
+  `connectivity.kicad_sch` 2026-12-23), the stock KiCad footprint for TI's
+  DPY0002A; `libs/components.csv` records it as matching TI's land pattern
+  (0.3 x 0.5 mm pads). That comparison was not repeated here.
 - **Open risk (no pre-filter), reduced but not closed:** HDG *GNSS* warns
   that a coupled cellular TX signal can damage an external LNA and
   recommends a filter before the LNA. The BGA525N6 RF input abs max is
@@ -332,7 +342,7 @@ nRF9151 only reads it.
 | `bay_station:Fanstel_BT840_Module_14x16mm_16Cast_49LGA` | **Real pads, 2026-11-18.** From Fanstel's `BT840.lbr` (package `BT840`, 65 pads), matching the datasheet Ver 1.15 pp. 9-10 drawings. Pad names equal the symbol pin numbers (1-16, Z0-F6). |
 | `bay_station:Infineon_TSNP-6-2_0.7x1.1mm_P0.4mm` | Verified against BGA524N6 DS Fig. 5 and Fig. 7 (0.25 mm pads on a 0.4 mm grid; pin 1 from the mirrored bottom view). Paste is KiCad-default square; the DS shows round 100 um stencil apertures. Same land pattern for the BGA525N6 (DS Rev 1.2 Fig. 4: 0.25 mm pads, 0.4 mm pitch, round O0.25 stencil apertures) and outline Fig. 3 (0.7 x 1.1 x 0.37 mm, pin 1 same corner), so the footprint is kept. Its description still says BGA524N6 only; update it to "BGA524N6 / BGA525N6" (library file not in this sheet's scope). |
 | `bay_station:eSIM_MFF2` | **Real pads, replaces `eSIM_MFF2_PLACEHOLDER` (deleted).** Infineon OC2550 DS Rev 2.0 Fig. 3: 8 pads 0.4 x 0.8, EP 4.2 x 3.4 (pad `EP`, GND), paste 3 x 3 apertures on the die pad. Mask margin 0.05 mm and courtyard/silk are assumptions, not datasheet values. DNP part, no eSIM chosen. |
-| U.FL (Hirose U.FL-R-SMT-1(60)), SIM8060, TPD3F303 USON-8, SOT-23-5/6 | Stock KiCad footprints. The U.FL stock footprint has not been compared with the land pattern in the Hirose catalog (Oct 2024). D100/D101 use `D_0402_1005Metric` for a TI X1SON-2 (DPY0002A) part; not compared, pending. |
+| U.FL (Hirose U.FL-R-SMT-1(60)), SIM8060, TPD3F303 USON-8, SOT-23-5/6 | Stock KiCad footprints. The U.FL stock footprint has not been compared with the land pattern in the Hirose catalog (Oct 2024). D100/D101 use the stock `Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm` for the TI X1SON-2 (DPY0002A) part (the earlier 0402 stand-in is gone); see the GNSS section. |
 
 ## 8. MPNs on this sheet (schematic `MPN` property)
 

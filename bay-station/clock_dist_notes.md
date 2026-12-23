@@ -12,6 +12,14 @@ U31 Y0 -R231 22R- C24 2200pF -> UWB_CLK0 -> A0 XTI     (Y1->A1, Y2->A2, Y3->A3)
 
 XTO 1pF caps C28-C31 moved to uwb_array (they belong at the XTO pin).
 
+**Part status (2026-12-22):** the TCXO is now **Epson TG2520CEN
+38.4000M-KFGNNMB** (CMOS, +/-2 ppm, no Vc pin), replacing the Rakon RPT1490LN
+described under "PROPOSED parts" below (`docs/decisions.md`, Resolved,
+"Bay-station component calls made 2026-12-22"). The TG2520CEN is not yet placed
+in the schematic, and the U30/Vc/RPT1490LN text below still describes the part
+being replaced; rewrite it when the symbol and footprint are placed. What
+does carry over is the Table 10 requirement and the verification below.
+
 ## Requirement (DW3000 Datasheet v1.1, Table 10, "External Reference")
 
 | Parameter | Limit |
@@ -143,5 +151,36 @@ must stay equal.** Put R231-R234 at the buffer pins and C24-C27 at each XTI.
    short ground spring (TP3). Record it: it is part of the calibration
    baseline, and re-measuring it hot and cold is the cheapest check that the
    clock tree is not adding temperature-dependent skew.
-5. Phase noise at TCXO_OUT and at one XTI if an analyser is available;
-   compare against -132 / -145 dBc/Hz.
+5. Phase noise at TCXO_OUT and at the XTI pins; compare against -132 /
+   -145 dBc/Hz. Required, not optional, for the TG2520CEN: see
+   "TCXO first-article verification" below.
+
+## TCXO first-article verification (design review W8, 2026-12-23)
+
+The TG2520CEN's phase noise is **-136 dBc/Hz at 1 kHz and -149 at 10 kHz, a
+3.3 V typical read from the datasheet plot, not a guarantee** (`docs/decisions.md`,
+"TCXO: part chosen 2026-12-22"). Against DW3000 DS v1.1 Table 10 (-132 / -145)
+that is only about 4 dB of margin with nothing behind it. The schematic review
+also found the duty cycle sitting at the 40-60 % limit (Table 10), so a part or
+buffer asymmetry could push it out. Neither number is closed until measured:
+
+- **What:** SSB phase noise at 1 kHz and 10 kHz offset, and duty cycle, at the
+  **DW3210 XTI pins** of every anchor (the XTI side of the 2200 pF coupling
+  caps), not only at `TCXO_OUT`. Phase noise at XTI includes the LMK1C1104
+  additive noise, the AC coupling and the routing, and that is what the chip
+  sees. Also record amplitude (limit 0.8 V to VDD2 Vpp).
+- **How many:** at least **3-5 boards** (separate TCXO lots if possible). One
+  unit shows nothing about the gap between a typical and a limit.
+- **Pass / fail:** phase noise **<= -132 dBc/Hz at 1 kHz and <= -145 dBc/Hz at
+  10 kHz** and duty **40-60 %** on every board and every XTI. Report the
+  measured margin per unit; a pass with < ~2 dB margin on phase noise or a
+  duty cycle outside 45-55 % should be logged as a risk, not signed off
+  (the 2 dB and 45-55 % thresholds are this note's suggestion, not a Qorvo
+  number; the 45-55 % matches bring-up test 3).
+- **Instrument caveat:** the analyser's own floor and the probe must be good
+  enough to resolve -145 dBc/Hz at 10 kHz; if they are not, the result is
+  "not measurable", not a pass. Use a phase-noise analyser or a spectrum
+  analyser with a phase-noise option and a high-impedance or very short probe on
+  the pad, the same low-capacitance method as bring-up test 4.
+- **Procedure and record:** `docs/verification-plan.md`, Stage 5, "TCXO
+  first-article".

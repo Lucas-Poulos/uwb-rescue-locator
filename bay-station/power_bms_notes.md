@@ -178,6 +178,41 @@ the datasheet's typical operating circuit decoupling value. CELL (pin 2) is
 correctly left with no connection at all (the symbol's own pin electrical
 type is already `no_connect` for this single-cell part).
 
+## Pending: BQ25798 redesign requirements (design review 2026-12-23)
+
+The MCP73871 / MAX17048 / Q1 circuit documented on this sheet is being
+replaced by a TI BQ25798 charger on the GlobTek 1S3P pack (`docs/decisions.md`,
+Resolved, "Bay-station component calls made 2026-12-22"; the affected
+`libs/components.csv` rows are marked PENDING REPLACEMENT). **Nothing below is
+drawn yet.** The schematic-only review added three requirements that the
+redesign has to meet, so they are recorded here rather than lost; the
+MCP73871 sections above stay accurate for what the sheet shows today.
+
+- **W9, one status pin.** BQ25798 has a single STAT pin, so the two charger
+  LEDs D5/D6 on the indicators sheet cannot both be driven. Drop them, or
+  keep one on STAT. Route BQ25798 **INT to nRF9151 P0.24**. P0.24 is free:
+  `connectivity_notes.md` section 2 (row 11) lists it as the one spare GPIO,
+  no-connect flagged on the sheet, as of 2026-12-23. That spends the last spare
+  pin. The pull-up rail for INT must not be `+VSYS` or `+VBATT_PROT`: same
+  rule as the MAX17048 pull-ups in the scope decisions above, pull to `+3V3`
+  (VDD_GPIO), never to the battery-side rail. Confirm INT's output type in
+  the BQ25798 datasheet (SLUSDV2C) when drawing it; that was not read here.
+- **W10, input current limit and input OR-ing.** J2's CC pins are 5.1k Rd
+  only (no PD, no BC1.2), so the charger cannot learn what a USB source can
+  supply. The current circuit strapped SEL high (1.8 A limit, see strap pins
+  above), which a USB port cannot be assumed to deliver. Set a **static
+  USB-safe input current limit**: 500 mA, the USB 2.0 / Type-C default. How to
+  set it (ILIM_HIZ pin or register) and the exact value are **for the designer
+  to confirm in the BQ25798 datasheet**; they were not read in this pass. VBUS
+  is also not OR-ed with the barrel input in the current circuit (D1 and J2
+  just share `+5V_IN`, scope decisions above): use the BQ25798 dual-input
+  ACDRV1/ACDRV2 selection, which is already part of why it was chosen.
+- **W1, `+3V3` out of tolerance at low battery.** This one lands on the
+  regulation sheet, not here: after the swap, raise U40's EN off-threshold to
+  about 3.25 V `+VSYS`. Derivation and caveats are in `regulation_notes.md`
+  (Sec 4, the "Pending requirement (design review 2026-12-23, W1)" paragraph);
+  not repeated here.
+
 ## Known ERC finding (not fixed, by design)
 
 `kicad-cli sch erc` on `bay-station.kicad_sch` reports **1 error, 7

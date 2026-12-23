@@ -688,6 +688,10 @@
       },
       {
         "netclass": "RF50",
+        "pattern": "Net-(D2?-*)"
+      },
+      {
+        "netclass": "RF50",
         "pattern": "*LTE_RF_PIN"
       },
       {

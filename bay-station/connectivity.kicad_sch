@@ -6785,7 +6785,7 @@
 		)
 		(uuid "91e2ee92-f647-4ede-8bfd-977735d7e2ca")
 	)
-	(text "GNSS front end (nRF9151 GPS pin 42, 50 ohm, DC grounded -- HDG GNSS). Mirrors the nRF9151 DK: LNA enabled by COEX0\n(DK UG GNSS; HDG COEX: COEX0 = external GNSS LNA control, active high, AT%XCOEX0). LNA = Infineon BGA525N6 (BGA524N6 is EOL; DS Rev 1.2, 2025-07-14):\nC123 1 nF DC block (DS Table 11 C1; kept: AI allows no external DC, Table 1 note 2, and the bias-tee puts DC on GNSS_ANT), L101 11 nH\ninput match (DS Table 12, Standard mode; Murata LQW15AN11NG80D), C129 1 uF VCC bypass. CTRL1 (pin 6) on VCC, CTRL2 (pin 4) on GND = Standard mode (DS Table 10; CTRL max VCC+0.3 V).\nU25 TPS7A0228 2.8 V LDO, EN = COEX0: powers LNA and (via DNP R122/L100) an active antenna on J11, like the DK feeding\nan active antenna through J2. LNA bypass: fit R124, remove R123. Pi pads C124/R125/C125 at the GPS pin, C126 at J11.\nD100 DNP: HDG GNSS recommends ESD beyond the on-chip ESD (TPD1E0B04DPYR; footprint still the 0402 stock one, land pattern check pending). NO pre-filter: HDG GNSS warns a coupled\nLTE TX can damage an external LNA and recommends filter-before-LNA -- open risk, see notes."
+	(text "GNSS front end (nRF9151 GPS pin 42, 50 ohm, DC grounded -- HDG GNSS). Mirrors the nRF9151 DK: LNA enabled by COEX0\n(DK UG GNSS; HDG COEX: COEX0 = external GNSS LNA control, active high, AT%XCOEX0). LNA = Infineon BGA525N6 (BGA524N6 is EOL; DS Rev 1.2, 2025-07-14):\nC123 1 nF DC block (DS Table 11 C1; kept: AI allows no external DC, Table 1 note 2, and the bias-tee puts DC on GNSS_ANT), L101 11 nH\ninput match (DS Table 12, Standard mode; Murata LQW15AN11NG80D), C129 1 uF + C132 68 pF (DS Table 11 C2, not optional) VCC bypass. CTRL1 (pin 6) on VCC, CTRL2 (pin 4) on GND = Standard mode (DS Table 10; CTRL max VCC+0.3 V).\nU25 TPS7A0228 2.8 V LDO, EN = COEX0 with R156 100k pull-down (HDG COEX: COEX0 floats when the modem is off): powers LNA and (via DNP R122/L100) an active antenna on J11, like the DK feeding\nan active antenna through J2. LNA bypass: fit R124, remove R123. Pi pads C124/R125/C125 at the GPS pin, C126 at J11.\nD100 DNP: HDG GNSS recommends ESD beyond the on-chip ESD (TPD1E0B04DPYR, DPY0002A footprint). NO pre-filter: HDG GNSS warns a coupled\nLTE TX can damage an external LNA and recommends filter-before-LNA -- open risk, see notes."
 		(exclude_from_sim no)
 		(at 210.82 238.76 0)
 		(effects
@@ -26740,5 +26740,462 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 335.28 312.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1ac62ffd-f2fc-434e-aff3-828a3c2c2f25")
+		(property "Reference" "C132"
+			(at 339.09 311.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "68pF"
+			(at 339.09 313.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 335.28 312.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 335.28 312.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "BGA525N6 VCC RF bypass, DS Rev 1.2 Fig 2 / Table 11 C2 68 pF 0402 (not optional). C0G. Place directly at U24 pin 2."
+			(at 335.28 312.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H680JA01D"
+			(at 335.28 312.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 335.28 312.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bfc05bff-9aa8-4ca5-9e97-84233d9e920d")
+		)
+		(pin "2"
+			(uuid "1a500081-830f-4fcb-8ad3-182d1a8279e0")
+		)
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/615db515-37ad-4c26-9aab-9d4c2fc23c63"
+					(reference "C132")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 335.28 308.61) (xy 335.28 306.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6429cb9-b9f4-4224-9db3-c9d0602c95e7")
+	)
+	(symbol
+		(lib_id "bay_station:Local_Power")
+		(at 335.28 306.07 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a673523d-8f5f-4e70-aacf-3e215a0b64c0")
+		(property "Reference" "#PWR09526"
+			(at 335.28 306.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+2V8_GNSS"
+			(at 335.28 302.514 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 335.28 306.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 335.28 306.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Sheet-local power symbol"
+			(at 335.28 306.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7acbaa5f-442f-455c-ad47-0cba28efaf57")
+		)
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/615db515-37ad-4c26-9aab-9d4c2fc23c63"
+					(reference "#PWR09526")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 335.28 316.23) (xy 335.28 318.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29d75a8e-a0a4-447b-9e30-1816a7294564")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 335.28 318.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5c8c8c20-ec39-405a-8dfe-ac592efff813")
+		(property "Reference" "#PWR09527"
+			(at 335.28 318.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 335.28 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 335.28 318.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 335.28 318.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Global power symbol"
+			(at 335.28 318.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9b33dbd1-166c-4e9a-bb9c-4d23e9cf4404")
+		)
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/615db515-37ad-4c26-9aab-9d4c2fc23c63"
+					(reference "#PWR09527")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 233.68 345.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "94586a90-97b7-441e-a916-3ec86358094e")
+		(property "Reference" "R156"
+			(at 237.49 344.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 237.49 346.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 233.68 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "COEX0 / GNSS_LNA_EN pull-down. nRF9151 HDG \"COEX\": external ~100 kOhm pull-down is mandatory (COEX floats when the modem is inactive)."
+			(at 233.68 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ba37d5d4-621c-4a6f-a819-9ff0b4dec81e")
+		)
+		(pin "2"
+			(uuid "a868b7e3-2d8f-4f00-8b15-7f1c041413a9")
+		)
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/615db515-37ad-4c26-9aab-9d4c2fc23c63"
+					(reference "R156")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 233.68 349.25 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c46a3454-5fb1-4cbd-ab11-02baa47bab51")
+		(property "Reference" "#PWR09528"
+			(at 233.68 349.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 233.68 353.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 233.68 349.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 349.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Global power symbol"
+			(at 233.68 349.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b8d64e0e-a41d-4317-9d51-ee2e1eeb2651")
+		)
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/615db515-37ad-4c26-9aab-9d4c2fc23c63"
+					(reference "#PWR09528")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 233.68 341.63) (xy 233.68 339.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5eb2d116-ea3a-4d0b-ad57-c283bbe05ca5")
+	)
+	(label "GNSS_LNA_EN"
+		(at 233.68 339.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9dc13a93-8916-4c02-8569-79381f1987ec")
 	)
 )

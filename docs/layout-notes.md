@@ -102,7 +102,8 @@ y 68 +-J22 SMA-+ H2 +-J20 SMA-+------ test pad bank ------- D4 D5 D6 -- H4  <- s
   Net effect of the second pass on the bus: 6 shared nets 648 -> 589 mm MST, 28 -> 25 crossings; all 33 bus nets
   1098 -> 1001 mm, crossings 144 -> 144.
 * **RF path (identical on all four).** Straight line chip RF1 pin 18 -> C47 (2.0 pF) -> R220 (0R)
-  -> J2x pad 1, with the DNP pi shunts C200/C201 beside the line, all 0402 per
+  -> J2x pad 1, with the DNP chip-side shunt C200 and (since 2026-12-23) the D20 RF ESD diode in place of
+  the connector-side shunt C201 beside the line, all 0402/DPY0002A per
   `uwb_array_notes.md` "RF front end". Estimated pad-centre chain length is **9.02 mm for A0, A1, A2
   and A3** (spread 0.00 mm); the north chains are the 180-degree image of the south chains. RF2 pin
   13 gets its 49R9 (R33-R36) directly below/above the pin. Nothing but the 0402s sits in the
@@ -267,7 +268,7 @@ passives are free to take all four rotations in the polish pass and choose the o
 side of the decoupling and series parts) at the pin and pad 2 at the return/rail; that gave 81/67/44/43 parts at
 0/90/270/180 (235 parts), every position on the 0.25 mm grid (0 off-grid), test pads on the 1.25 mm grid. The vertical RF
 series parts (C47, R220) and RF2 terminations (R33-R36) are at 270 (south chips) / 90 (north chips) so pad 1 faces the chip,
-and the north pi shunts (C202/C203/C206/C207) are at 180 as the mirror of the south ones. **Not normalised:** the
+and the north pi shunts (C202/C203/C206/C207; C203/C207 are now ESD diodes D21/D23, re-place after Update PCB) are at 180 as the mirror of the south ones. **Not normalised:** the
 decoupling caps around one DW3210 are not all one orientation (U4: 6 at 0, 3 at 90, 1 at 270; U5/U7 4 at 90, 3 at 0) because each
 follows the side of the chip its pin is on; pad 1 is toward the pin in every case. A silk pass that wants a uniform
 polarity convention will have to flip pad 2/pad 1 explicitly, which the placement does not do.

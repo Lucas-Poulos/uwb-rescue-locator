@@ -32,6 +32,11 @@
 > - Sections below that describe U1/Q2/R2/R3/C1, `CELL_N`, `DW01A_VCC`,
 >   `FS_D12`, `PROT_*` and the FLG03/FLG04 flags are **historical**.
 >   Remaining PWR_FLAGs: FLG01 (`VBUS`) and FLG02 (`GND`).
+> - **2026-12-23 design review:** D3 (VBUS TVS) is now Vishay SMF5V0A-E3-08
+>   instead of the ESD5B5.0ST1G (W12), with an open VBUS-surge caveat; C2/C3 MPN
+>   is now Murata GRM188R61C475KE11 (lifecycle); W13 (reverse cell while USB is
+>   present) is an assembly requirement. Details in the component table and
+>   "Design decisions / open concerns" below.
 > - D2 (charge LED, green) is Lite-On LTST-C191KGKT; its KGKT-specific datasheet
 >   was not retrievable (family dimensions read from the sibling KSKT datasheet).
 
@@ -65,7 +70,7 @@ project's `power.kicad_sch`).
 | BT1 | Generic single-cell LiPo, 2-pin JST-PH | `Device:Battery_Cell` (footprint `Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal`) | n/a (generic connector) | Matches `wristband/libs/components.csv` row 6 -- the part already identified for this project. |
 | Q1 | Alpha & Omega Semiconductor AO3401A, P-channel MOSFET, SOT-23 | `Transistor_FET:AO3401A` | http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf | Reverse-battery-polarity protection ("ideal diode"). Pinout (1=Gate, 2=Source, 3=Drain) verified against AOS's real datasheet and cross-checked via web search (LCSC/Digikey/alltransistors listings all agree). See "P-MOSFET reverse-polarity protection" below for why this part and the wiring rationale. |
 | R1 | 100k&Omega;, 0603 | `Device:R` | n/a (generic passive) | Q1 gate pull-down to `GND` (system ground, downstream of the FS8205A pass FETs) -- standard value for this "ideal diode" gate bias; not current-critical, just needs to be >> the FET's own gate leakage and << load impedance. |
-| D1 | onsemi ESD5B5.0ST1G, bidirectional TVS, SOD-523 | `Device:D_TVS` (footprint `Diode_SMD:D_SOD-523`) | https://www.onsemi.com/pdf/datasheet/esd5b5.0st1-d.pdf | Across `VBAT`-`GND` (protected battery rail, post-Q1). 5.0V standoff / 5.8-7.8V breakdown / ~9.2V typ. clamping -- comfortably above the 4.2V max charge voltage (MCP73831-**2** variant) with margin, while still clamping well below the FS8205A's 20V VDS rating. Same part family already used for VBUS ESD protection in `components.csv` row 8; reused here for the battery rail specifically because it's a real, well-documented, commonly-stocked part in the right standoff-voltage class for a 1S Li-ion/LiPo cell (see task item 3: "5-6V class commonly used for LiPo protection"). |
+| D1 | onsemi ESD5B5.0ST1G, bidirectional TVS, SOD-523 | `Device:D_TVS` (footprint `Diode_SMD:D_SOD-523`) | https://www.onsemi.com/pdf/datasheet/esd5b5.0st1-d.pdf | Across `VBAT`-`GND` (protected battery rail, post-Q1). 5.0V standoff / 5.8-7.8V breakdown / ~9.2V typ. clamping -- comfortably above the 4.2V max charge voltage (MCP73831-**2** variant) with margin, while still clamping well below the FS8205A's 20V VDS rating. D1 used to share this part with the VBUS TVS D3; D3 is now a different part (see its row below). Chosen for the battery rail because it's a real, well-documented, commonly-stocked part in the right standoff-voltage class for a 1S Li-ion/LiPo cell (see task item 3: "5-6V class commonly used for LiPo protection"). |
 | U1 | Fortune Semiconductor DW01A, SOT-23-6 | `wristband:DW01A` (already in `libs/wristband.kicad_sym`, untouched) | http://www.ic-fortune.com/upload/Download/DW01A-DS-12_EN.pdf | Single-cell protection IC. Wiring below replicates Fortune's own "Typical Application Circuit" (datasheet Rev 1.1, page 5) pin-for-pin. |
 | R2 | 100&Omega;, 0603 | `Device:R` | (part of U1's own datasheet app circuit) | This is the datasheet's own "R1" -- VCC feed resistor between `VBAT` and DW01A's VCC pin (renamed `R2` here to avoid clashing with the reverse-polarity gate resistor `R1`). |
 | C1 | 0.1uF, 0603 | `Device:C` | (part of U1's own datasheet app circuit) | This is the datasheet's own "C1" -- VCC-to-GND decoupling for U1, but note "GND" here is `CELL_N` (raw cell negative, *before* the FS8205A pass FETs), matching exactly where the datasheet draws it (same node as U1's own GND/TD pins), not the downstream system `GND` net. |
@@ -73,8 +78,9 @@ project's `power.kicad_sch`).
 | Q2 | Fortune Semiconductor FS8205, common-drain dual N-MOSFET, SOT-23-6 | `wristband:FS8205A` (already in `libs/wristband.kicad_sym`, untouched) | https://www.shoptronica.com/ficheros/FS8205-DS.pdf | Series pass-FET pair in the battery's low-side return path, gated by U1's OD/OC outputs. See "DW01A + FS8205A wiring" below for the exact per-pin derivation (this part's D12 pins are a common, internal-only drain node -- verified against Fortune's real pin-assignment diagram, Rev 1.9 p.3, which shows S1/D12/S2 on one row and G1/D12/G2 mirrored on the other, i.e. two separate FETs sharing one internal drain, not a simple series pair). |
 | U2 | Microchip MCP73831T-2ACI/OT, SOT-23-5 | `wristband:MCP73831-2-OT` (already in `libs/wristband.kicad_sym`, untouched) | http://ww1.microchip.com/downloads/en/DeviceDoc/20001984g.pdf | Li-Po linear charger, "-2" variant = 4.20V regulation. Wiring matches the datasheet's own page-1 "500mA Li-Ion Battery Charger" typical application circuit (minus the optional STAT LED, which this sheet doesn't populate -- see below). |
 | R4 | 6.8k, 0603 | `Device:R` | (PROG resistor -- math below) | Sets charge current to ~147mA. |
-| C2 | 4.7uF, 0603 | `Device:C` | (datasheet's own CIN value) | MCP73831 input cap, VDD-to-GND, exactly the value shown in the datasheet's own typical application circuit (not a guess). |
-| C3 | 4.7uF, 0603 | `Device:C` | (datasheet's own COUT value) | MCP73831 output/battery-side cap, VBAT-to-GND, same datasheet-specified value. |
+| C2 | Murata GRM188R61C475KE11, 4.7uF 16V X5R 0603 | `Device:C` | https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R61C475KE11-01A-EN_PDF_CERAMICCAPACITORSMD | MCP73831 input cap, VDD-to-GND, exactly the value shown in the datasheet's own typical application circuit (not a guess). MPN changed 2026-12-23 from the NRND Samsung CL10A475KO8NNNC; see "C2/C3 capacitor choice" below. |
+| C3 | Murata GRM188R61C475KE11, 4.7uF 16V X5R 0603 | `Device:C` | (same Murata datasheet as C2) | MCP73831 output/battery-side cap, VBAT-to-GND, same datasheet-specified value and same part as C2. |
+| D3 | Vishay SMF5V0A-E3-08, unidirectional TVS, SMF (DO-219AB) | `Device:D_Zener` (footprint `Diode_SMD:D_SOD-123F`) | https://www.vishay.com/en/product/85881/ | VBUS-to-GND surge clamp at J1 (K on `VBUS`, A on `GND`). Replaced the ESD5B5.0ST1G on 2026-12-23 (review W12); see "VBUS TVS (D3)" below, including why it does not guarantee U2's VDD stays under 7.0V. |
 | J1 | Power-only USB-C receptacle (e.g. GCT USB4125-series) | `Connector:USB_C_Receptacle_PowerOnly_6P` (footprint `Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal`) | https://www.usb.org/document-library/usb-type-cr-cable-and-connector-specification | Charge input for U2. Matches `components.csv` row 7 (already sourced for this board). Added here (not explicitly one of the 7 listed circuit items) because MCP73831's own "complete typical application circuit" needs a real VDD source -- see "Design decisions / open concerns" below. |
 | R5, R6 | 5.1k, 0603 | `Device:R` | (standard USB-C CC pull-down value) | CC1/CC2 pull-downs to `GND` so USB-C source ports advertise default 5V/up to 3A (or legacy-BC1.2 5V) -- standard "UFP sink, no PD" wiring, same value used in the sibling wristband-alarm project's own USB-C circuit. |
 | C4 | 10uF, 0603 | `Device:C` | n/a (generic bulk cap) | Bulk decoupling on the `VBAT` output rail this sheet hands off to future sheets. |
@@ -162,6 +168,27 @@ CIN (4.7uF) and COUT (4.7uF) match the datasheet's own page-1 "500mA Li-Ion
 Battery Charger" typical application circuit exactly (both shown as 4.7uF
 ceramic in that figure) -- not guessed values.
 
+### C2/C3 capacitor choice (2026-12-23)
+
+C2 and C3 are Murata **GRM188R61C475KE11** (4.7uF, 16V, X5R, 0603, +/-10%).
+Source: Murata datasheet "as of Jun.15,2026"; "In Production" per Murata's
+product API. They replace the Samsung CL10A475KO8NNNC because that part is
+NRND (lifecycle audit; also noted in `regulation_notes.md`). Murata's
+GRM188R61C475KAAJ, the first candidate, does not exist in Murata's
+catalogue.
+
+- **Voltage rating was never the problem.** The review asked for C2 to get a
+  >=16V rating. The Samsung part was already 16V (voltage code "O" = 16V);
+  the finding came from `components.csv` not listing a rating. The
+  replacement is also 16V, which leaves margin over the 5V `VBUS` rail and over the
+  D3 clamp voltage (9.2V max at rated current).
+- **DC-bias derating.** Murata's DC-bias data gives about 2.6uF at 5V, roughly
+  -48% from nominal. The MCP73831 "4.7uF minimum" therefore has to be read as
+  a nominal value, not an effective one. This is a note, not a blocker. The
+  2.6uF figure is for 5V (C2 on `VBUS`); C3 sees at most 4.2V, so it should
+  derate somewhat less (not looked up). Check charger behavior on the first
+  board rather than adding capacitance speculatively.
+
 ## TVS and P-MOSFET part selection
 
 - **TVS (D1): onsemi ESD5B5.0ST1G**, SOD-523, 5.0V standoff / 5.8-7.8V
@@ -170,10 +197,25 @@ ceramic in that figure) -- not guessed values.
   for a single-cell Li-ion/LiPo rail (max charge voltage 4.2V on the "-2"
   MCP73831 variant used here, so 5.0V standoff gives ~0.8V of headroom above
   normal operation while still clamping meaningfully below the FS8205A's 20V
-  V_DS rating). The same part is already used for VBUS ESD protection per
-  `components.csv` row 8 -- reusing it here for VBAT too isn't laziness, it's
-  a real part that's genuinely appropriate for both voltage domains and
-  keeps the BOM smaller.
+  V_DS rating). It used to double as the VBUS TVS; since 2026-12-23 that role
+  (D3) has its own part, below.
+- **VBUS TVS (D3): Vishay SMF5V0A-E3-08**, unidirectional, SMF (DO-219AB).
+  Vishay DS 85881 Rev 2.4 (04-Jul-2023): VRWM 5V, VBR 6.40-7.1V at 10mA, IR 5uA
+  max at 5V, VC 9.2V max at IPP 21.7A, 200W 10/1000us. Review W12 replaced the
+  ESD5B5.0ST1G here: that part is ESD-only, and a USB-C `VBUS` pin can see
+  hot-plug surge energy. Symbol is `Device:D_Zener` (pin 1 K on `VBUS`, pin 2 A
+  on `GND`) because the part is unidirectional. Footprint is KiCad's stock
+  `Diode_SMD:D_SOD-123F`; Vishay's recommended land is 1.3 x 1.4mm pads at
+  2.9mm pitch against the stock 1.1 x 1.1mm at 2.8mm. That is workable for a
+  prototype; make a custom footprint if Vishay's land is wanted. Littelfuse
+  SMF5.0A was the first idea but could not be verified (Littelfuse's site
+  returned 403, and its IR of ~400uA comes only from unverified search
+  excerpts), so it was not used. **Caveat -- VDD overvoltage margin:** VC
+  9.2V at rated current, and even VBR max 7.1V, are above the MCP73831 VDD
+  absolute maximum of 7.0V (DS20001984H p2). The TVS limits the surge but does
+  not guarantee VDD stays below 7.0V at rated surge. A hard guarantee needs a
+  series ferrite or resistor ahead of U2, or an input OVP switch. That is an
+  open item and is **not drawn**.
 - **P-MOSFET (Q1): AOS AO3401A**, SOT-23, -4.0A I_D / -30V V_DS. Explicitly
   in the AO34xx/DMG2305U "family" the task names. Confirmed already present
   in KiCad's own `Transistor_FET.kicad_sym` default library, and confirmed
@@ -274,6 +316,23 @@ wants to `git checkout` it back.
    real verified pinout) instead. This is a legitimate, documented,
    zero-electrical-impact deviation -- the alternative (letting the whole
    sheet silently fail to load) is strictly worse.
+
+6. **VBUS surge margin vs. U2's 7.0V abs max (review W12) -- OPEN.** See the
+   D3 bullet under "TVS and P-MOSFET part selection". No series element or OVP
+   switch is on the sheet; decide before fab whether the USB-C input needs one.
+7. **Reverse-cell protection is defeated while USB is present (review W13) --
+   not fixed in the schematic; ASSEMBLY REQUIREMENT.** Q1 only protects while
+   `VBAT` is not otherwise driven. With `VBUS` present the charger holds
+   `VBAT` up, so Q1's Vgs is negative regardless of cell polarity and the
+   channel is on; a reversed cell is then connected across `VBAT`/`GND` with
+   the charger behind it. (This is read from the schematic, not simulated.)
+   Mitigation is procedural: use a **keyed battery connector** (the JST-PH
+   shroud is keyed, but its wire order is not standardised -- see the
+   2026-12-22 note above) and do the **pack polarity check at assembly**
+   (DMM against pad 1, square = +) before the first USB connection, on every
+   pack, not just the first sample. BT1 must be the protected pouch cell per
+   the earlier battery decision, so the pack's own PCM is the only remaining
+   protection for a reversed or shorted cell.
 
 ## Validation
 

@@ -134,7 +134,7 @@ collisions) -- see each `libs/components.csv` for the full part-by-part BOM.
 | Power BMS | **Wired** | Barrel jack + USB-C -> MCP73871 power-path charger -> MAX17048 fuel gauge; backup cell with AO3401A + TVS. THERM window sized for cold-charge cutoff |
 | Regulation | **Wired** | U8 TPS62A02 -> `+3V3`; **U40 TPS63802 buck-boost -> `+VBAT_LTE`** (nRF9151 VDD, 3.59 V); `+3V3` sequenced >= 6 ms after it; PPK2 break links on both rails |
 | Connectivity | **Wired** | **nRF9151 (U20)** host with Nordic's HDG decoupling, LTE + GNSS (BGA524N6 LNA) on u.FL, nano-SIM (+ DNP eSIM); **BT840 (U3)** as UART BLE bridge |
-| UWB Array | **Wired** | 4x DW3210 (U4=A0 center, U5-U7=A1-A3 outer), Qorvo Fig 32 decoupling, per-anchor 0R rework links, pi-match pads, SMA J20-J23 (proposed CONSMA020.042-G) |
+| UWB Array | **Wired** | 4x DW3210 (U4=A0 center, U5-U7=A1-A3 outer), Qorvo Fig 32 decoupling, per-anchor 0R rework links, pi-match pads, SMA J20-J23 (proposed CONSMA020.042-G) with TPD1E0B04 RF ESD diodes D20-D23, per-anchor VDD2b decoupling (2026-12-23). Schematic changes of 2026-12-23 are not on the PCB yet: run Update PCB from Schematic |
 | Clock Distribution | **Wired** | Proposed Rakon RPT1490LN TCXO -> TI LMK1C1104 1:4 buffer -> 2200 pF -> each XTI |
 | Orientation (was GNSS / Orientation) | **Wired** | IIS2MDC magnetometer (U10, 0x1E) + IIS2DLPC accelerometer (U11, 0x19) |
 | Indicators | **Wired** | D4-D6 charger status, D7 `LED_SYS`, D400 `LED_LTE`, D401 `LED_LINK`, resistors computed per rail |

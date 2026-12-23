@@ -53,8 +53,8 @@ Battery Charger").
 | Passive | Value | Role | Status |
 |---|---|---|---|
 | R4 | 6.8k | PROG -- sets ~147mA fast-charge current (`IREG[mA] = 1000/RPROG[kΩ]`) | Placed |
-| C2 | 4.7uF | VDD input decoupling (datasheet's exact shown value) | Placed |
-| C3 | 4.7uF | VBAT output decoupling (datasheet's exact shown value) | Placed |
+| C2 | 4.7uF, Murata GRM188R61C475KE11 (16 V X5R, 0603) | VDD input decoupling (datasheet's exact shown value) | Placed. MPN changed 2026-12-23 from Samsung CL10A475KO8NNNC, which is NRND (it was already 16 V). Murata DC-bias data gives ~2.6 uF at 5 V (about -48 %), so read the datasheet's "4.7 uF minimum" as nominal, not as effective capacitance. VDD abs max is 7.0 V (DS20001984H p2), above the D3 clamp: `decisions.md`, Open |
+| C3 | 4.7uF, Murata GRM188R61C475KE11 | VBAT output decoupling (datasheet's exact shown value) | Placed. Same MPN change and DC-bias note as C2 |
 | R5, R6 | 5.1k | USB-C CC1/CC2 pull-downs (not part of the charger IC itself, but needed to source its VDD from a real USB-C port) | Placed |
 
 ## Fortune Semiconductor DW01A + FS8205 (wristband protection) -- removed
@@ -77,6 +77,17 @@ choice, not derived from a table.
 
 Standalone protection part -- no supporting passives required by its own
 datasheet; used directly across the rail it protects.
+
+**Two other TVS parts, same rule (no supporting passives), changed 2026-12-23:**
+- **Wristband D3 (VBUS) is now Vishay SMF5V0A-E3-08**, unidirectional, SMF / DO-219AB, on stock
+  `Diode_SMD:D_SOD-123F` pads (Vishay's own land is 1.3 x 1.4 mm at 2.9 mm pitch, stock is 1.1 x 1.1 at
+  2.8 -- fine for a prototype). VRWM 5 V, VBR 6.40-7.1 V, IR 5 uA max at 5 V, VC 9.2 V at 21.7 A (DS 85881
+  Rev 2.4). Its clamp is still above the MCP73831 VDD abs max (7.0 V); see `decisions.md`, Open. Wristband
+  D1 (battery rail) stays ESD5B5.0ST1G.
+- **Bay-station D20-D23 (UWB SMA ports) are TI TPD1E0B04DPYR**, bidirectional, 0.15 pF typ, centre pin to
+  GND at each SMA. They replace the former DNP shunt pads C201/C203/C205/C207. They are RF-path parts: a
+  capacitive shunt on the 50 ohm line, estimated at about 0.1 dB mismatch loss at 6.5 GHz (estimate, not
+  measured). Check return loss with them fitted (`verification-plan.md`, Stage 6).
 
 ## Fanstel BT840 / Nordic nRF52840 (bay-station connectivity, U3)
 
@@ -115,8 +126,9 @@ load. Detail: `bay-station/connectivity_notes.md` section 3.
 **GNSS LNA (U24 BGA525N6, U25 TPS7A0228 2.8 V), from the Infineon BGA525N6 DS
 and TI SBVS277C:** L101 11 nH 0402 input match [L1] (LQW15AN11NG80D; was 8.2 nH for the EOL BGA524N6) and C123 1 nF
 0402 DC block [C1] -- **C123 is mandatory**, the LNA input is 0.9 V abs max;
-C129 1 uF VCC bypass at pin 2 [C2, > 10 nF]; C127/C128 1 uF LDO CIN/COUT
-(0.5 uF effective COUT minimum). RF pi pads C124/R125/C125 (GPS pin) and
+C129 1 uF + **C132 68 pF 0402 C0G** VCC bypass at pin 2 [DS Table 11 C2 = 68 pF 0402, not marked optional; the 1 uF is bulk on top of it; C132 added 2026-12-23]; C127/C128 1 uF LDO CIN/COUT
+(0.5 uF effective COUT minimum); **R156 100k** COEX0 (`GNSS_LNA_EN`) to GND, because COEX0 floats while the
+modem is inactive and would leave U25's EN undefined (HDG *COEX*; added 2026-12-23). RF pi pads C124/R125/C125 (GPS pin) and
 C130/R130/C131 (LTE, at J10) are 0R/DNP 0402 until tuned -- the HDG *ANT*
 expects a >= 3-component match, values per design. Bias-tee R122/L100/C122
 values are estimates, not from a Nordic BOM.
@@ -145,7 +157,7 @@ identifies the function. Figure 32's own designators in brackets:
 
 | Offset | U4 | U5 | U6 | U7 | Value | Role |
 |---|---|---|---|---|---|---|
-| +0 | C40 | C48 | C56 | C64 | 100nF | VDD1 (29) + VDD2b (23) decoupling [C5] |
+| +0 | C40 | C48 | C56 | C64 | 100nF | VDD1 (29) decoupling [C5]. It used to double as the VDD2b (23) cap; pin 23 now has its own bank, below |
 | +1 | C41 | C49 | C57 | C65 | 4.7nF | VDD2a (28) decoupling, at the pad [C1] |
 | +2 | C42 | C50 | C58 | C66 | 4.7nF | VDD3 (26) decoupling [C10] |
 | +3 | C43 | C51 | C59 | C67 | 100nF | VDD3 (26) decoupling [C11] |
@@ -157,7 +169,11 @@ identifies the function. Figure 32's own designators in brackets:
 | -- | R33 | R34 | R35 | R36 | 49R9 | RF2 (13) 50 ohm termination [R1, DW3110 inset] |
 
 Shared across all four anchors, on the +3V3 UWB rail: **C72 10uF [C6], C73
-100nF [C7], C74 4.7nF [C8]**.
+100nF [C7], C74 4.7nF [C8]**. Figure 32 puts C6/C7/C8 at **VDD2b (pin 23)**, and a shared
+bank at the array entry is not at any anchor's pin, so each anchor also has its own set (added
+2026-12-23, 0603, `+3V3_An`, MPNs blank): **A0 C216/C217/C218, A1 C219/C220/C221, A2 C222/C223/C224,
+A3 C225/C226/C227** = 10uF / 100nF / 4.7nF. Layout must place them at pin 23, smallest value nearest.
+Whether C72-C74 are still needed once every anchor has its own bank has not been decided; they stay.
 
 **Two things in that table are not ordinary decoupling and should not be
 "tidied":**
@@ -269,7 +285,7 @@ the feedback divider. Detail: `bay-station/regulation_notes.md` section 6.
 | R8 | 453k | FB divider top -- sets VOUT=3.318V (Eq. 2 math, nearest E96 value) | Placed |
 | R9 | 100k | FB divider bottom -- at the datasheet's own stated ceiling for acceptable noise sensitivity | Placed |
 | R301 | 100k | PG pull-up to `+3V3_REG` (PG gates nothing) | Placed |
-| R303 / C303 / R304 | 100k / 1uF / 4.7k | EN delay from U40 PG, so `+3V3` (nRF9151 VDD_GPIO) rises 12-41 ms after `+VBAT_LTE` -- HDG needs >= 6 ms (`regulation_notes.md` section 4) | Placed; DNP R305 restores EN-to-`+VSYS` |
+| R303 / C303 / R304 | 100k / **2.2uF** / 4.7k | EN delay from U40 PG, so `+3V3` (nRF9151 VDD_GPIO) rises about 16-80 ms nominal (12-99 ms with +/-25 % RC) after `+VBAT_LTE` -- HDG needs >= 6 ms (`regulation_notes.md` section 4). C303 was 1 uF until 2026-12-23: from EN's 0.16 V start it gave 7.3 ms nominal / ~5.4 ms at -25 % RC to the 0.4 V corner, and U8's EN rising threshold is only bounded 0.4-1.2 V (SLUSEG9E Table 6.5) | Placed; DNP R305 restores EN-to-`+VSYS`. Measure the delay on first boards (`verification-plan.md`, Stage 3) |
 
 ## TI TPS63802DLAR (bay-station buck-boost, U40, `+VBAT_LTE` for nRF9151 VDD)
 
