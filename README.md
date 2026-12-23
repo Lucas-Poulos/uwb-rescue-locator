@@ -112,7 +112,7 @@ be a complete handoff.
 
 ### What exists, per board
 
-The wristband has 7 hierarchical sheets, the bay station 10. Reference designators are
+The wristband has 8 hierarchical sheets, the bay station 10. Reference designators are
 project-wide unique per board (checked 2026-11-17 on the bay station, no
 collisions) -- see each `libs/components.csv` for the full part-by-part BOM.
 
@@ -120,12 +120,13 @@ collisions) -- see each `libs/components.csv` for the full part-by-part BOM.
 | Sheet | Status | Contents |
 |---|---|---|
 | Power BMS | **Wired** (global labels, no drawn wires), ERC clean (0 errors) | JST-PH battery -> AO3401A reverse-polarity FET -> TVS -> DW01A+FS8205A protection -> MCP73831 charger (USB-C in) |
-| Radio MCU | **Wired**, ERC clean | DWM3001C (U4) + decoupling; SWD, RESET_N, SWO, VBAT_SENSE, SOS button, LED_SYS (P0.14), FW_MARKER (P0.22). One module: DW3110 UWB + nRF52833 MCU + accelerometer + both antennas |
+| Radio MCU | **Wired**, ERC clean | DWM3001C (U4) + decoupling; SWD, RESET_N, SWO, VBAT_SENSE, SOS button, LED_SYS (P0.14), FW_MARKER (P0.22), HR_INT (P0.12, pad 13), I2C0 (pads 14/15, R14/R15 pull-ups) to the MAX30101 on Health Sensor. One module: DW3110 UWB + nRF52833 MCU + accelerometer + both antennas |
 | Mechanical | No wiring needed | 4x M2 mounting holes |
 | Regulation | **Wired**, ERC clean | TPS7A0233PDBVR LDO (U5, 3.3V) -- battery hits 4.2V, DWM3001C tops out at 3.6V |
 | Programming/Debug | **Wired**, ERC clean | ARM Cortex Debug SWD header (J3), targeting the nRF52833 inside U4 |
 | Indicators | **Wired**, ERC clean | System LED D4 + R13 on nRF52833 P0.14; the charge LED (D2/R10, MCP73831 STAT) lives on Power BMS |
 | Test Points | **Wired**, ERC clean | TP1-TP5: +3V3, VBAT, 2x GND, FW_MARKER (P0.22) |
+| Health Sensor | **Wired** (page 9), ERC 0 errors, netlist checked 2026-12-23; not yet on the PCB (run Update PCB from Schematic, place U6 on B.Cu) | User-requested bottom-side PPG: MAX30101 HR/SpO2 sensor (U6, I2C 0x57, red + IR only) + TPS7A0218PDBVR 1.8 V LDO (U7), C17-C21, R16 `HR_INT` pull-up. Open: VDD/VLED+ power-up order, enclosure optical window, footprint pad sizes unchecked |
 
 **Bay Station** (`bay-station/`) -- per-sheet detail in each
 `bay-station/*_notes.md`; sheet-by-sheet summary in `bay-station/README.md`:
@@ -171,6 +172,8 @@ in `bay-station/handoff/`.
 | Microchip **MCP73871** | Charge management + power-path IC | Bay Station | 1 |
 | Maxim/Analog Devices **MAX17048** | Battery fuel gauge (SOC monitor) | Bay Station | 1 |
 | TI **TPS7A0233PDBVR** | LDO regulator (3.3V) -- battery rail can hit 4.2V, which exceeds the DWM3001C's 3.6V operating max without this. Replaced the MCP1700 on 2026-09-23 | Wristband | 1 |
+| Analog Devices (Maxim) **MAX30101** | Heart-rate / SpO2 optical sensor, bottom side, I2C 0x57, red + IR only (green LED out of spec at 3.3 V). User-requested addition 2026-12-23; alternate MAX30102 (no green LED, pin-identical) | Wristband | 1 |
+| TI **TPS7A0218PDBVR** | 1.8 V LDO (25 nA Iq) for the MAX30101's VDD, fed from `+3V3`. Added 2026-12-23 | Wristband | 1 |
 | TI **TPS62A02PDDCR** | Buck regulator, `+VSYS` -> `+3V3` | Bay Station | 1 |
 | TI **TPS63802DLAR** | Buck-boost, `+VSYS` -> `+VBAT_LTE` (nRF9151 VDD). Footprint from TI's land-pattern page (2026-11-18) | Bay Station | 1 |
 | ST **IIS2MDC** / **IIS2DLPC** | Magnetometer (heading) / accelerometer (tilt, knock). Industrial grade with ST's 10-year longevity commitment; replaced the terminated LIS3MDL and the obsolete LIS2DH on 2026-11-18 | Bay Station | 1 + 1 |
@@ -330,7 +333,8 @@ cold-charge THERM sizing, and the bay station's GPIO allocation.
 
 - **Wristband**: one Qorvo DWM3001C (UWB + nRF52833 MCU + antennas) +
   a compact BMS (MCP73831 charger + DW01A/FS8205 protection + AO3401A
-  reverse-polarity protection). Design compromises favor small size and
+  reverse-polarity protection), plus a user-requested bottom-side MAX30101
+  heart-rate/SpO2 sensor (2026-12-23). Design compromises favor small size and
   just enough battery life to get core functionality working. In the
   positioning scheme its job is simply to transmit -- one transmission
   yields all four measurements, deliberately, because the tag is the
@@ -395,8 +399,8 @@ Hybrid two-way-ranging + TDoA, not symmetric multilateration -- see
 | | Wristband | Bay station |
 |---|---|---|
 | Regulator | TI TPS7A0233PDBVR LDO, 3.3V | TI TPS62A02PDDCR buck -> `+3V3`, 2A; TI TPS63802 buck-boost -> `+VBAT_LTE` 3.59 V, 2A |
-| Load vs. rating | ~43 mA (4.6x headroom) | `+3V3` ~356 mA peak (~446 mA worst case); `+VBAT_LTE` 505 mA LTE TX subframe -- >= 4x headroom on both (`docs/decisions.md`) |
-| Standby | ~2.7 uA | n/a -- BMS optimized for runtime, not size |
+| Load vs. rating | ~43 mA (4.6x headroom); with the PPG sensor, worst case is about 95 mA (DWM3001C 45 mA + one LED pulse up to 50 mA) against U5's 200 mA -- estimate, 2026-12-23 | `+3V3` ~356 mA peak (~446 mA worst case); `+VBAT_LTE` 505 mA LTE TX subframe -- >= 4x headroom on both (`docs/decisions.md`) |
+| Standby | ~2.7 uA before the PPG sensor; adds ~0.7 uA typ (U6 shutdown) + 25 nA (U7) when U6 is put in shutdown -- not re-derived | n/a -- BMS optimized for runtime, not size |
 
 **Connectivity**
 | | |

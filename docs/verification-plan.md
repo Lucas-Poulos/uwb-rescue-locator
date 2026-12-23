@@ -222,6 +222,25 @@ set; `firmware/common/include/uwbrl/calib.h`, `frame_serial`):
 | Battery life | Meets target `PLACEHOLDER` (target not yet set) | -- |
 | Cold charge | Charging suspended on the way down between +1.1 and +5.3 degC (THERM 1.20-1.26 V, NTC 22.6-26.8k), i.e. never below 0 degC; resumes on warming. Requires the NTC on the cell | MCP73871 DS20002090E sec 1.0; `bay-station/power_bms_notes.md`, "THERM cold-charge window" |
 
+## Wristband first-article: PPG sensor (MAX30101, U6)
+
+Added 2026-12-23 for the user-requested health sensor on the wristband
+(`wristband/health_sensor.kicad_sch`). Run after the wristband's basic
+power-up (`+3V3` at TP1 correct) and SWD programming. Sources: MAX30101 data
+sheet 19-8453 Rev 2 (10/18); TI SBVS277C for U7. The sequencing recommendation
+is quoted from the MAX30102 Rev 1 data sheet (same family) and not re-checked
+in the MAX30101 copy.
+
+| Step | Pass | Source |
+|---|---|---|
+| `+1V8_HR` (U7 OUT, U6 pin 11) | 1.8 V, within U7's 1.5 % output accuracy over temperature (about 1.77-1.83 V) and inside U6's 1.7-2.0 V VDD range | TPS7A02 SBVS277C; MAX30101 Electrical Characteristics |
+| I2C scan on I2C0 | Finds **0x57** (MAX30101) and 0x19 (on-module LIS2DH12); nothing else | MAX30101 data sheet; DWM3001C DS Rev B |
+| **PWR_RDY** | Seen once after power-up (INT low on `HR_INT`, P0.12), and clears when the interrupt status register is read | MAX30101 data sheet (family text) |
+| **Power-up sequencing** | Scope `VLED+` (U6 pin 9/10) and `VDD` (pin 11) together at power-up and record which rises first and by how much. Expected: VLED+ slightly before VDD, which is against the recommended VDD-first order and accepted because the LED drivers are off at reset. Record it; if the sensor misbehaves at boot (no PWR_RDY, wrong register defaults) this is the first suspect | MAX30102 Rev 1 sequencing text (family); design decision, 2026-12-23 |
+| Red / IR LED current pulses | Enable red and IR at a low LED current; both pulse trains are visible (current probe or the voltage across a temporary sense resistor in the VLED+ path, or the dip on `VLED+`), alternating, not simultaneous. The green LED is not enabled (out of spec at 3.3 V) | MAX30101 data sheet (VLED+ green 4.5 V min) |
+| Shutdown current | With U6 in shutdown (MODE = 0x80) the added draw on `+3V3` is a few microamps at most (U6 0.7 uA typ, 2.5 uA max; U7 25 nA typ) | MAX30101 Electrical Characteristics; TPS7A02 SBVS277C |
+| Optical check | Finger on the window: a pulsatile signal at the heart rate is visible in the IR channel (PASS is judgement, not a data sheet figure). Enclosure window design is an open item | Judgement |
+
 ## Test-point index
 
 The 62 test pads on the board after the 2026-11-18 cut (127 before; see

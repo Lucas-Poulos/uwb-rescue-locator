@@ -19,6 +19,8 @@ Use this page as the starting point for finding project information. The root `R
 
 The main schematic file in each project is named after its board (`bay-station.kicad_sch`, `wristband.kicad_sch`). Individual circuit sheets sit beside it. Sheet-specific engineering notes use the matching `*_notes.md` name.
 
+Wristband sheets: `power_bms`, `radio_mcu`, `regulation`, `programming_debug`, `indicators`, `testpoints`, `mechanical`, and [`health_sensor`](wristband/health_sensor.kicad_sch) (MAX30101 PPG sensor + 1.8 V LDO, user-requested 2026-12-23; notes in [`wristband/health_sensor_notes.md`](wristband/health_sensor_notes.md), BOM rows in [`wristband/libs/components.csv`](wristband/libs/components.csv)).
+
 Shared symbols and footprints are in [`shared/`](shared/README.md). Board-specific symbols, footprints and BOMs are under each board's `libs/` directory.
 
 ## Firmware and software

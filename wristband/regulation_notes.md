@@ -56,9 +56,9 @@
 >   divider (~1.85 µA) is now the dominant term**, so gating it is the next
 >   real win — see the note already on `radio_mcu.kicad_sch`.
 >   Other deltas, all from TI SBVS277C: accuracy **±1.5 %** over temperature
->   (vs ±2.5 %), 200 mA rated (vs 250 mA — still 4.4× our 45 mA), dropout
->   270 mV max @200 mA ≈ 60 mV at our load so the rail still holds down to
->   ~3.36 V in, PSRR 55 dB @1 kHz, UVLO 1.3 V.
+>   (vs ±2.5 %), 200 mA rated (vs 250 mA; see the current-budget bullet below
+>   for the load on it), dropout 270 mV max @200 mA, PSRR 55 dB @1 kHz,
+>   UVLO 1.3 V.
 >   **Not a drop-in:** SOT-23-5 `1=IN 2=GND 3=EN 4=NC 5=OUT` replaces the
 >   SOT-23-3 `1=GND 2=VOUT 3=VIN`, so the sheet was re-laid-out. **EN has an
 >   internal pulldown and the part is disabled when EN floats**, so EN is tied
@@ -77,10 +77,38 @@
 >   Note the operating ceiling is **tighter** than the old pair's (3.6 V vs
 >   NINA-B400's 3.9 V abs max) — still fine, but it removes the option of
 >   running the module straight off the battery.
-> - **Current budget is now smaller, not larger.** DWM3001C worst case is
->   **45 mA** (Table 5: CH9 TX and CH9 RX both 45 mA; CH5 40 mA; CH9 IDLE 32 mA;
->   SLEEP 850 nA), replacing the old NINA-B400 + DWM3000 combined ~70.5 mA.
->   Against the MCP1700's 250 mA rating that is **~5.6x headroom**, up from ~3.5x.
+> - **Current budget on U5 (TPS7A0233, 200 mA), rewritten 2026-12-23 for the
+>   health sensor.** `+3V3` feeds the DWM3001C, the VLED+ pins of U6 (MAX30101)
+>   and the input of U7 (TPS7A0218, which makes `+1V8_HR` for U6 VDD).
+>   - **Peak, all coincident: about 96 mA = 2.1x headroom** (was 45 mA, 4.4x,
+>     before U6/U7). DWM3001C **45 mA** worst case (Qorvo DS Rev B Table 5: CH9
+>     TX and CH9 RX both 45 mA; CH5 40 mA; CH9 IDLE 32 mA; SLEEP 850 nA) plus U6
+>     at one LED pulse of up to **50 mA** (LED current is programmable 0-50 mA and
+>     the LEDs are time-multiplexed, so only one conducts at a time; MAX30101 DS
+>     19-8453 Rev 2, Detailed Description) plus U6 IDD, typ 0.6 mA / max 1.1 mA
+>     (Electrical Characteristics, VDD = 1.8 V, 50 sps, PW = 215 us) taken at the
+>     max: 45 + 50 + 1.1 = 96.1 mA. U7's own Iq (25 nA) is negligible, and U7
+>     passes U6's VDD current straight through from `+3V3`, so VDD current counts
+>     once. (For scale, the old NINA-B400 + DWM3000 pair was ~70.5 mA.)
+>   - **Dropout at that peak, an estimate:** scaling the 270 mV max at 200 mA
+>     linearly gives about 130 mV at 96 mA, so `+3V3` holds until VBAT falls to
+>     about 3.43 V (was ~3.36 V at 45 mA). Below that the rail follows VBAT
+>     down. That matters for the MAX30101, whose red/IR LED supply has a **3.1 V
+>     minimum** (DS Electrical Characteristics): firmware must stop sampling
+>     before `+3V3` reaches it (`decisions.md`, Open, "Wristband health sensor").
+>   - **Average, an estimate that depends entirely on firmware settings.**
+>     U6 draw = IDD + mean LED current. Example only: 100 sps, 411 us pulses,
+>     red and IR each at about 7 mA gives 100 x 2 x 411 us x 7 mA = 0.58 mA of
+>     LED plus about 0.6 mA IDD = **about 1.2 mA while sampling** (the 0.6 mA IDD
+>     is the datasheet figure at 50 sps / 215 us, so it is probably low at 100 sps
+>     / 411 us; the IDD-versus-rate curve was not read). Continuous sampling would
+>     empty the 350 mAh cell in roughly 290 h from this load alone, so firmware
+>     should spot-sample (a few seconds per minute, about 8 % duty, about 0.1 mA
+>     mean) and put U6 in shutdown between runs. **Shutdown floor: about 0.7 uA
+>     typ (2.5 uA max at 25 C, DS ISHDN, MODE = 0x80) plus U7's 25 nA**, i.e. fitting
+>     U6/U7 adds about 0.7 uA to the standby total (the ~2.7 uA figure above predates
+>     the R11/R12 change to 4.7 M).
+>     Details: `health_sensor_notes.md`.
 > - **Section 4 below (R7/R8 GPIO5/GPIO6 SPI-mode straps) is obsolete and the
 >   resistors were removed.** Those existed because the host MCU drove the
 >   DW3110's SPI across a board-level bus that needed its mode strapped at boot.
@@ -446,9 +474,10 @@ starting points, since multiple parts of the same class were needed):
 | R8 | 10k GPIO6/SPIPHA pull-down | `radio_mcu.kicad_sch` (addition) |
 
 `Q3`, `D2`, `H5`, `BT2`, `TH1` (also given as "next available" in the task)
-were **not** needed for this pass and remain available for future work. Next
-available going forward: `U6`, `C14`, `R9`, `AE2`, `L2`, `J4` (plus the
-still-unused `Q3`/`D2`/`H5`/`BT2`/`TH1`).
+were **not** needed for this pass and remain available for future work. That
+"next available" list is long out of date: `health_sensor.kicad_sch` took
+`U6`/`U7`, `C17`-`C21` and `R16` on 2026-12-23, and the first unused numbers
+are now `U8`, `C22` and `R17` (see `health_sensor_notes.md`).
 
 ## Validation
 

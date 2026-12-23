@@ -18,6 +18,10 @@ Qorvo DWM3001C**, which contains the UWB transceiver, the nRF52833 host MCU,
 an accelerometer and both antennas. Its BLE radio and accelerometer are
 unused -- do not add parts to "use" them, and do not reintroduce a separate
 MCU or an external antenna. Both were removed deliberately (`docs/decisions.md`).
+The one deliberate addition is a bottom-side **MAX30101 heart-rate/SpO2
+sensor** (plus its 1.8 V LDO) on the module's I2C0 bus, added at the user's
+request on 2026-12-23 (`wristband/health_sensor.kicad_sch`). It is not a
+precedent for adding more.
 
 The positioning scheme is **not** symmetric multilateration, and this is the
 single most misread thing about the project:

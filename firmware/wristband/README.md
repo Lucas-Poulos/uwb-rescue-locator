@@ -4,7 +4,13 @@ Nordic nRF52833, inside the DWM3001C. The tag: participates in the two-way
 ranging exchange with the bay station's center anchor, then sleeps.
 
 Deliberately minimal -- the wristband is the power-constrained side, which is
-why the positioning scheme is built around one transmission per fix.
+why the positioning scheme is built around one transmission per fix. BLE and
+the on-module accelerometer stay unused; the one deliberate addition is a
+bottom-side MAX30101 heart-rate/SpO2 sensor on I2C0 (0x57, `HR_INT` on P0.12),
+requested by the user on 2026-12-23. Its firmware items (PWR_RDY at boot,
+shutdown when idle, red + IR only, spot-sampling to protect battery life, and
+the open question of sending vitals over UWB) are listed in
+`../firmware-pinout-and-scope.md`.
 
 ## Toolchain: recommend nRF Connect SDK, same release as the station
 
@@ -36,8 +42,9 @@ in `../common/` and be shared with the station.
 
 ## Check before you build on the accelerometer
 
-The module's `I2C0_SDA`/`I2C0_SCL` (pins 14/15) are unconnected in the
-schematic, and whether the on-module LIS2DH12 is reachable with no external
-parts depends on whether Qorvo put pull-ups inside the module. That is an
-open item in `../../docs/decisions.md`. Motion-gating -- the largest battery
-lever on this board -- depends on it.
+The module's `I2C0_SDA`/`I2C0_SCL` (pins 14/15) are wired out with external
+4.7k pull-ups R14/R15 and shared with the MAX30101 (0x57; the LIS2DH12 is at
+0x19), so reachability no longer depends on Qorvo's internal pull-ups. What
+stays unverified is whether the module fits its own as well. See
+`../../docs/decisions.md`. Motion-gating -- the largest battery lever on this
+board -- still needs the accelerometer interrupt/polling path worked out.

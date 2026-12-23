@@ -230,6 +230,52 @@ open risks" above.
   reversed lead. Close this by confirming the connector part is keyed (check `wristband/libs/components.csv`)
   and adding the check to the assembly notes.
 
+### Wristband health sensor (PPG) -- open items (2026-12-23)
+
+The part choice and wiring are decided (Resolved, "Wristband health sensor").
+What is not settled or not verifiable from the schematic:
+
+- **VDD-after-VLED+ sequencing: first-article check.** MAX30101 DS 19-8453
+  Rev 2, *Power Sequencing and Requirements* / Figure 6, recommends powering
+  VDD before the LED supply VLED+. Here VLED+ is `+3V3` and VDD is `+1V8_HR`
+  from U7 off `+3V3`, so VLED+ always rises first, by U7's start-up time (not
+  read from SBVS277C for this pass). Accepted: it is a recommendation, not an
+  absolute-maximum condition, and the LED drivers are off after power-on reset
+  (the datasheet gives no failure mode, and we did not test one). On the first
+  boards, probe `+3V3` / `+1V8_HR` / `HR_INT` at power-up, confirm U6 ACKs at
+  0x57, that PWR_RDY (status register 0x00) is seen, and that no LED lights
+  before configuration. Firmware must wait for PWR_RDY before configuring and
+  treat a later PWR_RDY (brownout) as "reconfigure".
+- **VLED+ minimum 3.1 V against end of discharge.** Red/IR need VLED+ of
+  3.1 V min (3.3 typ), same table. `+3V3` is the U5 output and drops out of
+  regulation once VBAT falls to about 3.3 V plus U5's dropout (about 3.4 V at
+  the 96 mA peak, `wristband/regulation_notes.md`), well above the pack's cutoff,
+  so below that the rail follows VBAT down. Firmware should stop PPG
+  sampling on a low `VBAT_SENSE` reading before `+3V3` reaches 3.1 V; the
+  threshold is not set.
+- **Optical window and enclosure.** The data sheet gives no window, air-gap or
+  cover-glass guidance. U6 sits on the bottom (skin) side and needs an optical
+  window in the case over its aperture, with ambient-light and LED-to-detector
+  crosstalk control. Design it from the ADI application notes once the
+  enclosure exists; none of that is chosen. The sensor is also not a medical
+  device; nothing here claims accuracy for SpO2.
+- **OLGA-14 footprint vs land pattern 90-0602.** U6 uses KiCad's stock
+  `OptoDevice:Maxim_OLGA-14_3.3x5.6mm_P0.8mm`. The data sheet's package table
+  names land pattern **90-0602** (outline 21-1048, code F143A5+1, "14 OESIP"),
+  but the drawing is not in the data sheet and was not obtained, so **pad sizes
+  and the paste layer have not been compared with it.** Verify before fab.
+- **MAX30101 is single-source and low stock.** Checked 2026-12-22: MAX30101EFD+T
+  LCSC C2859066, 8 in stock, about USD 6.30 at 10. The MAX30102EFD+T alternate
+  is pin-for-pin but also scarce (DigiKey 0 stock with a 33-week lead, about CAD
+  19.48 at 10; LCSC C6454833 0 stock, about USD 14.06 at 10). analog.com showed
+  Production in search snippets only (the page was not opened). Buy the
+  prototype quantity early; no third source is identified.
+- **Vitals over UWB: frame format undefined.** Sending HR/SpO2 bytes in the
+  tag's blink/poll frame was discussed with the user as possible. Not designed:
+  field layout, update rate, and the effect on air time and tag battery (the
+  scheme's premise is one short transmission per fix, `docs/positioning.md`).
+  Until it is, readings stay on the tag.
+
 ### Environment and georeferencing -- what the enclosure does not cover
 
 The bay station gets an **enclosure** (resolved 2026-09-23), which settles
@@ -266,11 +312,13 @@ not settle:
 ### Firmware
 
 - **Wristband GPIO.** On `dwm3001c-migration` only 12 of the DWM3001C's 48
-  pins are tied (power, GND, SWD, `RESET_N`, `VBAT_SENSE`, and `P0.17` to the
+  pins were tied (power, GND, SWD, `RESET_N`, `VBAT_SENSE`, and `P0.17` to the
   SOS button); 14 as of 2026-11-18 with `LED_SYS` on P0.14 and `FW_MARKER` on
-  P0.22. The module's internal nRF52833-to-DW3110 wiring is fixed, so
-  the open part is only what the remaining external pins do. (The bay
-  station's allocation is resolved -- see Resolved.)
+  P0.22; 16 as of 2026-12-22 with `I2C0_SDA`/`I2C0_SCL` (pads 14/15); 17 as of
+  2026-12-23 with `HR_INT` on pad 13 (P0.12) for the health sensor. The module's
+  internal nRF52833-to-DW3110 wiring is fixed, so the open part is only what the
+  remaining external pins do. (The bay station's allocation is resolved -- see
+  Resolved.)
 - **BLE link security level.** Nordic's own connectivity bridge ships its BLE
   NUS side off by default because it "is not encrypted or authenticated". The
   bridge skeleton requests encryption (L2) with bonding; decide whether L4
@@ -315,22 +363,29 @@ not settle:
   fixed, and its orientation feeds the heading that georeferences every fix.
   The tag is worn, tiny and battery-critical.
 
-- **OPEN: is motion-gating actually free?** `wristband/README.md` has long
-  described motion-gating the UWB as "the largest battery lever available"
-  costing "nothing in hardware". The second half is **not established.**
+  The IMU rejection stands. The MAX30101 health sensor added 2026-12-23
+  (Resolved) is a separate, explicit user decision and does not reopen it: it
+  is not an IMU and not a use of the module's accelerometer.
 
-  `I2C0_SDA` (pin 14) and `I2C0_SCL` (pin 15) are real module pins and are
-  **unconnected in the schematic** -- a netlist export puts both on
-  `unconnected-(...)` nets. I2C is open-drain and cannot return to a logic
-  high without a pull-up, so exactly one of these is true:
-  - Qorvo fitted pull-ups inside the module, and motion-gating is genuinely
-    firmware-only; or
-  - they did not, and the bus needs **two external pull-ups to `+3V3`** --
-    making the claim wrong and the change a hardware one after all.
+- **OPEN: motion-gating is not free in hardware, and the pull-up question is
+  still unverified.** `wristband/README.md` described motion-gating the UWB as
+  "the largest battery lever available" costing "nothing in hardware". That
+  was wrong, and the hardware part is now done: `I2C0_SDA` (pad 14, nRF52833
+  P0.24) and `I2C0_SCL` (pad 15, P1.04) are wired out as nets of the same name
+  with **R14/R15 = 4.7k external pull-ups to `+3V3`** (2026-12-22; DS Rev B
+  Table 2 describes the pads as the I2C of the nRF52833 and the LIS2DH12;
+  `wristband/regulation_notes.md`). The bus is now shared with the health
+  sensor U6 (MAX30101, 0x57) alongside the on-module LIS2DH12 (0x19); the
+  addresses do not collide.
 
-  Resolve against the real **DWM3001C Data Sheet Rev B (May 2022)**, the same
-  document `wristband/libs/` was authored from. Until then, do not plan
-  firmware on the assumption that the accelerometer is reachable for free.
+  Still open: whether the module carries its own pull-ups. DS Rev B is silent
+  and Qorvo's module schematic is behind a login wall (Nordic DevZone case
+  340138 needed `bias-pull-up` on the DWM3001CDK). If it does, R14/R15 may go
+  DNP after a scope check, but note that with U6 on the bus the parallel
+  resistance and the total bus capacitance must be re-checked, not assumed.
+  Firmware reaching the accelerometer is still unwritten; INT1 (P0.16) is not
+  on any module pad, so wake-on-motion works only inside the nRF52833 firmware
+  or by polling.
 
 ### Level shifting and pull-ups -- audited 2026-09-28, re-checked 2026-11-17
 
@@ -501,6 +556,44 @@ not settle:
   Moot for the bay station, which uses discrete ICs with remote antennas.
 
 ## Resolved
+
+- **Wristband health sensor: heart rate + SpO2, MAX30101 (2026-12-23).** User decision: the wristband gets
+  a simple, cheap health tracker on the bottom (skin) side, and the user chose "heart rate + SpO2" from the
+  options offered. This deliberately relaxes the "battery management plus one DWM3001C" minimalism of
+  `wristband/README.md` and `CLAUDE.md`: the reason is vitals for the rescue use case, through the I2C bus that
+  is already wired (2026-12-22), for about eight small parts. It is not a reversal of the IMU rejection
+  (Open, "Wristband IMU"). New sheet `wristband/health_sensor.kicad_sch` (page 9); detail and math in
+  `wristband/health_sensor_notes.md`; ERC 0 errors and netlist verified. **PCB not updated yet:** the team hand-routes,
+  so run Update PCB from Schematic and place U6 on B.Cu.
+  - **Part: Analog Devices (Maxim) MAX30101EFD+T populated (U6), MAX30102EFD+T as the alternate.** Both are
+    14-pin OESIP/OLGA 3.3 x 5.6 mm with the same I2C address (0x57) and the same pinout on the data-sheet
+    revisions read (MAX30101 DS 19-8453 Rev 2 10/18, Pin Description p.9; MAX30102 Rev 1 per the project
+    brief, not re-opened here). The MAX30101 is the populated part for availability: on 2026-12-22 MAX30102
+    was 0 stock at DigiKey (33-week lead) and LCSC, MAX30101 had 8 at LCSC (about USD 6.30 at 10 against
+    about USD 14-19 for the MAX30102). The MAX30101 adds a green LED, which is **unused**: the green LED
+    needs VLED+ of 4.5/5.0/5.5 V and the rail is 3.3 V, out of spec; HR and SpO2 use the red and IR LEDs only
+    (VLED+ 3.1/3.3/5.0 V, DS Electrical Characteristics). The Rev 0 (3/16) MAX30101 copy labelled pins 5/6/7
+    R_DRV/IR_DRV/G_DRV; Rev 2 shows them N.C., so they are left open, as are pins 1, 8 and 14.
+  - **U7 TI TPS7A0218PDBVR, 1.8 V LDO (SOT-23-5) for VDD**, because MAX30101 VDD is 1.7/1.8/2.0 V
+    (absolute maximum 2.2 V) and cannot sit on `+3V3`. Same family and pinout as U5 TPS7A0233 (SBVS277C: 200 mA,
+    Iq 25 nA typ), so it adds about 25 nA to the standby floor; EN is tied to IN because it must not float. C17 1 uF in,
+    C18 4.7 uF out (also U6's VDD bulk, the data sheet's typical-circuit value). `+1V8_HR` is local to this sheet.
+  - **Interrupt: `HR_INT` on DWM3001C pad 13 = nRF52833 P0.12**, previously no-connect ("General purpose I/O",
+    DS Rev B Table 2). U6 INT (pin 13) is open-drain active-low, so R16 4.7k pulls it to `+3V3`; firmware takes a
+    falling-edge interrupt and needs no internal pull.
+  - **I2C0 is shared**, not duplicated: pads 14/15 (`I2C0_SDA`/`I2C0_SCL`, with R14/R15 4.7k to `+3V3`) now also
+    reach U6 SDA/SCL (pins 3/2). The on-module LIS2DH12 is at 0x19 and U6 at 0x57 (DS Table 17: slave ID
+    0b1010111, write 0xAE), so there is no address conflict; U6 supports up to 400 kHz, and firmware planning
+    still assumes 100 kHz (`firmware/firmware-pinout-and-scope.md`).
+  - **Load on U5.** `+3V3` now also feeds U7 and U6 VLED+. Worst-case peak is the DWM3001C's 45 mA (DS Rev B
+    Table 5) plus one LED pulse of up to 50 mA (the LEDs are time-multiplexed), about 96 mA against U5's 200 mA;
+    arithmetic in `wristband/regulation_notes.md`.
+  - **New passives (C17-C21, R16) reuse MPNs already on the board**, so no new passive part number was introduced
+    (`docs/passives-reference.md`).
+  - Sequencing, window, footprint, sourcing and frame-format items are in Open, "Wristband health sensor".
+  - Not touched by this entry and still describing the board before the health sensor: `wristband/README.md`,
+    `firmware/firmware-pinout-and-scope.md` (pads 14-15 row, already stale since 2026-12-22),
+    `wristband/libs/components.csv` and the `CLAUDE.md` scope paragraph.
 
 - **Design-review fixes, 2026-12-23 (schematic only, from review W1-W13).** Schematic edits netlist-diffed
   and ERC-checked (bay 0 errors / 7 warnings, wristband 0 / 2, both unchanged). **Not yet on the PCBs:**
@@ -1467,10 +1560,13 @@ from SnapEDA / SnapMagic / Ultra Librarian / Flux was used.
   from 8 sheets to 6.
 
   **BLE and the accelerometer are deliberately unused.** They are dormant
-  silicon on a module bought for its M4 and its UWB radio: no external parts,
-  no wiring, no firmware. The accelerometer is worth revisiting as a way to
-  motion-gate the UWB, which is the largest battery lever available on the
-  power-constrained side of the system.
+  silicon on a module bought for its M4 and its UWB radio: no firmware, and no
+  parts added to exploit them. (As of 2026-12-22 the I2C0 pads 14/15 are wired
+  out with R14/R15 pull-ups so the accelerometer is reachable, and as of
+  2026-12-23 the same bus carries the MAX30101 health sensor; neither changes
+  that the module's accelerometer is not used by design.) The accelerometer is
+  worth revisiting as a way to motion-gate the UWB, which is the largest
+  battery lever available on the power-constrained side of the system.
 
   Also true and not the reason: the LDO budget got easier (70mA -> 43mA,
   headroom 3.6x -> 5.8x), and the module ships factory-calibrated for crystal

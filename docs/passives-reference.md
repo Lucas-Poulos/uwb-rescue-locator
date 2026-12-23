@@ -271,6 +271,28 @@ Circuit." The older MCP1700 walkthrough still sitting in
 `../wristband/regulation_notes.md` under "Capacitors: C11 (Cin), C12 (Cout)"
 is stale for the same reason and should be rewritten.
 
+## Analog Devices (Maxim) MAX30101 + TI TPS7A0218 (wristband health sensor, U6 + U7)
+
+Added 2026-12-23 (`decisions.md`, Resolved; `../wristband/health_sensor_notes.md`).
+U6 MAX30101 (VDD 1.7-2.0 V, VLED+ 3.1-5.0 V for red/IR; data sheet 19-8453 Rev 2,
+Electrical Characteristics) takes VDD from U7, a 1.8 V LDO off `+3V3`
+(`+1V8_HR`), and VLED+ straight from `+3V3`. The data sheet's Typical Application
+Circuit shows **10 uF on VLED+ and 4.7 uF on VDD**; the 100 nF caps are added, not
+datasheet-mandated. All reuse MPNs already on the board. 0603.
+
+| Passive | Value | Role | Status |
+|---|---|---|---|
+| C17 (U7 Cin) | 1uF, Samsung CL10B105KA8NNNC | U7 input, `+3V3` to GND. 1 uF is the TPS7A02 family's CIN (SBVS277C, as for C11 on U5) | Placed (`health_sensor.kicad_sch`) |
+| C18 | 4.7uF, Samsung CL10A475KP8NNNC | `+1V8_HR` bulk: U7 COUT (needs >= 0.5 uF effective, <= 22 uF) **and** U6 VDD's 4.7 uF from the typical circuit, one part serving both | Placed. Effective C falls under DC bias; 1.8 V on a 10 V X5R part should leave well over 0.5 uF, but that is an estimate, not checked against Samsung's DC-bias curve |
+| C19 | 100nF, Samsung CL10B104KB8NNNC | U6 VDD (pin 11) decoupling, at the pin | Placed. Added beyond the datasheet |
+| C20 | 10uF, Samsung CL10A106KP8NNNC | U6 VLED+ (pins 9/10) bulk, `+3V3` to GND. The data sheet asks for >= 1 uF close to the IC with well under 1 ohm of supply resistance/inductance (Power Considerations) to keep LED pulses out of the optical signal | Placed. 10 uF is the typical-circuit value. 10 uF X5R at 3.3 V on a 10 V part derates, probably to a few uF effective (estimate, DC-bias curve not checked); that is still above the 1 uF minimum |
+| C21 | 100nF, Samsung CL10B104KB8NNNC | U6 VLED+ high-frequency decoupling, returned to **PGND** (pin 4) | Placed. Added beyond the datasheet |
+| R16 | 4.7k, Yageo RC0603FR-074K7L | `HR_INT` pull-up to `+3V3`; INT (pin 13) is open-drain active-low and "connect to an external voltage with a pullup resistor" (Pin Description). Same value as the I2C pull-ups R14/R15 | Placed |
+
+EN on U7 is tied to IN (no passive): the TPS7A02 is disabled if EN floats.
+U6's I2C pull-ups are not repeated here; they are R14/R15 on `radio_mcu.kicad_sch`
+and are shared with the on-module LIS2DH12.
+
 ## TI TPS62A02PDDCR (bay-station buck, U8)
 
 Real datasheet SLUSEG9E Table 8-2/8-3 component recommendations + Eq. 2 for

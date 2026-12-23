@@ -689,7 +689,7 @@
         "uuid": "b3417696-fb19-4c3e-bd30-28bb2d157bef"
       }
     ],
-    "used_designators": "#PWR1-42",
+    "used_designators": "TP1-5,U1-3,C1-9,SW1,BT1,H1-4,R1-10,J1-2,Q1,#PWR1-48,D1-4,#FLG1-2",
     "variants": []
   },
   "sheets": [
@@ -718,12 +718,16 @@
       "Programming Debug"
     ],
     [
+      "8a1b2c3d-4e5f-4061-8273-849506a7b8c9",
+      "Test Points"
+    ],
+    [
       "7e1c4a92-3b5d-4f68-a2c1-9d0e5f7b3a41",
       "Indicators"
     ],
     [
-      "8a1b2c3d-4e5f-4061-8273-849506a7b8c9",
-      "Test Points"
+      "a7c3e5d1-4b2f-4e8a-9c61-3f5d7b9e1020",
+      "Health Sensor"
     ]
   ],
   "text_variables": {},
