@@ -27,6 +27,7 @@ Shared symbols and footprints are in [`shared/`](shared/README.md). Board-specif
 
 - [Firmware overview and milestone plan](firmware/README.md)
 - [Controller pinouts and firmware scope](firmware/firmware-pinout-and-scope.md)
+- [Firmware state machines (station, bridge, tag)](firmware/state-machines.md)
 - [Firmware agent working rules](firmware/CLAUDE.md)
 - [Bay station firmware](firmware/bay-station/README.md)
 - [Wristband firmware](firmware/wristband/README.md)

@@ -99,6 +99,14 @@ New Open:
   source, else wrap and swap the global context under a mutex. Qorvo
   publishes no Zephyr/NCS support and no TDoA reference for this use
   (staff reply on the Qorvo forum, 2026-08-10).
+- **Firmware state machines proposed (2026-12-23), `firmware/state-machines.md`.**
+  Station host = one lifecycle (BOOT, SELF_TEST, ARRAY_SYNC, OPERATIONAL,
+  DEGRADED, FAULT, LOW_POWER) over five concurrent regions (exchange, charger,
+  georef, modem, laptop link); capability graded by anchor role (A0 lost = no
+  fix). The per-exchange RANGING state moves out of the lifecycle into the
+  exchange region. Charger region keeps `CHG_EN` HIGH only after a verified
+  register readback. Bridge and tag machines alongside. All timeouts are TBD.
+  SOS behaviour on the tag is a proposal, not yet agreed.
 ```
 
 ## net-contract.md changes requested

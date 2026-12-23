@@ -108,6 +108,9 @@ firmware/
 
 ## Milestones, in bring-up order
 
+The states, events and transitions each milestone implements are in
+[state-machines.md](state-machines.md) (proposed 2026-12-23).
+
 Each one is usable on its own and unblocks the next. "DK" work can start
 before boards exist.
 
