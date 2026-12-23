@@ -982,8 +982,8 @@
 		)
 		(uuid "fdd68db8-da49-4503-8f58-a6c5ab0ee616")
 	)
-	(global_label "LED_LTE"
-		(shape passive)
+	(hierarchical_label "LED_LTE"
+		(shape input)
 		(at 63.5 123.19 180)
 		(effects
 			(font
@@ -992,20 +992,9 @@
 			(justify right)
 		)
 		(uuid "2a161b5e-f9da-42f9-8598-995e6524582b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 63.5 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "nSTAT1_LBO"
-		(shape passive)
+	(hierarchical_label "nSTAT1_LBO"
+		(shape input)
 		(at 86.36 64.77 0)
 		(effects
 			(font
@@ -1014,20 +1003,9 @@
 			(justify left)
 		)
 		(uuid "2b4f26db-a501-4b15-b414-20af2faa9374")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 86.36 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "nPG"
-		(shape passive)
+	(hierarchical_label "nPG"
+		(shape input)
 		(at 86.36 90.17 0)
 		(effects
 			(font
@@ -1036,20 +1014,9 @@
 			(justify left)
 		)
 		(uuid "2ef7fec1-5af8-4f3d-8951-4a910154f96c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 86.36 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "LED_LINK"
-		(shape passive)
+	(hierarchical_label "LED_LINK"
+		(shape input)
 		(at 63.5 135.89 180)
 		(effects
 			(font
@@ -1058,20 +1025,9 @@
 			(justify right)
 		)
 		(uuid "4b2af881-37af-49e1-9fae-8a2124f85a08")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 63.5 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "LED_SYS"
-		(shape passive)
+	(hierarchical_label "LED_SYS"
+		(shape input)
 		(at 63.5 110.49 180)
 		(effects
 			(font
@@ -1080,20 +1036,9 @@
 			(justify right)
 		)
 		(uuid "5f93b632-1356-4f90-9351-dda91fd771a0")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 63.5 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "nSTAT2"
-		(shape passive)
+	(hierarchical_label "nSTAT2"
+		(shape input)
 		(at 86.36 77.47 0)
 		(effects
 			(font
@@ -1102,17 +1047,6 @@
 			(justify left)
 		)
 		(uuid "d9a65c6d-afbb-4d5c-a04f-68b3968b43e7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 86.36 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "Device:LED")

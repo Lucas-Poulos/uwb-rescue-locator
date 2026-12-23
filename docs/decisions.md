@@ -557,6 +557,24 @@ not settle:
 
 ## Resolved
 
+### Bay-station top sheet shows the sheet connections (2026-12-23)
+
+- **Cross-sheet signals are hierarchical ports, wired on the top sheet.** User request: the top
+  sheet was ten bare boxes, so nothing showed how sheets connect. The 45 signals that crossed
+  sheets by global label (156 label instances) became hierarchical labels; each sheet box got
+  matching ports (114), placed so connected boxes sit side by side, and the top sheet wires them
+  (Programming/Debug -> Connectivity -> UWB Array <- Clock Distribution; Connectivity down to
+  Orientation, Power BMS and Indicators; Power BMS -> Indicators). Test Points taps its 28 nets
+  by global label instead of 28 more wires. Power rails stay power symbols. The page went A3 -> A2.
+- **Net names did not change.** One global label per top-sheet net keeps the
+  `docs/net-contract.md` name, because the netclass patterns in `bay-station.kicad_pro` match
+  names literally -- a hierarchical net would otherwise be renamed (e.g. `/UWB_SCK`) and silently
+  fall out of FASTDIG/CLK. Checked: exported netlist identical before and after (374 parts,
+  335 nets, same names and pins); ERC unchanged (6 library-copy warnings). No PCB update needed.
+- Port shapes give direction as seen from each sheet (host outputs on Connectivity, IRQ/MISO
+  from UWB Array, INTs from Orientation, status from Power BMS); open-drain resets and SWDIO are
+  bidirectional, Test Points ports are passive.
+
 - **Wristband health sensor: heart rate + SpO2, MAX30101 (2026-12-23).** User decision: the wristband gets
   a simple, cheap health tracker on the bottom (skin) side, and the user chose "heart rate + SpO2" from the
   options offered. This deliberately relaxes the "battery management plus one DWM3001C" minimalism of

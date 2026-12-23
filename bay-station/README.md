@@ -46,6 +46,11 @@ sheet's detail, citations and bring-up tests live in its `*_notes.md`; this
 table is the summary. Pins are assigned in one place:
 `connectivity_notes.md` section 2.
 
+The top sheet shows how the sheets connect: every cross-sheet signal is a port on its sheet box
+(arrow = direction seen from that sheet) and the wires between boxes are the real connections.
+Test Points taps nets by label rather than by wire; power rails stay power symbols. Net names are
+unchanged from `../docs/net-contract.md` (2026-12-23).
+
 | Sheet | Status | Contents | Notes |
 |---|---|---|---|
 | `power_bms` | **Wired** | Barrel jack + USB-C in (`+5V_IN`) -> MCP73871 power-path -> `+VSYS`; MAX17048 gauge on `I2C_SCL/SDA`; backup cell with AO3401A + TVS; THERM window sized (+1..+5 degC cold cutoff) | `power_bms_notes.md` |

@@ -2291,8 +2291,8 @@
 		)
 		(uuid "f4f78711-4138-4fc4-934f-a0e75d8794e0")
 	)
-	(global_label "I2C_SCL"
-		(shape passive)
+	(hierarchical_label "I2C_SCL"
+		(shape input)
 		(at 118.11 185.42 180)
 		(effects
 			(font
@@ -2301,20 +2301,9 @@
 			(justify right)
 		)
 		(uuid "106feaf6-8f7e-4d18-8fde-49f36e045bd8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 118.11 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "I2C_SDA"
-		(shape passive)
+	(hierarchical_label "I2C_SDA"
+		(shape bidirectional)
 		(at 118.11 175.26 180)
 		(effects
 			(font
@@ -2323,20 +2312,9 @@
 			(justify right)
 		)
 		(uuid "69d4bcee-0c3b-416f-a260-3f24539a18ef")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 118.11 175.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "ACC_INT2"
-		(shape passive)
+	(hierarchical_label "ACC_INT2"
+		(shape output)
 		(at 284.48 120.65 0)
 		(effects
 			(font
@@ -2345,20 +2323,9 @@
 			(justify left)
 		)
 		(uuid "76092975-4f05-4972-ba8b-c0fb5711416b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 284.48 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "ACC_INT1"
-		(shape passive)
+	(hierarchical_label "ACC_INT1"
+		(shape output)
 		(at 284.48 118.11 0)
 		(effects
 			(font
@@ -2367,20 +2334,9 @@
 			(justify left)
 		)
 		(uuid "7b0f278d-5e20-4c09-9445-e2208627cf72")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 284.48 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "I2C_SCL"
-		(shape passive)
+	(hierarchical_label "I2C_SCL"
+		(shape input)
 		(at 118.11 165.1 180)
 		(effects
 			(font
@@ -2389,20 +2345,9 @@
 			(justify right)
 		)
 		(uuid "8100d0d8-f21b-47a2-a76a-68ba3076526c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 118.11 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "I2C_SDA"
-		(shape passive)
+	(hierarchical_label "I2C_SDA"
+		(shape bidirectional)
 		(at 118.11 195.58 180)
 		(effects
 			(font
@@ -2411,20 +2356,9 @@
 			(justify right)
 		)
 		(uuid "89ae0e83-dc84-408f-9403-28d367dbad2d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 118.11 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "MAG_INT"
-		(shape passive)
+	(hierarchical_label "MAG_INT"
+		(shape output)
 		(at 195.58 115.57 0)
 		(effects
 			(font
@@ -2433,17 +2367,6 @@
 			(justify left)
 		)
 		(uuid "e0f10d39-04c9-4328-bdf1-854035668929")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 195.58 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "bay_station:Local_Power")

@@ -1,6 +1,9 @@
 # Bay-station net contract (nRF9151 host redesign)
 
-Global-label names every bay-station sheet wires against. It exists so the
+Net names every bay-station sheet wires against. Since 2026-12-23 each cross-sheet signal is a
+hierarchical port on its sheet, wired between sheet boxes on the top sheet (`bay-station.kicad_sch`);
+a global label on each top-sheet net keeps exactly the name below, because the netclass patterns in
+`bay-station.kicad_pro` (`UWB_SCK`, `UWB_CLK?`, `SWDIO_MCU`, ...) match these names literally. It exists so the
 sheets can be wired in parallel: a sheet that emits a signal and the sheet
 that consumes it agree on the **name** here, and the **pin** is assigned in
 exactly one place: **`bay-station/connectivity_notes.md` section 2**, the

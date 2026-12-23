@@ -3491,18 +3491,6 @@
 		(color 0 0 0 0)
 		(uuid "638381b1-c1a1-44c8-8944-b2ad7c6defdc")
 	)
-	(junction
-		(at 180.34 68.58)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a5270dc8-c970-42ad-8a60-1c5d64a64d7e")
-	)
-	(junction
-		(at 266.7 154.94)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ae00812f-a6af-42cb-9e4c-a98fb94180cd")
-	)
 	(wire
 		(pts
 			(xy 360.68 78.74) (xy 350.52 78.74)
@@ -3585,16 +3573,6 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 154.94) (xy 275.59 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2f13798a-477e-4f09-80b1-0dc3822348ee")
-	)
-	(wire
-		(pts
 			(xy 228.6 154.94) (xy 237.49 154.94)
 		)
 		(stroke
@@ -3615,7 +3593,7 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 154.94) (xy 266.7 154.94)
+			(xy 237.49 154.94) (xy 275.59 154.94)
 		)
 		(stroke
 			(width 0)
@@ -4217,8 +4195,8 @@
 			)
 		)
 	)
-	(global_label "nSTAT1_LBO"
-		(shape passive)
+	(hierarchical_label "nSTAT1_LBO"
+		(shape output)
 		(at 313.69 160.02 0)
 		(effects
 			(font
@@ -4227,17 +4205,6 @@
 			(justify left)
 		)
 		(uuid "2750a8d9-015a-4087-bfac-bbc9990e0ebb")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 313.69 160.02 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
 	(global_label "CC2"
 		(shape passive)
@@ -4261,8 +4228,8 @@
 			)
 		)
 	)
-	(global_label "FG_ALRT"
-		(shape passive)
+	(hierarchical_label "FG_ALRT"
+		(shape output)
 		(at 360.68 76.2 0)
 		(effects
 			(font
@@ -4271,20 +4238,9 @@
 			(justify left)
 		)
 		(uuid "6480cb8c-a3c0-4e98-9574-f50dcc4149be")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 360.68 76.2 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "nPG"
-		(shape passive)
+	(hierarchical_label "nPG"
+		(shape output)
 		(at 313.69 154.94 0)
 		(effects
 			(font
@@ -4293,20 +4249,9 @@
 			(justify left)
 		)
 		(uuid "72ab8b36-91be-4cfa-aae6-d5512304f057")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 313.69 154.94 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "nSTAT2"
-		(shape passive)
+	(hierarchical_label "nSTAT2"
+		(shape output)
 		(at 313.69 162.56 0)
 		(effects
 			(font
@@ -4315,20 +4260,9 @@
 			(justify left)
 		)
 		(uuid "764055dc-a42d-4f4c-ba8e-4a70f31d0bc2")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 313.69 162.56 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "I2C_SCL"
-		(shape passive)
+	(hierarchical_label "I2C_SCL"
+		(shape input)
 		(at 360.68 81.28 0)
 		(effects
 			(font
@@ -4337,17 +4271,6 @@
 			(justify left)
 		)
 		(uuid "7c4ce983-1735-49d2-9538-bcb59b740c8f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 360.68 81.28 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
 	(global_label "VPCC"
 		(shape passive)
@@ -4371,8 +4294,8 @@
 			)
 		)
 	)
-	(global_label "I2C_SDA"
-		(shape passive)
+	(hierarchical_label "I2C_SDA"
+		(shape bidirectional)
 		(at 360.68 83.82 0)
 		(effects
 			(font
@@ -4381,17 +4304,6 @@
 			(justify left)
 		)
 		(uuid "a15b6ef8-6fae-46dd-82b5-f9af60bf6eb3")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 360.68 83.82 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
 	(global_label "VPCC"
 		(shape passive)

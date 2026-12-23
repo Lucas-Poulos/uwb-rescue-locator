@@ -7615,6 +7615,16 @@
 	)
 	(wire
 		(pts
+			(xy 335.28 316.23) (xy 335.28 318.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29d75a8e-a0a4-447b-9e30-1816a7294564")
+	)
+	(wire
+		(pts
 			(xy 256.54 167.64) (xy 259.08 167.64)
 		)
 		(stroke
@@ -8122,6 +8132,16 @@
 			(type default)
 		)
 		(uuid "5d7261af-6e27-475b-9304-f66ac3ac17d4")
+	)
+	(wire
+		(pts
+			(xy 233.68 341.63) (xy 233.68 339.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5eb2d116-ea3a-4d0b-ad57-c283bbe05ca5")
 	)
 	(wire
 		(pts
@@ -9202,6 +9222,16 @@
 			(type default)
 		)
 		(uuid "c623389f-8301-46fe-b719-f6c73bfd99bc")
+	)
+	(wire
+		(pts
+			(xy 335.28 308.61) (xy 335.28 306.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6429cb9-b9f4-4224-9db3-c9d0602c95e7")
 	)
 	(wire
 		(pts
@@ -10293,6 +10323,16 @@
 		)
 		(uuid "9cd9bba4-916a-471c-8931-59e53ce54def")
 	)
+	(label "GNSS_LNA_EN"
+		(at 233.68 339.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9dc13a93-8916-4c02-8569-79381f1987ec")
+	)
 	(label "SIM_CARD_RST"
 		(at 111.76 273.05 270)
 		(effects
@@ -10703,8 +10743,8 @@
 		)
 		(uuid "ffc46f52-c464-448f-a111-38a31c9e4d4f")
 	)
-	(global_label "RESET_BLE_N"
-		(shape passive)
+	(hierarchical_label "RESET_BLE_N"
+		(shape bidirectional)
 		(at 342.9 133.35 270)
 		(effects
 			(font
@@ -10713,20 +10753,9 @@
 			(justify right)
 		)
 		(uuid "0286f2f8-553f-4297-b6c3-2c90b9676901")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 342.9 133.35 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "SWDIO_BLE"
-		(shape passive)
+	(hierarchical_label "SWDIO_BLE"
+		(shape bidirectional)
 		(at 505.46 158.75 180)
 		(effects
 			(font
@@ -10735,20 +10764,9 @@
 			(justify right)
 		)
 		(uuid "034b15e2-ab23-4974-a690-eeeda749bdcf")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 505.46 158.75 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "UWB_CS3_N"
-		(shape passive)
+	(hierarchical_label "UWB_CS3_N"
+		(shape output)
 		(at 259.08 167.64 0)
 		(effects
 			(font
@@ -10757,20 +10775,9 @@
 			(justify left)
 		)
 		(uuid "064873ef-6b1a-4b72-afd9-d35626126670")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 167.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "I2C_SCL"
-		(shape passive)
+	(hierarchical_label "I2C_SCL"
+		(shape output)
 		(at 441.96 184.15 270)
 		(effects
 			(font
@@ -10779,19 +10786,8 @@
 			(justify right)
 		)
 		(uuid "0e11159b-e17e-4a61-8661-12685bca32db")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 441.96 184.15 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "BRIDGE_RTS"
+	(hierarchical_label "BRIDGE_RTS"
 		(shape passive)
 		(at 431.8 120.65 90)
 		(effects
@@ -10801,20 +10797,9 @@
 			(justify left)
 		)
 		(uuid "10b39b24-be5d-4196-b67e-3e866cd6e3ad")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 431.8 120.65 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "RESET_MCU_N"
-		(shape passive)
+	(hierarchical_label "RESET_MCU_N"
+		(shape bidirectional)
 		(at 198.12 129.54 180)
 		(effects
 			(font
@@ -10823,20 +10808,9 @@
 			(justify right)
 		)
 		(uuid "12600be0-0fb1-411b-aa22-73f20c72a917")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 198.12 129.54 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "I2C_SCL"
-		(shape passive)
+	(hierarchical_label "I2C_SCL"
+		(shape output)
 		(at 322.58 133.35 270)
 		(effects
 			(font
@@ -10845,20 +10819,9 @@
 			(justify right)
 		)
 		(uuid "13455f25-7f2a-4ff1-ad51-c036612f9318")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 322.58 133.35 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "LED_LTE"
-		(shape passive)
+	(hierarchical_label "LED_LTE"
+		(shape output)
 		(at 259.08 198.12 0)
 		(effects
 			(font
@@ -10867,20 +10830,9 @@
 			(justify left)
 		)
 		(uuid "14c613e4-acbe-4e57-bc5d-10ae1c1c8137")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 198.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "ACC_INT2"
-		(shape passive)
+	(hierarchical_label "ACC_INT2"
+		(shape input)
 		(at 259.08 185.42 0)
 		(effects
 			(font
@@ -10889,19 +10841,8 @@
 			(justify left)
 		)
 		(uuid "161df20f-d5cc-46c2-aa6c-5daf8489c705")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "BRIDGE_IRQ"
+	(hierarchical_label "BRIDGE_IRQ"
 		(shape passive)
 		(at 441.96 133.35 270)
 		(effects
@@ -10911,20 +10852,9 @@
 			(justify right)
 		)
 		(uuid "1d83515f-7f30-47aa-8e2c-eec2db9ff542")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 441.96 133.35 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "UWB_MISO"
-		(shape passive)
+	(hierarchical_label "UWB_MISO"
+		(shape input)
 		(at 312.42 133.35 270)
 		(effects
 			(font
@@ -10933,19 +10863,8 @@
 			(justify right)
 		)
 		(uuid "23910f66-c2b1-4346-a37a-33e5d3866af9")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 312.42 133.35 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "BRIDGE_RTS"
+	(hierarchical_label "BRIDGE_RTS"
 		(shape passive)
 		(at 259.08 124.46 0)
 		(effects
@@ -10955,19 +10874,8 @@
 			(justify left)
 		)
 		(uuid "2c300c40-13c8-43a4-bbaf-79c8ed57450d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "BRIDGE_RXD"
+	(hierarchical_label "BRIDGE_RXD"
 		(shape passive)
 		(at 411.48 133.35 270)
 		(effects
@@ -10977,20 +10885,9 @@
 			(justify right)
 		)
 		(uuid "2f50aa43-cd26-45b5-b52b-883477fa7bed")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 411.48 133.35 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "UWB_WAKEUP"
-		(shape passive)
+	(hierarchical_label "UWB_WAKEUP"
+		(shape output)
 		(at 259.08 170.18 0)
 		(effects
 			(font
@@ -10999,20 +10896,9 @@
 			(justify left)
 		)
 		(uuid "2f97224b-75ba-40c5-919b-5fe385e16695")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "RESET_MCU_N"
-		(shape passive)
+	(hierarchical_label "RESET_MCU_N"
+		(shape bidirectional)
 		(at 157.48 115.57 90)
 		(effects
 			(font
@@ -11021,20 +10907,9 @@
 			(justify left)
 		)
 		(uuid "32a6014a-7f99-4c06-b8ad-2151d0680c8c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 157.48 115.57 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "LED_LINK"
-		(shape passive)
+	(hierarchical_label "LED_LINK"
+		(shape output)
 		(at 505.46 130.81 180)
 		(effects
 			(font
@@ -11043,20 +10918,9 @@
 			(justify right)
 		)
 		(uuid "351ad5ae-2f8d-4d00-9e4d-5fef3e7a88ab")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 505.46 130.81 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "UWB_IRQ3"
-		(shape passive)
+	(hierarchical_label "UWB_IRQ3"
+		(shape input)
 		(at 259.08 147.32 0)
 		(effects
 			(font
@@ -11065,19 +10929,8 @@
 			(justify left)
 		)
 		(uuid "3a4fbc90-1789-46a4-b08f-1fcfa0ea628e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "BRIDGE_IRQ"
+	(hierarchical_label "BRIDGE_IRQ"
 		(shape passive)
 		(at 259.08 129.54 0)
 		(effects
@@ -11087,20 +10940,9 @@
 			(justify left)
 		)
 		(uuid "3e2d3d52-847b-4a5b-8d66-456b9d1707f2")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "UWB_RST_N"
-		(shape passive)
+	(hierarchical_label "UWB_RST_N"
+		(shape output)
 		(at 259.08 149.86 0)
 		(effects
 			(font
@@ -11109,20 +10951,9 @@
 			(justify left)
 		)
 		(uuid "4fb8a3bf-5430-4af6-b523-7dade4dddfcf")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "UWB_CS0_N"
-		(shape passive)
+	(hierarchical_label "UWB_CS0_N"
+		(shape output)
 		(at 259.08 160.02 0)
 		(effects
 			(font
@@ -11131,19 +10962,8 @@
 			(justify left)
 		)
 		(uuid "50e08c06-46d0-432d-8f81-1d57280c7e97")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "BRIDGE_TXD"
+	(hierarchical_label "BRIDGE_TXD"
 		(shape passive)
 		(at 401.32 120.65 90)
 		(effects
@@ -11153,19 +10973,8 @@
 			(justify left)
 		)
 		(uuid "515b6ddc-505b-4c7f-bd55-a231d038f81e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 401.32 120.65 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "BRIDGE_CTS"
+	(hierarchical_label "BRIDGE_CTS"
 		(shape passive)
 		(at 259.08 127 0)
 		(effects
@@ -11175,20 +10984,9 @@
 			(justify left)
 		)
 		(uuid "680da40f-4ab9-44d4-9ca1-9b0833745504")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "SWDIO_MCU"
-		(shape passive)
+	(hierarchical_label "SWDIO_MCU"
+		(shape bidirectional)
 		(at 198.12 132.08 180)
 		(effects
 			(font
@@ -11197,20 +10995,9 @@
 			(justify right)
 		)
 		(uuid "68fcd559-4a76-4adb-8a04-61a9cfb5af6d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 198.12 132.08 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "DBG_UART_TX"
-		(shape passive)
+	(hierarchical_label "DBG_UART_TX"
+		(shape output)
 		(at 259.08 175.26 0)
 		(effects
 			(font
@@ -11219,20 +11006,9 @@
 			(justify left)
 		)
 		(uuid "6de65453-ae34-4eb9-b17c-f95821b271a5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 175.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "ACC_INT1"
-		(shape passive)
+	(hierarchical_label "ACC_INT1"
+		(shape input)
 		(at 259.08 137.16 0)
 		(effects
 			(font
@@ -11241,20 +11017,9 @@
 			(justify left)
 		)
 		(uuid "6e9b272f-068b-4e68-a58a-8c5c06726678")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "UWB_CS1_N"
-		(shape passive)
+	(hierarchical_label "UWB_CS1_N"
+		(shape output)
 		(at 259.08 162.56 0)
 		(effects
 			(font
@@ -11263,19 +11028,8 @@
 			(justify left)
 		)
 		(uuid "6fce603c-9ffa-479d-946f-83b090bbb110")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "BRIDGE_RXD"
+	(hierarchical_label "BRIDGE_RXD"
 		(shape passive)
 		(at 259.08 121.92 0)
 		(effects
@@ -11285,20 +11039,9 @@
 			(justify left)
 		)
 		(uuid "7d4fd4dd-6679-49f1-80fb-6789a5474ac4")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "RESET_BLE_N"
-		(shape passive)
+	(hierarchical_label "RESET_BLE_N"
+		(shape bidirectional)
 		(at 505.46 153.67 180)
 		(effects
 			(font
@@ -11307,20 +11050,9 @@
 			(justify right)
 		)
 		(uuid "7eed02de-a215-4687-8a33-cb0ce47e0732")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 505.46 153.67 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "UWB_SYNC"
-		(shape passive)
+	(hierarchical_label "UWB_SYNC"
+		(shape output)
 		(at 259.08 172.72 0)
 		(effects
 			(font
@@ -11329,20 +11061,9 @@
 			(justify left)
 		)
 		(uuid "841c8528-dbea-4160-b399-2c9132a87c8c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "UWB_IRQ2"
-		(shape passive)
+	(hierarchical_label "UWB_IRQ2"
+		(shape input)
 		(at 259.08 144.78 0)
 		(effects
 			(font
@@ -11351,20 +11072,9 @@
 			(justify left)
 		)
 		(uuid "89887ca9-63de-4683-9789-0b9fa14bfa44")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "I2C_SDA"
-		(shape passive)
+	(hierarchical_label "I2C_SDA"
+		(shape bidirectional)
 		(at 332.74 133.35 270)
 		(effects
 			(font
@@ -11373,20 +11083,9 @@
 			(justify right)
 		)
 		(uuid "94ec6b46-49a0-4878-974a-f0a86bdb1dd9")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 332.74 133.35 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "I2C_SDA"
-		(shape passive)
+	(hierarchical_label "I2C_SDA"
+		(shape bidirectional)
 		(at 431.8 184.15 270)
 		(effects
 			(font
@@ -11395,20 +11094,9 @@
 			(justify right)
 		)
 		(uuid "9acd99ac-2e52-4791-b4d2-4b8ce8a8e439")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 431.8 184.15 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "UWB_IRQ0"
-		(shape passive)
+	(hierarchical_label "UWB_IRQ0"
+		(shape input)
 		(at 259.08 139.7 0)
 		(effects
 			(font
@@ -11417,20 +11105,9 @@
 			(justify left)
 		)
 		(uuid "ac803ca6-df2a-4682-aae3-df4169b627b9")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "SWDCLK_MCU"
-		(shape passive)
+	(hierarchical_label "SWDCLK_MCU"
+		(shape input)
 		(at 198.12 134.62 180)
 		(effects
 			(font
@@ -11439,19 +11116,8 @@
 			(justify right)
 		)
 		(uuid "b53baca6-c2e3-494e-9977-c6d6b1a54c93")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 198.12 134.62 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "BRIDGE_CTS"
+	(hierarchical_label "BRIDGE_CTS"
 		(shape passive)
 		(at 421.64 133.35 270)
 		(effects
@@ -11461,20 +11127,9 @@
 			(justify right)
 		)
 		(uuid "b66b5e0c-f46d-4aa6-acd7-8bc2fa1ff951")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 421.64 133.35 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "SWDCLK_BLE"
-		(shape passive)
+	(hierarchical_label "SWDCLK_BLE"
+		(shape input)
 		(at 505.46 156.21 180)
 		(effects
 			(font
@@ -11483,20 +11138,9 @@
 			(justify right)
 		)
 		(uuid "bcd3dbbe-3b34-44bf-8622-00125a9a8959")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 505.46 156.21 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "FG_ALRT"
-		(shape passive)
+	(hierarchical_label "FG_ALRT"
+		(shape input)
 		(at 259.08 187.96 0)
 		(effects
 			(font
@@ -11505,20 +11149,9 @@
 			(justify left)
 		)
 		(uuid "c07f5743-8bfd-4fda-a791-336d75b667aa")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "UWB_CS2_N"
-		(shape passive)
+	(hierarchical_label "UWB_CS2_N"
+		(shape output)
 		(at 259.08 165.1 0)
 		(effects
 			(font
@@ -11527,19 +11160,8 @@
 			(justify left)
 		)
 		(uuid "c6cf43ba-555f-4802-a950-20cb59350b35")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "BRIDGE_TXD"
+	(hierarchical_label "BRIDGE_TXD"
 		(shape passive)
 		(at 259.08 119.38 0)
 		(effects
@@ -11549,20 +11171,9 @@
 			(justify left)
 		)
 		(uuid "c8b735b1-33ef-4be8-b4c6-7231775a379c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "LED_SYS"
-		(shape passive)
+	(hierarchical_label "LED_SYS"
+		(shape output)
 		(at 259.08 195.58 0)
 		(effects
 			(font
@@ -11571,20 +11182,9 @@
 			(justify left)
 		)
 		(uuid "ca3390f7-a428-4d63-a528-989622092aac")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "FG_ALRT"
-		(shape passive)
+	(hierarchical_label "FG_ALRT"
+		(shape input)
 		(at 452.12 184.15 270)
 		(effects
 			(font
@@ -11593,20 +11193,9 @@
 			(justify right)
 		)
 		(uuid "dc7a9e40-41b9-4520-a28d-b192f36dbdb3")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 452.12 184.15 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "UWB_SCK"
-		(shape passive)
+	(hierarchical_label "UWB_SCK"
+		(shape output)
 		(at 292.1 133.35 270)
 		(effects
 			(font
@@ -11615,20 +11204,9 @@
 			(justify right)
 		)
 		(uuid "e33c5896-ac93-498e-8cfe-e92232746737")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 292.1 133.35 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "MAG_INT"
-		(shape passive)
+	(hierarchical_label "MAG_INT"
+		(shape input)
 		(at 259.08 182.88 0)
 		(effects
 			(font
@@ -11637,20 +11215,9 @@
 			(justify left)
 		)
 		(uuid "e58333d2-42a7-4469-8958-32a78a6a6f98")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "UWB_MOSI"
-		(shape passive)
+	(hierarchical_label "UWB_MOSI"
+		(shape output)
 		(at 302.26 133.35 270)
 		(effects
 			(font
@@ -11659,20 +11226,9 @@
 			(justify right)
 		)
 		(uuid "e70b506c-0a25-4dd1-b9cb-7fe4a8ed5328")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 302.26 133.35 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "DBG_UART_RX"
-		(shape passive)
+	(hierarchical_label "DBG_UART_RX"
+		(shape input)
 		(at 259.08 177.8 0)
 		(effects
 			(font
@@ -11681,20 +11237,9 @@
 			(justify left)
 		)
 		(uuid "f047e8a0-9d1e-42d5-bfeb-3a885740cf66")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "UWB_IRQ1"
-		(shape passive)
+	(hierarchical_label "UWB_IRQ1"
+		(shape input)
 		(at 259.08 142.24 0)
 		(effects
 			(font
@@ -11703,20 +11248,9 @@
 			(justify left)
 		)
 		(uuid "f2b52613-9174-497a-ab4a-9c346ca4685e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "BTN_USER"
-		(shape passive)
+	(hierarchical_label "BTN_USER"
+		(shape input)
 		(at 259.08 193.04 0)
 		(effects
 			(font
@@ -11725,17 +11259,6 @@
 			(justify left)
 		)
 		(uuid "fe4e3646-3f7d-42a7-8375-6483cbadf6b6")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12958,6 +12481,109 @@
 			(project "bay-station"
 				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/615db515-37ad-4c26-9aab-9d4c2fc23c63"
 					(reference "J10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 335.28 312.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1ac62ffd-f2fc-434e-aff3-828a3c2c2f25")
+		(property "Reference" "C132"
+			(at 339.09 311.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "68pF"
+			(at 339.09 313.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 335.28 312.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 335.28 312.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "BGA525N6 VCC RF bypass, DS Rev 1.2 Fig 2 / Table 11 C2 68 pF 0402 (not optional). C0G. Place directly at U24 pin 2."
+			(at 335.28 312.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H680JA01D"
+			(at 335.28 312.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 335.28 312.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bfc05bff-9aa8-4ca5-9e97-84233d9e920d")
+		)
+		(pin "2"
+			(uuid "1a500081-830f-4fcb-8ad3-182d1a8279e0")
+		)
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/615db515-37ad-4c26-9aab-9d4c2fc23c63"
+					(reference "C132")
 					(unit 1)
 				)
 			)
@@ -17435,6 +17061,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 335.28 318.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5c8c8c20-ec39-405a-8dfe-ac592efff813")
+		(property "Reference" "#PWR09527"
+			(at 335.28 318.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 335.28 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 335.28 318.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 335.28 318.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Global power symbol"
+			(at 335.28 318.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9b33dbd1-166c-4e9a-bb9c-4d23e9cf4404")
+		)
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/615db515-37ad-4c26-9aab-9d4c2fc23c63"
+					(reference "#PWR09527")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 116.84 121.92 0)
 		(unit 1)
@@ -21311,6 +21015,87 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 233.68 345.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "94586a90-97b7-441e-a916-3ec86358094e")
+		(property "Reference" "R156"
+			(at 237.49 344.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 237.49 346.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 233.68 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "COEX0 / GNSS_LNA_EN pull-down. nRF9151 HDG \"COEX\": external ~100 kOhm pull-down is mandatory (COEX floats when the modem is inactive)."
+			(at 233.68 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ba37d5d4-621c-4a6f-a819-9ff0b4dec81e")
+		)
+		(pin "2"
+			(uuid "a868b7e3-2d8f-4f00-8b15-7f1c041413a9")
+		)
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/615db515-37ad-4c26-9aab-9d4c2fc23c63"
+					(reference "R156")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 157.48 121.92 0)
 		(unit 1)
@@ -22608,6 +22393,83 @@
 		)
 	)
 	(symbol
+		(lib_id "bay_station:Local_Power")
+		(at 335.28 306.07 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a673523d-8f5f-4e70-aacf-3e215a0b64c0")
+		(property "Reference" "#PWR09526"
+			(at 335.28 306.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+2V8_GNSS"
+			(at 335.28 302.514 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 335.28 306.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 335.28 306.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Sheet-local power symbol"
+			(at 335.28 306.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7acbaa5f-442f-455c-ad47-0cba28efaf57")
+		)
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/615db515-37ad-4c26-9aab-9d4c2fc23c63"
+					(reference "#PWR09526")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 411.48 184.15 0)
 		(unit 1)
@@ -23898,6 +23760,84 @@
 			(project "bay-station"
 				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/615db515-37ad-4c26-9aab-9d4c2fc23c63"
 					(reference "#PWR09042")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 233.68 349.25 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c46a3454-5fb1-4cbd-ab11-02baa47bab51")
+		(property "Reference" "#PWR09528"
+			(at 233.68 349.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 233.68 353.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 233.68 349.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 349.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Global power symbol"
+			(at 233.68 349.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b8d64e0e-a41d-4317-9d51-ee2e1eeb2651")
+		)
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/615db515-37ad-4c26-9aab-9d4c2fc23c63"
+					(reference "#PWR09528")
 					(unit 1)
 				)
 			)
@@ -26740,462 +26680,5 @@
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 335.28 312.42 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1ac62ffd-f2fc-434e-aff3-828a3c2c2f25")
-		(property "Reference" "C132"
-			(at 339.09 311.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "68pF"
-			(at 339.09 313.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 335.28 312.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 335.28 312.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "BGA525N6 VCC RF bypass, DS Rev 1.2 Fig 2 / Table 11 C2 68 pF 0402 (not optional). C0G. Place directly at U24 pin 2."
-			(at 335.28 312.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "GRM1555C1H680JA01D"
-			(at 335.28 312.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 335.28 312.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bfc05bff-9aa8-4ca5-9e97-84233d9e920d")
-		)
-		(pin "2"
-			(uuid "1a500081-830f-4fcb-8ad3-182d1a8279e0")
-		)
-		(instances
-			(project "bay-station"
-				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/615db515-37ad-4c26-9aab-9d4c2fc23c63"
-					(reference "C132")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 335.28 308.61) (xy 335.28 306.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c6429cb9-b9f4-4224-9db3-c9d0602c95e7")
-	)
-	(symbol
-		(lib_id "bay_station:Local_Power")
-		(at 335.28 306.07 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a673523d-8f5f-4e70-aacf-3e215a0b64c0")
-		(property "Reference" "#PWR09526"
-			(at 335.28 306.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+2V8_GNSS"
-			(at 335.28 302.514 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 335.28 306.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 335.28 306.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Sheet-local power symbol"
-			(at 335.28 306.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7acbaa5f-442f-455c-ad47-0cba28efaf57")
-		)
-		(instances
-			(project "bay-station"
-				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/615db515-37ad-4c26-9aab-9d4c2fc23c63"
-					(reference "#PWR09526")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 335.28 316.23) (xy 335.28 318.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "29d75a8e-a0a4-447b-9e30-1816a7294564")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 335.28 318.77 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5c8c8c20-ec39-405a-8dfe-ac592efff813")
-		(property "Reference" "#PWR09527"
-			(at 335.28 318.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 335.28 322.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 335.28 318.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 335.28 318.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Global power symbol"
-			(at 335.28 318.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9b33dbd1-166c-4e9a-bb9c-4d23e9cf4404")
-		)
-		(instances
-			(project "bay-station"
-				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/615db515-37ad-4c26-9aab-9d4c2fc23c63"
-					(reference "#PWR09527")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 233.68 345.44 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "94586a90-97b7-441e-a916-3ec86358094e")
-		(property "Reference" "R156"
-			(at 237.49 344.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100k"
-			(at 237.49 346.71 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 233.68 345.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 233.68 345.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "COEX0 / GNSS_LNA_EN pull-down. nRF9151 HDG \"COEX\": external ~100 kOhm pull-down is mandatory (COEX floats when the modem is inactive)."
-			(at 233.68 345.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ba37d5d4-621c-4a6f-a819-9ff0b4dec81e")
-		)
-		(pin "2"
-			(uuid "a868b7e3-2d8f-4f00-8b15-7f1c041413a9")
-		)
-		(instances
-			(project "bay-station"
-				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/615db515-37ad-4c26-9aab-9d4c2fc23c63"
-					(reference "R156")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 233.68 349.25 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c46a3454-5fb1-4cbd-ab11-02baa47bab51")
-		(property "Reference" "#PWR09528"
-			(at 233.68 349.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 233.68 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 233.68 349.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 233.68 349.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Global power symbol"
-			(at 233.68 349.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b8d64e0e-a41d-4317-9d51-ee2e1eeb2651")
-		)
-		(instances
-			(project "bay-station"
-				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/615db515-37ad-4c26-9aab-9d4c2fc23c63"
-					(reference "#PWR09528")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 233.68 341.63) (xy 233.68 339.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5eb2d116-ea3a-4d0b-ad57-c283bbe05ca5")
-	)
-	(label "GNSS_LNA_EN"
-		(at 233.68 339.09 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9dc13a93-8916-4c02-8569-79381f1987ec")
 	)
 )

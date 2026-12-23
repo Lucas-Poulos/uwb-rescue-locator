@@ -2042,8 +2042,8 @@
 		)
 		(uuid "bf21d973-c881-42ef-96f9-5eff9671390c")
 	)
-	(global_label "RESET_BLE_N"
-		(shape passive)
+	(hierarchical_label "RESET_BLE_N"
+		(shape bidirectional)
 		(at 242.57 144.78 180)
 		(effects
 			(font
@@ -2052,20 +2052,9 @@
 			(justify right)
 		)
 		(uuid "0431d824-2f94-4fdf-a454-0bcc2ee41076")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 242.57 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "DBG_UART_RX"
-		(shape passive)
+	(hierarchical_label "DBG_UART_RX"
+		(shape output)
 		(at 55.88 215.9 180)
 		(effects
 			(font
@@ -2074,20 +2063,9 @@
 			(justify right)
 		)
 		(uuid "1e57ceef-e493-40bd-ac29-aaba50f5e54c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 55.88 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "RESET_BLE_N"
-		(shape passive)
+	(hierarchical_label "RESET_BLE_N"
+		(shape bidirectional)
 		(at 242.57 165.1 0)
 		(effects
 			(font
@@ -2096,20 +2074,9 @@
 			(justify left)
 		)
 		(uuid "2466031b-63c2-4595-a8ff-717f71fa36c4")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 242.57 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "SWDCLK_MCU"
-		(shape passive)
+	(hierarchical_label "SWDCLK_MCU"
+		(shape output)
 		(at 111.76 170.18 0)
 		(effects
 			(font
@@ -2118,20 +2085,9 @@
 			(justify left)
 		)
 		(uuid "43b70513-5a50-4f54-bdc7-10bfa1b65fa5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 111.76 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "SWDIO_MCU"
-		(shape passive)
+	(hierarchical_label "SWDIO_MCU"
+		(shape bidirectional)
 		(at 74.93 144.78 0)
 		(effects
 			(font
@@ -2140,20 +2096,9 @@
 			(justify left)
 		)
 		(uuid "442054fb-148e-4857-abee-119da7d628e7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 74.93 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "DBG_UART_TX"
-		(shape passive)
+	(hierarchical_label "DBG_UART_TX"
+		(shape input)
 		(at 55.88 213.36 180)
 		(effects
 			(font
@@ -2162,20 +2107,9 @@
 			(justify right)
 		)
 		(uuid "51fef58a-f911-4f65-856d-d8d58368350f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 55.88 213.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "SWDIO_MCU"
-		(shape passive)
+	(hierarchical_label "SWDIO_MCU"
+		(shape bidirectional)
 		(at 111.76 172.72 0)
 		(effects
 			(font
@@ -2184,20 +2118,9 @@
 			(justify left)
 		)
 		(uuid "676ef0f0-e43d-4d8f-aaef-8e078f47c2a3")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 111.76 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "RESET_BLE_N"
-		(shape passive)
+	(hierarchical_label "RESET_BLE_N"
+		(shape bidirectional)
 		(at 205.74 137.16 0)
 		(effects
 			(font
@@ -2206,20 +2129,9 @@
 			(justify left)
 		)
 		(uuid "6d96b7b0-093b-4b6d-87f0-3130a233a4e6")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 205.74 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "BTN_USER"
-		(shape passive)
+	(hierarchical_label "BTN_USER"
+		(shape output)
 		(at 182.88 213.36 180)
 		(effects
 			(font
@@ -2228,20 +2140,9 @@
 			(justify right)
 		)
 		(uuid "6fe5b4a7-b62c-4156-ba93-6db6ed522911")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 182.88 213.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "BTN_USER"
-		(shape passive)
+	(hierarchical_label "BTN_USER"
+		(shape output)
 		(at 210.82 219.71 270)
 		(effects
 			(font
@@ -2250,20 +2151,9 @@
 			(justify right)
 		)
 		(uuid "72dc0a4e-04bd-4059-82f8-edffc9a1bffc")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 210.82 219.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "SWDIO_BLE"
-		(shape passive)
+	(hierarchical_label "SWDIO_BLE"
+		(shape bidirectional)
 		(at 205.74 144.78 0)
 		(effects
 			(font
@@ -2272,20 +2162,9 @@
 			(justify left)
 		)
 		(uuid "88629855-eae7-4635-90d3-6aad27e9f3f8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 205.74 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "SWDCLK_BLE"
-		(shape passive)
+	(hierarchical_label "SWDCLK_BLE"
+		(shape output)
 		(at 205.74 142.24 0)
 		(effects
 			(font
@@ -2294,20 +2173,9 @@
 			(justify left)
 		)
 		(uuid "894d4be1-674b-49a3-be84-7a678cc3ef62")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 205.74 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "BTN_USER"
-		(shape passive)
+	(hierarchical_label "BTN_USER"
+		(shape output)
 		(at 223.52 207.01 90)
 		(effects
 			(font
@@ -2316,20 +2184,9 @@
 			(justify left)
 		)
 		(uuid "9a7a041f-f523-4d2b-9536-476e80e8da13")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 223.52 207.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "RESET_MCU_N"
-		(shape passive)
+	(hierarchical_label "RESET_MCU_N"
+		(shape bidirectional)
 		(at 120.65 129.54 0)
 		(effects
 			(font
@@ -2338,20 +2195,9 @@
 			(justify left)
 		)
 		(uuid "a9153946-3446-4323-b8de-c444e4fd9ae7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 120.65 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "SWDIO_BLE"
-		(shape passive)
+	(hierarchical_label "SWDIO_BLE"
+		(shape bidirectional)
 		(at 242.57 172.72 0)
 		(effects
 			(font
@@ -2360,20 +2206,9 @@
 			(justify left)
 		)
 		(uuid "b31223cd-1ce2-45cd-ac9d-131356217f61")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 242.57 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "SWDCLK_MCU"
-		(shape passive)
+	(hierarchical_label "SWDCLK_MCU"
+		(shape output)
 		(at 74.93 142.24 0)
 		(effects
 			(font
@@ -2382,20 +2217,9 @@
 			(justify left)
 		)
 		(uuid "c14087d7-7ad1-4326-877b-787f2d30b959")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 74.93 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
-	(global_label "SWDCLK_BLE"
-		(shape passive)
+	(hierarchical_label "SWDCLK_BLE"
+		(shape output)
 		(at 242.57 170.18 0)
 		(effects
 			(font
@@ -2404,17 +2228,6 @@
 			(justify left)
 		)
 		(uuid "ec87f2df-5d0b-450c-bc58-350a731c1bfa")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 242.57 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
