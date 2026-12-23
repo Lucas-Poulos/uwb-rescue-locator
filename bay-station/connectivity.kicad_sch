@@ -9291,6 +9291,16 @@
 	)
 	(wire
 		(pts
+			(xy 256.54 180.34) (xy 259.08 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d0ad225c-62dc-4c00-bb2d-be2f22c996a3")
+	)
+	(wire
+		(pts
 			(xy 256.54 134.62) (xy 259.08 134.62)
 		)
 		(stroke
@@ -11024,6 +11034,17 @@
 			(justify left)
 		)
 		(uuid "6fce603c-9ffa-479d-946f-83b090bbb110")
+	)
+	(hierarchical_label "CHG_EN"
+		(shape output)
+		(at 259.08 180.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7a369b96-afd7-4623-acf7-e5f70e61ea02")
 	)
 	(hierarchical_label "BRIDGE_RXD"
 		(shape passive)
@@ -26676,26 +26697,5 @@
 				)
 			)
 		)
-	)
-	(wire
-		(pts
-			(xy 256.54 180.34) (xy 259.08 180.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d0ad225c-62dc-4c00-bb2d-be2f22c996a3")
-	)
-	(hierarchical_label "CHG_EN"
-		(shape output)
-		(at 259.08 180.34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "7a369b96-afd7-4623-acf7-e5f70e61ea02")
 	)
 )
