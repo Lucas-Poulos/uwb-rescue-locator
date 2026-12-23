@@ -74,10 +74,11 @@ R14/R15.
 | C19 | 100 nF | U6 pin 11 to GND | VDD high-frequency bypass at the pin; added beyond the datasheet |
 | C20 | 10 uF | VLED+ to PGND | The LEDs are pulsed at low duty and the pulse current ripples VLED+; the DS asks for supply R and L "much smaller than 1 ohm" and at least 1 uF at the IC (Power Considerations). 10 uF is the typical-circuit value |
 | C21 | 100 nF | U6 pins 9/10 to PGND | High-frequency bypass of the LED supply at the pins; added beyond the datasheet |
-| R16 | 4.7 k | `HR_INT` to `+3V3` | INT is open-drain; same value as R14/R15 |
+| R16 | 47 k | `HR_INT` to `+3V3` | INT is open-drain. 47 k rather than the bus's 4.7 k because INT sits low from every power-up until register 0x00 is read, and PWR_RDY "cannot be disabled" (DS, Interrupt Enable 0x02-0x03): 4.7 k would draw 0.7 mA while it is unread, 47 k draws 70 uA. Edge rate is irrelevant for an interrupt (about 0.7 us with ~15 pF) |
 
-All MPNs are reused from parts already on the wristband (C17 = the C11 part,
-C18 = C7, C19/C21 = C6/C4, C20 = C4, R16 = R14); see
+The capacitor MPNs are reused from parts already on the wristband (C17 = the C11 part,
+C18 = C7, C19/C21 = C6/C4, C20 = C4); R16 is Yageo RC0603FR-0747KL, the same
+series as R14 in 47 k (LCSC C105579, checked 2026-12-23); see
 `../docs/passives-reference.md`. Capacitor DC-bias derating on C18 and C20 was
 **not** checked against Samsung's curves; both are 10 V X5R, so C20 at 3.3 V
 probably loses a good fraction of its 10 uF (estimate) and still clears the 1 uF
@@ -146,7 +147,7 @@ lights before configuration.
   kHz** (300 ns) and about **250 pF at 100 kHz** (1000 ns). The bus now carries
   the module, its LIS2DH12 and U6 (CIN = 10 pF, DS) plus the traces; total Cb has
   not been estimated. Run 100 kHz until it is measured.
-- **`HR_INT`.** P0.12, input, falling-edge, no internal pull (R16 is fitted).
+- **`HR_INT`.** P0.12, input, falling-edge, no internal pull (R16 47 k is fitted).
   INT is open-drain so there is no contention and no level issue.
 - **Module pull-ups.** Whether the DWM3001C carries its own SDA/SCL pull-ups
   is still unverified (`regulation_notes.md`, 2026-12-22); if it does, R14/R15

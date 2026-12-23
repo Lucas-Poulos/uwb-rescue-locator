@@ -66,7 +66,7 @@ The bridge firmware relays framed data between the host and laptop over BLE, rep
 | 2 | SWD_CLK | SWDCLK | Debug/programming |
 | 3 | SWD_DIO | SWDIO | Debug/programming |
 | 12 | VDD | +3V3 | Supply |
-| 13 | P0.12 | HR_INT | GPIO input, falling-edge interrupt from the MAX30101 (open-drain, active low; external 4.7 k pull-up R16 to +3V3, so no internal pull needed) |
+| 13 | P0.12 | HR_INT | GPIO input, falling-edge interrupt from the MAX30101 (open-drain, active low; external 47 k pull-up R16 to +3V3, so no internal pull needed) |
 | 14–15 | I2C0_SDA/SCL (P0.24 / P1.04) | I2C0_SDA, I2C0_SCL | TWIM to the MAX30101 (U6) at 0x57 (7-bit); the on-module LIS2DH12 at 0x19 is on the same bus. External 4.7 k pull-ups R14/R15; 400 kHz max for the MAX30101 |
 | 6 | P0.17 | SOS_BTN | Button input, active low (net renamed from the SOS_BNT typo 2026-12-23) |
 | 7 | P0.14 | LED_SYS | Active-high status LED |

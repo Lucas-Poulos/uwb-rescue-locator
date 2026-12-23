@@ -287,7 +287,7 @@ datasheet-mandated. All reuse MPNs already on the board. 0603.
 | C19 | 100nF, Samsung CL10B104KB8NNNC | U6 VDD (pin 11) decoupling, at the pin | Placed. Added beyond the datasheet |
 | C20 | 10uF, Samsung CL10A106KP8NNNC | U6 VLED+ (pins 9/10) bulk, `+3V3` to GND. The data sheet asks for >= 1 uF close to the IC with well under 1 ohm of supply resistance/inductance (Power Considerations) to keep LED pulses out of the optical signal | Placed. 10 uF is the typical-circuit value. 10 uF X5R at 3.3 V on a 10 V part derates, probably to a few uF effective (estimate, DC-bias curve not checked); that is still above the 1 uF minimum |
 | C21 | 100nF, Samsung CL10B104KB8NNNC | U6 VLED+ high-frequency decoupling, returned to **PGND** (pin 4) | Placed. Added beyond the datasheet |
-| R16 | 4.7k, Yageo RC0603FR-074K7L | `HR_INT` pull-up to `+3V3`; INT (pin 13) is open-drain active-low and "connect to an external voltage with a pullup resistor" (Pin Description). Same value as the I2C pull-ups R14/R15 | Placed |
+| R16 | 47k, Yageo RC0603FR-0747KL | `HR_INT` pull-up to `+3V3`; INT (pin 13) is open-drain active-low and "connect to an external voltage with a pullup resistor" (Pin Description). 47k, not 4.7k: PWR_RDY "cannot be disabled" (Interrupt Enable 0x02-0x03), so INT is low from power-up until 0x00 is read; 70 uA instead of 0.7 mA while it is | Placed |
 
 EN on U7 is tied to IN (no passive): the TPS7A02 is disabled if EN floats.
 U6's I2C pull-ups are not repeated here; they are R14/R15 on `radio_mcu.kicad_sch`

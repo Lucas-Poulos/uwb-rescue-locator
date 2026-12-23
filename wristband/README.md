@@ -174,7 +174,7 @@ overlaps is layout work, not a reason to hide the values again.
   10 uF + `C21` 100 nF (returned to PGND), `C19` 100 nF on VDD, SCL/SDA on
   `I2C0_SCL`/`I2C0_SDA` (the same bus as the on-module LIS2DH12, which is at
   0x19; MAX30101 is at 0x57, no conflict), and open-drain active-low INT on
-  `HR_INT` -> DWM3001C pad 13 (P0.12) with `R16` 4.7k pull-up to `+3V3`. Source:
+  `HR_INT` -> DWM3001C pad 13 (P0.12) with `R16` 47k pull-up to `+3V3`. Source:
   MAX30101 data sheet 19-8453 Rev 2 (10/18); TI SBVS277C. Open items:
   **power-up sequencing** -- the data sheet recommends VDD before VLED+ and here
   VLED+ rises slightly first (U7 is fed from `+3V3`), accepted because the LED

@@ -597,8 +597,10 @@ not settle:
     Iq 25 nA typ), so it adds about 25 nA to the standby floor; EN is tied to IN because it must not float. C17 1 uF in,
     C18 4.7 uF out (also U6's VDD bulk, the data sheet's typical-circuit value). `+1V8_HR` is local to this sheet.
   - **Interrupt: `HR_INT` on DWM3001C pad 13 = nRF52833 P0.12**, previously no-connect ("General purpose I/O",
-    DS Rev B Table 2). U6 INT (pin 13) is open-drain active-low, so R16 4.7k pulls it to `+3V3`; firmware takes a
-    falling-edge interrupt and needs no internal pull.
+    DS Rev B Table 2). U6 INT (pin 13) is open-drain active-low, so R16 pulls it to `+3V3`; firmware takes a
+    falling-edge interrupt and needs no internal pull. **R16 is 47k (changed from 4.7k, 2026-12-23):** PWR_RDY
+    "cannot be disabled" (DS, Interrupt Enable 0x02-0x03), so INT is low from every power-up or brownout until
+    register 0x00 is read; at 4.7k that is 0.7 mA for as long as firmware leaves it, at 47k 70 uA.
   - **I2C0 is shared**, not duplicated: pads 14/15 (`I2C0_SDA`/`I2C0_SCL`, with R14/R15 4.7k to `+3V3`) now also
     reach U6 SDA/SCL (pins 3/2). The on-module LIS2DH12 is at 0x19 and U6 at 0x57 (DS Table 17: slave ID
     0b1010111, write 0xAE), so there is no address conflict; U6 supports up to 400 kHz, and firmware planning
@@ -606,8 +608,8 @@ not settle:
   - **Load on U5.** `+3V3` now also feeds U7 and U6 VLED+. Worst-case peak is the DWM3001C's 45 mA (DS Rev B
     Table 5) plus one LED pulse of up to 50 mA (the LEDs are time-multiplexed), about 96 mA against U5's 200 mA;
     arithmetic in `wristband/regulation_notes.md`.
-  - **New passives (C17-C21, R16) reuse MPNs already on the board**, so no new passive part number was introduced
-    (`docs/passives-reference.md`).
+  - **New capacitors (C17-C21) reuse MPNs already on the board** (`docs/passives-reference.md`); R16 is a new
+    part number, RC0603FR-0747KL (LCSC C105579), since the 47k change.
   - Sequencing, window, footprint, sourcing and frame-format items are in Open, "Wristband health sensor".
   - Not touched by this entry and still describing the board before the health sensor: `wristband/README.md`,
     `firmware/firmware-pinout-and-scope.md` (pads 14-15 row, already stale since 2026-12-22),
