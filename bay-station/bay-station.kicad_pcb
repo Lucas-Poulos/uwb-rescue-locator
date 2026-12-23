@@ -4751,7 +4751,7 @@
 				)
 			)
 		)
-		(property "Description" "DNP low-capacitance RF ESD footprint on the GNSS antenna port. HDG GNSS: additional ESD protection recommended. TI TPD1E0B04DPYR (SLVSDG9C, 0.15 pF typ at 1 MHz, VRWM 3.6 V so keep antenna bias <= 3.3 V); footprint still the stock 0402, DPY0002A land pattern check pending."
+		(property "Description" "DNP low-capacitance RF ESD footprint on the GNSS antenna port. HDG GNSS: additional ESD protection recommended. TI TPD1E0B04DPYR (SLVSDG9C, 0.15 pF typ at 1 MHz, VRWM 3.6 V so keep antenna bias <= 3.3 V; receive-only port, so fine here); footprint Texas_DPY0002A (TI DPY0002A land pattern)."
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8111,7 +8111,7 @@
 				)
 			)
 		)
-		(property "Description" "DNP low-capacitance RF ESD footprint at the LTE antenna connector. HDG ANT: additional ESD protection recommended. TI TPD1E0B04DPYR (SLVSDG9C, 0.15 pF typ at 1 MHz, X1SON 1.0 x 0.6 mm); the footprint is still the stock 0402 one, DPY0002A land pattern check pending."
+		(property "Description" "DNP low-capacitance RF ESD footprint at the LTE antenna connector. HDG ANT: additional ESD protection recommended. Do NOT fit the TI TPD1E0B04DPYR here: VRWM +/-3.6 V, VBR 6.7 V typ (SLVSDG9C s5.6) is below the 23 dBm LTE TX swing (4.47 V peak matched, about 6.7 V peak at VSWR 3:1). If ESD is wanted, use a low-capacitance part with working voltage above about 8 V peak. Footprint Texas_DPY0002A."
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11207,7 +11207,7 @@
 				)
 			)
 		)
-		(property "Description" "Fitted: +3V3 straight to VDD_GPIO. The regulation sheet delays +3V3 12-41 ms after +VBAT_LTE (power handoff), meeting HDG ENABLE sequence (>= 6 ms). Remove and fit U21 + R102/C105/C106/R155 for local sequencing."
+		(property "Description" "Fitted: +3V3 straight to VDD_GPIO. The regulation sheet delays +3V3 16-80 ms (12-99 ms with RC tolerance) after U40 PG releases (power handoff), meeting HDG ENABLE sequence (>= 6 ms). Remove and fit U21 + R102/C105/C106/R155 for local sequencing."
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12836,164 +12836,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "Resistor_SMD:R_0603_1608Metric"
-		(layer "F.Cu")
-		(uuid "32b1991f-f973-4fb8-837f-ae15ee9254f8")
-		(at 66.25 86.25 90)
-		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
-		(tags "resistor")
-		(property "Reference" "R228"
-			(at 0 -1.43 90)
-			(layer "F.SilkS")
-			(uuid "7314701e-9b72-4a11-ad3d-b826a359a76f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "8.2k"
-			(at 0 1.43 90)
-			(layer "F.Fab")
-			(uuid "97ba2a16-b572-4fbe-b95d-aceb85611685")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "391431b7-5300-4eb5-91bf-deb142982fbc")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Vc divider bottom. Swap to DNP and drive TCXO_VC from TP530 to trim frequency on the bench."
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4a4ecff9-f60f-48cf-a535-132de6d02dcf")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "1884bf4f-b717-43ea-a389-59cbe583f550")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property ki_fp_filters "R_*")
-		(path "/6b2a9d38-4e15-4c7f-a093-2f5c8e1d70b4/6534a160-a13e-4ffc-8f2b-755633c6313e")
-		(sheetname "/Clock Distribution/")
-		(sheetfile "clock_dist.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.237258 -0.5225)
-			(end 0.237258 -0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "99b56d9c-9d8e-4ce2-be45-e1e7c62d4300")
-		)
-		(fp_line
-			(start -0.237258 0.5225)
-			(end 0.237258 0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "4f48c2dd-bfcc-4998-828f-66335149ecb1")
-		)
-		(fp_rect
-			(start -1.48 -0.73)
-			(end 1.48 0.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "120cabe4-ecb6-4964-b9ef-098508c545c6")
-		)
-		(fp_rect
-			(start -0.8 -0.4125)
-			(end 0.8 0.4125)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "3f45d86f-0a24-4017-9c29-3f4750e990bf")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(uuid "e1afaf0f-9fce-49f7-93cc-c1b21d3a345c")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.825 0 90)
-			(size 0.8 0.95)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "/Clock Distribution/TCXO_VC")
-			(pintype "passive")
-			(uuid "d0495751-300a-41d9-baa6-c1b0e6d5bb7d")
-		)
-		(pad "2" smd roundrect
-			(at 0.825 0 90)
-			(size 0.8 0.95)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "GND")
-			(pintype "passive")
-			(uuid "51b37672-60c8-453a-a97f-8c067de114aa")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15020,7 +14862,7 @@
 				)
 			)
 		)
-		(property "Description" "TS RT1, REGN to TS (SLUSDV2C s7.3.10); with RT2 590k and 103AT-2: T1 ~1.6 C, T5 ~44.8 C"
+		(property "Description" "TS RT1, REGN to TS (SLUSDV2C s7.3.10); with RT2 590k and 103AT-2: T1 ~0.5 C typ (-0.7..+1.6 C over the Table 6.5 comparator band), T5 ~44.8 C"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -34407,7 +34249,7 @@
 				)
 			)
 		)
-		(property "Description" "U8 EN (delay network R303/C303/R304). Rises ~12-40 ms after PG_LTE releases."
+		(property "Description" "U8 EN (delay network R303/C303/R304). Rises 16-80 ms (12-99 ms with RC tolerance) after PG_LTE releases."
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -34632,115 +34474,6 @@
 				(xyz 0 0 0)
 			)
 		)
-	)
-	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
-		(layer "F.Cu")
-		(uuid "80b0f40c-5d93-4fce-b16e-3a327fb51039")
-		(at 240 83)
-		(descr "SMD pad as test Point, diameter 1.0mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP530"
-			(at 0 -1.448 0)
-			(layer "F.SilkS")
-			(uuid "05d4a48d-2d3f-4abe-a4e2-65a055ca3e80")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "TCXO_VC"
-			(at 0 1.55 0)
-			(layer "F.Fab")
-			(uuid "9056595c-190f-4782-ac72-816c2c522ee5")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "874f1076-39cd-4718-8a6d-7d20ee5b4d9e")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "Test pad on TCXO_VC"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f1d735f6-875a-429b-987f-f570f3f56011")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property ki_fp_filters "Pin* Test*")
-		(path "/6b2a9d38-4e15-4c7f-a093-2f5c8e1d70b4/8ebfe750-96a6-4880-abd0-f58cd485695f")
-		(sheetname "/Clock Distribution/")
-		(sheetfile "clock_dist.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1")
-			)
-		)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "c24fd178-2dce-40cc-9abe-96635be29866")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "6ac84e8f-0830-4d78-84d1-4fe05f259f44")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.45 0)
-			(layer "F.Fab")
-			(uuid "8dc7a9aa-2f5c-435b-b43c-fad293cf4c48")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(net "/Clock Distribution/TCXO_VC")
-			(pinfunction "1_1")
-			(pintype "passive")
-			(uuid "e42a39a8-ad90-4329-b77a-1d346d417bfb")
-		)
-		(embedded_fonts no)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -36934,7 +36667,7 @@
 				)
 			)
 		)
-		(property "Description" "Couples U40 (TPS63802) PG into EN_3V3. While PG is low, EN_3V3 = 3.588 V x 4.7k/104.7k = 0.16 V, below U8's 0.4 V falling threshold (SLUSEG9E Table 6.5). Limits the C303 discharge current through PG to 3.588 V/4.7k = 0.76 mA, inside the TPS63802 PG 1 mA sink rating (SLVSEU9D Sec 9.3.10). On power-down PG drops at 90% VOUT (or when U40 EN goes low, Table 9-1) and pulls +3V3 down before +VBAT_LTE, matching 'VDD_GPIO should be removed before removing ENABLE or VDD'. Remove R304 (and fit R305) to defeat sequencing."
+		(property "Description" "Couples U40 (TPS63802) PG into EN_3V3. While PG is low, EN_3V3 = 3.588 V x 4.7k/104.7k = 0.16 V with an ideal PG, below U8's 0.4 V falling threshold (SLUSEG9E Table 6.5); with PG VOL at its 0.4 V max (SLVSEU9D s8.5) the worst case is about 0.54 V, so check TP404 stays < 0.4 V at first power-up. Limits the C303 discharge current through PG to 3.588 V/4.7k = 0.76 mA, inside the TPS63802 PG 1 mA sink rating (SLVSEU9D Sec 9.3.10). On power-down PG drops at 90% VOUT (or when U40 EN goes low, Table 9-1) and pulls +3V3 down before +VBAT_LTE, matching 'VDD_GPIO should be removed before removing ENABLE or VDD'. Remove R304 (and fit R305) to defeat sequencing."
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -41032,164 +40765,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_Card.3dshapes/nanoSIM_GCT_SIM8060-6-0-14-00.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "Resistor_SMD:R_0603_1608Metric"
-		(layer "F.Cu")
-		(uuid "98cedfcc-d284-461b-8162-4b4e5792c11d")
-		(at 66.25 90 90)
-		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
-		(tags "resistor")
-		(property "Reference" "R227"
-			(at 0 -1.43 90)
-			(layer "F.SilkS")
-			(uuid "37ed9948-4fae-4398-a009-9ebfe4323b37")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 0 1.43 90)
-			(layer "F.Fab")
-			(uuid "b2a2ee6b-b76f-4e1c-b1c8-df763cce7c9e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e6a8f44d-25d8-4f4d-8b0d-f77800e97cf1")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Vc divider top. 10k/8.2k from 3.3V gives 1.49V, i.e. the Vc = 1.5V reference point of Rakon RPT1490LN frequency tuning (range 0.5-2.5V, input >=1Mohm)."
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "30409523-62c6-4e1c-b482-05f0d27a66d7")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "4efdba1f-9490-4334-8eaf-524b86595e89")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property ki_fp_filters "R_*")
-		(path "/6b2a9d38-4e15-4c7f-a093-2f5c8e1d70b4/d3e6c83f-9d18-4fda-a9cf-460403806358")
-		(sheetname "/Clock Distribution/")
-		(sheetfile "clock_dist.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.237258 -0.5225)
-			(end 0.237258 -0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "fb17629c-1b9a-48c6-86a2-6f0677a0f201")
-		)
-		(fp_line
-			(start -0.237258 0.5225)
-			(end 0.237258 0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "bdff7062-7f5e-4f1a-9d8e-e4a699e0906e")
-		)
-		(fp_rect
-			(start -1.48 -0.73)
-			(end 1.48 0.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "df95fb2d-cc27-4a4b-bd5b-ccbd5624c5bc")
-		)
-		(fp_rect
-			(start -0.8 -0.4125)
-			(end 0.8 0.4125)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "f439d68a-4f4b-4db1-87ad-c9c7010f767b")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(uuid "609f8768-426d-48b0-ae44-579fdb23958a")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.825 0 90)
-			(size 0.8 0.95)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "/Clock Distribution/+3V3_TCXO")
-			(pintype "passive")
-			(uuid "ed71b434-4236-44bf-956c-b0d666552d16")
-		)
-		(pad "2" smd roundrect
-			(at 0.825 0 90)
-			(size 0.8 0.95)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "/Clock Distribution/TCXO_VC")
-			(pintype "passive")
-			(uuid "ad23401c-bc4c-4f63-a0b2-cf943a8ed3af")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -49205,7 +48780,7 @@
 				)
 			)
 		)
-		(property "Description" "U11 Vdd_IO (pin 7). Not called out separately by ST (sec 3 places both caps at pin 8); pins 7/8 are adjacent so this is optional -- fitted, DNP-able."
+		(property "Description" "U11 VDD_IO (pin 10; VDD is pin 9, DocID031788 pin table). Not called out separately by ST; optional -- fitted, DNP-able."
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -49310,164 +48885,6 @@
 			(net "GND")
 			(pintype "passive")
 			(uuid "3375eb68-bf98-46b4-a2d5-bd9ef465fb68")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "Capacitor_SMD:C_0603_1608Metric"
-		(layer "F.Cu")
-		(uuid "b1bfd0f1-9682-434b-9db8-98b881e6a7d7")
-		(at 63.25 87 180)
-		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
-		(tags "capacitor")
-		(property "Reference" "C215"
-			(at 0 -1.43 180)
-			(layer "F.SilkS")
-			(uuid "6b72b5ab-cc51-4414-9263-688788f56c7f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "100nF"
-			(at 0 1.43 180)
-			(layer "F.Fab")
-			(uuid "621c6bdc-989b-4c4a-a5ca-50e83a73ddef")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "280d3420-f3b6-4c0f-950a-4f63f22f77cf")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Vc filter; modulation bandwidth is only 3.5Hz (Rakon RPT1490LN)."
-			(at 0 0 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "798cd756-b8d1-4658-8c13-17fd7a1af2a4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 180)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "a9171980-9755-46c9-bbae-7351c76d11fb")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property ki_fp_filters "C_*")
-		(path "/6b2a9d38-4e15-4c7f-a093-2f5c8e1d70b4/49326cf8-5a35-4688-b750-5849cb5723e8")
-		(sheetname "/Clock Distribution/")
-		(sheetfile "clock_dist.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.14058 0.51)
-			(end 0.14058 0.51)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "6ab60369-7e79-4c49-8ffb-859bff7c0cc6")
-		)
-		(fp_line
-			(start -0.14058 -0.51)
-			(end 0.14058 -0.51)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "eede1bfd-33de-4ef4-90bd-ce81da07c7f4")
-		)
-		(fp_rect
-			(start -1.48 -0.73)
-			(end 1.48 0.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "99d31c71-1e95-461e-9156-84ae799ec375")
-		)
-		(fp_rect
-			(start -0.8 -0.4)
-			(end 0.8 0.4)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "5a8d3fde-75c8-4501-97ab-ccbca2e05b03")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 180)
-			(layer "F.Fab")
-			(uuid "2b3fc263-af96-439c-889b-24f2ca9e12e6")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.775 0 180)
-			(size 0.9 0.95)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "/Clock Distribution/TCXO_VC")
-			(pintype "passive")
-			(uuid "0fead160-3854-4811-b7c8-7587ba175f9f")
-		)
-		(pad "2" smd roundrect
-			(at 0.775 0 180)
-			(size 0.9 0.95)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "GND")
-			(pintype "passive")
-			(uuid "2af697ed-ad99-4f9f-8446-0137a6e9f450")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
@@ -53960,7 +53377,7 @@
 				)
 			)
 		)
-		(property "Description" "1G pull-up: outputs always enabled (TI SNAS791D Table 6-1 \"typically connected to VDD with external pullup\"). No TCXO_EN: the RPT1490LN has no enable pin, and stopping the clock would stall all four DW3210 cores."
+		(property "Description" "1G pull-up: outputs always enabled (TI SNAS791D Table 6-1 \"typically connected to VDD with external pullup\"). No TCXO_EN: the TG2520CEN has no OE pin (code g = N), and stopping the clock would stall all four DW3210 cores."
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -58256,14 +57673,14 @@
 			)
 		)
 	)
-	(footprint "bay_station:Rakon_RPT1490LN_14.5x9.5mm_PLACEHOLDER"
+	(footprint "bay_station:Epson_TG2520CEN_2.5x2.0mm"
 		(layer "F.Cu")
 		(uuid "cbc539cb-588f-4da6-a1f1-e7700a284b9e")
 		(at 73 92 -90)
-		(descr "PLACEHOLDER land pattern for Rakon RPT1490LN TCXO, 14.5 x 9.5 x 6.0 mm. From Rakon datasheet Issue B (21 Oct 2024) page 2 \"Recommended pad layout (top view)\": six 1.2 x 1.8 mm pads, 2.54 mm pitch, pins 1-2-3 on one row and 6-5-4 opposite, row dimension 7.9 mm. The 7.9 mm is ASSUMED to be pad-centre to pad-centre; the bottom view also shows a 6.3 mm dimension that could instead be the inner gap (which would make centres 8.1 mm). Body outline from the 14.5 x 9.5 mm top view. Pin 1 = Vc, 2/3 = GND, 4 = RF out, 5 = DNC, 6 = Vcc. Verify against Rakon drawing (or a Rakon-supplied footprint) before fab.")
-		(tags "Rakon TCXO RPT1490LN PLACEHOLDER")
+		(descr "Epson TG2520CEN TCXO, 2.5 x 2.0 x 0.8 mm ceramic, 4 pads. Land pattern = Epson TG3225_2520CEN_EN Ver 2.00 s3-2-2 \"Soldering pattern\" (example): pads 0.8 x 1.0 mm, 2.1 mm x 1.4 mm centre pitch. Pin numbering per s3-1-2 top view: 1 bottom-left, 2 bottom-right, 3 top-right, 4 top-left (1 = N.C. on the TCXO type / Vc on VC-TCXO, 2 = GND, 3 = OUT, 4 = VCC). Body 2.5 x 2.0 mm (+/-0.2). Usage note 10: no signal, supply or GND routing under the part on any layer -- the rule area forbids tracks and vias on all copper layers; whether the inner GND plane may stay under it is a layout call.")
+		(tags "Epson TCXO TG2520CEN 2520")
 		(property "Reference" "U30"
-			(at 0 -6 270)
+			(at 0 -2 270)
 			(layer "F.SilkS")
 			(uuid "ef2a4fb3-1aab-4d60-be79-9356e7d7199e")
 			(effects
@@ -58273,8 +57690,8 @@
 				)
 			)
 		)
-		(property "Value" "RPT1490LN 38.4MHz"
-			(at 0 6 270)
+		(property "Value" "TG2520CEN 38.4MHz"
+			(at 0 2 270)
 			(layer "F.Fab")
 			(uuid "b979b15f-31c8-4d99-8a71-c681dbad87c7")
 			(effects
@@ -58284,7 +57701,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.rakon.com/hubfs/Files/Product%20datasheets/TCXO/TCXO%20RPT1490LN.pdf"
+		(property "Datasheet" "https://download.epsondevice.com/td/pdf/app/TG2520CEN_en.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -58295,7 +57712,7 @@
 				)
 			)
 		)
-		(property "Description" "PROPOSED shared 38.4MHz reference. Rakon RPT1490LN (Issue B 2024): CMOS out, 3.3V, duty 49-51%, typ SSB phase noise at 38.4MHz -151.3 dBc/Hz @1kHz and -165.7 @10kHz (datasheet plot markers) vs DW3000 Table 10 limits -132/-145. Ordering code for 38.4MHz not confirmed with Rakon (distributor lists E8246LF) -- verify before order."
+		(property "Description" "Shared 38.4MHz reference: Epson TG2520CEN 38.4000M-KFGNNMB = CMOS, K 2.5-3.3V type (2.375-3.63V range), F +/-2ppm, G -40..+85C, N no OE, N no Vc (TCXO) per the Epson brief standard-form table. Epson TG3225_2520CEN_EN Ver 2.00: pins s3-1 (1 N.C. on the TCXO type -- do not connect, 2 GND, 3 OUT, 4 VCC); symmetry 45-55%; phase noise -136/-149 dBc/Hz at 1/10 kHz (39 MHz typical) vs DW3000 Table 10 -132/-145 -- typicals, measure on first articles. Replaces the unorderable Rakon RPT1490LN (2026-12-22); no Vc, so the old TCXO_VC divider is deleted."
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -58306,12 +57723,12 @@
 				)
 			)
 		)
-		(property "MPN" "RPT1490LN (38.4MHz; ordering code TBC)"
+		(property "MPN" "TG2520CEN 38.4000M-KFGNNMB"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "c63b22a4-63c4-492e-a4b0-6ee92d418be6")
+			(uuid "28e4175b-3301-4ec4-8db6-17e7c71416d1")
 			(effects
 				(font
 					(size 1 1)
@@ -58325,34 +57742,14 @@
 		(units
 			(unit
 				(name "A")
-				(pins "1" "2" "6" "3" "4" "5")
+				(pins "1" "2" "4" "3")
 			)
 		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -7.6 5.3)
-			(end -6 5.3)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "c93b6726-8ccc-4018-b2bf-7ab162e67527")
-		)
-		(fp_line
-			(start -7.35 4.85)
-			(end -7.35 -4.85)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "39300e46-fd19-4309-b9f6-70587a4fc854")
-		)
-		(fp_line
-			(start 7.35 4.85)
-			(end -7.35 4.85)
+			(start -1.7 1.3)
+			(end -1.7 0.4)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -58361,58 +57758,28 @@
 			(uuid "070cd849-796f-4a32-a09a-14faa6525e31")
 		)
 		(fp_line
-			(start -7.35 -4.85)
-			(end 7.35 -4.85)
+			(start -0.55 1.11)
+			(end 0.55 1.11)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "f2d5f00f-45e4-433d-9ec2-af8618ca8597")
+			(uuid "39300e46-fd19-4309-b9f6-70587a4fc854")
 		)
 		(fp_line
-			(start 7.35 -4.85)
-			(end 7.35 4.85)
+			(start -0.55 -1.11)
+			(end 0.55 -1.11)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "9b7a64d9-7d9a-4e91-b735-dba91a89d826")
+			(uuid "c93b6726-8ccc-4018-b2bf-7ab162e67527")
 		)
 		(fp_line
-			(start -7.75 5.25)
-			(end -7.75 -5.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "dcc422fc-1470-453c-82e9-898d613d925d")
-		)
-		(fp_line
-			(start 7.75 5.25)
-			(end -7.75 5.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "c998c980-7245-4757-bce0-639c40149c9a")
-		)
-		(fp_line
-			(start -7.75 -5.25)
-			(end 7.75 -5.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "900ae3c1-6350-47b3-bd03-5bd47349dd2e")
-		)
-		(fp_line
-			(start 7.75 -5.25)
-			(end 7.75 5.25)
+			(start -1.7 1.45)
+			(end -1.7 -1.45)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -58421,28 +57788,48 @@
 			(uuid "d25c3432-e0ba-4dc1-966a-74993b5a2e8d")
 		)
 		(fp_line
-			(start -7.25 4.75)
-			(end -7.25 -4.75)
+			(start 1.7 1.45)
+			(end -1.7 1.45)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "900ae3c1-6350-47b3-bd03-5bd47349dd2e")
+		)
+		(fp_line
+			(start -1.7 -1.45)
+			(end 1.7 -1.45)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "dcc422fc-1470-453c-82e9-898d613d925d")
+		)
+		(fp_line
+			(start 1.7 -1.45)
+			(end 1.7 1.45)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "c998c980-7245-4757-bce0-639c40149c9a")
+		)
+		(fp_line
+			(start -1.25 1)
+			(end -1.25 -1)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "2d70b016-d5f7-470a-9a38-de2b57e9797f")
+			(uuid "4a92e30a-51ec-4889-8e72-c1d8c13527bf")
 		)
 		(fp_line
-			(start 7.25 4.75)
-			(end -7.25 4.75)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "a73aac47-fb5b-4749-927c-7acc55efcefa")
-		)
-		(fp_line
-			(start -7.25 -4.75)
-			(end 7.25 -4.75)
+			(start 1.25 1)
+			(end -1.25 1)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -58451,68 +57838,105 @@
 			(uuid "ad32480a-d1a5-426a-8d79-ddd84ce5a4cd")
 		)
 		(fp_line
-			(start 7.25 -4.75)
-			(end 7.25 4.75)
+			(start -1.25 0.6)
+			(end -0.85 1)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "4a92e30a-51ec-4889-8e72-c1d8c13527bf")
+			(uuid "f2d5f00f-45e4-433d-9ec2-af8618ca8597")
 		)
-		(pad "1" smd rect
-			(at -2.54 3.95 270)
-			(size 1.2 1.8)
+		(fp_line
+			(start -1.25 -1)
+			(end 1.25 -1)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "2d70b016-d5f7-470a-9a38-de2b57e9797f")
+		)
+		(fp_line
+			(start 1.25 -1)
+			(end 1.25 1)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "a73aac47-fb5b-4749-927c-7acc55efcefa")
+		)
+		(pad "1" smd roundrect
+			(at -1.05 0.7 270)
+			(size 0.8 1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Clock Distribution/TCXO_VC")
-			(pinfunction "Vc_1")
-			(pintype "input")
+			(roundrect_rratio 0.15)
+			(net "unconnected-(U30-N.C.-Pad1)")
+			(pinfunction "N.C._1")
+			(pintype "no_connect")
 			(uuid "0c18aad8-9972-4196-9d19-d105c084225a")
 		)
-		(pad "2" smd rect
-			(at 0 3.95 270)
-			(size 1.2 1.8)
+		(pad "2" smd roundrect
+			(at 1.05 0.7 270)
+			(size 0.8 1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.15)
 			(net "GND")
 			(pinfunction "GND_2")
 			(pintype "power_in")
 			(uuid "10949ebf-2a96-481a-9030-c8cf8607285a")
 		)
-		(pad "3" smd rect
-			(at 2.54 3.95 270)
-			(size 1.2 1.8)
+		(pad "3" smd roundrect
+			(at 1.05 -0.7 270)
+			(size 0.8 1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "GND")
-			(pinfunction "GND_3")
-			(pintype "power_in")
+			(roundrect_rratio 0.15)
+			(net "/Clock Distribution/TCXO_RF")
+			(pinfunction "OUT_3")
+			(pintype "output")
 			(uuid "1da073f3-be0b-47dd-813f-2e7a7fbfa4c7")
 		)
-		(pad "4" smd rect
-			(at 2.54 -3.95 270)
-			(size 1.2 1.8)
+		(pad "4" smd roundrect
+			(at -1.05 -0.7 270)
+			(size 0.8 1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Clock Distribution/TCXO_RF")
-			(pinfunction "OUT_4")
-			(pintype "output")
+			(roundrect_rratio 0.15)
+			(net "/Clock Distribution/+3V3_TCXO")
+			(pinfunction "VCC_4")
+			(pintype "power_in")
 			(uuid "9ad1e5cb-8948-451c-8d4d-83c58199e945")
 		)
-		(pad "5" smd rect
-			(at 0 -3.95 270)
-			(size 1.2 1.8)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "unconnected-(U30-DNC-Pad5)")
-			(pinfunction "DNC_5")
-			(pintype "no_connect")
-			(uuid "3b101027-c8b4-405d-beb2-1860640270f8")
-		)
-		(pad "6" smd rect
-			(at -2.54 -3.95 270)
-			(size 1.2 1.8)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Clock Distribution/+3V3_TCXO")
-			(pinfunction "VCC_6")
-			(pintype "power_in")
-			(uuid "9b260796-c955-4f38-9066-afcd471a0f96")
+		(zone
+			(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu" "In3.Cu" "In4.Cu")
+			(uuid "b5a767cf-143e-4fcb-9280-712f7a3989b5")
+			(name "TG2520CEN no routing (Epson note 10)")
+			(hatch edge 0.5)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads allowed)
+				(copperpour allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 74 90.75) (xy 74 93.25) (xy 72 93.25) (xy 72 90.75)
+				)
+			)
 		)
 		(embedded_fonts no)
 	)
@@ -58922,7 +58346,7 @@
 				)
 			)
 		)
-		(property "Description" "U10 Vdd_IO (pin 6). NOT in ST Figure 5 (Vdd_IO shares the Vdd node there); added as cheap insurance since pins 5/6 sit on opposite package edges. DNP-able."
+		(property "Description" "U10 Vdd_IO (pin 10; Vdd is pin 9, DocID030986 Rev 1 Table 2). NOT in ST Figure 5 (Vdd_IO shares the Vdd node there); added as cheap insurance. DNP-able."
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -70742,7 +70166,7 @@
 				)
 			)
 		)
-		(property "Description" "nRF9151 VBAT supply (LTE PA peaks). Pair with the regulation sheet current break. PLACE: at the nRF9151 VBAT pins/bulk cap BRING-UP: per regulation sheet (nRF9151 VBAT range, verify PS); droop during LTE TX burst on a scope"
+		(property "Description" "+VBAT_LTE on the regulator side of FB10 (same node as R302/J31 pin 2), not the nRF9151 VDD pin itself: that is +VBAT_LTE_NRF, pad TP48 on the Connectivity sheet. Pair with the regulation sheet current break. BRING-UP: LTE TX burst droop is measured at TP48 so the bead drop is included."
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")

@@ -796,8 +796,12 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
 				(at 0 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -806,6 +810,8 @@
 			)
 			(property "Value" "TG2520CEN"
 				(at 0 -8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -814,29 +820,35 @@
 			)
 			(property "Footprint" "bay_station:Epson_TG2520CEN_2.5x2.0mm"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "Datasheet" "https://download.epsondevice.com/td/pdf/app/TG2520CEN_en.pdf"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "Description" "Epson TG2520CEN TCXO, 2.5x2.0mm 4-pad, CMOS output. TCXO type: pin 1 N.C. (Epson: do not connect), 2 GND, 3 OUT, 4 VCC (TG3225_2520CEN_EN Ver 2.00 s3-1). The VC-TCXO type uses pin 1 as Vc -- this symbol is the TCXO type."
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(symbol "TG2520CEN_0_1"
@@ -926,6 +938,7 @@
 					)
 				)
 			)
+			(embedded_fonts no)
 		)
 		(symbol "power:+3V3"
 			(power global)
