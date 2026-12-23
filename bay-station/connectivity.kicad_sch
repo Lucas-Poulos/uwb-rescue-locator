@@ -6741,7 +6741,7 @@
 		)
 		(uuid "34ade72e-2ccc-4ad3-adbc-4528800d7457")
 	)
-	(text "LTE antenna path (nRF9151 ANT pin 35, 50 ohm, DC grounded -- HDG ANT).\nHDG ANT: a matching network of at least three components is typically needed close to the antenna -> pi pads\nC130 (DNP) / R130 (0R) / C131 (DNP); values to be tuned on the built board. Place the pi next to J10.\nConducted test: J10 itself (u.FL to the bench), or steer to J13 by moving R130 -> R131 (HDG ANT: consider a test\nconnector; it must not deteriorate the line impedance). D101 DNP ESD (HDG ANT: additional ESD recommended).\nAUX (pin 37) unused, left open (HDG AUX: may be left floating)."
+	(text "LTE antenna path (nRF9151 ANT pin 35, 50 ohm, DC grounded -- HDG ANT).\nHDG ANT: a matching network of at least three components is typically needed close to the antenna -> pi pads\nC130 (DNP) / R130 (0R) / C131 (DNP); values to be tuned on the built board. Place the pi next to J10.\nConducted test: J10 itself (u.FL to the bench), or steer to J13 by moving R130 -> R131 (HDG ANT: consider a test\nconnector; it must not deteriorate the line impedance). D101 DNP ESD footprint (HDG ANT: additional ESD recommended) -- do NOT fit the TPD1E0B04: VRWM +/-3.6 V (SLVSDG9C s5.6)\nis below the 23 dBm TX swing (4.47 V pk matched, ~6.7 V pk at VSWR 3:1). Needs a low-C part rated > ~8 V pk.\nAUX (pin 37) unused, left open (HDG AUX: may be left floating)."
 		(exclude_from_sim no)
 		(at 325.12 30.48 0)
 		(effects
@@ -6774,7 +6774,7 @@
 		)
 		(uuid "85f1d8e5-44ad-4e44-92b8-efd3e90f49de")
 	)
-	(text "Local test pads (sheet-local nets only; contract nets get theirs on testpoints.kicad_sch). Cut down 2026-11-18: kept\nTP46 GNSS_LNA_EN, TP47 GNSS_LNA_VCC, TP48 NRF_VDD, TP49 NRF_VDD_GPIO, TP50 NRF_ENABLE. Deleted TP40-TP45, TP52, TP53\n(SIM pins are on the J12 socket / U22; COEX1 and COEX2 are now no-connect flags; DEC0 is observe-only; R104 pad\nmeasures VDD_GPIO current). TP51 never existed."
+	(text "Local test pads (sheet-local nets only; contract nets get theirs on testpoints.kicad_sch). Cut down 2026-11-18: kept\nTP46 GNSS_LNA_EN, TP47 +2V8_GNSS, TP48 +VBAT_LTE_NRF, TP49 +3V3_NRF, TP50 NRF_ENABLE. Deleted TP40-TP45, TP52, TP53\n(SIM pins are on the J12 socket / U22; COEX1 and COEX2 are now no-connect flags; DEC0 is observe-only; R104 pad\nmeasures VDD_GPIO current). TP51 never existed."
 		(exclude_from_sim no)
 		(at 20.32 353.06 0)
 		(effects
@@ -6796,7 +6796,7 @@
 		)
 		(uuid "9b7cb13b-3013-455f-a63d-8aaada440737")
 	)
-	(text "nRF9151 VDD_GPIO (from +3V3). HDG ENABLE sequence: apply VDD_GPIO >= 6 ms after VDD and ENABLE; remove it first.\nMet on the regulation sheet: +3V3 rises 12-41 ms after +VBAT_LTE and falls first (power handoff), so R103 0R is fitted.\nDNP fallback: U21 TPS22917 + RC delay (R102 100k / C105 1 uF from NRF_VDD) -- remove R103, fit U21/R102/C105/C106/R155.\nENABLE = NRF_VDD (= +VBAT_LTE via FB10) through R101 10k + C104; the +3V3 delay assumes this. R104 = current-measure link.\nC107/C108 = HDG C6 4.7 uF / C5 100 nF at VDD_GPIO pin 65 (HDG VDD_GPIO). C109 = HDG C7 4.7 uF at DEC0 (HDG DEC0).\nC110 = HDG C8 100 nF bypass at nRESET pin 9. The HDG R2 1k series R is R313 on programming_debug (header side); no pull-up."
+	(text "nRF9151 VDD_GPIO (from +3V3). HDG ENABLE sequence: apply VDD_GPIO >= 6 ms after VDD and ENABLE; remove it first.\nMet on the regulation sheet: +3V3 rises 16-80 ms (12-99 ms with RC tolerance) after U40 PG releases and falls first (power handoff), so R103 0R is fitted.\nDNP fallback: U21 TPS22917 + RC delay (R102 100k / C105 1 uF from +VBAT_LTE_NRF) -- remove R103, fit U21/R102/C105/C106/R155.\nENABLE = +VBAT_LTE_NRF (= +VBAT_LTE via FB10) through R101 10k + C104; the +3V3 delay assumes this. R104 = current-measure link.\nC107/C108 = HDG C6 4.7 uF / C5 100 nF at VDD_GPIO pin 65 (HDG VDD_GPIO). C109 = HDG C7 4.7 uF at DEC0 (HDG DEC0).\nC110 = HDG C8 100 nF bypass at nRESET pin 9. The HDG R2 1k series R is R313 on programming_debug (header side); no pull-up."
 		(exclude_from_sim no)
 		(at 20.32 86.36 0)
 		(effects
@@ -6807,7 +6807,7 @@
 		)
 		(uuid "a8777a2f-770c-4450-b8b3-aa56f037df53")
 	)
-	(text "UICC: nano-SIM J12 (GCT SIM8060-6-0-14-00-A) and DNP eSIM/MFF2 U23, steered by 0R links (fit ONE set).\nHDG UICC: external ESD/EMI filtering recommended between card slot and nRF9151 -- TPD3F303 is one of the two parts\nNordic names. TI SLVSAM5A Fig. 6: socket on the OUT side, controller on the IN side; DATA1 = RST, DATA2 = I/O.\nC111 = 100 nF on SIM_1V8 (HDG: 100-220 nF can be considered). Test pads on SIM_RST/CLK/IO per HDG UICC.\nU23 footprint eSIM_MFF2 = Infineon OC2550 DS Rev 2.0 Fig 3 land pattern; pad map from its Table 4 (C1 VCC, C2 RST, C3 CLK, C5 GND, C7 I/O;\nC4/C6/C8 NC, EP = GND). ETSI TS 102 671 not read. The DK has an unpopulated MFF2 footprint too (DK UG)."
+	(text "UICC: nano-SIM J12 (GCT SIM8060-6-0-14-00-A) and DNP eSIM/MFF2 U23, steered by 0R links (fit ONE set).\nHDG UICC: external ESD/EMI filtering recommended between card slot and nRF9151 -- TPD3F303 is one of the two parts\nNordic names. TI SLVSAM5A Fig. 6: socket on the OUT side, controller on the IN side; DATA1 = RST, DATA2 = I/O.\nC111 = 100 nF on SIM_1V8 (HDG: 100-220 nF can be considered). No SIM test pads (TP40-TP43 deleted 2026-11-18; probe at J12/U22).\nU23 footprint eSIM_MFF2 = Infineon OC2550 DS Rev 2.0 Fig 3 land pattern; pad map from its Table 4 (C1 VCC, C2 RST, C3 CLK, C5 GND, C7 I/O;\nC4/C6/C8 NC, EP = GND). ETSI TS 102 671 not read. The DK has an unpopulated MFF2 footprint too (DK UG)."
 		(exclude_from_sim no)
 		(at 20.32 241.3 0)
 		(effects
@@ -6818,7 +6818,7 @@
 		)
 		(uuid "da6135f0-de81-4ff3-8b85-708f377562bb")
 	)
-	(text "nRF9151 VDD (from +VBAT_LTE)  -- values = nRF9151 HDG Schematic design BOM (C1-C4, FB1, R1)\nFB10 = HDG FB1 BLM18SD220SN1 (orderable BLM18SD220SN1D, reel) (22R@100MHz, 6 A, 8 mOhm, 0603), placed at VDD per HDG VDD.\nC100/C101 = HDG C1/C2 1 uF (optional, place at the source side). C102/C103 = HDG C3 47 uF / C4 10 uF at the VDD pin.\nR101 = HDG R1 10k ENABLE series resistor (always-on: ENABLE tied to VDD, HDG ENABLE). C104 DNP = optional ENABLE cap.\nNordic example parts are 0201/0402; 0603/0805 used here per repo standard (HDG: keep DCR and frequency\ncharacteristics close to the selected component). Peak supply ~500 mA at 3.7 V (HDG Maximum output power)."
+	(text "nRF9151 VDD (from +VBAT_LTE)  -- values = nRF9151 HDG Schematic design BOM (C1-C4, FB1, R1)\nFB10 = HDG FB1 BLM18SD220SN1 (orderable BLM18SD220SN1D, reel) (22R@100MHz, 6 A, 8 mOhm, 0603), placed at VDD per HDG VDD.\nC100/C101 = HDG C1/C2 1 uF (optional, place at the source side). C102/C103 = HDG C3 47 uF / C4 10 uF at the VDD pin.\nR101 = HDG R1 10k ENABLE series resistor (always-on: ENABLE tied to VDD, HDG ENABLE). C104 100 nF ENABLE cap, fitted (HDG ENABLE).\nNordic example parts are 0201/0402; 0603/0805 used here per repo standard (HDG: keep DCR and frequency\ncharacteristics close to the selected component). Peak supply ~500 mA at 3.7 V (HDG Maximum output power)."
 		(exclude_from_sim no)
 		(at 20.32 22.86 0)
 		(effects
@@ -11731,7 +11731,7 @@
 				)
 			)
 		)
-		(property "Description" "DNP low-capacitance RF ESD footprint at the LTE antenna connector. HDG ANT: additional ESD protection recommended. TI TPD1E0B04DPYR (SLVSDG9C, 0.15 pF typ at 1 MHz, X1SON 1.0 x 0.6 mm); the footprint is still the stock 0402 one, DPY0002A land pattern check pending."
+		(property "Description" "DNP low-capacitance RF ESD footprint at the LTE antenna connector. HDG ANT: additional ESD protection recommended. Do NOT fit the TI TPD1E0B04DPYR here: VRWM +/-3.6 V, VBR 6.7 V typ (SLVSDG9C s5.6) is below the 23 dBm LTE TX swing (4.47 V peak matched, about 6.7 V peak at VSWR 3:1). If ESD is wanted, use a low-capacitance part with working voltage above about 8 V peak. Footprint Texas_DPY0002A."
 			(at 360.68 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -20758,7 +20758,7 @@
 				)
 			)
 		)
-		(property "Description" "DNP low-capacitance RF ESD footprint on the GNSS antenna port. HDG GNSS: additional ESD protection recommended. TI TPD1E0B04DPYR (SLVSDG9C, 0.15 pF typ at 1 MHz, VRWM 3.6 V so keep antenna bias <= 3.3 V); footprint still the stock 0402, DPY0002A land pattern check pending."
+		(property "Description" "DNP low-capacitance RF ESD footprint on the GNSS antenna port. HDG GNSS: additional ESD protection recommended. TI TPD1E0B04DPYR (SLVSDG9C, 0.15 pF typ at 1 MHz, VRWM 3.6 V so keep antenna bias <= 3.3 V; receive-only port, so fine here); footprint Texas_DPY0002A (TI DPY0002A land pattern)."
 			(at 228.6 287.02 0)
 			(hide yes)
 			(show_name no)
@@ -25245,7 +25245,7 @@
 				)
 			)
 		)
-		(property "Description" "Fitted: +3V3 straight to VDD_GPIO. The regulation sheet delays +3V3 12-41 ms after +VBAT_LTE (power handoff), meeting HDG ENABLE sequence (>= 6 ms). Remove and fit U21 + R102/C105/C106/R155 for local sequencing."
+		(property "Description" "Fitted: +3V3 straight to VDD_GPIO. The regulation sheet delays +3V3 16-80 ms (12-99 ms with RC tolerance) after U40 PG releases (power handoff), meeting HDG ENABLE sequence (>= 6 ms). Remove and fit U21 + R102/C105/C106/R155 for local sequencing."
 			(at 106.68 121.92 0)
 			(hide yes)
 			(show_name no)

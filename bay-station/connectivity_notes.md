@@ -28,7 +28,7 @@ against the PDF before fab".
 | Infineon OPTIGA Connect IoT OC2550 preliminary data sheet Rev 2.0, 2026-10-12 (`eSIM_MFF2_ref_Infineon_OC2550.pdf`) | **U23 footprint and pad map.** Fig. 2/3 (pp. 15-16) PG-VQFN-8-4 (MFF2) outline and land pattern, Fig. 7 / Table 4 (p. 18) pin table and the exposed-pad note. Preliminary. |
 | Murata Reference Specifications JELF243A_0100K-01 (LQW15AN_80, p.6) and JENF243A-0003AJ-01 (BLM18...SN1, p.1/p.3/p.7-8; copy from a chipdip.ru mirror) | L101 `LQW15AN11NG80D`; FB10 `BLM18SD220SN1D` (9th field of the part number = packaging, D = tape and reel) |
 | Hirose [U.FL] Series Catalog, created 2024-09-18 / modified 2024-10-31, ordering table (PDF p.12) | J10/J11/J13 `U.FL-R-SMT-1(60)` = CL0331-0472-2-60, 4000 pcs/reel. There is no `(10)` code in this catalog. |
-| TI TPD1E0B04 SLVSDG9C (Jun 2025), Packaging Information and Electrical characteristics | D100/D101 `TPD1E0B04DPYR` (X1SON DPY, 10000/reel, Active), CL 0.15 pF typ / 0.18 pF max at 1 MHz, VRWM 3.6 V |
+| TI TPD1E0B04 SLVSDG9C (Jun 2025), Packaging Information and Electrical characteristics | D100/D101 `TPD1E0B04DPYR` (X1SON DPY, 10000/reel, Active), CL 0.15 pF typ / 0.18 pF max at 1 MHz, VRWM 3.6 V, VBRF 6.7 V typ (s5.4, s5.6). Too low for the LTE TX swing: D100 (GNSS) only, not D101 |
 | TI TPS22917 SLVSDW8B (Dec 2021) | DBV pinout. **`-raw` scrambles Figure 6-1** (it reads "1 VOUT 2 QOD..."); `-layout` and Table 6-1 agree on 1 VIN 2 GND 3 ON 4 CT 5 QOD 6 VOUT |
 | TI TPS7A02 SBVS277C (Sep 2022) | DBV pinout (Table 5-1), CIN/COUT, VEN thresholds, orderable TPS7A0228PDBVR (Active) |
 | TI TPD3F303 SLVSAM5A (Apr 2016) | Pin functions, Figure 6 orientation (socket on OUT, controller on IN), orderable TPD3F303DPVR |
@@ -197,8 +197,15 @@ antenna pigtail. HDG *ANT* says a matching network of at least three
 components is typically needed close to the antenna, tuned per design.
 **Place the pi at J10.** For conducted test, J10 itself serves, or move
 R130 to R131 to steer to J13 (DNP). D101 is a DNP ESD footprint (HDG *ANT*
-recommends extra ESD; part = TI TPD1E0B04DPYR, see GNSS below; footprint
-`Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm`). The 0402 RF parts give a smaller
+recommends extra ESD; footprint
+`Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm`). **Do not fit TPD1E0B04DPYR
+at D101** (2026-12-23 review): its VRWM is +/-3.6 V and breakdown 6.7 V typ
+(TI SLVSDG9C s5.4, s5.6), but a 23 dBm (power class 3) LTE TX burst is 4.47 V
+peak into 50 ohm even when matched, and about 6.7 V at VSWR 3:1. The diode
+would conduct or approach snap-back on every burst (leakage, harmonics and
+IMD into the receive bands). If ESD is ever wanted on this line, D101 needs a
+part with working voltage above ~8 V peak and low capacitance; no part is
+chosen. D100 on the receive-only GNSS port is unaffected. The 0402 RF parts give a smaller
 pad discontinuity on a 50-ohm line than 0603.
 
 **GNSS (GPS pin 42).** The pin is 50 ohm and DC grounded. Its line loss
@@ -258,7 +265,10 @@ external GNSS LNA, active high, configured with `AT%XCOEX0`.
 - **D100 / D101 (DNP RF ESD): TI TPD1E0B04DPYR** (SLVSDG9C): X1SON DPY
   1.00 x 0.60 mm (0402 size), Active, 10000/reel; CL 0.15 pF typ, 0.18 pF
   max at 1 MHz, 0 V (the value at 1.6 GHz was not read from the curves);
-  bidirectional, VRWM 3.6 V. On the GNSS port the DNP bias-tee puts about
+  bidirectional, VRWM 3.6 V. **Fit D100 only; D101 (LTE) must not be fitted
+  with this part** -- the 23 dBm LTE TX swing (4.47 V peak matched, ~6.7 V at
+  VSWR 3:1) exceeds VRWM and approaches the 6.7 V typ breakdown (s5.6); see
+  section 4, LTE. On the GNSS port (receive only) the DNP bias-tee puts about
   2.8 V DC on the line (inside VRWM; an active antenna fed above 3.3 V
   is not), and D100 should sit on the J11 side of C123/L101. **Footprint:
   `Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm`** (both D100 and D101, checked in
@@ -369,7 +379,8 @@ stays 2.2k: the BQ25798 /INT sinks it and the nRF9151 only reads it.
 | J10, J11, J13 (DNP) | `U.FL-R-SMT-1(60)` | Hirose U.FL catalog Oct 2024, ordering table p.12 |
 | L101 | `LQW15AN11NG80D` | Murata JELF243A_0100K-01 p.6 |
 | FB10 | `BLM18SD220SN1D` | Murata JENF243A-0003AJ-01 |
-| D100, D101 (DNP) | `TPD1E0B04DPYR` | TI SLVSDG9C |
+| D100 (DNP) | `TPD1E0B04DPYR` | TI SLVSDG9C |
+| D101 (DNP) | `TPD1E0B04DPYR` as placed, **not to be fitted**: VRWM 3.6 V / VBRF 6.7 V typ is below the 23 dBm LTE TX swing (4.47 V peak matched, ~6.7 V at VSWR 3:1). Needs a part with working voltage above ~8 V peak and low C if ESD is wanted; none chosen | TI SLVSDG9C s5.4, s5.6 |
 | U23 (DNP) | empty | no eSIM part selected |
 
 The `Datasheet` links for L101 and FB10 use Murata's product-page pattern

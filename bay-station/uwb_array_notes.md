@@ -34,9 +34,9 @@ identically.
 | 13 | RF2 | 49R9 to GND (R33-R36) | Non-PDoA: "should be grounded with 50 Ω. A 50 Ω PCB trace ... is also required" (Table 2; Fig 32 DW3110 inset R1 49R9). |
 | 18 | RF1 | RF chain, below | "50 Ω single ended ... A 2pF is required on the pin." |
 | 21 | XTI | `UWB_CLKn` (2200pF AC cap on clock_dist) | Table 10 external reference; "external reference overdrive pin" (Table 2). |
-| 22 | XTO | 1pF to GND (C28-C31) | v1.3 pin table (see above). Moved from clock_dist to this sheet so it sits at the pin. |
+| 22 | XTO | 1pF to GND (C28-C31) | v1.3 pin table (see above; v1.3 is not in the datasheets folder). Moved from clock_dist to this sheet so it sits at the pin. |
 | 23/26/29 | VDD2b / VDD3 / VDD1 | `+3V3_An` | 3.3V is inside all three ranges (Table 4). VDD2b (pin 23) has its own 10 uF / 100 nF / 4.7 nF bank per anchor, see Power. |
-| 28 | VDD2a | FB1-FB4 from `+3V3_An` | "F-15 requires isolation with a ferrite from B-15" (Table 2); Fig 32 FB1 = BLM03PG330SN1D. |
+| 28 | VDD2a | FB1-FB4 from `+3V3_An` | "F-15 requires isolation with a ferrite from B-15" (Table 2); Fig 32 FB1 = BLM03PG330SN1D. Footprint `bay_station:Murata_BLM03PG_0201`, pads from Murata JENF243A-0020AC-01 s10-1 (the footprint's own description; 750 mA at 85 °C, far above the 23-29 mA of DS Table 5). |
 | 27 | VTX_D | 220nF to GND (C45/53/61/69) | Decoupling only (Fig 32 C9). |
 | 38 | VIO_D | 100nF to GND (C46/54/62/70) | Decoupling only (Fig 32 C21). |
 | 31 | EXTON | no-connect | Output; nothing on this board needs it (test pad deleted 2026-11-18). |
@@ -131,18 +131,31 @@ RF1 --[C47 2.0pF]--+--[R220 0R]--+-- J20 SMA
   The old `Net-(J2?-In)` pattern now matches nothing and was left in place
   harmlessly. PCB: not yet updated, run Update PCB from Schematic, then place each
   D2x on the J2x centre-pin side of R220 and re-check the RF50 stub length.
-- **0402 on the RF path**, not the repo's 0603: an 0402 pad is close to the
-  ~0.45 mm 50 Ω track width on this stackup, so it can be "embedded into the
-  track (have the same width)" as s7.3 requires. Exact track width comes from
-  the stackup calculator at layout.
-- **SMA:** Linx (TE) **CONSMA020.042-G**, PCB edge-mount SMA jack for 0.042 in
-  (1.07 mm) boards; this board is 1.048 mm (Fig 35 stackup). Linx datasheet
-  DS21264: 0-18 GHz; Table 3, 5-7.125 GHz band: insertion loss 0.23 dB max,
-  VSWR 1.1 max -- that band contains CH5 (6489.6 MHz). Footprint
-  `SMA_Linx_CONSMA020.042-G_EdgeMount_PLACEHOLDER` from DS21264 Fig 2; the
-  centre pad is drawn 1.52 mm wide as the figure shows, which is far wider
-  than the 50 Ω line and needs a tapered launch / ground cut-back sized by EM
-  simulation at 6.5 GHz. PROPOSED.
+- **0402 on the RF path**, not the repo's 0603: the small
+  size keeps the stub and pad step short, but it does not match the track.
+  The adopted stackup (F.Cu to
+  In1 0.2104 mm, Dk 4.4) gives a **0.35 mm** 50 Ω track (`docs/decisions.md`,
+  "50 ohm line"; RF50 netclass in `bay-station.kicad_pro`), so each 0402 pad
+  is about 0.15 mm wider than the line it sits in. DS v1.1 s7.3 wants
+  components "embedded into the track (have the same width)", so there is a
+  small step at every C47/C55/C63/C71 and R220-R223 pad. Its effect at CH5
+  has not been simulated or measured. Either narrow the pad width on those
+  parts with a project footprint copy at layout, or accept the step and let the
+  per-anchor VNA check (`docs/verification-plan.md`, Stage 5) decide. (The 0.3 mm pads of the
+  D20-D23 TVS are narrower than the track, so they are not the concern.)
+  An earlier version of these notes used 0.45 mm, which was the old stackup
+  and would now be about 41 Ω.
+- **SMA:** TE/Linx **CONSMA020.062-G** (0.062 in board; C-CONSMA020.062-G Rev A)
+  replaces the CONSMA020.042-G (0.042 in / 1.07 mm boards), which cannot fit
+  the 1.5544 mm board (`docs/decisions.md`, Resolved, "Bay-station component
+  calls made 2026-12-22"). Linx datasheet DS21264 (read for the .042-G; confirm
+  against C-CONSMA020.062-G): 0-18 GHz; Table 3, 5-7.125 GHz band: insertion
+  loss 0.23 dB max, VSWR 1.1 max -- that band contains CH5 (6489.6 MHz). **The schematic and footprint have not caught
+  up:** J20-J23 still carry value CONSMA020.042-G with
+  `SMA_Linx_CONSMA020.042-G_EdgeMount_PLACEHOLDER` (from DS21264 Fig 2), pending
+  that edit. The placeholder's centre pad is drawn 1.52 mm wide as the figure
+  shows, which is far wider than the 50 Ω line and needs a tapered launch /
+  ground cut-back sized by EM simulation at 6.5 GHz. PROPOSED.
 - **Conducted test:** the SMA is the conducted port. A u.FL/MMCX tap is not
   allowed on this path (rated to 6 GHz).
 
@@ -202,10 +215,9 @@ testpoints.kicad_sch.
   RSTn low) while another drives it high, they fight. On one rail they should
   come up together; the 0R links let one be isolated. Check on the first
   board; if it is a problem, give each anchor its own reset GPIO.
-- **FB1-FB4 footprint left blank.** Murata's BLM03 prefix is the 0201 (0603
-  metric) size by Murata naming; components.csv says 0402. Not resolved from
-  a Murata PDF this pass (the Murata site returned an empty page).
-- **XTO 1pF** is a v1.3 fact not re-read this pass (see top).
+- **XTO 1pF** (C28-C31) is a DW3000 DS v1.3 fact (see top). Only v1.1 is in
+  the datasheets folder and its XTO row does not mention the cap, so it is
+  not checked against any document on file; re-check against v1.3 before fab.
 - **XTI amplitude** sits near the top of the 0.8 V..VDD2 window with the
   buffer at 3.3 V -- see clock_dist_notes.md.
 

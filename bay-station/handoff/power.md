@@ -41,7 +41,7 @@ Branch `worktree-agent-ac7d58e612def7be5`, based on `redesign/nrf9151-host`
   2026-12-23 by the TI BQ25798** (U1, NVDC charger, two ACFET pairs, pack on J500
   with its own BQ27742 gauge, NTC on J501 into TS). `FG_ALRT` became `CHG_INT`
   (P0.27); the old THERM cold-charge sizing is superseded by the TS network
-  (R503/R504, cold cut-off ~1.6 C, hot ~44.8 C). Design and open items:
+  (R503/R504, cold cut-off ~0.5 C typ, -0.7..+1.6 C over comparator tolerance; hot ~44.8 C). Design and open items:
   `bay-station/power_bms_notes.md`. Local test pads: TP415 `+VBAT`, TP416
   `CHG_TS`, TP417 `CHG_REGN`; `+5V_IN` is now `+VBUS_CHG` on TP104.
 
@@ -81,8 +81,8 @@ Header: `Reference/Role,Part,Symbol lib:name,Footprint lib:name,Datasheet URL,No
 **Change** (replace the existing L1 row and the NTC row):
 
 ```csv
-"Power inductor (regulation.kicad_sch, L1)","Coilcraft XFL4020-102MEC, 1.0uH",Device:L (KiCad default),Inductor_SMD:L_Coilcraft_XxL4020 (KiCad default),https://www.coilcraft.com/pdfs/xfl4020.pdf,"Replaces XGL3520-102MEC (no KiCad footprint). Coilcraft Doc 745-1 (rev 03/10/26): DCR 10.80/11.90 mOhm, Isat 4.5 A (10% drop) / 5.1 A (20%), Irms 5.4 A (20 C rise). Above TPS62A02 IHS(OC) 3.4 A max (SLUSEG9E Table 6.5). 1uH/22uF is the '++' pair in Table 8-3. Confidence: high."
-"NTC thermistor (power_bms.kicad_sch, TH500, on_board=no)","Semitec 103AT-2, 10k, B25/85 3435, leaded, bonded to the pack",Device:Thermistor_NTC (KiCad default),n/a (off-board, lead via J501 JST S2B-PH-K),n/a,"Replaces the 2026-11-17 MCP73871 THERM row (TH1, Murata NCP18XH103F03RB, sized from DS20002090E). Feeds BQ25798 TS through R503/R504; cold cut-off ~1.6 C, hot ~44.8 C (B-model estimate). The pack has no under-temperature charge protection, so this NTC is the only cold-charge guard. power_bms_notes.md."
+"Power inductor (regulation.kicad_sch, L1)","Coilcraft XFL4020-102MEC, 1.0uH",Device:L (KiCad default),Inductor_SMD:L_Coilcraft_XxL4020 (KiCad default),https://www.coilcraft.com/pdfs/xfl4020.pdf,"Replaces XGL3520-102MEC (no KiCad footprint). Coilcraft Doc 745-1 (rev 03/10/26): DCR 10.80/11.90 mOhm, Isat 4.5 A (10% drop) / 5.1 A (20%) / 5.4 A (30%), Irms 8.0 A (20 C rise). Above TPS62A02 IHS(OC) 3.4 A max (SLUSEG9E Table 6.5). 1uH/22uF is the '++' pair in Table 8-3. Confidence: high."
+"NTC thermistor (power_bms.kicad_sch, TH500, on_board=no)","Semitec 103AT-2, 10k, B25/85 3435, leaded, bonded to the pack",Device:Thermistor_NTC (KiCad default),n/a (off-board, lead via J501 JST S2B-PH-K),n/a,"Replaces the 2026-11-17 MCP73871 THERM row (TH1, Murata NCP18XH103F03RB, sized from DS20002090E). Feeds BQ25798 TS through R503/R504; cold cut-off ~0.5 C typ (-0.7..+1.6 C over comparator tolerance), hot ~44.8 C (B-model estimate). The pack has no under-temperature charge protection, so this NTC is the only cold-charge guard. power_bms_notes.md."
 ```
 
 **Add:**
@@ -122,8 +122,9 @@ item -- keep its U8-symbol paragraph Open, resolve the rest):
 ```markdown
 - **Li-Ion charging below 0 degC (BQ25798 TS)** -- first resolved 2026-11-17
   for the MCP73871, re-resolved 2026-12-23. The BQ25798 TS network (R503
-  9.31k / R504 590k from REGN with the 103AT-2 NTC) cuts charging at ~1.6 C
-  cold and ~44.8 C hot (B-model estimate; not measured). The GlobTek pack
+  9.31k / R504 590k from REGN with the 103AT-2 NTC) cuts charging at ~0.5 C typ
+  (-0.7..+1.6 C over comparator tolerance) cold and ~44.8 C hot (Semitec-table
+  and B-model estimates; not measured). The GlobTek pack
   has no under-temperature protection, so the NTC must be bonded to the pack.
   JEITA lowers VREG only on the warm side, so firmware tracks pack temperature
   and rewrites VREG/ICHG. See `bay-station/power_bms_notes.md`.
@@ -321,7 +322,7 @@ to J30/J31 pin 1, VOUT to pin 2.
 **6. Charger / TS.** Full step list in `docs/verification-plan.md` Stage 3b.
 Short form: I2C probe 0x6B (and 0x55 with the pack), `/CE` high until firmware
 writes VREG 4.12 V and drives `CHG_EN`, TP416 `CHG_TS` read at room
-temperature, then charging stops with the NTC cooled to ~1.6 C (freeze spray)
+temperature, then charging stops with the NTC cooled to ~0.5 C typ (-0.7..+1.6 C; freeze spray)
 and warmed to ~44.8 C.
 
 **7. Debug.** J3: J-Link connects to the nRF9151 (allow 100-500 ms after

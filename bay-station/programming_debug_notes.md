@@ -25,11 +25,11 @@ readable. Nets follow `docs/net-contract.md` Sec 5-6.
 
 | Ref | Part | Footprint | Nets / notes |
 |---|---|---|---|
-| J3 | ARM Cortex 10-pin 1.27 mm (Samtec FTSH-105 style) | `Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical` | **nRF9151.** 1 `+3V3` (VTref = nRF9151 `VDD_GPIO`), 2 `SWDIO_MCU`, 4 `SWDCLK_MCU`, 10 -> `RST_MCU_DBG` -> R313 -> `RESET_MCU_N`, 3/5/9 GND, 6/7/8 NC. Existing part, re-wired. |
+| J3 | ARM Cortex 10-pin 1.27 mm (Samtec FTSH-105 style), **no MPN** | `Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical` | **nRF9151.** 1 `+3V3` (VTref = nRF9151 `VDD_GPIO`), 2 `SWDIO_MCU`, 4 `SWDCLK_MCU`, 10 -> `RST_MCU_DBG` -> R313 -> `RESET_MCU_N`, 3/5/9 GND, 6/7/8 NC. Existing part, re-wired. |
 | J34 | Tag-Connect TC2030-NL pads, **DNP** | `Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical` | nRF9151 alternate: 1 `+3V3`, 2 `SWDIO_MCU`, 3 `RST_MCU_DBG`, 4 `SWDCLK_MCU`, 5 GND, 6 NC. "NL" = no-legs footprint (no retaining-clip holes). |
 | R313 | 1k 0603 | R_0603 | Series between every nRF9151 reset source (J3.10, J34.3, SW2) and `RESET_MCU_N`. |
 | SW2 | Omron B3U-1000P | `Button_Switch_SMD:SW_SPST_B3U-1000P` | nRF9151 reset: `RST_MCU_DBG` to GND. **Footprint gap closed** (decisions.md Open). |
-| J32 | ARM Cortex 10-pin 1.27 mm | as J3 | **BT840.** 1 `+3V3`, 2 `SWDIO_BLE`, 4 `SWDCLK_BLE`, 10 `RESET_BLE_N`, 3/5/9 GND, 6/7/8 NC. |
+| J32 | ARM Cortex 10-pin 1.27 mm, **no MPN** | as J3 | **BT840.** 1 `+3V3`, 2 `SWDIO_BLE`, 4 `SWDCLK_BLE`, 10 `RESET_BLE_N`, 3/5/9 GND, 6/7/8 NC. |
 | J35 | TC2030-NL pads, **DNP** | as J34 | BT840 alternate, same pin map with `*_BLE` nets and `RESET_BLE_N`. |
 | SW11 | Omron B3U-1000P | as SW2 | BT840 reset: `RESET_BLE_N` to GND. |
 | J33 | 1x4 2.54 mm header | `Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical` | Debug UART: 1 GND, 2 `DBG_UART_TX` (nRF9151 TX -> cable RXD), 3 `DBG_UART_RX` (cable TXD -> nRF9151 RX), 4 `DBG_VREF`. |
@@ -56,9 +56,10 @@ tool and the pin, limits leakage caused by the tool's higher I/O voltage
 < 0.66 V (0.3 x 2.2 V).
 
 Here: R313 = 1k on this sheet; low level = 2.2 V x 1k/(13k + 1k) = 0.16 V.
-**The bypass capacitor must be at the nRF9151 pin on
-`connectivity.kicad_sch`** (value per Nordic's reference schematic), and
-nothing anywhere may pull `RESET_MCU_N` up -- that includes test-point
+The bypass capacitor is **C110 100 nF on
+`connectivity.kicad_sch`, at U20 pin 9** (= HDG Schematic design BOM C8,
+0.1 uF; the netlist's `RESET_MCU_N` node is C110, R313, TP162, U20.9). It must
+stay at the pin, and nothing anywhere may pull `RESET_MCU_N` up -- that includes test-point
 fixtures and any "helpful" 10k on another sheet. Do not add a second 1k at
 the pin: two in series still work (2k -> 0.29 V) but it is redundant.
 
@@ -97,16 +98,27 @@ power block).
 
 ## Open items
 
-- nRF9151 nRESET bypass-capacitor value and placement: connectivity sheet.
 - nRF52840 PSELRESET / internal pull-up: verify against the nRF52840 PS.
-- Cortex header part number (a Samtec FTSH-105-series part, the style the
-  Tag-Connect datasheet names, or a keyed equivalent) to be picked and
-  verified at BOM time; the KiCad footprint is the
-  unshrouded THT 2x05.
+- **Cortex headers J3 and J32 can be plugged in rotated 180 degrees, and no
+  programming header has an MPN.** The footprint is the unshrouded THT
+  `PinHeader_2x05_P1.27mm_Vertical` (pin 7 present, only a silkscreen/symbol
+  "KEY"), and a Cortex cable is keyed by the shroud, not by the pins. Plugged
+  backwards it swaps VTref/GND and SWDIO/GND on a 3.3 V rail. J3, J32, J33,
+  J34 and J35 all have no MPN property (SW2, SW11, SW12 do: B3U-1000P). The
+  fix is a shrouded, keyed 2x05 1.27 mm header with its own land pattern,
+  chosen and datasheet-checked at BOM time; no MPN is named here because none
+  has been verified. The only header datasheet in the repo is
+  `FTSH-SMT-catalog.pdf` (surface-mount, shrouded, optional -K key), which is
+  not the THT footprint on the board.
+- (Closed 2026-12-23: nRF9151 nRESET bypass, C110 100 nF at U20.9, see "nRF9151
+  reset" above.)
 
 ## History: ESP32-S3-WROOM-1 boot-strapping, buttons, and flashing interface -- HISTORICAL
 
 > **All of the circuitry in this section has been deleted from the schematic.**
+> Every reference designator below (R18-R24, C23, SW1, SW2, J3) is an **old
+> ESP32-era part, not today's**: today's J3 is the nRF9151 SWD header and
+> today's SW2 is the nRF9151 reset button (see "Parts" above).
 > The BT840 programs over SWD, so the boot straps, the EN RC delay, the BOOT
 > button and the data-capable USB-C are all gone -- which also resolved the
 > two-USB-C open item. (The BT840-era sheet that replaced it was itself
@@ -129,10 +141,10 @@ Configuration of Strapping Pins":
 
 #### Buttons
 
-- **SW1 (BOOT):** momentary switch from GPIO0 to GND. Pulling GPIO0 low at
+- **SW1 (BOOT; old ESP32-era part):** momentary switch from GPIO0 to GND. Pulling GPIO0 low at
   reset enters Joint Download Boot mode (Table 4-3) for flashing -- standard
   practice on essentially every ESP32-S3 dev/breakout board.
-- **SW2 (RESET):** momentary switch from EN to GND, alongside the R22/C23 RC
+- **SW2 (RESET; old ESP32-era SW2, not today's nRF9151 reset):** momentary switch from EN to GND, alongside the R22/C23 RC
   delay -- standard manual-reset practice.
 
 Both use KiCad's default `Switch:SW_Push` (a real, generic, 2-pin part already
@@ -171,14 +183,14 @@ a **second, dedicated data-capable USB-C receptacle**:
 
 | Ref | Part | Notes |
 |---|---|---|
-| J3 | `Connector:USB_C_Receptacle_USB2.0_14P` | Real KiCad-default part with D+/D- pins (A6/A7/B6/B7). Intended to carry U3's native USB (D+/D- to U3 pins 14/13) for programming/debug. |
-| R23 | 5.1k, J3 CC1 to GND | Standard USB-C UFP-device pulldown, matching the identical R6/R7 convention already used for J2 on `power_bms.kicad_sch`. |
-| R24 | 5.1k, J3 CC2 to GND | See R23. |
+| old J3 (ESP32 era; not today's SWD header) | `Connector:USB_C_Receptacle_USB2.0_14P` | Real KiCad-default part with D+/D- pins (A6/A7/B6/B7). Intended to carry U3's native USB (D+/D- to U3 pins 14/13) for programming/debug. |
+| R23 | 5.1k, old J3 CC1 to GND | Standard USB-C UFP-device pulldown, matching the identical R6/R7 convention already used for J2 on `power_bms.kicad_sch`. |
+| R24 | 5.1k, old J3 CC2 to GND | See R23. |
 
 **Open concern, flagged rather than fixed:** this leaves the board with *two*
-USB-C connectors (J2 for power-only, J3 for programming/debug) instead of one
+USB-C connectors (J2 for power-only, old J3 for programming/debug) instead of one
 combined connector. A future hardware revision could swap J2 for a
 power+data-capable USB-C receptacle (e.g.
 `Connector:USB_C_Receptacle_USB2.0_16P`) to consolidate to a single connector
-and drop J3/R23/R24 entirely -- not done here since `power_bms.kicad_sch`
+and drop old J3/R23/R24 entirely -- not done here since `power_bms.kicad_sch`
 cannot be touched in this pass.

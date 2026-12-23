@@ -70,7 +70,7 @@
 	 * shell reads levels; drivers can take them over later. */
 	sensor_irqs: sensor-irqs {
 		compatible = "uwbrl,gpio-set";
-		gpios = <&gpio0 PIN_MAG_INT GPIO_ACTIVE_HIGH>,   /* MAG_INT (IIS2MDC INT/DRDY) */
+		gpios = <&gpio0 PIN_MAG_INT (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>, /* MAG_INT (IIS2MDC INT/DRDY: high-Z until CFG_REG_C is written, DocID030986 Table 2; no external pull) */
 			<&gpio0 PIN_ACC_INT1 GPIO_ACTIVE_HIGH>,  /* ACC_INT1 */
 			<&gpio0 PIN_ACC_INT2 GPIO_ACTIVE_HIGH>,  /* ACC_INT2 */
 			<&gpio0 PIN_CHG_INT GPIO_ACTIVE_LOW>;    /* CHG_INT (BQ25798 /INT; R39 pull-up is external) */

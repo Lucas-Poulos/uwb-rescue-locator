@@ -20,6 +20,32 @@ in the schematic, and the U30/Vc/RPT1490LN text below still describes the part
 being replaced; rewrite it when the symbol and footprint are placed. What
 does carry over is the Table 10 requirement and the verification below.
 
+**The swap is a new symbol, not a footprint change (design review, 2026-12-23).**
+The TG2520CEN is a 4-pad part; per its datasheet (Epson TG3225_2520CEN_EN
+Ver 2.00, s3-1 pin table) pin 1 = Vc on the VC-TCXO type but **N.C. on the TCXO
+type**, 2 = GND, **3 = OUT, 4 = VCC**, and Epson says not to connect the N.C.
+pin to anything. The current U30 symbol is the RPT1490LN's (1 Vc, 2/3 GND, 4
+OUT, 5 DNC, 6 VCC). Putting the TG footprint under it would land VCC on the
+`TCXO_RF` output net, OUT on GND and the 1.49 V Vc bias on the N.C. pad. So:
+
+- replace U30 with a 4-pin symbol (1 no-connect flag, 2 GND, 3 OUT ->
+  `TCXO_RF`, 4 VCC -> `+3V3_TCXO`) with the TG2520CEN footprint (s3-2 soldering
+  pattern);
+- **delete** the Vc divider R227/R228, C215, test pad TP530 and net `TCXO_VC`,
+  and the sheet text blocks that still describe the 14.5 x 9.5 mm part;
+- **unverified:** that the ordering suffix "-KFGNNMB" is the no-Vc TCXO type.
+  The PDF on file has no ordering-code table. If it were a VC-TCXO code, pin 1
+  would need a control voltage (Vc rows of the s1-2 operating conditions) and a
+  floating pin would be wrong. Confirm with Epson's part-number decoder or a distributor listing
+  before ordering.
+
+Epson's usage precautions (notes 9, 10 and 13) also bear on the R225 "bead
+option" under Supplies below: a filter in series with the supply "may cause the
+oscillator to not operate properly", so keep R225 as 0R unless a bead is
+verified to oscillate; and the lid is tied to GND and no signal, supply or GND
+copper may run under the part on any layer, including the back. Check both at
+layout.
+
 ## Requirement (DW3000 Datasheet v1.1, Table 10, "External Reference")
 
 | Parameter | Limit |
@@ -88,10 +114,21 @@ TI datasheet SNAS791D (Dec 2019, rev. Feb 2022):
 - At 3.3 V: **output-output skew 25 ps typ / 50 ps max**, part-to-part 250 ps,
   propagation 1.5-2 ns, ROUT 50 Ω, additive jitter 8 fs typ (12 k-20 MHz),
   **ODC 45-55 % with 50 % input**, VOH ≥ 2.8 V / VOL ≤ 0.2 V @ 1 mA.
-- CLKIN is LVCMOS, 3.3 V tolerant at every VDD, VIH 0.7 x VDD, slew ≥ 0.1 V/ns.
-  The RPT1490LN's 1-2 ns edges are ~1.3-2.6 V/ns.
-- Phase noise: Fig 10-2 (source) vs Fig 10-3 (3.3 V output) at 156.25 MHz
-  show no measurable close-in degradation (~-141 @ 1 kHz, ~-151 @ 10 kHz on
+- CLKIN is LVCMOS, 3.3 V tolerant at every VDD, VIH 0.7 x VDD, input slew
+  ≥ 0.1 V/ns (20-80 %, s7.5). The TG2520CEN's rise/fall time is up to **8.0 ns**
+  (10-90 %, standard; 6.5 ns option; its datasheet s1-4), so about 3.3 V x 0.8 / 8 ns
+  = 0.33 V/ns at worst: the minimum is met with roughly 3x margin. (The RPT1490LN
+  this block was first written for had 1-2 ns edges, ~1.3-2.6 V/ns.)
+- **Slew and jitter:** TI's additive jitter (8 fs typ, 20 fs max at 3.3 V, 12 kHz-20 MHz)
+  is specified at fIN = 156.25 MHz and **2 V/ns** input slew, about 6x faster than
+  the TG2520CEN edges, and a slower edge converts more input and supply noise into
+  jitter. So the "no measurable close-in degradation" statement below (Fig 10-2 /
+  10-3, a fast low-noise source) does not carry over to this TCXO. The TCXO is
+  also only about 4 dB inside Table 10 (see first-article verification), so the
+  phase-noise measurement at the XTI pins is what closes this; nothing in the
+  datasheets does. Do not add capacitance on `TCXO_OUT` (slows the edge further).
+- Phase noise: Fig 10-2 (source) vs Fig 10-3 (3.3 V output) at 156.25 MHz,
+  fast low-noise source (see Slew and jitter above), show no measurable close-in degradation (~-141 @ 1 kHz, ~-151 @ 10 kHz on
   both). The 1.8 V curve (Fig 10-5) shows a close-in hump -- **run it at 3.3 V**.
 - 1G pulled up (R229 10k): outputs always on.
 
@@ -136,8 +173,13 @@ must stay equal.** Put R231-R234 at the buffer pins and C24-C27 at each XTI.
   temperature.
 - Clock test pads (TP5 and TP6 on testpoints; TP7-TP9 and R404-R406 deleted
   2026-11-18) sit behind DNP 0R links R402/R403, so the only thing on the
-  trace is an unfitted 0402 pad. CLK0 therefore carries one such pad that
-  CLK1-CLK3 do not: length-match with it included.
+  trace is an unfitted 0402 pad. CLK0 therefore carries more than CLK1-CLK3:
+  on the A0 XTI net (`UWB_CLK0`) the netlist shows three DNP stubs, **R403**
+  (probe link), **C209** (0402, A0 fallback-crystal load cap) and **Y1 pad 3**
+  (2016 fallback crystal, `uwb_array_notes.md`, "A0 fallback crystal"), besides
+  C24 and U4 pin 21. Keep all three tight to U4 pin 21 and length-match with
+  them included. The offset is fixed and calibrates out, but A0 is one of the
+  four TDoA-critical arms, so these pads are not free.
 
 ## Bring-up tests for this sheet
 

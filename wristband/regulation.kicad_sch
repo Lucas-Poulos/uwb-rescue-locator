@@ -850,7 +850,7 @@
 		)
 		(uuid "6c61b35f-9e54-4b00-a6d8-1dae80945280")
 	)
-	(text "which was the board's largest standby draw. 200mA, 45mA used."
+	(text "which was the board's largest standby draw. 200mA, ~96mA peak used."
 		(exclude_from_sim no)
 		(at 103.378 72.644 0)
 		(effects

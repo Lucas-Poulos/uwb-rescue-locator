@@ -168,6 +168,23 @@ CIN (4.7uF) and COUT (4.7uF) match the datasheet's own page-1 "500mA Li-Ion
 Battery Charger" typical application circuit exactly (both shown as 4.7uF
 ceramic in that figure) -- not guessed values.
 
+### No power path: charging versus system load (2026-12-23)
+
+The MCP73831 has no power path. The load (U5 LDO, then the DWM3001C and
+U6) sits on the same `VBAT` node the charger regulates, and the charger
+judges termination on the current it supplies, so a load adds to what it sees
+(DS20001984H s4.7). Option AC (Product Identification System) gives IPREG 10 %,
+ITERM 7.5 % (5.6-9.4 %) and VPTH 66.5 % of IREG / VREG. At IREG = 147 mA that is
+ITERM about 8-14 mA and pre-charge about 11-18 mA (7.5-12.5 %) below
+2.79 V. Any load above ITERM while on USB means the cycle never terminates:
+D2 stays lit and the cell is held at 4.2 V, and the part has no safety timer.
+On a flat cell the charger delivers only ~15 mA in total, less than the 18 mA
+the DWM3001C draws in CH5 idle (DWM3001C DS Rev B Table 5), so a firmware that
+starts UWB on boot can keep the pack in pre-charge. Firmware must hold the
+load low while charging and must not start UWB from a flat cell
+(`firmware/firmware-pinout-and-scope.md`). A power-path charger would remove
+the constraint; the project has not chosen one.
+
 ### C2/C3 capacitor choice (2026-12-23)
 
 C2 and C3 are Murata **GRM188R61C475KE11** (4.7uF, 16V, X5R, 0603, +/-10%).

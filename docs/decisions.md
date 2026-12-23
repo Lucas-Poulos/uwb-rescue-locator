@@ -29,10 +29,12 @@ Raised by the five sheet/firmware handoffs (`bay-station/handoff/*.md`,
   "Footprints from vendor sources").
 - ~~U3 (BT840) footprint is still missing~~ -- **resolved 2026-11-18**, from
   Fanstel's own Eagle library (same section).
-- **UWB SMA launch needs EM simulation.** The CONSMA020.042-G footprint is a
+- **UWB SMA launch needs EM simulation.** The SMA footprint is a
   PLACEHOLDER and its 1.52 mm centre pad is far wider than the 50 ohm line;
   the taper / ground cut-back at 6.5 GHz has to be designed, not guessed. The
-  connector is rated for 1.07 mm boards and this one is 1.048 mm.
+  connector is now CONSMA020.062-G for the 1.5544 mm board (Resolved, "Bay-station
+  component calls made 2026-12-22"); the schematic J20-J23 still carry the
+  .042-G placeholder until that edit is made.
   `uwb_array_notes.md`, RF front end.
 - **DW3210 has NO exposed pad (found 2026-11-18; footprint fixed, land pattern still a placeholder).**
   The EP net question is closed by there being nothing to connect. Qorvo
@@ -59,12 +61,13 @@ Raised by the five sheet/firmware handoffs (`bay-station/handoff/*.md`,
   (Figure 38 is a package drawing, not a land pattern), and the Figure 35
   copper keep-out under the body, which is a layout rule, not part of the
   footprint. The Figure 35 photo was read by eye at 250 dpi, not measured.
-- **FB1-FB4 (BLM03PG330SN1D): footprint assigned, land pattern unverified.**
-  Case size is 0201 inch / 0603 metric (0.6 x 0.3 x 0.3 mm), assigned the
-  stock `Inductor_SMD:L_0201_0603Metric` on 2026-11-18, but the Murata PDF
-  (ENFA0020) could not be fetched -- murata.com served a maintenance page and
-  Mouser/alldatasheet/DigiKey refused automated fetches -- so Murata's own
-  land-dimension table for BLM03PG was not read. Check it before layout.
+- **FB1-FB4 (BLM03PG330SN1D): project footprint from Murata's land pattern.**
+  Case size is 0201 inch / 0603 metric (0.6 x 0.3 x 0.3 mm). The stock
+  `Inductor_SMD:L_0201_0603Metric` pads exceeded Murata's BLM03PG land
+  pattern, so the project footprint `bay_station:Murata_BLM03PG_0201` replaced
+  it on 2026-12-22, with the land pattern of Murata JENF243A-0020AC-01 s10-1
+  (`bay-station/libs/components.csv`). The ENFA0020 PDF itself was never
+  fetched; the pads follow the JENF drawing.
 - **TCXO: part chosen 2026-12-22 (Epson TG2520CEN), phase noise unproven -- first-article
   measurement required (review W8, 2026-12-23).** The Rakon RPT1490LN had no catalogue ordering
   code for 38.4 MHz (one distributor listed E8246LF, zero stock, RFQ) and is 14.5 x 9.5 x 6 mm; its
@@ -76,6 +79,10 @@ Raised by the five sheet/firmware handoffs (`bay-station/handoff/*.md`,
   limit. **Not closed until measured**: phase noise at the DW3210 XTI pins and duty cycle on
   **>= 3-5 boards** (one unit proves nothing about the typical-vs-limit gap), pass/fail against the
   DW3000 clock-input requirements -- procedure in `verification-plan.md`, Stage 5, "TCXO first-article".
+  The swap needs a **new 4-pin symbol and deletion of the Vc divider (R227/R228/C215, TP530,
+  `TCXO_VC`), not just a footprint change** (a footprint-only swap would put VCC on the output net;
+  detail in `bay-station/clock_dist_notes.md`, top). Whether the "-KFGNNMB" suffix is the no-Vc
+  type is unverified there.
   If it fails, the fallbacks are the other 38.4 MHz candidates read in 2026-11: Epson TG2016SLN
   (-133 typ at 1 kHz, clipped sine, needs the LMK00105-style universal-input buffer in
   `clock_dist_notes.md`), RFM XTC4000 (-130 max, 2 dB short of Table 10, 2.8 V only) and a Rakon quote.
@@ -185,7 +192,8 @@ Raised by the five sheet/firmware handoffs (`bay-station/handoff/*.md`,
   (unverified, DNP part). Replace with manufacturer copies before ordering.
 - **RF small parts not chosen:** the active-antenna bias-tee values
   (R122/L100/C122, estimates) and the L101 8.2 nH LQW MPN. (The ESD diodes are chosen:
-  TPD1E0B04DPYR, DNP D100/D101 on the LTE/GNSS inputs and fitted D20-D23 on the UWB SMAs.)
+  TPD1E0B04DPYR, DNP D100 on the GNSS input and fitted D20-D23 on the UWB SMAs; D101 on the LTE
+  line must not be fitted, see "Schematic review rev4 (2026-12-23)" in Resolved.)
 - **Mounting holes: ground or not.** H1-H4 are NPTH with no net. Recommended
   on the mechanical sheet: plated `MountingHole_3.2mm_M3_Pad_Via` to GND,
   optionally through a 0R per hole to break a ground loop through a metal
@@ -559,6 +567,18 @@ not settle:
 
 ## Resolved
 
+### Schematic review rev4 (2026-12-23)
+
+- **No blockers on either board.** What it found is below; details live in the notes files, not here.
+  - **D101 (TPD1E0B04, DNP) must not be fitted on the LTE antenna line.** Its VRWM is 3.6 V against the
+    swing of a 23 dBm TX, so it would clamp the transmit signal. If ESD is wanted there, the part needs
+    a working voltage above that swing. `bay-station/connectivity_notes.md` section 4.
+  - **The BQ25798 fast-charge safety timer has to be handled by firmware.** The longest setting is 24 h
+    (x2 when the timer runs at half rate in input-current regulation), while a 15 Ah pack filling at
+    about 500 mA in needs about 70 h. `bay-station/power_bms_notes.md`; SLUSDV2C s7.3.9.4, Table 7-24.
+  - **The TCXO swap is not drawn yet (still Open).** It needs a new 4-pin symbol and deletion of the Vc
+    divider and `TCXO_VC` net. `bay-station/clock_dist_notes.md`.
+
 ### W1 closed by a firmware cut-off, not the U40 EN divider (2026-12-23)
 
 - **Why the divider re-pick was dropped.** W1 asked to raise U40's EN off point from 2.91 V to about
@@ -599,7 +619,7 @@ not settle:
   and TP415-TP417 are kept. Parts and values: `bay-station/libs/components.csv`.
   - **Programming resistors.** R500 3.0k sets 1S and 1.5 MHz (Table 7-1). R501/R502 255k/105k divide
     REGN into ILIM_HIZ: V = 1 V + 0.8 Ohm x I, so 500 mA at REGN 4.8 V (427-646 mA over REGN 4.6-5.2 V).
-    R503/R504 9.31k/590k bias TS with the 103AT-2 (cold cut-off about 1.6 C, hot about 44.8 C). R505 100R
+    R503/R504 9.31k/590k bias TS with the 103AT-2 (cold cut-off about 0.5 C typ (-0.7..+1.6 C over the BQ25798 T1 comparator tolerance, SLUSDV2C Table 6.5), hot about 44.8 C). R505 100R
     takes BATP to the pack +.
 - **`/CE` fail-safe.** R506 pulls /CE to REGN (charging disabled by default); Q502, gated by `CHG_EN`
   through a 100k pull-down (R507), pulls it low. CHG_EN high allows charging (EN_CHG=1 in REG0F is also
@@ -1051,11 +1071,12 @@ from SnapEDA / SnapMagic / Ultra Librarian / Flux was used.
   as two 0.55 mm apertures. The old placeholder had pin 8 as just another
   0.9 mm land. TI's "Example Board Layout" is itself an example, not a
   mandate, but it is TI's. Footprint `TI_DLA0010A_VSON-HR-10_2x3mm_P0.5mm`.
-- **FB1-FB4 (BLM03PG330SN1D) -- case size resolved, land pattern not.** 0201
+- **FB1-FB4 (BLM03PG330SN1D) -- case size resolved 2026-11-18; land pattern resolved 2026-12-22.** 0201
   inch (0603 metric), 0.6 x 0.3 x 0.3 mm, per Murata's naming and every
   distributor listing seen (DigiKey: "0201 (0603 Metric)"; TTI/SnapEDA
-  dimensions agree). Assigned stock `Inductor_SMD:L_0201_0603Metric`. The
-  Murata PDF could not be fetched, hence the Open item above.
+  dimensions agree). Assigned stock `Inductor_SMD:L_0201_0603Metric` on
+  2026-11-18; replaced 2026-12-22 by `bay_station:Murata_BLM03PG_0201` with
+  Murata's own land pattern (JENF243A-0020AC-01 s10-1), see the Open entry.
 
 ### nRF9151 host redesign (2026-11-17)
 

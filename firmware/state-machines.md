@@ -188,9 +188,9 @@ FINAL timeouts, partial records, records dropped at the link queue.
 This region is safety logic: the hardware makes "off" the default
 (`firmware-pinout-and-scope.md`, "Charger bring-up and safety requirements").
 Pack limits (GlobTek spec Rev A4): CV 4.125 V max, 4.000 V below 5 C and above
-35 C; CC 1.125 A below 10 C, 3.0 A from 10 to 45 C; termination 0.75 A; no
+35 C; CC 1.125 A below 10 C, 3.0 A from 10 to 45 C; termination 0.75 A (programmed as 0.76 A, the nearest 40 mA step); no
 under-temperature protection in the pack. The TS network cuts charging in
-hardware at about 0.5-1.6 C cold and 44.8-45.3 C hot (`../bay-station/power_bms_notes.md`).
+hardware at about 0.5 C typ (-0.7..+1.6 C over comparator tolerance) cold and 44.8-45.3 C hot (`../bay-station/power_bms_notes.md`).
 
 ```mermaid
 stateDiagram-v2
@@ -213,6 +213,7 @@ stateDiagram-v2
     DONE --> CHARGING: recharge started (chip-driven)
     CHARGING --> NO_INPUT: PG_STAT = 0
     DONE --> NO_INPUT: PG_STAT = 0
+    CHARGING --> CONFIGURE: CHG_TMR_STAT, toggle EN_CHG to restart the timer
     CHARGING --> CHG_FAULT: fault flag
     CHG_FAULT --> SAFE_OFF: backoff timer / input replugged
     CHARGING --> SAFE_OFF: WD_STAT set (registers reset)
@@ -225,8 +226,8 @@ stateDiagram-v2
 | `UNAVAILABLE` | LOW | Report `CHG_UNAVAILABLE`; retry every **TBD** (start 30 s) |
 | `NO_INPUT` | LOW | On battery. Set TS_ADC_DIS so the ADC keeps working down to VBAT 2.9 V; watch VSYS_ADC and post `EV_BATT_CRITICAL` / `EV_POWER_RESTORED` (1.2); read gauge SOC for STATUS (no more than 2 reads/s) |
 | `NO_PACK` | LOW | Running from the input with no pack: never enable charging |
-| `CONFIGURE` | LOW | In order: STOP_WD_CHG (REG09 bit 5); VREG and ICHG for the temperature band; ITERM 0.75 A; IINDPM 500 mA; clear AUTO_INDET_EN; on the barrel input, clear EN_EXTILIM (REG14 bit 1) and then raise IINDPM. **Read every register back.** All offsets from SLUSDV2C Table 7-12, as already used in `bringup_shell.c` |
-| `CHARGING` | **HIGH** (EN_CHG = 1) | Kick the BQ25798 watchdog (REG10 WD_RST) every **10 s** (its timeout is 40 s); re-read temperature every **TBD** (start 10 s); kick the nRF9151 watchdog from this same loop, so a hung MCU drops `CHG_EN` through reset |
+| `CONFIGURE` | LOW | In order: STOP_WD_CHG (REG09 bit 5); VREG and ICHG for the temperature band; ITERM 0.76 A; IINDPM 500 mA; CHG_TMR 24 h (REG0E; EN_CHG_TMR and TMR2X_EN left at POR 1); clear AUTO_INDET_EN; on the barrel input, clear EN_EXTILIM (REG14 bit 1) and then raise IINDPM. **Read every register back.** All offsets from SLUSDV2C Table 7-12, as already used in `bringup_shell.c` |
+| `CHARGING` | **HIGH** (EN_CHG = 1) | Kick the BQ25798 watchdog (REG10 WD_RST) every **10 s** (its timeout is 40 s); re-read temperature every **TBD** (start 10 s); kick the nRF9151 watchdog from this same loop, so a hung MCU drops `CHG_EN` through reset. On INT, read `CHG_TMR_STAT` (REG1E bit 3): if set, the fast-charge timer has expired and charging has stopped, so go through `CONFIGURE` (EN_CHG low, then high again restarts the timer; 24 h x 2 in IINDPM is still shorter than a ~70 h USB fill, SLUSDV2C s7.3.9.4) |
 | `TEMP_HOLD` | LOW | Input present, pack too cold or hot; re-check temperature every 10 s |
 | `DONE` | HIGH | Charge terminated; the chip handles recharge itself; keep kicking the watchdog |
 | `CHG_FAULT` | LOW | Log the fault flags; retry after backoff (**TBD**, start 60 s) or on input replug |
@@ -236,7 +237,7 @@ the BQ25798's JEITA only lowers VREG on the warm side:
 
 | Pack temperature | VREG | ICHG | Notes |
 |---|---|---|---|
-| below hardware cold cut-off (~0.5-1.6 C) | -- | -- | TS stops charging in hardware; firmware is in `TEMP_HOLD` |
+| below hardware cold cut-off (~0.5 C typ, -0.7..+1.6 C) | -- | -- | TS stops charging in hardware; firmware is in `TEMP_HOLD` |
 | up to 5 C | 4.00 V | 1.125 A | |
 | 5 to 10 C | 4.12 V | 1.125 A | |
 | 10 to 35 C | 4.12 V | 3.0 A | Input limit caps the real current far lower on USB (500 mA IINDPM) |

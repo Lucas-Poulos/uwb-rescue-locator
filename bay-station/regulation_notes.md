@@ -141,12 +141,18 @@ Implementation (U8 EN, net `EN_3V3`):
   tau = 220 ms. (It was 1 uF, tau 100 ms, until the 2026-12-23 design review
   W2: with the 0.16 V start below, the low-threshold corner came out under 6 ms
   at -25 % RC; see the delay bullet.)
-- **R304 4.7k** from U40 PG to `EN_3V3`. While U40 PG is low, EN_3V3 =
-  3.588 x 4.7/104.7 = 0.16 V, under U8's 0.4 V falling threshold
-  (SLUSEG9E Table 6.5). Discharge current into PG <= 0.76 mA, inside its
-  1 mA rating (SLVSEU9D Sec 9.3.10).
-- When U40 reaches 95% of VOUT, PG releases and EN_3V3 charges **from 0.16 V,
-  not from 0 V**: t = tau x ln((3.588 - 0.16)/(3.588 - Vth)). SLUSEG9E Table
+- **R304 4.7k** from U40 PG to `EN_3V3`. While U40 PG is low, EN_3V3 is
+  0.16 V if PG pulled to exactly 0 V (3.588 x 4.7/104.7), but PG is an
+  open-drain output with VPG,Low up to **0.4 V at 1 mA** (SLVSEU9D s8.5), so the
+  worst case is about 0.4 + 3.19 x 4.7/104.7 = **0.54 V**, above U8's 0.4 V
+  EN falling level (SLUSEG9E s6.5, a MAX with no MIN given). The steady
+  sink is only ~30 uA, far below the 1 mA test point, so typical is
+  well below 0.54 V; accepted for now, **measure TP404 while PG is low at
+  first power-up** (`docs/verification-plan.md`). When PG first falls, C303
+  discharges through R304 at up to 0.76 mA, inside the 1 mA PG rating
+  (SLVSEU9D s9.3.10).
+- When U40 reaches 95% of VOUT, PG releases and EN_3V3 charges **from about
+  0.16 V (typical), not from 0 V**: t = tau x ln((3.588 - 0.16)/(3.588 - Vth)). SLUSEG9E Table
   6.5 gives VEN rising only as **1.2 V in the MIN column** and falling as
   **0.4 V in the MAX column**, so the rising threshold is bounded 0.4-1.2 V,
   not known. With C303 = 2.2 uF (tau 220 ms): **15.9 ms** (Vth 0.4 V) to
@@ -223,7 +229,7 @@ load-side net because the only `power_out` pin is behind the link.
 | Ref | Part | Value | Notes |
 |---|---|---|---|
 | U8 | TPS62A02PDDCR | -- | SOT-23-6, pins 1 EN, 2 GND, 3 SW, 4 VIN, 5 PG, 6 FB (Table 5-1). VIN on `+VSYS`; EN on `EN_3V3` (Sec 4); PG on `PG_3V3`. |
-| L1 | Coilcraft XFL4020-102MEC | 1.0 uH | **Footprint now assigned** (`Inductor_SMD:L_Coilcraft_XxL4020`). DCR 10.8/11.9 mOhm, Isat 4.5 A (10%), Irms 5.4 A (745-1) -- above the TPS62A02 3.4 A max high-side limit (Table 6.5). Replaces the footprint-less XGL3520-102MEC. Same 1 uH / 22 uF "++" pair from Table 8-3. |
+| L1 | Coilcraft XFL4020-102MEC | 1.0 uH | **Footprint now assigned** (`Inductor_SMD:L_Coilcraft_XxL4020`). DCR 10.8/11.9 mOhm, Isat 4.5 A (10%) / 5.1 A (20%) / 5.4 A (30%), Irms 8.0 A (20 C rise) (745-1) -- above the TPS62A02 3.4 A max high-side limit (Table 6.5). Replaces the footprint-less XGL3520-102MEC. Same 1 uH / 22 uF "++" pair from Table 8-3. |
 | C20 | 4.7 uF 0805 X7R | -- | VIN (Table 8-2). |
 | C21 | 22 uF 0805 X7R | -- | Output (Table 8-2/8-3). |
 | C22 | 120 pF, **DNP** | -- | Feedforward across R8. **Bug fixed:** it was wired `+3V3`-to-GND, contradicting its own description. TI's 120 pF is for the 1.8 V example; at 3.3 V (R1 = 453k) the zero is at 2.9 kHz, unverified -- fit only after measuring PSM ripple. Table 8-3 note 4: requires Cout >= 22 uF (met). |

@@ -838,7 +838,7 @@
 		)
 		(uuid "12decad3-b3f7-446d-9d1f-c9851a9d3de1")
 	)
-	(text "8. STATUS / LED NETS (D1.0 pads)"
+	(text "8. STATUS / LED NETS -- pads cut 2026-11-18 (probe at the LEDs)"
 		(exclude_from_sim no)
 		(at 248.92 29.21 0)
 		(effects
@@ -1083,7 +1083,7 @@
 		)
 		(uuid "647d26b1-9ab0-41ce-b737-cd8ed512d5e4")
 	)
-	(text "7. DEBUG / PROGRAMMING (D1.0 pads)"
+	(text "7. DEBUG / PROGRAMMING -- pads cut 2026-11-18 (use the SWD/UART headers)"
 		(exclude_from_sim no)
 		(at 172.72 151.13 0)
 		(effects
@@ -1386,7 +1386,7 @@
 		)
 		(uuid "f9a9eb77-e11f-46e8-a1ef-9bae941e405d")
 	)
-	(text "nRF9151 VBAT supply (LTE PA peaks)"
+	(text "+VBAT_LTE, before FB10 (chip side = TP48)"
 		(exclude_from_sim no)
 		(at 53.34 81.915 0)
 		(effects
@@ -3843,7 +3843,7 @@
 				)
 			)
 		)
-		(property "Description" "nRF9151 VBAT supply (LTE PA peaks). Pair with the regulation sheet current break. PLACE: at the nRF9151 VBAT pins/bulk cap BRING-UP: per regulation sheet (nRF9151 VBAT range, verify PS); droop during LTE TX burst on a scope"
+		(property "Description" "+VBAT_LTE on the regulator side of FB10 (same node as R302/J31 pin 2), not the nRF9151 VDD pin itself: that is +VBAT_LTE_NRF, pad TP48 on the Connectivity sheet. Pair with the regulation sheet current break. BRING-UP: LTE TX burst droop is measured at TP48 so the bead drop is included."
 			(at 25.4 82.55 0)
 			(hide yes)
 			(show_name no)

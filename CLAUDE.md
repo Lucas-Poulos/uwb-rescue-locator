@@ -78,8 +78,8 @@ Consequences an agent must not "simplify" away:
   laptop link), and the LTE-M and GNSS antennas need the same unless they are
   mounted outside on their u.FL pigtails; and **most Li-Ion cells must not be
   charged below 0 degC**, which an unheated enclosure does nothing about --
-  the BQ25798 TS divider is sized to stop charging at about +0.5..+1.6 degC
-  (Semitec table vs B-model; `bay-station/power_bms_notes.md`)
+  the BQ25798 TS divider is sized to stop charging at about +0.5 degC typ
+  (-0.7..+1.6 degC over comparator tolerance; `bay-station/power_bms_notes.md`)
   (the GlobTek pack has no under-temperature protection of its own),
   but only if the leaded NTC (TH500) is actually bonded to the pack.
 - **Channel 5 (6489.6 MHz) is chosen.** It sets antenna selection, cable-loss

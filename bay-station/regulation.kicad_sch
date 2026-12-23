@@ -8449,7 +8449,7 @@
 				)
 			)
 		)
-		(property "Description" "Couples U40 (TPS63802) PG into EN_3V3. While PG is low, EN_3V3 = 3.588 V x 4.7k/104.7k = 0.16 V, below U8's 0.4 V falling threshold (SLUSEG9E Table 6.5). Limits the C303 discharge current through PG to 3.588 V/4.7k = 0.76 mA, inside the TPS63802 PG 1 mA sink rating (SLVSEU9D Sec 9.3.10). On power-down PG drops at 90% VOUT (or when U40 EN goes low, Table 9-1) and pulls +3V3 down before +VBAT_LTE, matching 'VDD_GPIO should be removed before removing ENABLE or VDD'. Remove R304 (and fit R305) to defeat sequencing."
+		(property "Description" "Couples U40 (TPS63802) PG into EN_3V3. While PG is low, EN_3V3 = 3.588 V x 4.7k/104.7k = 0.16 V with an ideal PG, below U8's 0.4 V falling threshold (SLUSEG9E Table 6.5); with PG VOL at its 0.4 V max (SLVSEU9D s8.5) the worst case is about 0.54 V, so check TP404 stays < 0.4 V at first power-up. Limits the C303 discharge current through PG to 3.588 V/4.7k = 0.76 mA, inside the TPS63802 PG 1 mA sink rating (SLVSEU9D Sec 9.3.10). On power-down PG drops at 90% VOUT (or when U40 EN goes low, Table 9-1) and pulls +3V3 down before +VBAT_LTE, matching 'VDD_GPIO should be removed before removing ENABLE or VDD'. Remove R304 (and fit R305) to defeat sequencing."
 			(at 220.98 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -9229,7 +9229,7 @@
 				)
 			)
 		)
-		(property "Description" "U8 EN (delay network R303/C303/R304). Rises ~12-40 ms after PG_LTE releases."
+		(property "Description" "U8 EN (delay network R303/C303/R304). Rises 16-80 ms (12-99 ms with RC tolerance) after PG_LTE releases."
 			(at 304.8 99.06 0)
 			(hide yes)
 			(show_name no)

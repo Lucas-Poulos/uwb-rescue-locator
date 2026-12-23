@@ -3055,7 +3055,7 @@
 				)
 			)
 		)
-		(property "Description" "U10 Vdd_IO (pin 6). NOT in ST Figure 5 (Vdd_IO shares the Vdd node there); added as cheap insurance since pins 5/6 sit on opposite package edges. DNP-able."
+		(property "Description" "U10 Vdd_IO (pin 10; Vdd is pin 9, DocID030986 Rev 1 Table 2). NOT in ST Figure 5 (Vdd_IO shares the Vdd node there); added as cheap insurance. DNP-able."
 			(at 200.66 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -5094,7 +5094,7 @@
 				)
 			)
 		)
-		(property "Description" "U11 Vdd_IO (pin 7). Not called out separately by ST (sec 3 places both caps at pin 8); pins 7/8 are adjacent so this is optional -- fitted, DNP-able."
+		(property "Description" "U11 VDD_IO (pin 10; VDD is pin 9, DocID031788 pin table). Not called out separately by ST; optional -- fitted, DNP-able."
 			(at 251.46 175.26 0)
 			(hide yes)
 			(show_name no)

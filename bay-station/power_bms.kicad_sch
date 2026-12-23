@@ -3814,7 +3814,7 @@
 		)
 		(uuid "0f2a1f3f-59a9-4a7a-98b2-2a96e6f96dff")
 	)
-	(text "FIRMWARE REQUIREMENTS (charging stays off until these are done)\n1. Write VREG = 4.12 V (10 mV steps; pack max 4.125 V, OV trip 4.225 +/- 0.05 V), ICHG, ITERM 0.75 A,\n   IINDPM = 500 mA, then drive CHG_EN high.\n2. Set STOP_WD_CHG = 1 (REG09 b5) and kick the watchdog (40 s default): SLUSDV2C s7.3.2 says expiry\n   resets VREG to 4.2 V. Run the nRF9151 hardware watchdog so a hung MCU drops CHG_EN.\n3. Pack CV is 4.000 V at 0-5 C and 35-45 C, 4.125 V at 5-35 C; CC 1.125 A at 0-10 C, 3.0 A at 10-45 C.\n   JEITA only lowers VREG on the warm side, so firmware tracks pack temperature and rewrites VREG/ICHG.\n4. Barrel (VAC1) above 500 mA: clear EN_EXTILIM (REG14 b1), then raise IINDPM. Clear AUTO_INDET_EN.\n5. Registers reset on watchdog expiry -- re-apply 1-4 after any watchdog fault."
+	(text "FIRMWARE REQUIREMENTS (charging stays off until these are done)\n1. Write VREG = 4.12 V (10 mV steps; pack max 4.125 V, OV trip 4.225 +/- 0.05 V), ICHG, ITERM 0.76 A (40 mA steps),\n   IINDPM = 500 mA, then drive CHG_EN high.\n2. Set STOP_WD_CHG = 1 (REG09 b5) and kick the watchdog (40 s default): SLUSDV2C s7.3.2 says expiry\n   resets VREG to 4.2 V. Run the nRF9151 hardware watchdog so a hung MCU drops CHG_EN.\n3. Pack CV is 4.000 V at 0-5 C and 35-45 C, 4.125 V at 5-35 C; CC 1.125 A at 0-10 C, 3.0 A at 10-45 C.\n   JEITA only lowers VREG on the warm side, so firmware tracks pack temperature and rewrites VREG/ICHG.\n4. Barrel (VAC1) above 500 mA: clear EN_EXTILIM (REG14 b1), then raise IINDPM. Clear AUTO_INDET_EN.\n5. Fast-charge safety timer: max 24 h (x2 in IINDPM, SLUSDV2C s7.3.9.4) < ~70 h to fill 15 Ah at 500 mA in.\n   Set CHG_TMR = 24 h and toggle EN_CHG on CHG_TMR_STAT (or disable it and count Ah in firmware).\n6. Registers reset on watchdog expiry -- re-apply 1-5 after any watchdog fault."
 		(exclude_from_sim no)
 		(at 160.02 233.68 0)
 		(effects
@@ -3836,7 +3836,7 @@
 		)
 		(uuid "31b9aea9-5eb0-49c6-8569-282ed03672b8")
 	)
-	(text "TS NETWORK + PACK NTC\nCold cut-off ~1.6 C, hot ~44.8 C (B-model);\npack charge range 0-45 C (GlobTek Rev A4)"
+	(text "TS NETWORK + PACK NTC\nCold cut-off ~0.5 C typ (-0.7..+1.6 C worst), hot ~44.8 C;\npack charge range 0-45 C (GlobTek Rev A4)"
 		(exclude_from_sim no)
 		(at 73.66 165.1 0)
 		(effects
@@ -3917,7 +3917,7 @@
 		)
 		(uuid "90e9e8f8-1308-4a15-888b-c2af4a3f09a9")
 	)
-	(text "L500 1 uH is the only inductance the 1.5 MHz setting allows (SLUSDV2C s8.2.2.2);\nXFL4020-102MEC Isat 4.5 A (10 % drop) vs ICHG up to 3 A + 0.9 A half-ripple.\nCaps follow the SLUSDV2C Fig 8-2 typical values; effective minimums VBUS 2 uF,\nPMID 4 uF, SYS 6 uF, BAT 3 uF (s6.3). 25 V parts on VBUS/PMID (12 V barrel)."
+	(text "L500 1 uH is the only inductance the 1.5 MHz setting allows (SLUSDV2C s8.2.2.2);\nXFL4020-102MEC Isat 4.5/5.1 A (10/20 % drop) vs ICHG 3 A + ISYS 0.9 A + 0.9 A half-ripple = 4.8 A worst.\nCaps follow the SLUSDV2C Fig 8-2 typical values; effective minimums VBUS 2 uF,\nPMID 4 uF, SYS 6 uF, BAT 3 uF (s6.3). 25 V parts on VBUS/PMID (12 V barrel)."
 		(exclude_from_sim no)
 		(at 279.4 29.21 0)
 		(effects
@@ -8296,7 +8296,7 @@
 				)
 			)
 		)
-		(property "Description" "TS RT1, REGN to TS (SLUSDV2C s7.3.10); with RT2 590k and 103AT-2: T1 ~1.6 C, T5 ~44.8 C"
+		(property "Description" "TS RT1, REGN to TS (SLUSDV2C s7.3.10); with RT2 590k and 103AT-2: T1 ~0.5 C typ (-0.7..+1.6 C over the Table 6.5 comparator band), T5 ~44.8 C"
 			(at 83.82 142.24 0)
 			(hide yes)
 			(show_name no)

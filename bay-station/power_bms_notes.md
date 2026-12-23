@@ -102,7 +102,7 @@ ports safe.
 | Ref | Value | Role |
 |---|---|---|
 | U1 | BQ25798RQMR, QFN-29 RQM (`Texas_RQM0029A`) | 1S charger. 3D model not installed. |
-| L500 | Coilcraft XFL4020-102MEC, 1 uH | DCR 11.9 mOhm max, Isat 4.5 A (10 % drop), Irms 8 A (Coilcraft 745-1) |
+| L500 | Coilcraft XFL4020-102MEC, 1 uH | DCR 11.9 mOhm max, Isat 4.5 A (10 % drop) / 5.1 A (20 %), Irms 8.0 A (20 C rise) (Coilcraft 745-1) |
 | R500 | 3.0k 1 % | PROG |
 | R501 / R502 | 255k / 105k 1 % | ILIM_HIZ divider from REGN |
 | R503 / R504 | 9.31k / 590k 1 % | TS bias, REGN to TS / TS to GND |
@@ -122,8 +122,13 @@ PROG is read once at POR and sets both cell count and switching frequency (s7.3.
 4.7 k = 1S / 750 kHz. The typical-application figures show 6.04 k, which is the **2S** / 1.5 MHz row; do not copy it.
 The inductor forces the choice: 1 uH is allowed only at 1.5 MHz and 2.2 uH only at 750 kHz (s8.2.2.2). Isat must exceed
 the larger of input current and ICHG plus half the ripple, and be at least 2 A for PFM pulses. Worst-case ripple at
-VSYS 4.2 V, VBUS 12 V is 4.2 x 7.8 / (12 x 1.5 x 1.0) = 1.82 A p-p (Eq. 5, my arithmetic), so ICHG = 3 A peaks at about 3.9 A,
-inside the 4.5 A Isat.
+VSYS 4.2 V, VBUS 12 V is 4.2 x 7.8 / (12 x 1.5 x 1.0) = 1.82 A p-p (Eq. 5, my arithmetic). The inductor carries the
+system load as well as the charge current (NVDC buck), so the worst-case peak is ICHG 3 A + ISYS about 0.9 A (the ~1.2 A
+at 3.0 V battery budget of `regulation_notes.md` Sec 3 is about 0.9 A at VSYS 4.1 V) + ripple/2 0.9 A = **about 4.8 A** at
+12 V in. That is above the 4.5 A Isat (10 % drop), inside the 5.1 A Isat (20 % drop) (Coilcraft Doc 745-1), and next to the
+5 A ISW recommended maximum (SLUSDV2C Table 6.3). It occurs only with a 12 V barrel, a full 3 A charge and a peak system
+load together, and the inductance simply sags a little further; **accepted** for now. Firmware option if a margin is
+wanted: cap ICHG to about 2.5 A whenever the barrel is above about 9 V (peak then about 4.3 A).
 
 POR defaults for 1S (Table 7-2): ICHG 1 A, VSYSMIN 3.5 V, **VREG 4.2 V**, IINDPM 3 A (Table 7-18). 4.2 V is above the
 pack's 4.125 V limit, which is the reason charging is held off in hardware until firmware has written VREG.
@@ -161,6 +166,12 @@ switching (HIZ); below ~1.08 V the clamp is taken as 100 mA.
 | 5.2 V | 1.517 V | 646 mA |
 
 (Computed 2026-12-23 with `python3 -I`.) 1 % resistors add about +/-25 mA, so the full band is roughly 400-675 mA.
+The pin leakage is a further term: ILEAK_ILIM is +/-1.5 uA (Table 6.5, specified at VILIM_HIZ = 4 V), and through the
+divider's Thevenin resistance 255k || 105k = 74.4 k that shifts the pin by up to +/-0.11 V, which Eq. 1 turns into up to
+**+/-140 mA** more. The specification point is 4 V rather than the 1.4 V used here, so the real figure is probably lower,
+but it is not bounded by the data sheet. It only widens the power-up backstop; the IINDPM register write remains the
+real limit. If a tighter backstop is wanted, scale the divider down at the same 0.29167 ratio (for example 100k / 41.2k,
+Thevenin about 29 k, leakage term about +/-55 mA).
 
 REGN is not fixed: 4.6-5.0 V (typ 4.8) at VBUS = 5 V, 4.8-5.2 V (typ 5.0) at VBUS = 15 V, with a 20 mA load (s6.5).
 **No divider off REGN can be both exact and a hard cap**; a divider that never exceeds 500 mA for REGN up to 5.0 V
@@ -177,7 +188,8 @@ Fig 8-1 shows 127k/100k, which is 2.2 V and 1.5 A and does not match its own 3 A
 
 **Cost of the limit.** Whatever is left of 500 mA at the input is shared by the system load and the charge current.
 At 5 V that is about 2.5 W before converter losses, so charging a 15 Ah pack from USB with the system running will take
-more than a day (estimate). The barrel can go higher: firmware clears EN_EXTILIM, then raises IINDPM.
+roughly 70 h (about 0.2 A into the cells after a 0.3 A, 5 V system load; my estimate), which is longer than the charger's
+fast-charge safety timer allows: see Firmware requirements item 5. The barrel can go higher: firmware clears EN_EXTILIM, then raises IINDPM.
 
 ### TS: pack thermistor network (R503, R504, TH500, J501)
 
@@ -204,10 +216,14 @@ falling (hot suspend) / 35.5 % rising. T2 (cool) and T3 (warm) are programmable.
 The B-model is the same as `bq/ts_calc.py`; on the datasheet's own 5.24k/30.31k network it reads 1.0 C where the
 datasheet says 0 C, so it is about 1 C high at the cold end. The table column interpolates Semitec's published R-T
 points (Cat.No.112 L: 0 C 27.28k, 10 C 17.96k, 40 C 5.827k, 50 C 4.160k), which is more faithful at 0 C because B25/85
-is up to 5 % off the table near 0 C. Real cold suspend is therefore **about 0.5-1.6 C** and hot suspend **about 45 C**,
-and comparator tolerance (T1 +/-0.9 %REGN, T5 +/-0.5 %REGN, roughly +/-1 C) comes on top, with resistor and NTC
-tolerance not in the data sheet. **The cold cut-off could land marginally below 0 C in the worst case**; the pack's
-lower limit is 0 C. Unverified until measured on a chilled pack.
+is up to 5 % off the table near 0 C. Real cold suspend is therefore **about 0.5 C typical** (Semitec table) to 1.6 C
+(B-model), and hot suspend **about 45 C**. Comparator tolerance is on top: with T1 rising at 72.4 / 73.3 / 74.2 %REGN
+(Table 6.5 min / typ / max) and the Semitec 0 C 27.28k / 10 C 17.96k points, the cold edge is **+1.6 / +0.5 / -0.7 C**
+(my arithmetic, 2026-12-23: Rp = 9.31k x r / (1 - r), R_NTC = Rp || 590k removed, log-interpolated). T5 (+/-0.5 %REGN) adds
+roughly another +/-1 C on the hot side, and resistor and NTC tolerance are not in the data sheet.
+**The cold cut-off can land about 0.7 C below 0 C at the comparator's worst edge**; the pack's lower limit is 0 C and the
+pack has no under-temperature protection of its own. Unverified until measured on a chilled pack. If it is too low, bias
+the window up a little at bring-up (the hot edge moves with it, so check both on the chilled and heated pack).
 
 **Failure modes of the network (my arithmetic):** an unplugged or broken NTC reads RT2/(RT1+RT2) = 98.4 % of REGN, far
 above T1, so charging suspends (also "TS pin fault due to missing thermistor", s7.3.6). A shorted NTC reads 0 %, below
@@ -323,8 +339,10 @@ the ADC enabled it is 540 uA typ, so leave `ADC_EN` at its POR 0 unless needed.
 
 These are also written on the sheet. Charging stays off until firmware does them. In order:
 
-1. Write **VREG = 4.12 V**, ICHG, **ITERM = 0.75 A**, **IINDPM = 500 mA**; then drive **CHG_EN** (P0.24) high. Do not raise
-   CHG_EN before VREG is written. In "default mode" (power-up, before the first I2C write) the charger will charge on its
+1. Write **VREG = 4.12 V**, ICHG, **ITERM = 0.76 A**, **IINDPM = 500 mA**; then drive **CHG_EN** (P0.24) high. Do not raise
+   CHG_EN before VREG is written. ITERM 0.76 A is the nearest legal value to the pack's 0.75 A (0.05C x 3 cells)
+   termination: REG09 steps are 40 mA from 40 mA (Table 7-20), so 0.75 A cannot be programmed (0.72 or 0.76 A; accuracy is
+   +/-14-20 %, Table 6.5). In "default mode" (power-up, before the first I2C write) the charger will charge on its
    own at 4.2 V and 1 A (s7.4.1) if /CE is low.
 2. Set **STOP_WD_CHG = 1** (REG09 b5) so a watchdog expiry clears EN_CHG, and kick the watchdog (WD_RST, REG10 b3; 40 s
    default, s7.4.1). Run the **nRF9151 hardware watchdog** so a hung MCU resets, drops P0.24 and returns /CE to REGN.
@@ -337,9 +355,18 @@ These are also written on the sheet. Charging stays off until firmware does them
    -100 mV gives 4.02 V, **20 mV above the pack's 4.000 V**; -200 mV gives 3.92 V. The default (-400 mV, 3.72 V) is far too
    low. Cool side: JEITA_ISETC is a current limit only; either suspend there or lower VREG in firmware below 5 C.
 4. Barrel above 500 mA: clear **EN_EXTILIM** (REG14 b1), then raise IINDPM. Clear **AUTO_INDET_EN** (REG11 b6).
-5. Registers reset on watchdog expiry (ICHG, EN_CHG, JEITA and TS settings, AUTO_INDET_EN): re-apply 1-4 after any
-   watchdog fault. The INT pulse reports the expiry.
-6. Leave the ADC off (POR) unless it is needed; read PG_STAT from REG1B.
+5. **Fast-charge safety timer.** REG0E POR is EN_CHG_TMR = 1, CHG_TMR = 12 h, TMR2X_EN = 1 (Table 7-24); the options are
+   5 / 8 / 12 / 24 h only. The timer counts at half rate while in input-current regulation (s7.3.9.4), which is the
+   normal state on the 500 mA USB limit, so 24 h of timer is up to 48 h of wall clock and the default 12 h is 24 h. Filling
+   15 Ah at about 0.2 A takes roughly 70 h, so the timer expires first: CHG_TMR_STAT (REG1E b3, Table 7-39) is set, INT pulses, and
+   charging stops (a safety timer fault blocks charging, s7.3.9.1) until EN_CHG or /CE is toggled (s7.3.9.4). Set
+   **CHG_TMR = 24 h**, and on CHG_TMR_STAT (INT, then read REG1E) **toggle EN_CHG** to restart the cycle; or clear
+   EN_CHG_TMR and rely on firmware Ah accounting plus the pack's own protection. Do not set TMR2X_EN = 0: it makes the
+   timer run in wall-clock time and expire sooner. EN_CHG_TMR, CHG_TMR and TMR2X_EN are reset by WATCHDOG and REG_RST
+   (Table 7-24), so they revert to 12 h after any watchdog fault, and changing CHG_TMR also restarts the timer.
+6. Registers reset on watchdog expiry (ICHG, EN_CHG, JEITA and TS settings, AUTO_INDET_EN, the timer settings): re-apply
+   1-5 after any watchdog fault. The INT pulse reports the expiry.
+7. Leave the ADC off (POR) unless it is needed; read PG_STAT from REG1B.
 
 ## Verification status and open items
 
