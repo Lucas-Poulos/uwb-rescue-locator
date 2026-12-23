@@ -4195,17 +4195,6 @@
 			)
 		)
 	)
-	(hierarchical_label "nSTAT1_LBO"
-		(shape output)
-		(at 313.69 160.02 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "2750a8d9-015a-4087-bfac-bbc9990e0ebb")
-	)
 	(global_label "CC2"
 		(shape passive)
 		(at 139.7 87.63 180)
@@ -4228,50 +4217,6 @@
 			)
 		)
 	)
-	(hierarchical_label "FG_ALRT"
-		(shape output)
-		(at 360.68 76.2 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "6480cb8c-a3c0-4e98-9574-f50dcc4149be")
-	)
-	(hierarchical_label "nPG"
-		(shape output)
-		(at 313.69 154.94 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "72ab8b36-91be-4cfa-aae6-d5512304f057")
-	)
-	(hierarchical_label "nSTAT2"
-		(shape output)
-		(at 313.69 162.56 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "764055dc-a42d-4f4c-ba8e-4a70f31d0bc2")
-	)
-	(hierarchical_label "I2C_SCL"
-		(shape input)
-		(at 360.68 81.28 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "7c4ce983-1735-49d2-9538-bcb59b740c8f")
-	)
 	(global_label "VPCC"
 		(shape passive)
 		(at 266.7 134.62 180)
@@ -4293,17 +4238,6 @@
 				)
 			)
 		)
-	)
-	(hierarchical_label "I2C_SDA"
-		(shape bidirectional)
-		(at 360.68 83.82 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a15b6ef8-6fae-46dd-82b5-f9af60bf6eb3")
 	)
 	(global_label "VPCC"
 		(shape passive)
@@ -4414,6 +4348,72 @@
 				)
 			)
 		)
+	)
+	(hierarchical_label "nSTAT1_LBO"
+		(shape output)
+		(at 313.69 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2750a8d9-015a-4087-bfac-bbc9990e0ebb")
+	)
+	(hierarchical_label "FG_ALRT"
+		(shape output)
+		(at 360.68 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6480cb8c-a3c0-4e98-9574-f50dcc4149be")
+	)
+	(hierarchical_label "nPG"
+		(shape output)
+		(at 313.69 154.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "72ab8b36-91be-4cfa-aae6-d5512304f057")
+	)
+	(hierarchical_label "nSTAT2"
+		(shape output)
+		(at 313.69 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "764055dc-a42d-4f4c-ba8e-4a70f31d0bc2")
+	)
+	(hierarchical_label "I2C_SCL"
+		(shape input)
+		(at 360.68 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7c4ce983-1735-49d2-9538-bcb59b740c8f")
+	)
+	(hierarchical_label "I2C_SDA"
+		(shape bidirectional)
+		(at 360.68 83.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a15b6ef8-6fae-46dd-82b5-f9af60bf6eb3")
 	)
 	(symbol
 		(lib_id "Device:R")
