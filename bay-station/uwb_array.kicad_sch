@@ -2776,7 +2776,7 @@
 	)
 	(wire
 		(pts
-			(xy 406.4 299.72) (xy 406.4 302.26)
+			(xy 406.4 302.26) (xy 406.4 299.72)
 		)
 		(stroke
 			(width 0)
@@ -2956,7 +2956,7 @@
 	)
 	(wire
 		(pts
-			(xy 546.1 299.72) (xy 546.1 302.26)
+			(xy 546.1 302.26) (xy 546.1 297.18)
 		)
 		(stroke
 			(width 0)
@@ -3376,7 +3376,7 @@
 	)
 	(wire
 		(pts
-			(xy 533.4 299.72) (xy 533.4 302.26)
+			(xy 533.4 302.26) (xy 533.4 297.18)
 		)
 		(stroke
 			(width 0)
@@ -3476,7 +3476,7 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 299.72) (xy 266.7 302.26)
+			(xy 266.7 302.26) (xy 266.7 299.72)
 		)
 		(stroke
 			(width 0)
@@ -3746,7 +3746,7 @@
 	)
 	(wire
 		(pts
-			(xy 254 299.72) (xy 254 302.26)
+			(xy 254 302.26) (xy 254 299.72)
 		)
 		(stroke
 			(width 0)
@@ -4626,7 +4626,7 @@
 	)
 	(wire
 		(pts
-			(xy 393.7 299.72) (xy 393.7 302.26)
+			(xy 393.7 302.26) (xy 393.7 299.72)
 		)
 		(stroke
 			(width 0)
@@ -5276,7 +5276,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 299.72) (xy 114.3 302.26)
+			(xy 114.3 302.26) (xy 114.3 299.72)
 		)
 		(stroke
 			(width 0)
@@ -5286,7 +5286,7 @@
 	)
 	(wire
 		(pts
-			(xy 127 299.72) (xy 127 302.26)
+			(xy 127 302.26) (xy 127 299.72)
 		)
 		(stroke
 			(width 0)
@@ -8680,7 +8680,8 @@
 	)
 	(symbol
 		(lib_id "bay_station:Local_Power")
-		(at 533.4 302.26 180)
+		(at 533.4 297.18 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8691,7 +8692,7 @@
 		(fields_autoplaced yes)
 		(uuid "05b27b7e-be8f-4003-9e94-8366385b0cb3")
 		(property "Reference" "#PWR09256"
-			(at 533.4 302.26 0)
+			(at 533.4 297.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8702,7 +8703,7 @@
 			)
 		)
 		(property "Value" "+3V3_A3"
-			(at 533.4 305.816 0)
+			(at 533.4 293.624 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8712,7 +8713,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 533.4 302.26 0)
+			(at 533.4 297.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8723,7 +8724,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 533.4 302.26 0)
+			(at 533.4 297.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8734,7 +8735,7 @@
 			)
 		)
 		(property "Description" "Sheet-local power symbol"
-			(at 533.4 302.26 0)
+			(at 533.4 297.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9794,7 +9795,8 @@
 	)
 	(symbol
 		(lib_id "bay_station:Local_Power")
-		(at 266.7 302.26 180)
+		(at 266.7 299.72 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9802,10 +9804,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "12ceff03-801e-40f9-8ca0-219d935b15d6")
 		(property "Reference" "#PWR09262"
-			(at 266.7 302.26 0)
+			(at 266.7 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9816,7 +9817,7 @@
 			)
 		)
 		(property "Value" "+3V3_A1_VDD2A"
-			(at 266.7 305.816 0)
+			(at 274.828 295.656 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9826,7 +9827,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 266.7 302.26 0)
+			(at 266.7 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9837,7 +9838,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 266.7 302.26 0)
+			(at 266.7 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9848,7 +9849,7 @@
 			)
 		)
 		(property "Description" "Sheet-local power symbol"
-			(at 266.7 302.26 0)
+			(at 266.7 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11797,7 +11798,8 @@
 	)
 	(symbol
 		(lib_id "bay_station:Local_Power")
-		(at 546.1 302.26 180)
+		(at 546.1 297.18 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11805,10 +11807,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "2db208cf-2a10-4812-9e02-c7e8c8167880")
 		(property "Reference" "#PWR09267"
-			(at 546.1 302.26 0)
+			(at 546.1 297.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11819,7 +11820,7 @@
 			)
 		)
 		(property "Value" "+3V3_A3_VDD2A"
-			(at 546.1 305.816 0)
+			(at 553.466 292.862 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11829,7 +11830,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 546.1 302.26 0)
+			(at 546.1 297.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11840,7 +11841,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 546.1 302.26 0)
+			(at 546.1 297.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11851,7 +11852,7 @@
 			)
 		)
 		(property "Description" "Sheet-local power symbol"
-			(at 546.1 302.26 0)
+			(at 546.1 297.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11875,7 +11876,8 @@
 	)
 	(symbol
 		(lib_id "bay_station:Local_Power")
-		(at 254 302.26 180)
+		(at 254 299.72 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11883,10 +11885,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "2df34101-af60-4594-aee0-05e360caf945")
 		(property "Reference" "#PWR09268"
-			(at 254 302.26 0)
+			(at 254 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11897,7 +11898,7 @@
 			)
 		)
 		(property "Value" "+3V3_A1"
-			(at 254 305.816 0)
+			(at 254.254 295.402 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11907,7 +11908,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 254 302.26 0)
+			(at 254 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11918,7 +11919,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 254 302.26 0)
+			(at 254 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11929,7 +11930,7 @@
 			)
 		)
 		(property "Description" "Sheet-local power symbol"
-			(at 254 302.26 0)
+			(at 254 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13361,7 +13362,8 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 533.4 299.72 0)
+		(at 533.4 302.26 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13371,7 +13373,7 @@
 		(dnp no)
 		(uuid "410a3217-c1dc-4caf-a65e-930b596a9baa")
 		(property "Reference" "#FLG01007"
-			(at 533.4 299.72 0)
+			(at 533.4 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13382,7 +13384,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 533.4 295.91 0)
+			(at 533.4 306.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13392,7 +13394,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 533.4 299.72 0)
+			(at 533.4 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13403,7 +13405,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 533.4 299.72 0)
+			(at 533.4 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13414,7 +13416,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 533.4 299.72 0)
+			(at 533.4 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13714,17 +13716,6 @@
 				)
 			)
 		)
-		(property "MPN" "BLM03PG330SN1D"
-			(at 182.88 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Datasheet" "~"
 			(at 182.88 172.72 0)
 			(hide yes)
@@ -13737,6 +13728,17 @@
 			)
 		)
 		(property "Description" "U5 DW3210: ferrite bead feeding VDD2a (pin 28); placed per-anchor rather than shared so one transceiver's TX transient cannot couple into another's supply. Value from Qorvo DW3000 Datasheet v1.1, Figure 32, shown there as FB1."
+			(at 182.88 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BLM03PG330SN1D"
 			(at 182.88 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -14394,7 +14396,8 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 254 299.72 0)
+		(at 254 302.26 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14404,7 +14407,7 @@
 		(dnp no)
 		(uuid "4ed906d2-ca10-48f6-83bd-d846eb54185f")
 		(property "Reference" "#FLG01003"
-			(at 254 299.72 0)
+			(at 254 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14415,7 +14418,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 254 295.91 0)
+			(at 254 306.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14425,7 +14428,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 254 299.72 0)
+			(at 254 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14436,7 +14439,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 254 299.72 0)
+			(at 254 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14447,7 +14450,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 254 299.72 0)
+			(at 254 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14627,7 +14630,8 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 393.7 299.72 0)
+		(at 393.7 302.26 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14637,7 +14641,7 @@
 		(dnp no)
 		(uuid "5320162a-d936-414e-9da3-55e78105a161")
 		(property "Reference" "#FLG01005"
-			(at 393.7 299.72 0)
+			(at 393.7 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14648,7 +14652,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 393.7 295.91 0)
+			(at 393.7 306.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14658,7 +14662,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 393.7 299.72 0)
+			(at 393.7 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14669,7 +14673,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 393.7 299.72 0)
+			(at 393.7 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14680,7 +14684,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 393.7 299.72 0)
+			(at 393.7 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16128,17 +16132,6 @@
 				)
 			)
 		)
-		(property "MPN" "BLM03PG330SN1D"
-			(at 462.28 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Datasheet" "~"
 			(at 462.28 172.72 0)
 			(hide yes)
@@ -16151,6 +16144,17 @@
 			)
 		)
 		(property "Description" "U7 DW3210: ferrite bead feeding VDD2a (pin 28); placed per-anchor rather than shared so one transceiver's TX transient cannot couple into another's supply. Value from Qorvo DW3000 Datasheet v1.1, Figure 32, shown there as FB1."
+			(at 462.28 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BLM03PG330SN1D"
 			(at 462.28 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -16178,7 +16182,8 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 406.4 299.72 0)
+		(at 406.4 302.26 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16188,7 +16193,7 @@
 		(dnp no)
 		(uuid "62ef01cf-4d09-4eca-a6ef-aaf935d61d60")
 		(property "Reference" "#FLG01006"
-			(at 406.4 299.72 0)
+			(at 406.4 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16199,7 +16204,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 406.4 295.91 0)
+			(at 406.4 306.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16209,7 +16214,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 406.4 299.72 0)
+			(at 406.4 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16220,7 +16225,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 406.4 299.72 0)
+			(at 406.4 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16231,7 +16236,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 406.4 299.72 0)
+			(at 406.4 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18707,7 +18712,8 @@
 	)
 	(symbol
 		(lib_id "bay_station:Local_Power")
-		(at 406.4 302.26 180)
+		(at 406.4 299.72 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18715,10 +18721,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "6c4a6875-d12f-4e9f-9ee4-811b49919bfe")
 		(property "Reference" "#PWR09277"
-			(at 406.4 302.26 0)
+			(at 406.4 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18729,7 +18734,7 @@
 			)
 		)
 		(property "Value" "+3V3_A2_VDD2A"
-			(at 406.4 305.816 0)
+			(at 413.004 295.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18739,7 +18744,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 406.4 302.26 0)
+			(at 406.4 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18750,7 +18755,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 406.4 302.26 0)
+			(at 406.4 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18761,7 +18766,7 @@
 			)
 		)
 		(property "Description" "Sheet-local power symbol"
-			(at 406.4 302.26 0)
+			(at 406.4 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19439,7 +19444,8 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 546.1 299.72 0)
+		(at 546.1 302.26 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19449,7 +19455,7 @@
 		(dnp no)
 		(uuid "7298b384-f08b-4b88-9eb1-bb7477fa2202")
 		(property "Reference" "#FLG01008"
-			(at 546.1 299.72 0)
+			(at 546.1 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19460,7 +19466,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 546.1 295.91 0)
+			(at 546.1 306.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19470,7 +19476,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 546.1 299.72 0)
+			(at 546.1 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19481,7 +19487,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 546.1 299.72 0)
+			(at 546.1 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19492,7 +19498,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 546.1 299.72 0)
+			(at 546.1 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19636,17 +19642,6 @@
 				)
 			)
 		)
-		(property "MPN" "BLM03PG330SN1D"
-			(at 322.58 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Datasheet" "~"
 			(at 322.58 172.72 0)
 			(hide yes)
@@ -19659,6 +19654,17 @@
 			)
 		)
 		(property "Description" "U6 DW3210: ferrite bead feeding VDD2a (pin 28); placed per-anchor rather than shared so one transceiver's TX transient cannot couple into another's supply. Value from Qorvo DW3000 Datasheet v1.1, Figure 32, shown there as FB1."
+			(at 322.58 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BLM03PG330SN1D"
 			(at 322.58 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -22728,7 +22734,8 @@
 	)
 	(symbol
 		(lib_id "bay_station:Local_Power")
-		(at 114.3 302.26 180)
+		(at 114.3 299.72 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -22736,10 +22743,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "9a20fb66-982a-4d6b-aa60-a8670966880a")
 		(property "Reference" "#PWR09285"
-			(at 114.3 302.26 0)
+			(at 114.3 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22750,7 +22756,7 @@
 			)
 		)
 		(property "Value" "+3V3_A0"
-			(at 114.3 305.816 0)
+			(at 112.014 295.148 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22760,7 +22766,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 114.3 302.26 0)
+			(at 114.3 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22771,7 +22777,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 302.26 0)
+			(at 114.3 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22782,7 +22788,7 @@
 			)
 		)
 		(property "Description" "Sheet-local power symbol"
-			(at 114.3 302.26 0)
+			(at 114.3 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25925,7 +25931,8 @@
 	)
 	(symbol
 		(lib_id "bay_station:Local_Power")
-		(at 393.7 302.26 180)
+		(at 393.7 299.72 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25933,10 +25940,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "bb692967-3e47-4470-9653-f7b8974f3451")
 		(property "Reference" "#PWR09293"
-			(at 393.7 302.26 0)
+			(at 393.7 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25947,7 +25953,7 @@
 			)
 		)
 		(property "Value" "+3V3_A2"
-			(at 393.7 305.816 0)
+			(at 393.7 295.148 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25957,7 +25963,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 393.7 302.26 0)
+			(at 393.7 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25968,7 +25974,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 393.7 302.26 0)
+			(at 393.7 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25979,7 +25985,7 @@
 			)
 		)
 		(property "Description" "Sheet-local power symbol"
-			(at 393.7 302.26 0)
+			(at 393.7 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29309,7 +29315,8 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 266.7 299.72 0)
+		(at 266.7 302.26 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -29319,7 +29326,7 @@
 		(dnp no)
 		(uuid "dc188892-0a42-48c7-8a7a-1f070e9de0c5")
 		(property "Reference" "#FLG01004"
-			(at 266.7 299.72 0)
+			(at 266.7 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29330,7 +29337,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 266.7 295.91 0)
+			(at 266.7 306.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -29340,7 +29347,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 266.7 299.72 0)
+			(at 266.7 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29351,7 +29358,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 266.7 299.72 0)
+			(at 266.7 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29362,7 +29369,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 266.7 299.72 0)
+			(at 266.7 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29623,7 +29630,8 @@
 	)
 	(symbol
 		(lib_id "bay_station:Local_Power")
-		(at 127 302.26 180)
+		(at 127 299.72 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -29631,10 +29639,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "e08f1eeb-6fe5-47d8-a2af-6c60cbe81d0a")
 		(property "Reference" "#PWR09307"
-			(at 127 302.26 0)
+			(at 127 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29645,7 +29652,7 @@
 			)
 		)
 		(property "Value" "+3V3_A0_VDD2A"
-			(at 127 305.816 0)
+			(at 133.858 295.148 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -29655,7 +29662,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 127 302.26 0)
+			(at 127 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29666,7 +29673,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 127 302.26 0)
+			(at 127 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29677,7 +29684,7 @@
 			)
 		)
 		(property "Description" "Sheet-local power symbol"
-			(at 127 302.26 0)
+			(at 127 299.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30265,7 +30272,8 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 127 299.72 0)
+		(at 127 302.26 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -30275,7 +30283,7 @@
 		(dnp no)
 		(uuid "e89df501-e12c-4b64-81b3-08dd08f2984c")
 		(property "Reference" "#FLG01002"
-			(at 127 299.72 0)
+			(at 127 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30286,7 +30294,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 127 295.91 0)
+			(at 127 306.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30296,7 +30304,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 127 299.72 0)
+			(at 127 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30307,7 +30315,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 127 299.72 0)
+			(at 127 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30318,7 +30326,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 127 299.72 0)
+			(at 127 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31543,7 +31551,8 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 114.3 299.72 0)
+		(at 114.3 302.26 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -31553,7 +31562,7 @@
 		(dnp no)
 		(uuid "f0c94672-7ae1-42b9-9f22-6376cc46af03")
 		(property "Reference" "#FLG01001"
-			(at 114.3 299.72 0)
+			(at 114.3 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31564,7 +31573,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 114.3 295.91 0)
+			(at 114.3 306.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -31574,7 +31583,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 114.3 299.72 0)
+			(at 114.3 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31585,7 +31594,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 299.72 0)
+			(at 114.3 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31596,7 +31605,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 114.3 299.72 0)
+			(at 114.3 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32225,17 +32234,6 @@
 				)
 			)
 		)
-		(property "MPN" "BLM03PG330SN1D"
-			(at 43.18 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Datasheet" "~"
 			(at 43.18 172.72 0)
 			(hide yes)
@@ -32248,6 +32246,17 @@
 			)
 		)
 		(property "Description" "U4 DW3210: ferrite bead feeding VDD2a (pin 28); placed per-anchor rather than shared so one transceiver's TX transient cannot couple into another's supply. Value from Qorvo DW3000 Datasheet v1.1, Figure 32, shown there as FB1."
+			(at 43.18 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BLM03PG330SN1D"
 			(at 43.18 172.72 0)
 			(hide yes)
 			(show_name no)

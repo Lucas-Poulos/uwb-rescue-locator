@@ -2083,16 +2083,6 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 195.58) (xy 88.9 195.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "18b61713-b0ef-4bd5-ad44-56ad111ca1da")
-	)
-	(wire
-		(pts
 			(xy 104.14 187.96) (xy 107.95 187.96)
 		)
 		(stroke
@@ -2100,6 +2090,16 @@
 			(type default)
 		)
 		(uuid "1989cc63-f42f-4755-bd18-1f6ed37af7df")
+	)
+	(wire
+		(pts
+			(xy 85.09 194.31) (xy 85.09 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1a8a33a9-fa5e-4b31-ab8f-60dc8bd09ded")
 	)
 	(wire
 		(pts
@@ -2203,7 +2203,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 195.58) (xy 113.03 195.58)
+			(xy 111.76 195.58) (xy 123.19 195.58)
 		)
 		(stroke
 			(width 0)
@@ -2440,6 +2440,16 @@
 			(type default)
 		)
 		(uuid "64f3584b-c62e-46d2-8628-59c844b90d55")
+	)
+	(wire
+		(pts
+			(xy 85.09 195.58) (xy 91.44 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "660bfc44-8342-440f-9c32-36dbae097c50")
 	)
 	(wire
 		(pts
@@ -2713,7 +2723,7 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 209.55) (xy 152.4 207.01)
+			(xy 152.4 209.55) (xy 152.4 196.85)
 		)
 		(stroke
 			(width 0)
@@ -2851,46 +2861,6 @@
 		)
 		(uuid "fff135cc-8913-4d23-9d77-da9b4eb3b33f")
 	)
-	(label "L1_LTE"
-		(at 99.06 187.96 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5bfece56-aba2-469e-b205-4546279e3f7e")
-	)
-	(label "L2_LTE"
-		(at 107.95 172.72 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ab2bb466-23f7-4001-9308-38e8a276527a")
-	)
-	(label "L2_LTE"
-		(at 104.14 187.96 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b18a60e9-8850-4059-921a-2a915fa981e6")
-	)
-	(label "L1_LTE"
-		(at 95.25 172.72 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c2b0c7eb-decc-493f-874e-ec5416e81ae0")
-	)
 	(label "FB_LTE"
 		(at 165.1 217.17 180)
 		(effects
@@ -3021,6 +2991,16 @@
 		)
 		(uuid "5be9ecd5-a35a-4350-b3c5-71050a175ae2")
 	)
+	(label "L1_LTE"
+		(at 99.06 187.96 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5bfece56-aba2-469e-b205-4546279e3f7e")
+	)
 	(label "MODE_LTE"
 		(at 88.9 214.63 90)
 		(effects
@@ -3061,6 +3041,16 @@
 		)
 		(uuid "74864009-9f35-43c0-97ff-70efcde03ac3")
 	)
+	(label "L2_LTE"
+		(at 107.95 172.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ab2bb466-23f7-4001-9308-38e8a276527a")
+	)
 	(label "EN_LTE"
 		(at 46.99 186.69 180)
 		(effects
@@ -3070,6 +3060,16 @@
 			(justify right bottom)
 		)
 		(uuid "b0122186-31c0-4f2e-8ace-38d44f717ff1")
+	)
+	(label "L2_LTE"
+		(at 104.14 187.96 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b18a60e9-8850-4059-921a-2a915fa981e6")
 	)
 	(label "PG_3V3"
 		(at 248.92 91.44 270)
@@ -3090,6 +3090,16 @@
 			(justify right bottom)
 		)
 		(uuid "b76e98ff-76aa-4303-bbda-c9d0e27eb13d")
+	)
+	(label "L1_LTE"
+		(at 95.25 172.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c2b0c7eb-decc-493f-874e-ec5416e81ae0")
 	)
 	(label "FB_LTE"
 		(at 289.56 228.6 270)
@@ -3557,7 +3567,7 @@
 		(dnp no)
 		(uuid "1aaa5295-25ea-4f4b-93e2-08c2e4b1b9ea")
 		(property "Reference" "R311"
-			(at 78.74 219.71 0)
+			(at 73.152 220.726 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4408,7 +4418,7 @@
 	)
 	(symbol
 		(lib_id "bay_station:Local_Power")
-		(at 113.03 195.58 0)
+		(at 123.19 195.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4419,7 +4429,7 @@
 		(fields_autoplaced yes)
 		(uuid "35baf7b4-5e5a-4aac-b3fa-e38304ec9251")
 		(property "Reference" "#PWR09210"
-			(at 113.03 195.58 0)
+			(at 123.19 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4430,7 +4440,7 @@
 			)
 		)
 		(property "Value" "+VBAT_LTE_REG"
-			(at 115.57 189.23 0)
+			(at 125.73 189.23 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4441,7 +4451,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 160.02 87.63 0)
+			(at 170.18 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4452,7 +4462,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 160.02 87.63 0)
+			(at 170.18 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4463,7 +4473,7 @@
 			)
 		)
 		(property "Description" "Sheet-local power symbol"
-			(at 113.03 195.58 0)
+			(at 123.19 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4576,7 +4586,7 @@
 		(dnp no)
 		(uuid "3ccf3818-a6f4-4f04-a8d5-37969ade76ac")
 		(property "Reference" "C300"
-			(at 54.61 218.44 0)
+			(at 52.578 212.344 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4586,7 +4596,7 @@
 			)
 		)
 		(property "Value" "10uF"
-			(at 52.07 218.44 0)
+			(at 53.34 219.71 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5743,7 +5753,7 @@
 	)
 	(symbol
 		(lib_id "power:+BATT")
-		(at 88.9 195.58 90)
+		(at 85.09 194.31 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5751,10 +5761,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "69d8503f-d0c9-4afd-8e02-58836d15d7d4")
 		(property "Reference" "#PWR09229"
-			(at 88.9 195.58 0)
+			(at 85.09 194.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5765,7 +5774,7 @@
 			)
 		)
 		(property "Value" "+VSYS"
-			(at 85.344 195.58 0)
+			(at 87.122 190.754 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5776,7 +5785,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 88.9 195.58 0)
+			(at 85.09 194.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5787,7 +5796,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 88.9 195.58 0)
+			(at 85.09 194.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5798,7 +5807,7 @@
 			)
 		)
 		(property "Description" "Global power symbol"
-			(at 88.9 195.58 0)
+			(at 85.09 194.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6959,7 +6968,7 @@
 		(dnp yes)
 		(uuid "a39f84a3-064f-41c8-aa44-1d971a08ed7a")
 		(property "Reference" "R312"
-			(at 91.44 219.71 0)
+			(at 86.36 221.234 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6969,7 +6978,7 @@
 			)
 		)
 		(property "Value" "0R"
-			(at 91.44 222.25 0)
+			(at 91.948 220.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7898,7 +7907,7 @@
 		(dnp no)
 		(uuid "bd61d5a7-b0b8-45e9-9f24-25e5324b26a1")
 		(property "Reference" "R308"
-			(at 55.88 187.96 0)
+			(at 54.102 183.134 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7908,7 +7917,7 @@
 			)
 		)
 		(property "Value" "191k"
-			(at 53.34 187.96 0)
+			(at 54.864 187.96 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8625,7 +8634,7 @@
 	)
 	(symbol
 		(lib_id "bay_station:Local_Power")
-		(at 152.4 207.01 0)
+		(at 152.4 196.85 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8636,7 +8645,7 @@
 		(fields_autoplaced yes)
 		(uuid "dd0f2fb2-ae21-4919-90a6-e73edf3957ce")
 		(property "Reference" "#PWR09218"
-			(at 152.4 207.01 0)
+			(at 152.4 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8647,7 +8656,7 @@
 			)
 		)
 		(property "Value" "+VBAT_LTE_REG"
-			(at 152.4 203.454 0)
+			(at 152.4 193.294 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8657,7 +8666,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 152.4 207.01 0)
+			(at 152.4 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8668,7 +8677,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 152.4 207.01 0)
+			(at 152.4 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8679,7 +8688,7 @@
 			)
 		)
 		(property "Description" "Sheet-local power symbol"
-			(at 152.4 207.01 0)
+			(at 152.4 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

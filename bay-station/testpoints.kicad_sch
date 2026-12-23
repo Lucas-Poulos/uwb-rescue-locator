@@ -2463,7 +2463,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "03126004-8924-4386-a2fa-02138a7ee847")
 		(property "Reference" "#PWR09241"
 			(at 30.48 91.44 0)
@@ -2477,7 +2476,7 @@
 			)
 		)
 		(property "Value" "+5V_IN"
-			(at 34.036 91.44 0)
+			(at 34.544 91.186 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3169,7 +3168,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "2842e446-2ada-433d-b0de-9ab12ec22af1")
 		(property "Reference" "#PWR09243"
 			(at 30.48 64.77 0)
@@ -3183,7 +3181,7 @@
 			)
 		)
 		(property "Value" "+VSYS"
-			(at 34.036 64.77 0)
+			(at 35.56 65.278 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3716,7 +3714,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "5acb7628-4fb2-4f89-959f-e122ee8fe7a3")
 		(property "Reference" "#PWR09244"
 			(at 30.48 46.99 0)
@@ -3730,7 +3727,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 34.036 46.99 0)
+			(at 34.036 46.99 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3953,7 +3950,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "6e9fc286-9eae-440b-897d-a447ed39f02c")
 		(property "Reference" "#PWR09246"
 			(at 30.48 55.88 0)
@@ -3967,7 +3963,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 34.036 55.88 0)
+			(at 36.068 55.626 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5519,7 +5515,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "9233abe8-01ce-483a-8ec0-a6b5dc63eb4c")
 		(property "Reference" "#PWR09249"
 			(at 30.48 38.1 0)
@@ -5533,7 +5528,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 34.036 38.1 0)
+			(at 34.798 37.846 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5988,7 +5983,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "a07500b5-42c6-4aa7-ad2d-42eb96ead4bb")
 		(property "Reference" "#PWR09250"
 			(at 30.48 73.66 0)
@@ -6002,7 +5996,7 @@
 			)
 		)
 		(property "Value" "+VSYS"
-			(at 34.036 73.66 0)
+			(at 35.052 73.406 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6695,7 +6689,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "d4c48624-bdfe-45c5-9db7-cacfcabeff94")
 		(property "Reference" "#PWR09253"
 			(at 30.48 82.55 0)
@@ -6709,7 +6702,7 @@
 			)
 		)
 		(property "Value" "+VBAT_LTE"
-			(at 34.036 82.55 0)
+			(at 35.56 82.042 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
