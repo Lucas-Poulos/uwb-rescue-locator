@@ -99,8 +99,8 @@ the ETM trace pins (P0.21-P0.25) are used as GPIO, so trace is SWO/RTT only.
 | 69 | P0.10 | `UWB_IRQ2` | in | GPIOTE | A2 |
 | 70 | P0.11 | `UWB_IRQ3` | in | GPIOTE | A3 |
 | 72 | P0.12 | `UWB_RST_N` | od | GPIO, S0D1 | **open-drain only** (DW3210 RSTn must not be driven high) |
-| 73 | P0.13 | `UWB_SCK` | out | SPIM3 SCK | via R150 (0R; 33-100R option) |
-| 74 | P0.14 | `UWB_MOSI` | out | SPIM3 MOSI | via R151 |
+| 73 | P0.13 | `UWB_SCK` | out | SPIM3 SCK | via R150 33R (edge rate near GNSS, HDG GPIOs; tune 0-100R) |
+| 74 | P0.14 | `UWB_MOSI` | out | SPIM3 MOSI | via R151 33R |
 | 75 | P0.15 | `UWB_MISO` | in | SPIM3 MISO | via R152 |
 | 77 | P0.16 | `UWB_CS0_N` | out | GPIO | A0 centre |
 | 78 | P0.17 | `UWB_CS1_N` | out | GPIO | A1 |
@@ -111,7 +111,7 @@ the ETM trace pins (P0.21-P0.25) are used as GPIO, so trace is SWO/RTT only.
 | 6 | P0.22 | `DBG_UART_TX` | out | UARTE0 TXD | log/shell |
 | 8 | P0.23 | `DBG_UART_RX` | in | UARTE0 RXD | pull-up |
 | 11 | P0.24 | -- spare -- | -- | no-connect flag on the sheet | was `MAG_DRDY`; freed 2026-11-18 (the IIS2MDC has one INT/DRDY pin) |
-| 12 | P0.25 | `MAG_INT` | in | GPIOTE | IIS2MDC INT/DRDY |
+| 12 | P0.25 | `MAG_INT` | in | GPIOTE | IIS2MDC INT/DRDY. High-Z until firmware sets INT_on_PIN/DRDY_on_PIN in CFG_REG_C (62h) (DocID030986 Rev 1 Table 14): keep the nRF pull enabled on this pin. |
 | 44 | P0.26 | `ACC_INT2` | in | GPIOTE | IIS2DLPC INT2 |
 | 45 | P0.27 | `FG_ALRT` | in | GPIOTE | MAX17048 ALRT, pull-up R39 2.2k |
 | 47 | P0.28 | `RESET_BLE_N` | od | GPIO, S0D1 | via R145 0R; **open-drain only** (SW11 + BT840 header share it) |

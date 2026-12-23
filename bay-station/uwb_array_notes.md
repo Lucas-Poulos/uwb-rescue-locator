@@ -29,7 +29,7 @@ identically.
 | 1 | IRQ | 100k to GND (R25-R28) + 0R (R208-R211) -> `UWB_IRQn` | DS v1.1 Table 2: floats in SLEEP/DEEPSLEEP, "100kΩ recommended" pull-down. Active high by default. |
 | 2 | GPIO6/SPIPHA | 10k to GND (R11/13/15/17) | SPI mode strap, see below |
 | 5 | GPIO5/SPIPOL | 10k to GND (R10/12/14/16) | SPI mode strap |
-| 3,4,6,7,8 | GPIO0-4 | no-connect (test pads TP5xx deleted 2026-11-18) | Spare; configurable as RXOK/SFD/RX/TX/EXTPA strobes. DS Table 2 note 2: not for driving LEDs. Default input with internal pull-down (s4.9.5), so no external termination needed. |
+| 3,4,6,7,8 | GPIO0-4 | no-connect (test pads TP5xx deleted 2026-11-18) | Spare; configurable as RXOK/SFD/RX/TX/EXTPA strobes. DS Table 2 note 2: not for driving LEDs. DS s4.9.5 says only that the pull-downs are *software controllable*; it does not say they are on by default (the hardware pull-down is stated only for GPIO5/6 and GPIO7/SYNC). Firmware enables the internal pull-downs at init (firmware-pinout-and-scope.md); add DNP 100k pads only if that proves insufficient. |
 | 9 | GPIO7/SYNC | DNP 0R (R216-R219) -> `UWB_SYNC` | See SYNC below. "This pin is internally pulled down." |
 | 13 | RF2 | 49R9 to GND (R33-R36) | Non-PDoA: "should be grounded with 50 Ω. A 50 Ω PCB trace ... is also required" (Table 2; Fig 32 DW3110 inset R1 49R9). |
 | 18 | RF1 | RF chain, below | "50 Ω single ended ... A 2pF is required on the pin." |

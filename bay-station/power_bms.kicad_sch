@@ -1267,7 +1267,7 @@
 							)
 						)
 					)
-					(number "S1"
+					(number "SH"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -10080,7 +10080,7 @@
 		(pin "B9"
 			(uuid "91e531b4-48a9-4702-85b9-4c9f01bafcbc")
 		)
-		(pin "S1"
+		(pin "SH"
 			(uuid "52871d19-06d9-4c27-a37d-d540e2ad084e")
 		)
 		(instances

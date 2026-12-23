@@ -4364,7 +4364,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0797904f-fa28-41fc-b34d-655637450af1")
-		(property "Reference" "FLG02"
+		(property "Reference" "#FLG02"
 			(at 128.27 13.59 0)
 			(hide yes)
 			(show_name no)
@@ -4423,7 +4423,7 @@
 		(instances
 			(project "wristband"
 				(path "/b3417696-fb19-4c3e-bd30-28bb2d157bef/e17e6f9a-2b41-4d3a-9f0a-1c1f5c9a7b21"
-					(reference "FLG02")
+					(reference "#FLG02")
 					(unit 1)
 				)
 			)
@@ -6701,7 +6701,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d42b78ea-89b8-47e1-a96b-4a84c5df6ea5")
-		(property "Reference" "FLG01"
+		(property "Reference" "#FLG01"
 			(at 38.1 101.22 0)
 			(hide yes)
 			(show_name no)
@@ -6760,7 +6760,7 @@
 		(instances
 			(project "wristband"
 				(path "/b3417696-fb19-4c3e-bd30-28bb2d157bef/e17e6f9a-2b41-4d3a-9f0a-1c1f5c9a7b21"
-					(reference "FLG01")
+					(reference "#FLG01")
 					(unit 1)
 				)
 			)

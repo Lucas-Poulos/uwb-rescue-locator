@@ -2457,7 +2457,7 @@
 		)
 		(uuid "f3650c12-bd5d-4d46-ba3a-dba794b8976f")
 	)
-	(label "SOS_BNT"
+	(label "SOS_BTN"
 		(at 237.49 121.92 0)
 		(effects
 			(font

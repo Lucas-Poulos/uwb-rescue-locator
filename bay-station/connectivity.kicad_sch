@@ -17697,7 +17697,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "33R"
 			(at 295.91 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17730,7 +17730,7 @@
 				)
 			)
 		)
-		(property "Description" "UWB SPI SCK series link (SPIM3, 8 MHz max). 0R default; edge-rate tuning option per HDG GPIOs."
+		(property "Description" "UWB SPI SCK series resistor (SPIM3, 8 MHz max). 33R slows the edge per HDG GPIOs (series R recommended near GNSS; 8 MHz x 197 = 1576 MHz is 0.58 MHz from L1). RC with ~15 pF is 0.5 ns, negligible at 8 MHz. Tune 0R-100R at bring-up (design review 2026-12-23 NRF-04)."
 			(at 292.1 127 0)
 			(hide yes)
 			(show_name no)
@@ -19383,7 +19383,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "33R"
 			(at 306.07 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19416,7 +19416,7 @@
 				)
 			)
 		)
-		(property "Description" "UWB SPI MOSI series link. 0R default; edge-rate tuning option per HDG GPIOs."
+		(property "Description" "UWB SPI MOSI series resistor, 33R for edge rate (see R150). R152 MISO stays 0R."
 			(at 302.26 127 0)
 			(hide yes)
 			(show_name no)
@@ -23236,7 +23236,7 @@
 				)
 			)
 		)
-		(property "Description" "DNP bias-tee feed / current limit for an active antenna (fit 10R; estimate). Fed from the COEX0-switched 2.8 V rail so the antenna LNA follows GNSS activity."
+		(property "Description" "DNP bias-tee feed / current limit for an active antenna. If fitted use >= 15R: a shorted antenna then draws 2.8 V / 15R = 187 mA, under the TPS7A02 200 mA rating (SBVS277C 6.3); 10R would allow 280 mA. Bench-check the antenna current and its minimum supply before fitting (2.8 V rail, minus the drop across this resistor). Fed from the COEX0-switched 2.8 V rail so the antenna LNA follows GNSS activity."
 			(at 259.08 287.02 0)
 			(hide yes)
 			(show_name no)

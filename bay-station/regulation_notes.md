@@ -82,7 +82,7 @@ close to the 505 mA LTE figure at low cell voltage.
 | R306 / R307 | 562k / 91k | Eq. 3, VFB = 500 mV: VOUT = 0.5 x (1 + 562/91) = **3.588 V** (Table 10-5 lists this pair for 3.6 V). VFB +/-1% (PWM) -> 3.55-3.62 V. R2 <= 100k (Sec 10.2.2.5). |
 | R308 / R309 | 191k / 100k | EN as a precise UVLO: EN rising 1.07/1.10/1.13 V, falling 0.97/1.00/1.03 V (Sec 8.5). Ratio 2.91: **off below +VSYS = 2.91 V (2.82-3.00), on above 3.20 V (3.11-3.29)**. 12 uA standing load. |
 | R310 | 0R **DNP** | Rework: EN to +VSYS (always-on); remove R309 when fitted. |
-| R311 / R312 | 0R / 0R **DNP** | MODE strap: R311 to GND = power-save mode (default); R312 to +VSYS = forced PWM. "It must not be left floating" (Table 7-1). |
+| R311 / R312 | 0R fitted / 0R **DNP** | MODE strap: R311 (fitted) to GND = power-save mode (default); R312 (DNP) to +VSYS = forced PWM, so MODE is held low, never floating. "It must not be left floating" (Table 7-1). |
 | R302 + J31 | 0R 0805 + DNP 2-pin | Current break point, Sec 5. |
 
 The nRF9151's own `VDD` bank (Nordic HDG *Schematic design* Table 1: C3
@@ -247,7 +247,7 @@ at ~0.45 A.
 | TP406 | `+VBAT_LTE_REG` | 3.59 V |
 | ~~TP407~~ | `+VBAT_LTE` | 3.59 V (0 V with R302 removed) |
 | TP408 | `EN_LTE` | +VSYS x 0.344 (1.72 V at 5 V) |
-| TP409 | `PG_LTE` | high once VOUT >= 95% |
+| TP409 | `PG_LTE` | low while U40 is out of regulation; once PG releases it follows the EN_3V3 RC ramp (R303/C303 via R304), not a clean step |
 | TP410 | `FB_LTE` | 0.500 V |
 | ~~TP411 / TP412~~ | `L1_LTE` / `L2_LTE` | buck/boost switch nodes |
 | ~~TP413~~ | `MODE_LTE` | 0 V (PSM) |

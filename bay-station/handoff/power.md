@@ -248,10 +248,10 @@ Brief v2.3. "est" = allowance, not a datasheet figure.
 | DW3210 TX CH5 (A0 only, TWR) | `+3V3` | -- | 54 mA (29 VDD2 + 25 VDD3, max power) | Table 5. Not additive with A0's RX; covered by the RX line. |
 | BT840 (nRF52840), BLE TX +8 dBm | `+3V3` | ~5 mA est (connected, idle) | ~20 mA est | 16.40 mA radio at +8 dBm DC/DC 3 V (nRF52840 PB v2.3) + CPU allowance. Fanstel datasheet has no current table. |
 | nRF9151 `VDD_GPIO` | `+3V3` | ~2 mA est | 10 mA design / 100 mA ceiling | HDG *VDD_GPIO*: "momentary concurrent current consumption of all GPIOs should not peak higher than approximately 100 mA". |
-| LIS3MDL | `+3V3` | 0.27 mA | 0.27 mA | Carried from previous `regulation_notes.md` (not re-read). |
-| LIS2DH | `+3V3` | 0.011 mA | 0.011 mA | As above. |
-| 38.4 MHz TCXO | `+3V3` | ~2 mA est | ~2 mA est | Not selected. |
-| 1:4 clock fan-out buffer | `+3V3` | ~25 mA est | ~25 mA est | Not selected. |
+| IIS2MDC (was LIS3MDL) | `+3V3` | 0.27 mA | 0.27 mA | Figure carried from the LIS3MDL row; not re-read for IIS2MDC. |
+| IIS2DLPC (was LIS2DH) | `+3V3` | 0.011 mA | 0.011 mA | As above; not re-read for IIS2DLPC. |
+| 38.4 MHz TCXO (Epson TG2520CEN) | `+3V3` | 6.0 mA max | 6.0 mA max | Epson datasheet ICC max, 26 < f <= 39 MHz (2026-12-23 review REG-06). |
+| 1:4 clock fan-out buffer (LMK1C1104) | `+3V3` | <= 40 mA | <= 40 mA | LMK1C1104 Table 7.5: 33 typ / 40 max at 100 MHz, 4 x 5 pF; lower at 38.4 MHz (2026-12-23 review REG-06). |
 | LEDs on indicators.kicad_sch (five LED symbols, 1k series) | `+3V3` (rail TBD for D4-D6) | 0-6.5 mA | 6.5 mA | (3.3 - ~2.0 V)/1k = 1.3 mA each, five LEDs. |
 | I2C pull-ups R37-R39 (2.2k) | `+3V3` | ~0 | 4.5 mA | Only while a line is low. |
 | U8 PG pull-up R301 | `+3V3_REG` | 0.03 mA | 0.03 mA | 3.3 V / 100k. |

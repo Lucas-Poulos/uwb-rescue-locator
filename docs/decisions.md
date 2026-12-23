@@ -271,10 +271,6 @@ not settle:
   P0.22. The module's internal nRF52833-to-DW3110 wiring is fixed, so
   the open part is only what the remaining external pins do. (The bay
   station's allocation is resolved -- see Resolved.)
-
-  Minor, but it will end up in code: the wristband net is spelled
-  **`SOS_BNT`** (`/Radio MCU/SOS_BNT`). Almost certainly meant to be
-  `SOS_BTN`; worth fixing before firmware names a symbol after it.
 - **BLE link security level.** Nordic's own connectivity bridge ships its BLE
   NUS side off by default because it "is not encrypted or authenticated". The
   bridge skeleton requests encryption (L2) with bonding; decide whether L4
@@ -509,7 +505,14 @@ not settle:
 - **Design-review fixes, 2026-12-23 (schematic only, from review W1-W13).** Schematic edits netlist-diffed
   and ERC-checked (bay 0 errors / 7 warnings, wristband 0 / 2, both unchanged). **Not yet on the PCBs:**
   both are hand-routed, so the team must run **Update PCB from Schematic** and place the new parts
-  (C132, R156, C216-C227, D20-D23, plus the footprint change on wristband D3). Open follow-ups are in
+  (C132, R156, C216-C227, D20-D23, plus the footprint change on wristband D3). Bay PCB updated by the team
+  the same day (schematic parity 232 -> 1, the one left being J2's shield pin, fixed below).
+  **Follow-up simple fixes, same day:** J2 shield pin renamed S1 -> SH to match the GCT USB4125 footprint
+  pads (as wristband J1 already does; KiCad 10's stock symbol uses SH too). R150/R151 (UWB SCK/MOSI)
+  0R -> 33R for edge rate (HDG GPIOs; 8 MHz x 197 = 1576 MHz sits 0.58 MHz from GNSS L1; review NRF-04).
+  Wristband net `SOS_BNT` -> `SOS_BTN` (typo) and power flags FLG01/FLG02 -> #FLG01/#FLG02. Sheet-note
+  corrections: IIS2MDC INT/DRDY is high-Z until CFG_REG_C (DocID030986 Rev 1 Table 14), R411/R407-R410
+  rework rule, R122 >= 15R if the bias tee is fitted. Needs one more Update PCB on both boards. Open follow-ups are in
   Open, "Design review 2026-12-23".
   - **C132 68 pF 0402 C0G added** (Murata GRM1555C1H680JA01D), `+2V8_GNSS` to GND at U24 BGA525N6 pin 2.
     Infineon BGA525N6 DS Rev 1.2 Table 11 lists "C2 68 pF 0402 bypass" and does not mark it optional
