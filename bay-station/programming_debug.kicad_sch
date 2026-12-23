@@ -2382,12 +2382,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C231329" (at 0 0 0)
+		(property "LCSC" "C231329"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -2469,28 +2472,37 @@
 				)
 			)
 		)
-		(property "LCSC" "C1525" (at 0 0 0)
+		(property "LCSC" "C1525"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics" (at 0 0 0)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "MPN" "CL05B104KO5NNNC" (at 0 0 0)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -2572,28 +2584,37 @@
 				)
 			)
 		)
-		(property "BOM Comments" "Keyed shroud (option -K) so the Cortex cable cannot go in rotated; pins fit the 1.27 mm THT grid, but check the ~4.78 mm shroud against the courtyard and align pin 1 with the shroud key at layout." (at 0 0 0)
+		(property "BOM Comments" "Keyed shroud (option -K) so the Cortex cable cannot go in rotated; pins fit the 1.27 mm THT grid, but check the ~4.78 mm shroud against the courtyard and align pin 1 with the shroud key at layout."
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samtec" (at 0 0 0)
+		(property "Manufacturer" "Samtec"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "MPN" "FTSH-105-01-L-D-K" (at 0 0 0)
+		(property "MPN" "FTSH-105-01-L-D-K"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -2789,12 +2810,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C231329" (at 0 0 0)
+		(property "LCSC" "C231329"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -3113,28 +3137,37 @@
 				)
 			)
 		)
-		(property "BOM Comments" "Keyed shroud (option -K) so the Cortex cable cannot go in rotated; pins fit the 1.27 mm THT grid, but check the ~4.78 mm shroud against the courtyard and align pin 1 with the shroud key at layout." (at 0 0 0)
+		(property "BOM Comments" "Keyed shroud (option -K) so the Cortex cable cannot go in rotated; pins fit the 1.27 mm THT grid, but check the ~4.78 mm shroud against the courtyard and align pin 1 with the shroud key at layout."
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samtec" (at 0 0 0)
+		(property "Manufacturer" "Samtec"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "MPN" "FTSH-105-01-L-D-K" (at 0 0 0)
+		(property "MPN" "FTSH-105-01-L-D-K"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -3251,12 +3284,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C231329" (at 0 0 0)
+		(property "LCSC" "C231329"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -3811,28 +3847,37 @@
 				)
 			)
 		)
-		(property "LCSC" "C22548" (at 0 0 0)
+		(property "LCSC" "C22548"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo" (at 0 0 0)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "MPN" "RC0603FR-071KL" (at 0 0 0)
+		(property "MPN" "RC0603FR-071KL"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -3914,12 +3959,15 @@
 				)
 			)
 		)
-		(property "BOM Comments" "DNL: Tag-Connect TC2030 pads only; the TC2030 cable is a tool, not a board part." (at 0 0 0)
+		(property "BOM Comments" "DNL: Tag-Connect TC2030 pads only; the TC2030 cable is a tool, not a board part."
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -4250,12 +4298,15 @@
 				)
 			)
 		)
-		(property "BOM Comments" "DNL: Tag-Connect TC2030 pads only; the TC2030 cable is a tool, not a board part." (at 0 0 0)
+		(property "BOM Comments" "DNL: Tag-Connect TC2030 pads only; the TC2030 cable is a tool, not a board part."
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -4427,28 +4478,37 @@
 				)
 			)
 		)
-		(property "LCSC" "C98220" (at 0 0 0)
+		(property "LCSC" "C98220"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo" (at 0 0 0)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL" (at 0 0 0)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -4530,28 +4590,37 @@
 				)
 			)
 		)
-		(property "LCSC" "C95177" (at 0 0 0)
+		(property "LCSC" "C95177"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo" (at 0 0 0)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "MPN" "RC0603JR-070RL" (at 0 0 0)
+		(property "MPN" "RC0603JR-070RL"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -4633,28 +4702,37 @@
 				)
 			)
 		)
-		(property "LCSC" "C3335156" (at 0 0 0)
+		(property "LCSC" "C3335156"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samtec" (at 0 0 0)
+		(property "Manufacturer" "Samtec"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "MPN" "TSW-104-07-G-S" (at 0 0 0)
+		(property "MPN" "TSW-104-07-G-S"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"

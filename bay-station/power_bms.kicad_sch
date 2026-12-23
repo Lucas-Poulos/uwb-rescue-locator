@@ -5892,28 +5892,37 @@
 				)
 			)
 		)
-		(property "LCSC" "C105580" (at 0 0 0)
+		(property "LCSC" "C105580"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo" (at 0 0 0)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "MPN" "RC0603FR-075K1L" (at 0 0 0)
+		(property "MPN" "RC0603FR-075K1L"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -6898,12 +6907,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C173752" (at 0 0 0)
+		(property "LCSC" "C173752"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -7087,12 +7099,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C293502" (at 0 0 0)
+		(property "LCSC" "C293502"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -7361,12 +7376,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C126358" (at 0 0 0)
+		(property "LCSC" "C126358"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -7472,12 +7490,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C105588" (at 0 0 0)
+		(property "LCSC" "C105588"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -7686,12 +7707,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C1591" (at 0 0 0)
+		(property "LCSC" "C1591"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -7875,12 +7899,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C185318" (at 0 0 0)
+		(property "LCSC" "C185318"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -7986,12 +8013,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850" (at 0 0 0)
+		(property "LCSC" "C15850"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -8409,12 +8439,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C137666" (at 0 0 0)
+		(property "LCSC" "C137666"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -8520,12 +8553,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C1591" (at 0 0 0)
+		(property "LCSC" "C1591"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -9124,12 +9160,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850" (at 0 0 0)
+		(property "LCSC" "C15850"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -9213,28 +9252,37 @@
 				)
 			)
 		)
-		(property "LCSC" "C22434582" (at 0 0 0)
+		(property "LCSC" "C22434582"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Same Sky (formerly CUI Devices)" (at 0 0 0)
+		(property "Manufacturer" "Same Sky (formerly CUI Devices)"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "MPN" "PJ-063AH" (at 0 0 0)
+		(property "MPN" "PJ-063AH"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -9396,28 +9444,37 @@
 				)
 			)
 		)
-		(property "LCSC" "C105580" (at 0 0 0)
+		(property "LCSC" "C105580"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo" (at 0 0 0)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "MPN" "RC0603FR-075K1L" (at 0 0 0)
+		(property "MPN" "RC0603FR-075K1L"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -10250,12 +10307,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850" (at 0 0 0)
+		(property "LCSC" "C15850"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -10518,12 +10578,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C14442" (at 0 0 0)
+		(property "LCSC" "C14442"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -10863,12 +10926,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C1622" (at 0 0 0)
+		(property "LCSC" "C1622"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -11052,12 +11118,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C1622" (at 0 0 0)
+		(property "LCSC" "C1622"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -11163,12 +11232,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C1973941" (at 0 0 0)
+		(property "LCSC" "C1973941"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -11352,12 +11424,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C1973941" (at 0 0 0)
+		(property "LCSC" "C1973941"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -12113,12 +12188,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850" (at 0 0 0)
+		(property "LCSC" "C15850"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -12454,12 +12532,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C1591" (at 0 0 0)
+		(property "LCSC" "C1591"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -12643,12 +12724,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C1591" (at 0 0 0)
+		(property "LCSC" "C1591"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -13428,12 +13512,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C2876593" (at 0 0 0)
+		(property "LCSC" "C2876593"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -13620,12 +13707,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C1705" (at 0 0 0)
+		(property "LCSC" "C1705"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -13731,12 +13821,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C141685" (at 0 0 0)
+		(property "LCSC" "C141685"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -13842,12 +13935,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850" (at 0 0 0)
+		(property "LCSC" "C15850"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -14447,12 +14543,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C16338" (at 0 0 0)
+		(property "LCSC" "C16338"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -14742,12 +14841,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C295887" (at 0 0 0)
+		(property "LCSC" "C295887"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -14831,28 +14933,37 @@
 				)
 			)
 		)
-		(property "LCSC" "C3151650" (at 0 0 0)
+		(property "LCSC" "C3151650"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Manufacturer" "GCT" (at 0 0 0)
+		(property "Manufacturer" "GCT"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "MPN" "USB4125-GF-A" (at 0 0 0)
+		(property "MPN" "USB4125-GF-A"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "A5"
@@ -15129,12 +15240,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C1591" (at 0 0 0)
+		(property "LCSC" "C1591"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
