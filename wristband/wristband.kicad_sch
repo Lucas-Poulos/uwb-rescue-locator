@@ -194,6 +194,52 @@
 		)
 	)
 	(sheet
+		(at 120 170)
+		(size 60 40)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "a7c3e5d1-4b2f-4e8a-9c61-3f5d7b9e1020")
+		(property "Sheetname" "Health Sensor"
+			(at 120 168.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "health_sensor.kicad_sch"
+			(at 120 211.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "wristband"
+				(path "/b3417696-fb19-4c3e-bd30-28bb2d157bef"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
 		(at 120 100)
 		(size 60 40)
 		(exclude_from_sim no)
@@ -327,52 +373,6 @@
 			(project "wristband"
 				(path "/b3417696-fb19-4c3e-bd30-28bb2d157bef"
 					(page "2")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 120 170)
-		(size 60 40)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "a7c3e5d1-4b2f-4e8a-9c61-3f5d7b9e1020")
-		(property "Sheetname" "Health Sensor"
-			(at 120 168.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "health_sensor.kicad_sch"
-			(at 120 211.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "wristband"
-				(path "/b3417696-fb19-4c3e-bd30-28bb2d157bef"
-					(page "9")
 				)
 			)
 		)

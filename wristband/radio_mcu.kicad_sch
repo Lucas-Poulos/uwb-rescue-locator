@@ -2276,6 +2276,16 @@
 	)
 	(wire
 		(pts
+			(xy 232.41 111.76) (xy 241.3 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ecf5c3e-c9a2-4ab2-839e-7a44e685d35c")
+	)
+	(wire
+		(pts
 			(xy 232.41 116.84) (xy 241.3 116.84)
 		)
 		(stroke
@@ -2534,38 +2544,6 @@
 		)
 		(uuid "5e7d57c3-3445-4009-a58a-2e3e04b038c4")
 	)
-	(wire
-		(pts
-			(xy 232.41 111.76) (xy 241.3 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2ecf5c3e-c9a2-4ab2-839e-7a44e685d35c")
-	)
-	(global_label "HR_INT"
-		(shape input)
-		(at 241.3 111.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a8f0633b-69e7-412d-8815-147cd0f2472e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 241.3 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "SWDIO"
 		(shape input)
 		(at 146.05 116.84 180)
@@ -2710,6 +2688,28 @@
 		(uuid "9bd3eb93-100b-45c2-be4e-10605dd53aa2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 146.05 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "HR_INT"
+		(shape input)
+		(at 241.3 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a8f0633b-69e7-412d-8815-147cd0f2472e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 241.3 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
