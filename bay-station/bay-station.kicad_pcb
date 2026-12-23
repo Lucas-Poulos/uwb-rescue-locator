@@ -65368,7 +65368,7 @@
 		(uuid "ddc20506-b82e-4940-adab-57fd7e58ff24")
 	)
 	(gr_text "BAY STATION -- 6-LAYER CONTROLLED-IMPEDANCE STACKUP (scripts/layout/stackup.py, apply_stackup.py)\nBuild: JLCPCB-listed JLC06161H-7628 (jlcpcb.com/impedance, read 2026-11-23 via a summarising fetch: UNVERIFIED).\n  F.Cu 35 um / dielectric-1 210.4 um / In1.Cu 15.2 um / dielectric-2 400 um / In2.Cu 15.2 um / dielectric-3 202.8 um / In3.Cu 15.2 um / dielectric-4 400 um / In4.Cu 15.2 um / dielectric-5 210.4 um / B.Cu 35 um  =  1.554 mm\n  prepreg (7628) Dk 4.4, core Dk 4.6 (fab page; tan d 0.02 is KiCad's default, NOT a fab value).\nRoles: F.Cu signal H | In1 GND plane (RF reference, h=0.2104 mm) | In2 signal V + GND island under each DW3210\n  | In3 signal H + power pours | In4 GND plane | B.Cu signal V.  Through vias only.\nDW3000 Datasheet v1.1 s7.3 / Fig 35: copper cleared under each DW3210 on F.Cu and In1.Cu; the first solid ground is the\n  In2.Cu island, 0.6256 mm below F.Cu (Qorvo: >= 0.45 mm); no vias under the body.  RF1/RF2/CLK are 0.35 mm microstrip over In1.\nThe fab's own stackup and impedance report govern: re-run stackup.py with their numbers (docs/routing-plan.md s9)."
-		(at 60 130 0)
+		(at 58 148 0)
 		(layer "Cmts.User")
 		(uuid "c0de0001-0000-4000-8000-0000000000b1")
 		(effects
