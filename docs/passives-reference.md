@@ -5,7 +5,14 @@ circuit -- not guessed. This is the definitive cross-reference for "what
 does this IC need around it and why"; per-sheet component tables in each
 board's `*_notes.md` are the more detailed originals this was compiled from.
 All passives are standard **0603** (`R_0603_1608Metric` / `C_0603_1608Metric`
-/ `L_0603_1608Metric`) unless noted otherwise.
+/ `L_0603_1608Metric`) unless noted otherwise. **Exception, bay station only
+(2026-12-23):** decoupling caps of 100nF, 220nF, 1uF and 4.7nF outside the Power
+BMS sheet are **0402** (Samsung CL05 series), because that PCB has no routing yet
+and the move costs no rework; 10uF, 4.7uF and 2.2uF stay 0603 and 0805 stays 0805
+for DC-bias margin, and every resistor, 0R link and the clock coupling caps stay
+0603 (tuning points). Chosen MPNs are in `bay-station/libs/components.csv`; the
+wristband footprints are unchanged because its PCB is partly routed
+(`docs/decisions.md`, Resolved).
 
 ## Qorvo DWM3001C (wristband, U3)
 
@@ -107,31 +114,31 @@ R140-R144 are 0R links on the five bridge lines (rework only).
 Values are exactly the nRF9151 HDG *Schematic design* BOM (read as Nordic's
 HTML rendition -- the PDF could not be fetched; `decisions.md` Open). HDG
 designators in brackets. Nordic's examples are 0201/0402 Murata GRM; this
-board uses 0603/0805 per the repo standard, which the HDG allows if DC
-resistance and frequency behaviour stay close and VDD stays >= 3.0 V under
-load. Detail: `bay-station/connectivity_notes.md` section 3.
+board uses 0402 for the 1uF and 100nF parts, and keeps 0603/0805 for the 10uF, 4.7uF
+and 47uF (DC bias), which the HDG allows if DC resistance and frequency
+behaviour stay close and VDD stays >= 3.0 V under load. Detail: `bay-station/connectivity_notes.md` section 3.
 
 | Passive | Value | Role | Status |
 |---|---|---|---|
 | FB10 | BLM18SD220SN1 (22 ohm @ 100 MHz, 6 A, 8 mOhm) | `+VBAT_LTE` -> `+VBAT_LTE_NRF` bead, "highly recommended", DCR < 0.1 ohm (HDG *VDD*) [FB1] | Placed |
-| C100, C101 | 1uF | VDD bank, source side of FB10 [C1, C2 -- optional] | Placed |
-| C102 | 47uF 0805 | VDD pin 14 bulk [C3] | Placed |
-| C103 | 10uF | VDD pin 14 [C4] | Placed |
+| C100, C101 | 1uF 0402, CL05A105KA5NQNC | VDD bank, source side of FB10 [C1, C2 -- optional] | Placed |
+| C102 | 47uF 0805, Murata GRM21BR61A476ME15L | VDD pin 14 bulk [C3] | Placed |
+| C103 | 10uF 0603, CL10A106KP8NNNC | VDD pin 14 [C4] | Placed |
 | R101 | 10k | ENABLE series resistor from `+VBAT_LTE_NRF` (HDG *ENABLE*) [R1] | Placed. The `+3V3`-after-VDD sequencing on regulation assumes ENABLE is tied this way |
-| C104 | 100nF | ENABLE decoupling (HDG *ENABLE*: recommended) | Placed |
-| C107 | 4.7uF | VDD_GPIO pin 65 -- the HDG minimum [C6] | Placed |
-| C108 | 100nF | VDD_GPIO pin 65 [C5] | Placed |
-| C109 | 4.7uF X5R | DEC0 pin 24, ground to the nRF9151 GND plane [C7] | Placed |
-| C110 | 100nF | nRESET pin 9, close to the pin (HDG *nRESET*) [C8] | Placed |
+| C104 | 100nF 0402, CL05B104KO5NNNC | ENABLE decoupling (HDG *ENABLE*: recommended) | Placed |
+| C107 | 4.7uF 0603, CL10A475KO8NNNC | VDD_GPIO pin 65 -- the HDG minimum [C6] | Placed |
+| C108 | 100nF 0402 | VDD_GPIO pin 65 [C5] | Placed |
+| C109 | 4.7uF X5R 0603 | DEC0 pin 24, ground to the nRF9151 GND plane [C7] | Placed |
+| C110 | 100nF 0402 | nRESET pin 9, close to the pin (HDG *nRESET*) [C8] | Placed |
 | R313 | 1k | nRESET series, on `programming_debug` [R2]. **No pull-up anywhere** -- "External pull-up is not allowed" (13k internal to 2.2 V) | Placed |
-| C111 | 100nF | +1V8_SIM (HDG *UICC*: 100-220 nF may be added) | Placed |
+| C111 | 100nF 0402 | +1V8_SIM (HDG *UICC*: 100-220 nF may be added) | Placed |
 | R103 / R104 | 0R / 0R | `+3V3` -> VDD_GPIO; R104 is the VDD_GPIO current-measure link | Placed. DNP fallback U21 TPS22917 + R102/C105/C106/R155 if the regulation-sheet delay ever proves short |
 
 **GNSS LNA (U24 BGA525N6, U25 TPS7A0228 2.8 V), from the Infineon BGA525N6 DS
 and TI SBVS277C:** L101 11 nH 0402 input match [L1] (LQW15AN11NG80D; was 8.2 nH for the EOL BGA524N6) and C123 1 nF
 0402 DC block [C1] -- **C123 is mandatory**, the LNA input is 0.9 V abs max;
-C129 1 uF + **C132 68 pF 0402 C0G** VCC bypass at pin 2 [DS Table 11 C2 = 68 pF 0402, not marked optional; the 1 uF is bulk on top of it; C132 added 2026-12-23]; C127/C128 1 uF LDO CIN/COUT
-(0.5 uF effective COUT minimum); **R156 100k** COEX0 (`GNSS_LNA_EN`) to GND, because COEX0 floats while the
+C129 1 uF + **C132 68 pF 0402 C0G** VCC bypass at pin 2 [DS Table 11 C2 = 68 pF 0402, not marked optional; the 1 uF is bulk on top of it; C132 added 2026-12-23]; C127/C128 1 uF 0402 (CL05A105KA5NQNC) LDO CIN/COUT
+(0.5 uF effective COUT minimum; the Samsung DC-bias curve, read by eye, gives about 0.6 uF each at 3.3 V, so two in parallel on OUT is ~1.2 uF -- measure at bring-up); **R156 100k** COEX0 (`GNSS_LNA_EN`) to GND, because COEX0 floats while the
 modem is inactive and would leave U25's EN undefined (HDG *COEX*; added 2026-12-23). RF pi pads C124/R125/C125 (GPS pin) and
 C130/R130/C131 (LTE, at J10) are 0R/DNP 0402 until tuned -- the HDG *ANT*
 expects a >= 3-component match, values per design. Bias-tee R122/L100/C122
@@ -172,10 +179,12 @@ identifies the function. Figure 32's own designators in brackets:
 | -- | FB1 | FB2 | FB3 | FB4 | BLM03PG330SN1D | Ferrite bead feeding VDD2a (28) [FB1] |
 | -- | R33 | R34 | R35 | R36 | 49R9 | RF2 (13) 50 ohm termination [R1, DW3110 inset] |
 
+Parts (2026-12-23): 100nF and 220nF and 4.7nF are 0402 (Samsung CL05B104KO5NNNC, CL05B224KO5NNNC, CL05B472KB5NNNC; all >= 16 V), 10uF is 0603 CL10A106KP8NNNC, the 2.0pF is Murata GRM1555C1H2R0BA01D (C0G 0402) and R33-R36 are Yageo RC0402FR-0749R9L.
+
 Shared across all four anchors, on the +3V3 UWB rail: **C72 10uF [C6], C73
 100nF [C7], C74 4.7nF [C8]**. Figure 32 puts C6/C7/C8 at **VDD2b (pin 23)**, and a shared
 bank at the array entry is not at any anchor's pin, so each anchor also has its own set (added
-2026-12-23, 0603, `+3V3_An`, MPNs blank): **A0 C216/C217/C218, A1 C219/C220/C221, A2 C222/C223/C224,
+2026-12-23, `+3V3_An`; 10uF 0603 CL10A106KP8NNNC, 100nF 0402 CL05B104KO5NNNC, 4.7nF 0402 CL05B472KB5NNNC): **A0 C216/C217/C218, A1 C219/C220/C221, A2 C222/C223/C224,
 A3 C225/C226/C227** = 10uF / 100nF / 4.7nF. Layout must place them at pin 23, smallest value nearest.
 Whether C72-C74 are still needed once every anchor has its own bank has not been decided; they stay.
 
@@ -309,13 +318,13 @@ the feedback divider. Detail: `bay-station/regulation_notes.md` section 6.
 | Passive | Value | Role | Status |
 |---|---|---|---|
 | L1 | 1uH, Coilcraft XFL4020-102MEC | Power inductor (Table 8-3 "++" 1uH/22uF pair). Isat 4.5 A, above the 3.4 A max high-side limit | Placed, footprint `L_Coilcraft_XxL4020` (replaced the footprint-less XGL3520-102MEC, 2026-11-17) |
-| C20 (Cin) | 4.7uF, 0805 | Input decoupling (Table 8-2, sized up from 0603 for DC-bias derating) | Placed |
-| C21 (Cout) | 22uF, 0805 | Output decoupling (Table 8-3's recommended pair for VOUT>=1.8V) | Placed |
+| C20 (Cin) | 4.7uF, 0805, Samsung CL21B475KOFNNNE (16 V X7R; the Murata GRM21BR71A475KA73L first named is obsolete) | Input decoupling (Table 8-2, sized up from 0603 for DC-bias derating) | Placed |
+| C21 (Cout) | 22uF, 0805, Samsung CL21A226MOQNNNE (16 V X5R) | Output decoupling (Table 8-3's recommended pair for VOUT>=1.8V) | Placed |
 | C22 | 120pF, **DNP** | Optional feedforward across R8 for PSM ripple. TI's 120 pF is for the 1.8 V example and is unverified at 3.3 V; fit only after measuring ripple | **Was wired `+3V3`-to-GND, not across R8 -- fixed 2026-11-17** |
 | R8 | 453k | FB divider top -- sets VOUT=3.318V (Eq. 2 math, nearest E96 value) | Placed |
 | R9 | 100k | FB divider bottom -- at the datasheet's own stated ceiling for acceptable noise sensitivity | Placed |
 | R301 | 100k | PG pull-up to `+3V3_REG` (PG gates nothing) | Placed |
-| R303 / C303 / R304 | 100k / **2.2uF** / 4.7k | EN delay from U40 PG, so `+3V3` (nRF9151 VDD_GPIO) rises about 16-80 ms nominal (12-99 ms with +/-25 % RC) after `+VBAT_LTE` -- HDG needs >= 6 ms (`regulation_notes.md` section 4). C303 was 1 uF until 2026-12-23: from EN's 0.16 V start it gave 7.3 ms nominal / ~5.4 ms at -25 % RC to the 0.4 V corner, and U8's EN rising threshold is only bounded 0.4-1.2 V (SLUSEG9E Table 6.5) | Placed; DNP R305 restores EN-to-`+VSYS`. Measure the delay on first boards (`verification-plan.md`, Stage 3) |
+| R303 / C303 / R304 | 100k / **2.2uF 0603, Murata GRM188R71A225KE15D (X7R)** / 4.7k | EN delay from U40 PG, so `+3V3` (nRF9151 VDD_GPIO) rises about 16-80 ms nominal (12-99 ms with +/-25 % RC) after `+VBAT_LTE` -- HDG needs >= 6 ms (`regulation_notes.md` section 4). C303 was 1 uF until 2026-12-23: from EN's 0.16 V start it gave 7.3 ms nominal / ~5.4 ms at -25 % RC to the 0.4 V corner, and U8's EN rising threshold is only bounded 0.4-1.2 V (SLUSEG9E Table 6.5) | Placed; DNP R305 restores EN-to-`+VSYS`. Measure the delay on first boards (`verification-plan.md`, Stage 3) |
 
 ## TI TPS63802DLAR (bay-station buck-boost, U40, `+VBAT_LTE` for nRF9151 VDD)
 
@@ -324,8 +333,8 @@ Real datasheet SLVSEU9D. Detail: `bay-station/regulation_notes.md` section 2.
 | Passive | Value | Role | Status |
 |---|---|---|---|
 | L300 | 0.47uH, Coilcraft XFL4020-471MEC | Sec 8.3: 0.47 uH nominal, 0.37-0.57 uH effective. Isat 4.6 A. TI Table 10-2 lists XFL4015-471ME; XFL4020 used for its KiCad footprint | Placed |
-| C300 | 10uF 0805 10V | Input -- "A 10 uF input capacitor is recommended" (Sec 10.2.2.4) | Placed |
-| C301 | 22uF 0805 10V | Output -- single 22 uF for VO <= 3.6 V (Sec 10.2.2.3) | Placed |
+| C300 | 10uF 0805 16V, Samsung CL21A106KOQNNNE | Input -- "A 10 uF input capacitor is recommended" (Sec 10.2.2.4) | Placed |
+| C301 | 22uF 0805 16V, Samsung CL21A226MOQNNNE | Output -- single 22 uF for VO <= 3.6 V (Sec 10.2.2.3) | Placed |
 | C302 | 22uF, **DNP** | Second output cap, TI's recommendation above 3.6 V or for droop | DNP |
 | R306 / R307 | 562k / 91k | FB, VFB 500 mV -> 3.588 V (Table 10-5 pair for 3.6 V) | Placed |
 | R308 / R309 | 191k / 100k | EN as a precise UVLO: off < 2.91 V, on > 3.20 V `+VSYS` (Sec 8.5 thresholds) | Placed |
@@ -346,11 +355,11 @@ Vc pin).
 | Passive | Value | Role | Status |
 |---|---|---|---|
 | R225 / R226 | 0R 0603 | `+3V3` -> `+3V3_TCXO` / `+3V3_CLKBUF`; current-measure links whose pads take a low-DCR bead (TI s11 recommends, not requires; no bead PN chosen) | Placed |
-| C210 / C211 | 10uF / 100nF | TCXO supply | Placed (judgement, no vendor figure) |
-| C212 / C213 / C214 | 10uF / 1uF / 100nF | Buffer VDD: board side, then at the pin (SNAS791D Fig 11-1) | Placed |
+| C210 / C211 | 10uF 0603 / 100nF 0402 | TCXO supply | Placed (judgement, no vendor figure) |
+| C212 / C213 / C214 | 10uF 0603 / 1uF 0402 / 100nF 0402 | Buffer VDD: board side, then at the pin (SNAS791D Fig 11-1) | Placed |
 | R229 | 10k | Buffer 1G pull-up -- outputs always on | Placed |
 | R230, R231-R234 | 22R | Series source terminations TCXO->CLKIN and Yn->AC cap. Starting value (ROUT ~50 ohm); tune at XTI. **R231-R234 must stay equal** | Placed |
-| C24-C27 | 2200pF | AC coupling into each XTI -- "2200 pF is recommended" (DW3000 Table 10) | Placed, at each XTI |
+| C24-C27 | 2200pF 0603 C0G, Murata GRM1885C1H222JA01D | AC coupling into each XTI -- "2200 pF is recommended" (DW3000 Table 10) | Placed, at each XTI |
 | C28-C31 | 1pF 0402 | XTO to GND, external-clock case (DW3000 v1.3 XTO row) | **Moved to `uwb_array`** 2026-11-17, at pin 22 |
 
 ## ST IIS2MDC + IIS2DLPC (bay-station orientation, U10/U11)
@@ -362,11 +371,11 @@ LIS3MDL / LIS2DH on 2026-11-18.
 
 | Passive | Value | Role | Status |
 |---|---|---|---|
-| C400 | **220nF** | IIS2MDC C1 (pin 5) -- mandatory, low ESR (max 200 mOhm), right at pins 5/6 (Table 2 / sec 5). Was 100nF for the LIS3MDL | Placed |
-| C35 + C401 | 100nF + **10uF** | IIS2MDC Vdd at pin 9 (sec 5: "100 nF ceramic, 10 uF aluminum"); 10 uF X5R ceramic used -- check DC-bias derating. C401 was 1uF for the LIS3MDL | Placed |
-| C402 | 100nF | IIS2MDC Vdd_IO -- extra, not in the datasheet | Placed, DNP-able |
-| C36 + C403 | 100nF + 10uF | IIS2DLPC Vdd at pin 9 (sec 4: "100 nF ceramic, 10 uF aluminum"); 10 uF X5R ceramic used -- check DC-bias derating | Placed |
-| C404 | 100nF | IIS2DLPC Vdd_IO -- extra | Placed, DNP-able |
+| C400 | **220nF** 0402, CL05B224KO5NNNC | IIS2MDC C1 (pin 5) -- mandatory, low ESR (max 200 mOhm), right at pins 5/6 (Table 2 / sec 5). Was 100nF for the LIS3MDL | Placed |
+| C35 + C401 | 100nF 0402 + **10uF** 0603 | IIS2MDC Vdd at pin 9 (sec 5: "100 nF ceramic, 10 uF aluminum"); 10 uF X5R ceramic used -- check DC-bias derating. C401 was 1uF for the LIS3MDL | Placed |
+| C402 | 100nF 0402 | IIS2MDC Vdd_IO -- extra, not in the datasheet | Placed, DNP-able |
+| C36 + C403 | 100nF 0402 + 10uF 0603 | IIS2DLPC Vdd at pin 9 (sec 4: "100 nF ceramic, 10 uF aluminum"); 10 uF X5R ceramic used -- check DC-bias derating | Placed |
+| C404 | 100nF 0402 | IIS2DLPC Vdd_IO -- extra | Placed, DNP-able |
 | R412 / R413 | -- | **Removed 2026-11-18**: the IIS2MDC address is fixed at 0x1E, no strap | Deleted |
 | R414 / R415 | 0R / 0R DNP | IIS2DLPC SA0 strap: high = 0x19 (DNP GND = 0x18), DocID031788 Rev 4 sec 6 | Placed |
 | R407-R410 | 0R | Per-sensor SCL/SDA isolation links | Placed |

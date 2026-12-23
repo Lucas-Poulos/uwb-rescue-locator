@@ -11,6 +11,14 @@ Each board's authoritative part-by-part BOM is its own
 URLs, and verification notes. **This document is the money view only**, and it
 deliberately does not duplicate that detail.
 
+MPN coverage (2026-12-23): every fitted part on both boards has an MPN as a
+schematic property, with LCSC codes where LCSC carries the part, and the bay-station
+decoupling caps are mostly 0402 now (`docs/decisions.md`, Resolved). The prices
+below were **not** re-quoted from those MPNs; they are still the estimates marked
+below. Parts LCSC does not stock (DW3210TR13, CSD87503Q3E, FTSH-105-01-L-D-K) and the
+low-stock ones (IIS2MDCTR at 0, TPS62A02PDDCR at 117, CONSMA020.062-G at 1) need a
+DigiKey/Mouser price check.
+
 Prices are marked:
 
 - **[V]** verified against a distributor listing, with the date
@@ -71,7 +79,7 @@ lines are visible early.
 | LTE-M antenna, u.FL pigtail | 1 | -- | -- | [--] -- not yet selected |
 | GNSS LNA + LDO, SIM holder + ESD filter, 2x U.FL | 6 | -- | -- | [--] |
 | IIS2MDC magnetometer + IIS2DLPC accelerometer | 2 | $2 | $4 | [E] |
-| Passives, ~55x 0603/0805 | 55 | $0.05 | $2.75 | [E] -- now well over 55; recount from `components.csv` |
+| Passives, ~55x 0402/0603/0805 | 55 | $0.05 | $2.75 | [E] -- now well over 55; recount from `components.csv` |
 | | | | **~$246 + TBD and [--] rows** | |
 
 **System total: roughly $315 for one prototype pair, before the TBD and unpriced

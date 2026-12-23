@@ -33,8 +33,9 @@ Raised by the five sheet/firmware handoffs (`bay-station/handoff/*.md`,
   PLACEHOLDER and its 1.52 mm centre pad is far wider than the 50 ohm line;
   the taper / ground cut-back at 6.5 GHz has to be designed, not guessed. The
   connector is now CONSMA020.062-G for the 1.5544 mm board (Resolved, "Bay-station
-  component calls made 2026-12-22"); the schematic J20-J23 still carry the
-  .042-G placeholder until that edit is made.
+  component calls made 2026-12-22"); the schematic J20-J23 Value and MPN
+  are now CONSMA020.062-G (2026-12-23), but the footprint is still the .042-G placeholder
+  and has to be redrawn from the .062-G drawing.
   `uwb_array_notes.md`, RF front end.
 - **DW3210 has NO exposed pad (found 2026-11-18; footprint fixed, land pattern still a placeholder).**
   The EP net question is closed by there being nothing to connect. Qorvo
@@ -569,6 +570,34 @@ not settle:
 
 ## Resolved
 
+### MPNs for every fitted part; bay decoupling caps to 0402 (2026-12-23)
+
+- **Every fitted part on both boards now has an MPN** as a schematic property (MPN, Manufacturer, LCSC where
+  LCSC carries it), and the per-row text is in `bay-station/libs/components.csv` and
+  `wristband/libs/components.csv`. Each MPN was confirmed by an exact-MPN LCSC hit or the manufacturer's
+  page; LCSC stock was checked through jlcsearch only, on 2026-12-23. Not covered, on purpose: mounting holes,
+  fiducials, test pads, the Tag-Connect pad footprints (bay J34/J35, wristband J3; mark them DNL), and
+  the DNP parts that have no MPN yet (U23 eSIM, R110-R113, C112, the DNP RF pads, R216-R219, R402/R403).
+- **0402 policy (bay station only).** The 54 decoupling caps of 100 nF (30), 4.7 nF (13), 220 nF (5) and
+  1 uF (6) moved 0603 to 0402 (CL05B104KO5NNNC, CL05B472KB5NNNC, CL05B224KO5NNNC, CL05A105KA5NQNC; all
+  >= 16 V). Not moved: the Power BMS sheet, the clock coupling caps C24-C27 (C0G), 10 uF / 4.7 uF / 2.2 uF
+  (DC bias), 0805 parts, and every resistor and 0R link (rework and tuning points). Why now: the bay PCB has
+  no routing yet, so it costs no rework. The wristband keeps its footprints because its PCB is partly routed.
+- **The bay PCB needs Update from Schematic** (Tools, then Update PCB from Schematic) so the 54 footprints
+  change; nothing in the repo does it for you.
+- **C127/C128/C129 (TPS7A0228) stay 0402 on a thin margin.** TI SBVS277C needs 0.5 uF effective at OUT.
+  The Samsung CL05A105KA5NQNC DC-bias curve, read by eye from a graph with no table, gives about -40 % at
+  3.3 V (~0.6 uF each); C127 and C128 in parallel give ~1.2 uF. Measure at bring-up.
+- **R302 (+VBAT_LTE break, 0.5 A TX) is fine at 0805, and would be at 0603.** Yageo RC_L V.14
+  (Nov 14 2025) Table 2: 0805 jumper 2.0 A rated / 5.0 A max; 0603 and 0402 1.0 A / 2.0 A.
+- **Open parts.** J3/J32 are Samtec FTSH-105-01-L-D-K (keyed shroud, same THT pin grid, no copper
+  change), but the stock footprint does not draw the shroud: check courtyard and pin 1 at layout. J20-J23
+  are CONSMA020.062-G (LCSC stock 1, DigiKey ~7 week lead): a supply risk for 4 per board. U10 IIS2MDCTR
+  showed 0 stock at LCSC (buy at DigiKey/Mouser) and U8 117; DW3210TR13 is not at LCSC. C20's first-named
+  Murata part is obsolete, so it is Samsung CL21B475KOFNNNE. C303 is Murata GRM188R71A225KE15D (the Samsung
+  2.2 uF option had ~7k stock). BT1's PCM S-8261AAJMD is confirmed on Pkcell's drawing (p7); one retailer
+  lists a different PCM for the same model, so check the pack you receive.
+
 ### Schematic review rev4 (2026-12-23)
 
 - **No blockers on either board.** What it found is below; details live in the notes files, not here.
@@ -746,7 +775,7 @@ not settle:
     12-99 ms with +/-25 % RC. W2. The 3.428 / 3.188 V terms are 3.588 V (U40 output feeding R303) minus the
     0.16 V start and minus the 0.4 V threshold. (The earlier 11.8 / 40.7 ms figures charged from 0 V and
     ignored the 0.16 V the R304 divider holds; `regulation_notes.md` section 4 is rewritten to match.)
-  - **Per-anchor VDD2b decoupling, C216-C227 (0603, no MPNs yet).** DW3000 DS Figure 32 C6/C7/C8 on pin 23:
+  - **Per-anchor VDD2b decoupling, C216-C227 (10 uF 0603, 100 nF and 4.7 nF 0402; MPNs set 2026-12-23).** DW3000 DS Figure 32 C6/C7/C8 on pin 23:
     10 uF + 100 nF + 4.7 nF on each anchor's `+3V3_An`. A0 C216-C218, A1 C219-C221, A2 C222-C224,
     A3 C225-C227. Layout must put them at pin 23. W3.
   - **RF ESD on the four UWB SMAs: D20-D23 TI TPD1E0B04DPYR (fitted) replace the DNP shunt pads
@@ -986,7 +1015,8 @@ not settle:
   - **Not verified.** IIS2MDC register pages (the mirror stops in the SPI
     section), so its WHO_AM_I is the LIS2MDL's 0x40, marked UNVERIFIED in the
     shell; ST's lifecycle pages; the Zephyr/NCS devicetree bindings
-    `st,iis2mdc` / `st,iis2dlpc` (firmware has never been built); capacitor MPNs.
+    `st,iis2mdc` / `st,iis2dlpc` (firmware has never been built); capacitor MPNs (chosen 2026-12-23, see
+    "MPNs for every fitted part").
     Firmware pins header, devicetree, shell, verification plan, passives
     reference, net contract and BOM were updated in the same commit.
 
@@ -1213,7 +1243,7 @@ from SnapEDA / SnapMagic / Ultra Librarian / Flux was used.
   buffer input. **`TCXO_EN` omitted**: the RPT1490LN has no enable pin, and
   stopping the clock would stall all four cores anyway. Availability is Open.
   `bay-station/clock_dist_notes.md`.
-- **UWB SMA: Linx/TE CONSMA020.042-G edge-mount, PROPOSED.** 0-18 GHz, rated
+- **UWB SMA: Linx/TE CONSMA020.042-G edge-mount, PROPOSED (superseded 2026-12-22 by CONSMA020.062-G, see "Bay-station component calls made 2026-12-22").** 0-18 GHz, rated
   IL 0.23 dB / VSWR 1.1 over 5-7.125 GHz (DS21264 Table 3), sized for
   0.042 in boards (this one is 1.048 mm). Footprint PLACEHOLDER; the launch
   needs EM simulation (Open).

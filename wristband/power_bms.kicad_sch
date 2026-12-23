@@ -4037,7 +4037,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "LP552035"
 			(at 38.1 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -4046,6 +4046,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Pkcell" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"

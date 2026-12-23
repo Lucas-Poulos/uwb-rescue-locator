@@ -160,7 +160,11 @@ rather than claiming an edit is ERC-clean.
   everything in the project's own lib tables via `${KIPRJMOD}`-relative paths
   so it resolves for every contributor on every OS.
 - Reference designators are unique **per board**, not across the repo.
-- Standard passive size is **0603** for R/C/L.
+- Standard passive size is **0603** for R/C/L, with one exception (2026-12-23):
+  bay-station decoupling caps of 1 uF and below (100 nF, 4.7 nF, 220 nF, 1 uF)
+  are **0402**, 16 V+. Keep 0603 for anything you might rework or tune at
+  bring-up (0R links, dividers, series R, LED R), for 2.2 uF and up (DC-bias
+  derating), and on the wristband (its PCB is partly routed). See `docs/decisions.md`.
 
 ## Keep these in sync when you change something
 
