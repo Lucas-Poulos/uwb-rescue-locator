@@ -6157,7 +6157,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C185319" (at 0 0 0)
+		(property "LCSC" "C23205" (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6165,7 +6165,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo" (at 0 0 0)
+		(property "Manufacturer" "UNI-ROYAL (Uniroyal Elec)" (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6173,7 +6173,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0603FR-07562KL" (at 0 0 0)
+		(property "MPN" "0603WAF5623T5E" (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8551,6 +8551,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C2845237" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"

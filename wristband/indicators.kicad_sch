@@ -613,6 +613,14 @@
 				)
 			)
 		)
+		(property "LCSC" "C125100" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "c46843d9-76c0-4a1b-ae7a-4581a102a05f")
 		)

@@ -4390,6 +4390,14 @@
 				)
 			)
 		)
+		(property "LCSC" "C1855734" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "f888d2a9-c89a-4837-a45f-03223f8b6065")
 		)

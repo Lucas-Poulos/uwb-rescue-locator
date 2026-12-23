@@ -15087,6 +15087,14 @@
 				)
 			)
 		)
+		(property "LCSC" "C160966" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "fcefe8d8-017f-4822-8d02-40b672915134")
 		)
@@ -17792,6 +17800,14 @@
 				)
 			)
 		)
+		(property "LCSC" "C160966" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "35fc7501-f20c-4020-9875-e8eb116b9e7e")
 		)
@@ -18830,6 +18846,14 @@
 			)
 		)
 		(property "MPN" "DW3210TR13" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C2859066" (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22200,6 +22224,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C160966" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -37294,6 +37326,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C160966" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
