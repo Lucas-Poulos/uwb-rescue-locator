@@ -367,9 +367,10 @@ place.
 
 - Cable loss per metre at 6.5 GHz for the chosen coax -- affects SNR and so
   timestamp precision. Does NOT gate the baseline; the frame size does.
-- TCXO and 1:4 buffer: Rakon RPT1490LN + TI LMK1C1104 proposed against the
-  Table 10 spec above (`../bay-station/clock_dist_notes.md`); the TCXO looks
-  quote-only.
+- TCXO and 1:4 buffer: Epson TG2520CEN (placed 2026-12-23) + TI LMK1C1104
+  (proposed) against the Table 10 spec above (`../bay-station/clock_dist_notes.md`).
+  The TCXO's phase noise is a datasheet typical with about 4 dB of margin, so
+  it stays open until measured on first articles.
 - Whether SYNC/OSTR is needed at all now that the clock is genuinely shared.
   The DW3000 **User Manual** (not the datasheet) is the source.
 - Array calibration procedure and fixture.

@@ -2234,7 +2234,7 @@
 			)
 		)
 	)
-	(symbol "RPT1490LN"
+	(symbol "TG2520CEN"
 		(pin_names
 			(offset 1.016)
 		)
@@ -2249,7 +2249,7 @@
 				)
 			)
 		)
-		(property "Value" "RPT1490LN 38.4MHz"
+		(property "Value" "TG2520CEN"
 			(at 0 -8.89 0)
 			(effects
 				(font
@@ -2257,7 +2257,7 @@
 				)
 			)
 		)
-		(property "Footprint" "bay_station:Rakon_RPT1490LN_14.5x9.5mm_PLACEHOLDER"
+		(property "Footprint" "bay_station:Epson_TG2520CEN_2.5x2.0mm"
 			(at 0 0 0)
 			(effects
 				(font
@@ -2266,7 +2266,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.rakon.com/hubfs/Files/Product%20datasheets/TCXO/TCXO%20RPT1490LN.pdf"
+		(property "Datasheet" "https://download.epsondevice.com/td/pdf/app/TG2520CEN_en.pdf"
 			(at 0 0 0)
 			(effects
 				(font
@@ -2275,7 +2275,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Rakon RPT1490LN ultra-low-noise TCXO, 14.5x9.5x6.0mm 6-pad SMD, CMOS output, 3.3V. Pinout from Rakon datasheet Issue B (21 Oct 2024) 'Pin connections': 1=Control voltage Vc, 2=GND, 3=GND, 4=RF output, 5=Do not connect, 6=Vcc. 38.4MHz is a listed standard frequency."
+		(property "Description" "Epson TG2520CEN TCXO, 2.5x2.0mm 4-pad, CMOS output. TCXO type: pin 1 N.C. (Epson: do not connect), 2 GND, 3 OUT, 4 VCC (TG3225_2520CEN_EN Ver 2.00 s3-1). The VC-TCXO type uses pin 1 as Vc -- this symbol is the TCXO type."
 			(at 0 0 0)
 			(effects
 				(font
@@ -2284,7 +2284,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "RPT1490LN_0_1"
+		(symbol "TG2520CEN_0_1"
 			(rectangle
 				(start -7.62 5.08)
 				(end 7.62 -5.08)
@@ -2297,11 +2297,11 @@
 				)
 			)
 		)
-		(symbol "RPT1490LN_1_1"
-			(pin input line
+		(symbol "TG2520CEN_1_1"
+			(pin no_connect line
 				(at -10.16 0 0)
 				(length 2.54)
-				(name "Vc"
+				(name "N.C."
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2334,24 +2334,6 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 1.27 -7.62 90)
-				(length 2.54)
-				(name "GND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
 			(pin output line
 				(at 10.16 1.27 180)
 				(length 2.54)
@@ -2362,25 +2344,7 @@
 						)
 					)
 				)
-				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at 10.16 -1.27 180)
-				(length 2.54)
-				(name "DNC"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "5"
+				(number "3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2398,7 +2362,7 @@
 						)
 					)
 				)
-				(number "6"
+				(number "4"
 					(effects
 						(font
 							(size 1.27 1.27)

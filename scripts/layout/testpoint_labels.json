@@ -161,11 +161,6 @@
    "group": "clock",
    "net": "+3V3_CLKBUF"
   },
-  "TP530": {
-   "label": "TCXO VC",
-   "group": "clock",
-   "net": "TCXO_VC"
-  },
   "TP10": {
    "label": "SPI SCK",
    "group": "spi",

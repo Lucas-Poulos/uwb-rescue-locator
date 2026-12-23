@@ -133,7 +133,7 @@ ones above it.
 | Rails x-check | `bringup rails` | BQ25798 VBAT_ADC (and the pack gauge's voltage over 0x55) agree with the DMM at TP415 within the ADC's spec; modem VBAT agrees with `+VBAT_LTE` | BQ25798 ADC accuracy `PLACEHOLDER` (SLUSDV2C table not extracted) |
 | UWB SPI | `bringup uwb id` | All four anchors 0xDECA0302 | `DWT_DW3000_DEV_ID`, Qorvo dwt_uwb_driver 08.02.02; not cross-checked against the DW3000 User Manual. Proves SPI/CS/power/reset only -- runs on the RC oscillator |
 | UWB IRQ, reset | `bringup uwb irq`, `uwb reset` | IRQ lines low at idle; DEV_ID reads again after reset | -- |
-| Reference clock | Fit R402 and R403, scope `TCXO_OUT` (TP5) and `UWB_CLK0` at A0 (TP6) | 38.4 MHz at the TCXO and at A0's XTI, amplitude 0.8 V to VDD2 Vpp, duty 40-60 % (A1-A3 clock presence is covered by `bringup uwb clock`, PLL lock on all four -- the per-anchor scope pads TP7-TP9 were cut 2026-11-18) | DW3000 DS Table 10 via `docs/positioning.md` ("TCXO selection spec"). There is no `TCXO_EN`, so no `tcxo off/on` test: the TCXO has no enable pin (Rakon RPT1490LN originally; now Epson TG2520CEN, replacement chosen 2026-12-22, not yet placed -- confirm the enable situation on the part actually fitted). Quantitative phase noise and duty cycle are the first-article test below |
+| Reference clock | Fit R402 and R403, scope `TCXO_OUT` (TP5) and `UWB_CLK0` at A0 (TP6) | 38.4 MHz at the TCXO and at A0's XTI, amplitude 0.8 V to VDD2 Vpp, duty 40-60 % (A1-A3 clock presence is covered by `bringup uwb clock`, PLL lock on all four -- the per-anchor scope pads TP7-TP9 were cut 2026-11-18) | DW3000 DS Table 10 via `docs/positioning.md` ("TCXO selection spec"). There is no `TCXO_EN`, so no `tcxo off/on` test: the TCXO has no enable pin (Rakon RPT1490LN originally; now Epson TG2520CEN 38.4000M-KFGNNMB, ordering code N = no output enable, placed in the schematic 2026-12-23 -- confirm on the part actually fitted). Quantitative phase noise and duty cycle are the first-article test below |
 | | `bringup uwb clock` | PLL locked on all four | TODO in firmware (fw-m3) |
 | Bridge | `bringup bridge ping 1000` | 1000/1000, 0 CRC/COBS/len errors | Protocol: `firmware/common/include/uwbrl/bridge_proto.h` |
 | | `bringup bridge reset` | BT840 re-sends HELLO | -- |
@@ -274,7 +274,7 @@ in the MAX30101 copy.
 
 ## Test-point index
 
-The 62 test pads on the board after the 2026-11-18 cut (127 before; see
+The 62 test pads on the board after the 2026-11-18 cut (61 since TP530 was deleted 2026-12-23) (127 before; see
 "Cut pads and why" at the end of this section). Compiled 2026-11-17 from the
 sheet handoffs and notes, pruned 2026-11-18. The label in brackets after each
 ref is the bottom-side silkscreen text (`scripts/layout/testpoint_labels.json`,
@@ -327,7 +327,7 @@ signals D1.0.
 | TP144 (ACC INT1) | `ACC_INT1` | IIS2DLPC INT1 (knock / move detect). | pulses when the board is tapped (after config) | 5 |
 | TP145 (ACC INT2) | `ACC_INT2` | IIS2DLPC INT2. | low unless configured | 5 |
 | TP146 (CHG INT) | `CHG_INT` | BQ25798 /INT (open-drain, R39 pull-up) to nRF9151 P0.27. | idle 3.3 V; **256 us low pulse** per event (plug-in, status change), not a level | 3b, 5 |
-| TP5 (TCXO OUT) | `TCXO_OUT` | Raw TCXO output before the 1:4 buffer. (behind DNP R402; net `Net-(R402-Pad1)`, not on the CLK-class net) | fit R402 first; 38.4 MHz CMOS, VOL <= 0.4 V / VOH >= 2.7 V, duty 49-51 % (Rakon RPT1490LN Issue B) | 5, 6 |
+| TP5 (TCXO OUT) | `TCXO_OUT` | Raw TCXO output before the 1:4 buffer. (behind DNP R402; net `Net-(R402-Pad1)`, not on the CLK-class net) | fit R402 first; 38.4 MHz CMOS, VOH >= 0.9 x VCC / VOL <= 0.1 x VCC at 15 pF, symmetry 45-55 % (Epson TG2520CEN datasheet s1-4) | 5, 6 |
 | TP6 (CLK A0) | `UWB_CLK0` | Buffer output to A0 (center) XTI, after AC coupling. (behind DNP R403; net `Net-(R403-Pad1)`) | fit R403 first; 38.4 MHz, 0.8 V to VDD2 Vpp at XTI (DW3000 DS Table 10) | 5, 6 |
 | TP150 (BR TXD) | `BRIDGE_TXD` | nRF9151 TX -> BT840 RX. | idle high 3.3 V; UART frames at the bridge baud | 5 |
 | TP151 (BR RXD) | `BRIDGE_RXD` | BT840 TX -> nRF9151 RX. | idle high 3.3 V | 5 |
@@ -359,7 +359,7 @@ inductor pad instead.
 | TP416 (CHG TS) | `CHG_TS` | BQ25798 TS (R503/R504 bias from REGN + pack NTC) | Record at 25 C; charging stops at the cold (~1.6 C) and hot (~44.8 C) design cut-offs | 3b, 7 |
 | TP417 (REGN) | `CHG_REGN` | BQ25798 REGN (also bias for ILIM_HIZ, TS and `/CE`) | ~4.8 V with an input present (ILIM was sized for 4.6-5.2 V); 0 V with no input | 3b |
 
-### Clock local pads (TP528-TP530)
+### Clock local pads (TP528-TP529)
 
 Source: `bay-station/clock_dist_notes.md` ("Supplies", "Bring-up tests"). The 28
 per-anchor pads TP500-TP527 (`+3V3_An`, `An_EXTON`, `An_GPIO0-4`) were deleted
@@ -368,9 +368,8 @@ the 0R link R200-R203 (probe its pads); the `+3V3` far end is TP101.
 
 | TP | Net | Purpose | Expect | Stage |
 |---|---|---|---|---|
-| TP528 (3V3 TCXO) | `+3V3_TCXO` | TCXO rail after R225 | = `+3V3`; ~10 mA typ by lifting R225 (Rakon RPT1490LN Issue B: 10 mA typ, 15 mA max) | 3 |
+| TP528 (3V3 TCXO) | `+3V3_TCXO` | TCXO rail after R225 | = `+3V3`; <= 6 mA by lifting R225 (Epson TG2520CEN ICC 6.0 mA max, 26-39 MHz) | 3 |
 | TP529 (3V3 CLKBUF) | `+3V3_CLKBUF` | Buffer rail after R226; also the bench 2.5 V injection point for the XTI-amplitude test | = `+3V3` | 3, 5 |
-| TP530 (TCXO VC) | `TCXO_VC` | TCXO tuning voltage (R227/R228 divider) | ~1.49 V; lift R228 to over-drive for array frequency trim | 5 |
 
 ### Connectivity local pads (TP46-TP50)
 

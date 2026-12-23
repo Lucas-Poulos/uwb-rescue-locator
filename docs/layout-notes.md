@@ -135,9 +135,12 @@ y 68 +-J22 SMA-+ H2 +-J20 SMA-+------ test pad bank ------- D5 -- H4  <- south e
 
 ### Clock sources
 
-TCXO U30 is the 15.6 x 10.6 mm PLACEHOLDER footprint (Rakon RPT1490LN, quote-only part). Pin 4
-(output) faces the buffer; the pad geometry is unverified, so re-check the 6.6 mm output run when the
-real footprint arrives.
+TCXO U30 is now the 2.5 x 2.0 mm Epson TG2520CEN (schematic swap 2026-12-23); the PCB still carries the
+15.6 x 10.6 mm Rakon placeholder until Update from Schematic, so the placement and the 6.6 mm output run
+below were measured against the old part and must be redone. Pin 3 (OUT) is the output. **Epson usage note 10
+(TG3225_2520CEN_EN Ver 2.00): no signal, supply or GND copper under U30 on any layer, including the back.**
+The footprint's rule area enforces this on all copper layers, so keep tracks, vias and zone-fed GND clear of
+the body (and keep the bottom-side test-pad rows away from it).
 
 ### Magnetometer U10 / accelerometer U11 (decisions.md "Environment and georeferencing")
 
@@ -298,8 +301,9 @@ polarity convention will have to flip pad 2/pad 1 explicitly, which the placemen
    10 mm side clearance; Fanstel's drawing was not re-read here.
 4. **DW3210 land pattern and the Fig 35 keep-out** are still the unresolved items in decisions.md;
    the 4 x 4 mm rule area is a placement-stage guard, not the verified copper rule.
-5. **TCXO and eSIM footprints are placeholders** (the MAX17048 placeholder was removed 2026-12-23), so their courtyards (and U30's ~7 mm
-   output run) may change.
+5. **The eSIM footprint is a placeholder** (the MAX17048 placeholder was removed 2026-12-23), so its courtyard may change. The
+   TCXO footprint is now the real 2.5 x 2.0 mm Epson pattern, but the PCB has not been updated from the schematic, so U30's
+   courtyard and ~7 mm output run still reflect the old Rakon part.
 6. **Clock-path spread of 4.8 mm** (28.1 / 26.9 / 28.8 / 24.0) still needs a meander on A3 and A1 at routing; nothing
    was routed to prove the equal-length goal, and the numbers are straight pad-centre estimates.
 7. **The u.FL connectors are assumed vertical-mating** (footprint name), so that they can sit beside the nRF9151 instead

@@ -42,7 +42,7 @@
 #define PIN_UWB_SYNC     21      /* P0.21 -- shared SYNC/OSTR. */
 
 /* ---- net-contract s3: clock ------------------------------------------- */
-/* TCXO_EN omitted: the RPT1490LN has no enable pin (clock_dist_notes.md). */
+/* TCXO_EN omitted: the Epson TG2520CEN has no enable pin (clock_dist_notes.md). */
 #define HAS_TCXO_EN      0
 
 /* ---- net-contract s4: sensors (TWIM2) --------------------------------- */

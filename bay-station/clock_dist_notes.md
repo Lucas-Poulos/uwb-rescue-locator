@@ -5,46 +5,29 @@ TDoA possible: one oscillator and four matched copies. Timestamp alignment
 still needs verification; see `../docs/decisions.md`, synchronization sign-off gate.
 
 ```
-+3V3 -R225 0R-> +3V3_TCXO --- U30 RPT1490LN --R230 22R--> TCXO_OUT --> U31 LMK1C1104 CLKIN
++3V3 -R225 0R-> +3V3_TCXO --- U30 TG2520CEN --R230 22R--> TCXO_OUT --> U31 LMK1C1104 CLKIN
 +3V3 -R226 0R-> +3V3_CLKBUF --- U31 VDD
 U31 Y0 -R231 22R- C24 2200pF -> UWB_CLK0 -> A0 XTI     (Y1->A1, Y2->A2, Y3->A3)
 ```
 
 XTO 1pF caps C28-C31 moved to uwb_array (they belong at the XTO pin).
 
-**Part status (2026-12-22):** the TCXO is now **Epson TG2520CEN
-38.4000M-KFGNNMB** (CMOS, +/-2 ppm, no Vc pin), replacing the Rakon RPT1490LN
-described under "PROPOSED parts" below (`docs/decisions.md`, Resolved,
-"Bay-station component calls made 2026-12-22"). The TG2520CEN is not yet placed
-in the schematic, and the U30/Vc/RPT1490LN text below still describes the part
-being replaced; rewrite it when the symbol and footprint are placed. What
-does carry over is the Table 10 requirement and the verification below.
+**Part status (done 2026-12-23):** U30 is the **Epson TG2520CEN
+38.4000M-KFGNNMB** (CMOS, +/-2 ppm, no Vc pin), placed with a new 4-pin symbol
+(`bay_station:TG2520CEN`) and footprint (`bay_station:Epson_TG2520CEN_2.5x2.0mm`).
+It replaced the Rakon RPT1490LN, which had no catalogue ordering code and a
+14.5 x 9.5 mm placeholder footprint (`docs/decisions.md`, Resolved, "TCXO: part
+chosen 2026-12-22"). The Vc divider R227/R228, C215, test pad TP530 and net
+`TCXO_VC` were deleted with it. The Table 10 requirement below is met only on a
+typical figure, so the first-article measurement stays mandatory.
 
-**The swap is a new symbol, not a footprint change (design review, 2026-12-23).**
-The TG2520CEN is a 4-pad part; per its datasheet (Epson TG3225_2520CEN_EN
-Ver 2.00, s3-1 pin table) pin 1 = Vc on the VC-TCXO type but **N.C. on the TCXO
-type**, 2 = GND, **3 = OUT, 4 = VCC**, and Epson says not to connect the N.C.
-pin to anything. The current U30 symbol is the RPT1490LN's (1 Vc, 2/3 GND, 4
-OUT, 5 DNC, 6 VCC). Putting the TG footprint under it would land VCC on the
-`TCXO_RF` output net, OUT on GND and the 1.49 V Vc bias on the N.C. pad. So:
-
-- replace U30 with a 4-pin symbol (1 no-connect flag, 2 GND, 3 OUT ->
-  `TCXO_RF`, 4 VCC -> `+3V3_TCXO`) with the TG2520CEN footprint (s3-2 soldering
-  pattern);
-- **delete** the Vc divider R227/R228, C215, test pad TP530 and net `TCXO_VC`,
-  and the sheet text blocks that still describe the 14.5 x 9.5 mm part;
-- **unverified:** that the ordering suffix "-KFGNNMB" is the no-Vc TCXO type.
-  The PDF on file has no ordering-code table. If it were a VC-TCXO code, pin 1
-  would need a control voltage (Vc rows of the s1-2 operating conditions) and a
-  floating pin would be wrong. Confirm with Epson's part-number decoder or a distributor listing
-  before ordering.
-
-Epson's usage precautions (notes 9, 10 and 13) also bear on the R225 "bead
-option" under Supplies below: a filter in series with the supply "may cause the
-oscillator to not operate properly", so keep R225 as 0R unless a bead is
-verified to oscillate; and the lid is tied to GND and no signal, supply or GND
-copper may run under the part on any layer, including the back. Check both at
-layout.
+Epson's usage precautions (notes 9, 10 and 13, TG3225_2520CEN_EN Ver 2.00) bear
+on this sheet: a filter in series with the supply "may cause the oscillator to
+not operate properly", so keep R225 as 0R unless a bead is verified to
+oscillate; and the lid is tied to GND and no signal, supply or GND copper may
+run under the part on any layer, including the back. The footprint carries a
+rule area forbidding tracks and vias under the body on all copper layers; keep
+it clear at layout.
 
 ## Requirement (DW3000 Datasheet v1.1, Table 10, "External Reference")
 
@@ -56,34 +39,34 @@ layout.
 | SSB phase noise | -132 dBc/Hz @ 1 kHz, -145 dBc/Hz @ 10 kHz |
 | Duty cycle | 40-60 % |
 
-## PROPOSED parts
+## Parts
 
-### U30 -- Rakon RPT1490LN, 38.4 MHz (PROPOSED)
+### U30 -- Epson TG2520CEN 38.4000M-KFGNNMB, 38.4 MHz
 
-Rakon datasheet "Pluto+ Ultra-Low Noise TCXO RPT1490LN", Issue B, 21 Oct 2024
-(rakon.com):
+Epson datasheet TG3225_2520CEN_EN Ver 2.00 and ordering brief
+`TG2520CEN_en.pdf` (download.epsondevice.com):
 
-- 10-50 MHz, **"Standard frequency 38.4 MHz"**; 3.3 V ±5 %; 10 mA typ, 15 mA max.
-- **CMOS output**, VOL ≤ 0.4 V, VOH ≥ 2.7 V, 15 pF load, rise/fall 1-2 ns,
-  **duty 49-51 %**.
-- Phase noise, page 2 plot "38.4 MHz RPT1490LN TCXO phase noise with CMOS
-  Output", analyser markers: **-151.3 dBc/Hz @ 1 kHz, -165.7 @ 10 kHz**,
-  -175.5 @ 100 kHz. These are **typical** (25 °C) plot readings, not
-  guaranteed limits -- ~19-20 dB of margin to Table 10.
-- ±0.3 ppm over -40..95 °C, ±1 ppm calibration. Vc 0.5-2.5 V (input ≥ 1 MΩ),
-  ±6..±10 ppm tuning referenced to Vc = 1.5 V. Pins: 1 Vc, 2/3 GND, 4 RF out,
-  5 do not connect, 6 Vcc. 14.5 x 9.5 x 6.0 mm.
+- **Ordering code**, per the brief's standard form: K = 2.5-3.3 V supply type
+  (datasheet range 2.375-3.63 V), F = +/-2.0 ppm, G = -40..+85 C, N = no output
+  enable, N = no Vc (plain TCXO), M = default internal code. The trailing "B" is
+  not documented in the brief (sibling codes end M0/M3/MB; probably packaging --
+  unverified). DigiKey lists the full code as active: TCXO, CMOS, +/-2 ppm,
+  4-SMD 2.5 x 2.0 mm, DigiKey 114-TG2520CEN38.4000M-KFGNNMB-ND (lead time
+  20-26 weeks shown). Epson's internal X1G number was not found.
+- **CMOS output**, symmetry 45-55 %, rise/fall 8.0 ns max (6.5 ns option);
+  ICC 6.0 mA max (26-39 MHz).
+- **Phase noise**, 39 MHz column of the datasheet: **-136 dBc/Hz @ 1 kHz,
+  -149 @ 10 kHz**, typical; see first-article verification below.
+- Pins (s3-1, TCXO type): 1 N.C. (no-connect flag in the schematic; Epson says
+  connect it to nothing), 2 GND, 3 OUT -> `TCXO_RF`, 4 VCC -> `+3V3_TCXO`.
+  Pads 0.8 x 1.0 mm at 2.1 x 1.4 mm pitch (s3-2-2).
 
-**Risks:** it is large and almost certainly expensive, and I could not
-confirm a catalogue ordering code for the 38.4 MHz variant -- one distributor
-lists it as Rakon **E8246LF** with zero stock and RFQ only. Treat it as
-quote-only until Rakon confirms. The footprint is `_PLACEHOLDER` (the "7.9 mm"
-row dimension is read as centre-to-centre; the bottom view's 6.3 mm could make
-it 8.1 mm).
+There is no bench frequency trim: the Vc divider and its test pad TP530 went
+away with the Vc pin.
 
-Vc: R227 10k / R228 8.2k from `+3V3_TCXO` = 1.49 V, the 1.5 V reference
-point. C215 100 nF (modulation bandwidth is 3.5 Hz). TP530 lets you
-over-drive Vc on the bench (lift R228) to trim the array's frequency.
+**Why the Rakon RPT1490LN was dropped (2026-12-22):** its phase noise was far
+better (-151 / -166 dBc/Hz typ, ~15 dB more margin) but it had no catalogue
+ordering code (one distributor listed it quote-only) and is 14.5 x 9.5 mm.
 
 **Why not the TCXOs Qorvo lists (DS v1.1 Table 22: TXC 7Z38470005, Rakon
 IT2200K):** TXC's own 7Z series sheet gives "Phase Noise at 1 kHz offset -130
@@ -91,13 +74,10 @@ dBc/Hz", which is **2 dB worse than Table 10 in the same Qorvo datasheet**,
 and a 0.8 Vpp clipped-sine output. Raltron RTX-2520AF31-S-38.400 is the same
 (-130 @ 1 kHz, -145 @ 10 kHz typ, clipped sine). The clipped-sine parts are
 also incompatible with the LMK1C1104 input (VIH 0.7 x VDD / VIL 0.3 x VDD).
-Abracon ASTX-H11 (HCMOS) gives -130 @ 1 kHz as well. A CMOS-output 38.4 MHz
-TCXO that meets Table 10 was surprisingly hard to find; the RPT1490LN is the
-only one I verified from a datasheet. A further search (2026-11-18) found no
-smaller CMOS part with a guaranteed 1 kHz figure; the small ones are all
-clipped-sine (Epson TG2016SLN -133 typ, RFM XTC4001H -133 typ, RFM XTC4000
--130 max). Only Epson TG2520CEN / TG3225CEN remain as an unread CMOS lead --
-list and caveats in `docs/decisions.md`, "TCXO is quote-only".
+Abracon ASTX-H11 (HCMOS) gives -130 @ 1 kHz as well. The other small parts
+found 2026-11-18 are all clipped-sine (Epson TG2016SLN -133 typ, RFM XTC4001H
+-133 typ, RFM XTC4000 -130 max); list and caveats in `docs/decisions.md`,
+"TCXO is quote-only".
 
 If a small clipped-sine TCXO is preferred anyway (Qorvo-tested, cheap): pair
 it with a universal-input buffer such as TI **LMK00105** (SNAS579G: CLKin
@@ -117,8 +97,7 @@ TI datasheet SNAS791D (Dec 2019, rev. Feb 2022):
 - CLKIN is LVCMOS, 3.3 V tolerant at every VDD, VIH 0.7 x VDD, input slew
   ≥ 0.1 V/ns (20-80 %, s7.5). The TG2520CEN's rise/fall time is up to **8.0 ns**
   (10-90 %, standard; 6.5 ns option; its datasheet s1-4), so about 3.3 V x 0.8 / 8 ns
-  = 0.33 V/ns at worst: the minimum is met with roughly 3x margin. (The RPT1490LN
-  this block was first written for had 1-2 ns edges, ~1.3-2.6 V/ns.)
+  = 0.33 V/ns at worst: the minimum is met with roughly 3x margin.
 - **Slew and jitter:** TI's additive jitter (8 fs typ, 20 fs max at 3.3 V, 12 kHz-20 MHz)
   is specified at fIN = 156.25 MHz and **2 V/ns** input slew, about 6x faster than
   the TG2520CEN edges, and a slower edge converts more input and supply noise into
@@ -145,7 +124,7 @@ LDO for the buffer.
 
 ### TCXO_EN
 
-Omitted, as the contract allows: the RPT1490LN has no enable, and gating
+Omitted, as the contract allows: the TG2520CEN (ordering code N, no output enable) has no enable, and gating
 U31 would stop all four DW3210 cores (they stall without a clock).
 
 ## Supplies
@@ -155,8 +134,8 @@ option": fitted 0R, the pads take a low-DCR 0603 bead if the TCXO or buffer
 supply noise shows up as phase-noise spurs (TI SNAS791D s11 recommends but
 does not require a bead). No bead part number chosen. Both 0Rs double as
 current-measure break points. Test pads: TP528 `+3V3_TCXO`, TP529
-`+3V3_CLKBUF` (and TP530 `TCXO_VC`). Decoupling per TI Fig 11-1 (10 µF board side, 1 µF + 0.1 µF
-at the pin); TCXO 10 µF + 100 nF (Rakon gives no decoupling guidance).
+`+3V3_CLKBUF`. Decoupling per TI Fig 11-1 (10 µF board side, 1 µF + 0.1 µF
+at the pin); TCXO 10 µF + 100 nF (a judgement value; the Epson datasheet was not checked for a decoupling recommendation).
 
 ## Terminations
 
@@ -184,9 +163,9 @@ must stay equal.** Put R231-R234 at the buffer pins and C24-C27 at each XTI.
 ## Bring-up tests for this sheet
 
 1. `+3V3_TCXO` / `+3V3_CLKBUF` at TP528/TP529; TCXO current by lifting R225
-   (~10 mA typ).
-2. `TCXO_OUT` (testpoints TP5): 38.4 MHz on a counter, within the ±1 ppm
-   calibration plus reflow shift; duty ~50 %.
+   (6 mA max, 26-39 MHz).
+2. `TCXO_OUT` (testpoints TP5): 38.4 MHz on a counter, within the ±2 ppm
+   rating (code F) plus reflow shift; duty 45-55 %.
 3. Each `UWB_CLKn` at the XTI side of its cap (TP6 for A0; for A1-A3 probe the cap itself, their pads were cut): same amplitude on all four,
    within 0.8 V..VDD2 Vpp, duty 45-55 %, no ringing.
 4. Skew UWB_CLK0 vs 1/2/3 on a two-channel scope with matched probes and the

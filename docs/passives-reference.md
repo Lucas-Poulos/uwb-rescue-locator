@@ -335,17 +335,19 @@ Real datasheet SLVSEU9D. Detail: `bay-station/regulation_notes.md` section 2.
 The nRF9151's own VDD bank sits downstream of the R302 break, at the SiP
 (section above); TPS63802 has no upper limit on output capacitance.
 
-## Rakon RPT1490LN TCXO + TI LMK1C1104 buffer (bay-station clock_dist, U30/U31) -- PROPOSED
+## Epson TG2520CEN TCXO + TI LMK1C1104 buffer (bay-station clock_dist, U30/U31)
 
-Detail: `bay-station/clock_dist_notes.md`. Rakon gives no decoupling
-guidance; the buffer follows TI SNAS791D Fig 11-1.
+Detail: `bay-station/clock_dist_notes.md`. The TCXO supply caps are
+judgement values (the Epson datasheet was not checked for a decoupling
+recommendation); the buffer follows TI SNAS791D Fig 11-1. The Vc divider
+(R227/R228/C215) of the Rakon part was deleted 2026-12-23 (the TG2520CEN has no
+Vc pin).
 
 | Passive | Value | Role | Status |
 |---|---|---|---|
 | R225 / R226 | 0R 0603 | `+3V3` -> `+3V3_TCXO` / `+3V3_CLKBUF`; current-measure links whose pads take a low-DCR bead (TI s11 recommends, not requires; no bead PN chosen) | Placed |
-| C210 / C211 | 10uF / 100nF | TCXO supply | Placed (judgement, no Rakon figure) |
+| C210 / C211 | 10uF / 100nF | TCXO supply | Placed (judgement, no vendor figure) |
 | C212 / C213 / C214 | 10uF / 1uF / 100nF | Buffer VDD: board side, then at the pin (SNAS791D Fig 11-1) | Placed |
-| R227 / R228 / C215 | 10k / 8.2k / 100nF | TCXO Vc divider -> 1.49 V (Rakon tuning reference 1.5 V; Vc input >= 1 MOhm) | Placed |
 | R229 | 10k | Buffer 1G pull-up -- outputs always on | Placed |
 | R230, R231-R234 | 22R | Series source terminations TCXO->CLKIN and Yn->AC cap. Starting value (ROUT ~50 ohm); tune at XTI. **R231-R234 must stay equal** | Placed |
 | C24-C27 | 2200pF | AC coupling into each XTI -- "2200 pF is recommended" (DW3000 Table 10) | Placed, at each XTI |

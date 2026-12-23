@@ -120,7 +120,7 @@ Stand-ins for the real placement (shelf-packed, not a layout), kicad-cli 10.0.5:
 
 All 22 `silk_over_copper` are **library-native** silk of the three PLACEHOLDER
 footprints (U30 Rakon, U23 eSIM) touching their own pads; none come
-from generated items. They go away when those footprints are replaced. (The U2 MAX17048 placeholder was removed 2026-12-23; the 22 count is from the run before that and was not re-measured.)
+from generated items. They go away when those footprints are replaced. (The U2 MAX17048 placeholder was removed 2026-12-23 and U30 became the Epson TG2520CEN on 2026-12-23; the 22 count is from the run before that and was not re-measured.)
 B is a deliberately cramped stress case: most refs cannot fit at 1.0 mm in the
 gaps and go to F.Fab, as the rule says.
 

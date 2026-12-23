@@ -79,10 +79,12 @@ Raised by the five sheet/firmware handoffs (`bay-station/handoff/*.md`,
   limit. **Not closed until measured**: phase noise at the DW3210 XTI pins and duty cycle on
   **>= 3-5 boards** (one unit proves nothing about the typical-vs-limit gap), pass/fail against the
   DW3000 clock-input requirements -- procedure in `verification-plan.md`, Stage 5, "TCXO first-article".
-  The swap needs a **new 4-pin symbol and deletion of the Vc divider (R227/R228/C215, TP530,
-  `TCXO_VC`), not just a footprint change** (a footprint-only swap would put VCC on the output net;
-  detail in `bay-station/clock_dist_notes.md`, top). Whether the "-KFGNNMB" suffix is the no-Vc
-  type is unverified there.
+  **Symbol and footprint swap done 2026-12-23**: a new 4-pin symbol (pin 1 N.C., 2 GND, 3 OUT, 4 VCC)
+  and an Epson-pattern footprint, with the Vc divider (R227/R228/C215), TP530 and `TCXO_VC` deleted
+  (detail in `bay-station/clock_dist_notes.md`). The "-KFGNNMB" suffix is **confirmed as the plain
+  no-Vc TCXO** against Epson's ordering brief (K 2.5-3.3 V, F +/-2.0 ppm, G -40..+85 C, N no OE,
+  N no Vc, M default code); the trailing "B" is undocumented (probably packaging). DigiKey lists
+  it active with a 20-26 week lead time.
   If it fails, the fallbacks are the other 38.4 MHz candidates read in 2026-11: Epson TG2016SLN
   (-133 typ at 1 kHz, clipped sine, needs the LMK00105-style universal-input buffer in
   `clock_dist_notes.md`), RFM XTC4000 (-130 max, 2 dB short of Table 10, 2.8 V only) and a Rakon quote.
@@ -576,8 +578,8 @@ not settle:
   - **The BQ25798 fast-charge safety timer has to be handled by firmware.** The longest setting is 24 h
     (x2 when the timer runs at half rate in input-current regulation), while a 15 Ah pack filling at
     about 500 mA in needs about 70 h. `bay-station/power_bms_notes.md`; SLUSDV2C s7.3.9.4, Table 7-24.
-  - **The TCXO swap is not drawn yet (still Open).** It needs a new 4-pin symbol and deletion of the Vc
-    divider and `TCXO_VC` net. `bay-station/clock_dist_notes.md`.
+  - **The TCXO swap is drawn (2026-12-23).** New 4-pin symbol, Vc divider and `TCXO_VC` net deleted.
+    `bay-station/clock_dist_notes.md`.
 
 ### W1 closed by a firmware cut-off, not the U40 EN divider (2026-12-23)
 
@@ -797,7 +799,7 @@ not settle:
   replacement; BGA525N6 is "Active and preferred", fits the same TSNP-6-2 land, and the existing
   pin 4 = GND / pin 6 = +2V8 wiring selects Standard mode (BGA525N6 DS Table 10). L101 -> 11 nH.
 
-- **Bay-station component calls made 2026-12-22 (charger drawn 2026-12-23, see above; TCXO, SMA and SYNC edits still to do).**
+- **Bay-station component calls made 2026-12-22 (charger drawn 2026-12-23, see above; TCXO swap drawn 2026-12-23; SMA and SYNC edits still to do).**
   - Battery: GlobTek BL5000C21701S3PFTM104IBC1NN (1S3P 21700, 15 Ah, protection + BQ27742 gauge on
     I2C, 4-pin Mini-Fit Jr, no NTC wire; GlobTek spec Rev A4) for multi-day runtime. Parallel cells
     only, so no balancing. Charger: TI BQ25798 (SLUSDV2C) with its dual-input ACDRV selection, which
@@ -1202,7 +1204,7 @@ from SnapEDA / SnapMagic / Ultra Librarian / Flux was used.
   requirement is mechanical: the NTC must sit on the cell (use the pack's
   NTC). `bay-station/power_bms_notes.md`, "THERM cold-charge window".
 - **TCXO + 1:4 buffer: Rakon RPT1490LN (38.4 MHz, CMOS) + TI LMK1C1104PWR,
-  PROPOSED pending availability.** Checked against DW3000 DS Table 10 from
+  PROPOSED pending availability.** *(TCXO half superseded 2026-12-22 by the Epson TG2520CEN, see "TCXO: part chosen"; the buffer choice stands.)* Checked against DW3000 DS Table 10 from
   both PDFs: RPT1490LN typ -151 dBc/Hz @ 1 kHz / -166 @ 10 kHz (Rakon Issue B
   plot), duty 49-51 %; LMK1C1104 skew 50 ps max, ODC 45-55 %, no measurable
   close-in degradation at 3.3 V (SNAS791D Fig 10-3). The Qorvo-listed TCXO

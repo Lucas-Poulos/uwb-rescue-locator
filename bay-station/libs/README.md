@@ -13,14 +13,13 @@ footprint -> datasheet URL -> verification notes).
 
 ```
 bay_station.kicad_sym   # 19 symbols: 13 hand-authored parts (DW3210, BT840, nRF9151, BGA525N6,
-                        #   TPS7A0228PDBVR, eSIM_MFF2, TPS63802, LMK1C1104PW, RPT1490LN, IIS2MDC,
+                        #   TPS7A0228PDBVR, eSIM_MFF2, TPS63802, LMK1C1104PW, TG2520CEN, IIS2MDC,
                         #   IIS2DLPC, CSD87503Q3E, 2N7002L) + 6 non-part symbols (ORIENTATION_MARK,
                         #   Local_Power, and the power symbols +VSYS, +VBAT_LTE, +5V_IN, VBATT_PROT --
                         #   none of the four is placed on any sheet now; left in the library)
 bay_station.pretty/     # 13 footprints: 3 pinless OrientationMark_* silkscreen glyphs (added by
                         #   scripts/layout/build_orientation_marks.py; see docs/silkscreen-notes.md) and
-                        #   10 parts, of which 3 are still *_PLACEHOLDER (Qorvo DW3210, Rakon RPT1490LN,
-                        #   Linx SMA edge launch). Built from vendor files 2026-11-18:
+                        #   10 parts, of which 2 are still *_PLACEHOLDER (Qorvo DW3210, Linx SMA edge launch). Built from vendor files 2026-11-18:
                         #   Nordic_nRF9151_LGA-113 (Nordic DK PcbDoc), Fanstel_BT840_Module
                         #   (Fanstel BT840.lbr), TI_DLA0010A (TI rendered land-pattern page);
                         #   also Infineon_TSNP-6-2 (BGA525N6, same land as the BGA524N6), Murata_BLM03PG_0201,
@@ -82,6 +81,7 @@ before sending the board to fab (`../../docs/decisions.md`, Open).
 | **Hand-authored 2026-09-19, all pins from the real datasheet via `pdftotext -raw`** | `DW3210` (40 pins, DW3000 Datasheet v1.3 Table 2 -- NOTE `-layout` mangles that table), `BT840` (65 pins, Fanstel Ver 1.15 Pin Function table) |
 | **Symbols authored 2026-11-18 for the sensor re-pick** | `IIS2MDC` (12 pins, derived from KiCad's stock `Sensor_Magnetic:LIS2MDL`; pinout read against ST DocID030986 Rev 1 Table 2) and `IIS2DLPC` (12 pins, ST DocID031788 Rev 4 Table 2 and the rendered Figure 2). Both use KiCad's stock `Package_LGA:LGA-12_2x2mm_P0.5mm`; pad numbering and pitch match ST's bottom view, pad size is KiCad's generic one and ST's land pattern was not read |
 | **Footprints built from vendor files, 2026-11-18** | `Fanstel_BT840_Module_14x16mm_16Cast_49LGA`, `Nordic_nRF9151_LGA-113_12.1x11.1mm_P0.5mm`, `TI_DLA0010A_VSON-HR-10_2x3mm_P0.5mm` -- see the next section |
+| **Footprint from the vendor datasheet, 2026-12-23** | `Epson_TG2520CEN_2.5x2.0mm` (U30 TCXO): pads 0.8 x 1.0 mm at 2.1 x 1.4 mm pitch from Epson TG3225_2520CEN_EN Ver 2.00 s3-2-2 "Soldering pattern" (an example pattern); pin 1 is N.C. on the TCXO type. Includes a rule area forbidding tracks and vias on all copper layers under the body (Epson usage note 10). Not cross-checked against a second artifact |
 | **Footprints still open** | `DW3210` uses `Qorvo_DW3210_QFN-40_5x5mm_P0.4mm_NoEP_PLACEHOLDER` (no exposed pad, DW3000 DS v1.1 Fig. 38; terminal pads are KiCad's generic QFN-40 values, not Qorvo's). FB1-FB4 use stock `Inductor_SMD:L_0201_0603Metric`; Murata's BLM03PG land table was not obtainable |
 
 ## Footprints built from vendor files (2026-11-18)

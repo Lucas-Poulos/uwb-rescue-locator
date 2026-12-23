@@ -68,7 +68,7 @@ links).
 |---|---|
 | `TCXO_OUT` | Raw TCXO output into the 1:4 buffer (test pad). |
 | `UWB_CLK0` .. `UWB_CLK3` | Buffer outputs, one per anchor, after AC coupling. Precision-critical: equal-length. |
-| ~~`TCXO_EN`~~ | **Omitted 2026-11-17**: the RPT1490LN TCXO has no enable pin (`clock_dist_notes.md`). No GPIO, no test pad. |
+| ~~`TCXO_EN`~~ | **Omitted 2026-11-17**: the TCXO (Epson TG2520CEN, previously Rakon RPT1490LN) has no enable pin (`clock_dist_notes.md`). No GPIO, no test pad. |
 
 ## 4. Sensors (orientation <-> connectivity, power_bms)
 

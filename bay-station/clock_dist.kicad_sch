@@ -789,69 +789,57 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "bay_station:RPT1490LN"
+		(symbol "bay_station:TG2520CEN"
 			(pin_names
 				(offset 1.016)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
 				(at 0 8.89 0)
-				(show_name no)
-				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
 				)
 			)
-			(property "Value" "RPT1490LN 38.4MHz"
+			(property "Value" "TG2520CEN"
 				(at 0 -8.89 0)
-				(show_name no)
-				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
 				)
 			)
-			(property "Footprint" "bay_station:Rakon_RPT1490LN_14.5x9.5mm_PLACEHOLDER"
+			(property "Footprint" "bay_station:Epson_TG2520CEN_2.5x2.0mm"
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.rakon.com/hubfs/Files/Product%20datasheets/TCXO/TCXO%20RPT1490LN.pdf"
+			(property "Datasheet" "https://download.epsondevice.com/td/pdf/app/TG2520CEN_en.pdf"
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
-			(property "Description" "Rakon RPT1490LN ultra-low-noise TCXO, 14.5x9.5x6.0mm 6-pad SMD, CMOS output, 3.3V. Pinout from Rakon datasheet Issue B (21 Oct 2024) 'Pin connections': 1=Control voltage Vc, 2=GND, 3=GND, 4=RF output, 5=Do not connect, 6=Vcc. 38.4MHz is a listed standard frequency."
+			(property "Description" "Epson TG2520CEN TCXO, 2.5x2.0mm 4-pad, CMOS output. TCXO type: pin 1 N.C. (Epson: do not connect), 2 GND, 3 OUT, 4 VCC (TG3225_2520CEN_EN Ver 2.00 s3-1). The VC-TCXO type uses pin 1 as Vc -- this symbol is the TCXO type."
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(hide yes)
 				)
 			)
-			(symbol "RPT1490LN_0_1"
+			(symbol "TG2520CEN_0_1"
 				(rectangle
 					(start -7.62 5.08)
 					(end 7.62 -5.08)
@@ -864,11 +852,11 @@
 					)
 				)
 			)
-			(symbol "RPT1490LN_1_1"
-				(pin input line
+			(symbol "TG2520CEN_1_1"
+				(pin no_connect line
 					(at -10.16 0 0)
 					(length 2.54)
-					(name "Vc"
+					(name "N.C."
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -901,24 +889,6 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at 1.27 -7.62 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin output line
 					(at 10.16 1.27 180)
 					(length 2.54)
@@ -929,25 +899,7 @@
 							)
 						)
 					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at 10.16 -1.27 180)
-					(length 2.54)
-					(name "DNC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -965,7 +917,7 @@
 							)
 						)
 					)
-					(number "6"
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -974,7 +926,6 @@
 					)
 				)
 			)
-			(embedded_fonts no)
 		)
 		(symbol "power:+3V3"
 			(power global)
@@ -1357,7 +1308,7 @@
 		)
 		(uuid "557099f0-d6a5-44bf-a046-5f99192d9cab")
 	)
-	(text "WHY NOT THE QORVO-LISTED TCXOs: DS v1.1 Table 22 lists TXC 7Z38470005 and Rakon IT2200K.\nTXC's own 7Z series sheet gives \"Phase Noise at 1 kHz offset -130 dBc/Hz\" -- 2dB WORSE than the\nsame datasheet's Table 10 limit -- and a 0.8Vpp clipped-sine output, which does not meet the\nLMK1C1104's LVCMOS VIH/VIL (0.7/0.3 x VDD). Raltron RTX-2520AF31-S-38.400 is the same story\n(-130/-145 typ, clipped sine). If a small clipped-sine TCXO is preferred anyway, pair it with a\nuniversal-input buffer (TI LMK00105: single-ended AC-coupled input 0.3-2Vpp, 1:5) and accept the\nlow-slew-rate noise-floor penalty TI warns about (SNAS579G s8.1.1). Not drawn.\n\nSUPPLIES: +3V3 -> R225 -> +3V3_TCXO (TP528), +3V3 -> R226 -> +3V3_CLKBUF (TP529). Both 0R\nfitted, 0603 pads take a bead; both are current-measure break points. Decoupling per\nTI SNAS791D Fig 11-1 (10uF board side, 1uF + 0.1uF chip side).\nTCXO Vc: 10k/8.2k -> 1.49V (Rakon reference point 1.5V), 100nF, TP530. Pin 5 is Do-Not-Connect.\nTCXO_EN: OMITTED. The RPT1490LN has no enable; U31 1G is pulled up (R229)."
+	(text "WHY NOT THE QORVO-LISTED TCXOs: DS v1.1 Table 22 lists TXC 7Z38470005 and Rakon IT2200K.\nTXC's own 7Z series sheet gives \"Phase Noise at 1 kHz offset -130 dBc/Hz\" -- 2dB WORSE than the\nsame datasheet's Table 10 limit -- and a 0.8Vpp clipped-sine output, which does not meet the\nLMK1C1104's LVCMOS VIH/VIL (0.7/0.3 x VDD). Raltron RTX-2520AF31-S-38.400 is the same story\n(-130/-145 typ, clipped sine). If a small clipped-sine TCXO is preferred anyway, pair it with a\nuniversal-input buffer (TI LMK00105: single-ended AC-coupled input 0.3-2Vpp, 1:5) and accept the\nlow-slew-rate noise-floor penalty TI warns about (SNAS579G s8.1.1). Not drawn.\n\nSUPPLIES: +3V3 -> R225 -> +3V3_TCXO (TP528), +3V3 -> R226 -> +3V3_CLKBUF (TP529). Both 0R\nfitted, 0603 pads take a bead; both are current-measure break points. Decoupling per\nTI SNAS791D Fig 11-1 (10uF board side, 1uF + 0.1uF chip side).\nTCXO pin 1 is N.C. on the TCXO type (Epson: do not connect) -- no-connect flag; the old Rakon Vc divider is deleted.\nTCXO_EN: OMITTED. The TG2520CEN has no OE (code g = N); U31 1G is pulled up (R229). Epson note 13: a series\nfilter in VCC may stop the oscillator, so R225 stays 0R unless a bead is proven. Note 10: no routing under U30, any layer."
 		(exclude_from_sim no)
 		(at 20.32 172.72 0)
 		(effects
@@ -1379,7 +1330,7 @@
 		)
 		(uuid "e3c71f56-0000-4000-8000-000000000001")
 	)
-	(text "THE defining block of this board. All four DW3210 run from ONE reference: at the 1m baseline\n1cm of differential path is 10cm of position error at 10m. A passive crystal CANNOT be shared (each\nXTI/XTO pair is its own oscillator). Topology:\n   U30 38.4MHz TCXO -> R230 -> TCXO_OUT -> U31 1:4 buffer -> 22R R231-R234 -> 2200pF C24-C27\n   -> UWB_CLK0..3 -> DW3210 XTI (pin 21); XTO (pin 22) 1pF to GND on uwb_array (C28-C31).\nY0 -> A0 (center), Y1 -> A1, Y2 -> A2, Y3 -> A3.\n\nDW3000 DS Table 10 \"External Reference (For example a TCXO)\" vs the PROPOSED parts:\n  Amplitude 0.8V..VDD2 Vpp  : LMK1C1104 at 3.3V: VOH>=2.8V, VOL<=0.2V @1mA -> >=2.6Vpp, up to ~3.3Vpp\n                              unloaded: inside, but near the top of the window when VDD2 = 3.3V. AC coupled, so the DC\n                              level is XTI's own. If it proves marginal: run U31 at 2.5V (R226 lifted,\n                              feed TP529) -- CLKIN is 3.3V tolerant at all VDD (SNAS791D).\n  AC coupled, 2200pF        : C24-C27 2200pF.\n  -132 dBc/Hz @1kHz         : RPT1490LN -151.3 typ (Rakon plot, 38.4MHz CMOS). Buffer adds ~nothing at\n  -145 dBc/Hz @10kHz        :            -165.7 typ.  3.3V (SNAS791D Fig 10-2 vs 10-3, 156.25MHz).\n  Duty 40-60%               : TCXO 49-51%; buffer ODC 45-55% with 50% input.\nPhase-noise figures are TYPICAL plot readings, not guaranteed maxima. Margin is ~19-20dB."
+	(text "THE defining block of this board. All four DW3210 run from ONE reference: at the 1m baseline\n1cm of differential path is 10cm of position error at 10m. A passive crystal CANNOT be shared (each\nXTI/XTO pair is its own oscillator). Topology:\n   U30 38.4MHz TCXO -> R230 -> TCXO_OUT -> U31 1:4 buffer -> 22R R231-R234 -> 2200pF C24-C27\n   -> UWB_CLK0..3 -> DW3210 XTI (pin 21); XTO (pin 22) 1pF to GND on uwb_array (C28-C31).\nY0 -> A0 (center), Y1 -> A1, Y2 -> A2, Y3 -> A3.\n\nDW3000 DS Table 10 \"External Reference (For example a TCXO)\" vs the chosen parts:\n  Amplitude 0.8V..VDD2 Vpp  : LMK1C1104 at 3.3V: VOH>=2.8V, VOL<=0.2V @1mA -> >=2.6Vpp, up to ~3.3Vpp\n                              unloaded: inside, but near the top of the window when VDD2 = 3.3V. AC coupled, so the DC\n                              level is XTI's own. If it proves marginal: run U31 at 2.5V (R226 lifted,\n                              feed TP529) -- CLKIN is 3.3V tolerant at all VDD (SNAS791D).\n  AC coupled, 2200pF        : C24-C27 2200pF.\n  -132 dBc/Hz @1kHz         : TG2520CEN -136 typ (Epson 39MHz column). Buffer additive jitter is specified\n  -145 dBc/Hz @10kHz        :            -149 typ.  at 2V/ns input slew; the TCXO edge is up to 8ns.\n  Duty 40-60%               : TCXO symmetry 45-55%; buffer ODC 45-55% with 50% input -- stacked, near the limit.\nPhase-noise figures are TYPICALS, not guaranteed maxima. Margin is only ~4dB: measure first articles (verification-plan Stage 5)."
 		(exclude_from_sim no)
 		(at 20.32 24.13 0)
 		(effects
@@ -1391,8 +1342,8 @@
 		(uuid "e3c71f56-0000-4000-8000-000000000002")
 	)
 	(no_connect
-		(at 137.16 81.28)
-		(uuid "f7a66f82-b663-4ea8-9d98-f5b9e3f1dcb3")
+		(at 116.84 80.01)
+		(uuid "9ee35a06-0903-4a4b-897b-b1c2a754686f")
 	)
 	(wire
 		(pts
@@ -1413,16 +1364,6 @@
 			(type default)
 		)
 		(uuid "00b53b0f-f70c-46c1-832e-dbc7214ae7f6")
-	)
-	(wire
-		(pts
-			(xy 97.79 99.06) (xy 95.25 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "03c2e1f1-b639-452a-a978-a4ebffee354e")
 	)
 	(wire
 		(pts
@@ -1516,26 +1457,6 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 144.78) (xy 88.9 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3b29a5aa-d02e-4b61-8c0d-abcdfbabb33b")
-	)
-	(wire
-		(pts
-			(xy 105.41 114.3) (xy 107.95 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4228524a-eb6c-4a1c-bb79-7484eb35ab24")
-	)
-	(wire
-		(pts
 			(xy 109.22 144.78) (xy 109.22 147.32)
 		)
 		(stroke
@@ -1626,16 +1547,6 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 87.63) (xy 128.27 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "66ef840a-faa7-422f-ad90-2bd953d5fc33")
-	)
-	(wire
-		(pts
 			(xy 213.36 100.33) (xy 215.9 100.33)
 		)
 		(stroke
@@ -1686,16 +1597,6 @@
 	)
 	(wire
 		(pts
-			(xy 105.41 106.68) (xy 107.95 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7a517ad0-09d8-4434-b98c-f6d6b0c9b220")
-	)
-	(wire
-		(pts
 			(xy 257.81 109.22) (xy 260.35 109.22)
 		)
 		(stroke
@@ -1703,16 +1604,6 @@
 			(type default)
 		)
 		(uuid "80bd38f5-db64-4b30-9e1f-04bbdc4bbadd")
-	)
-	(wire
-		(pts
-			(xy 116.84 80.01) (xy 114.3 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "818b48dd-10e1-4c23-bb9e-e0ac62a4c7f8")
 	)
 	(wire
 		(pts
@@ -1816,16 +1707,6 @@
 	)
 	(wire
 		(pts
-			(xy 97.79 106.68) (xy 95.25 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b336c95f-0339-4507-a82b-233af686da0a")
-	)
-	(wire
-		(pts
 			(xy 59.69 83.82) (xy 57.15 83.82)
 		)
 		(stroke
@@ -1896,16 +1777,6 @@
 	)
 	(wire
 		(pts
-			(xy 105.41 99.06) (xy 107.95 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e7d9a9f4-54a1-4a0a-9c93-bcc41e02e117")
-	)
-	(wire
-		(pts
 			(xy 59.69 111.76) (xy 57.15 111.76)
 		)
 		(stroke
@@ -1953,16 +1824,6 @@
 			(type default)
 		)
 		(uuid "f835e2ed-7bd8-4713-88ad-e2ccadfdbf6e")
-	)
-	(wire
-		(pts
-			(xy 97.79 114.3) (xy 95.25 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fd3ee365-5589-4567-af2b-ceb5a4a2ea5b")
 	)
 	(wire
 		(pts
@@ -2034,16 +1895,6 @@
 		)
 		(uuid "2695434a-22cd-43d3-9b7f-7742e74e12e3")
 	)
-	(label "TCXO_VC"
-		(at 95.25 106.68 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2f6087b4-14d7-4db3-806a-d1cdb8524c5e")
-	)
 	(label "CLK_T3"
 		(at 260.35 119.38 0)
 		(effects
@@ -2073,26 +1924,6 @@
 			(justify left bottom)
 		)
 		(uuid "37016510-ce1b-4538-ae4b-f0a60feceb55")
-	)
-	(label "TCXO_VC"
-		(at 88.9 147.32 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "49d135c5-bef6-4618-8d3f-ce9f5f9b1392")
-	)
-	(label "TCXO_VC"
-		(at 114.3 80.01 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4d5915ae-baab-49e9-8b35-f533d9638e99")
 	)
 	(label "CLK_Y2"
 		(at 247.65 109.22 180)
@@ -2193,26 +2024,6 @@
 			(justify left bottom)
 		)
 		(uuid "983c639f-5271-4ea6-9dfa-e5c45e600683")
-	)
-	(label "TCXO_VC"
-		(at 107.95 99.06 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c1fbd5b3-be89-451f-be58-398b9dfb257d")
-	)
-	(label "TCXO_VC"
-		(at 95.25 114.3 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c2e6b3dc-bda4-4c37-b661-c2f85f78f2b5")
 	)
 	(label "CLK_Y3"
 		(at 215.9 105.41 0)
@@ -2743,7 +2554,7 @@
 				)
 			)
 		)
-		(property "Description" "1G pull-up: outputs always enabled (TI SNAS791D Table 6-1 \"typically connected to VDD with external pullup\"). No TCXO_EN: the RPT1490LN has no enable pin, and stopping the clock would stall all four DW3210 cores."
+		(property "Description" "1G pull-up: outputs always enabled (TI SNAS791D Table 6-1 \"typically connected to VDD with external pullup\"). No TCXO_EN: the TG2520CEN has no OE pin (code g = N), and stopping the clock would stall all four DW3210 cores."
 			(at 177.8 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -3646,87 +3457,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 101.6 114.3 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "49326cf8-5a35-4688-b750-5849cb5723e8")
-		(property "Reference" "C215"
-			(at 100.33 111.76 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100nF"
-			(at 102.87 111.76 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 101.6 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.6 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Vc filter; modulation bandwidth is only 3.5Hz (Rakon RPT1490LN)."
-			(at 101.6 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6c57a22e-aac5-4fa4-8bd6-a929d40861e3")
-		)
-		(pin "2"
-			(uuid "99904c14-e1b8-4471-9fa2-a58ca2520f33")
-		)
-		(instances
-			(project "bay-station"
-				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/6b2a9d38-4e15-4c7f-a093-2f5c8e1d70b4"
-					(reference "C215")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 57.15 111.76 90)
 		(unit 1)
@@ -3962,84 +3692,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 107.95 114.3 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "54876d14-54ab-4dd6-a6bd-a29d8c709c02")
-		(property "Reference" "#PWR02009"
-			(at 107.95 114.3 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 107.95 114.3 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 107.95 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 107.95 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 107.95 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dbdb9e87-162d-47b6-8395-09e118c494a3")
-		)
-		(instances
-			(project "bay-station"
-				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/6b2a9d38-4e15-4c7f-a093-2f5c8e1d70b4"
-					(reference "#PWR02009")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "bay_station:Local_Power")
 		(at 76.2 147.32 180)
 		(unit 1)
@@ -4112,87 +3764,6 @@
 			(project "bay-station"
 				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/6b2a9d38-4e15-4c7f-a093-2f5c8e1d70b4"
 					(reference "#PWR09003")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 101.6 106.68 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6534a160-a13e-4ffc-8f2b-755633c6313e")
-		(property "Reference" "R228"
-			(at 100.33 104.14 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "8.2k"
-			(at 102.87 104.14 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 101.6 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.6 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Vc divider bottom. Swap to DNP and drive TCXO_VC from TP530 to trim frequency on the bench."
-			(at 101.6 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "31f54a46-15ca-4f95-9c33-1777db8d5cae")
-		)
-		(pin "2"
-			(uuid "ce87d8fb-b5b8-4d1b-9ba7-df821fd67499")
-		)
-		(instances
-			(project "bay-station"
-				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/6b2a9d38-4e15-4c7f-a093-2f5c8e1d70b4"
-					(reference "R228")
 					(unit 1)
 				)
 			)
@@ -4351,85 +3922,6 @@
 			(project "bay-station"
 				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/6b2a9d38-4e15-4c7f-a093-2f5c8e1d70b4"
 					(reference "#PWR09016")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "bay_station:Local_Power")
-		(at 95.25 99.06 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "742e6f52-fbc5-4808-b5a7-794f54aac089")
-		(property "Reference" "#PWR09005"
-			(at 95.25 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3_TCXO"
-			(at 91.694 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 95.25 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 95.25 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Sheet-local power symbol"
-			(at 95.25 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c25eb7dc-2183-5a5a-8b47-393468b658aa")
-		)
-		(instances
-			(project "bay-station"
-				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/6b2a9d38-4e15-4c7f-a093-2f5c8e1d70b4"
-					(reference "#PWR09005")
 					(unit 1)
 				)
 			)
@@ -4863,85 +4355,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 88.9 144.78 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8ebfe750-96a6-4880-abd0-f58cd485695f")
-		(property "Reference" "TP530"
-			(at 90.17 140.335 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TCXO_VC"
-			(at 90.17 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 88.9 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 88.9 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Test pad on TCXO_VC"
-			(at 88.9 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "285e31be-84c0-46f8-9914-9b5c71baaff0")
-		)
-		(instances
-			(project "bay-station"
-				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/6b2a9d38-4e15-4c7f-a093-2f5c8e1d70b4"
-					(reference "TP530")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "bay_station:Local_Power")
 		(at 109.22 147.32 180)
 		(unit 1)
@@ -5261,7 +4674,7 @@
 		)
 	)
 	(symbol
-		(lib_id "bay_station:RPT1490LN")
+		(lib_id "bay_station:TG2520CEN")
 		(at 127 80.01 0)
 		(unit 1)
 		(body_style 1)
@@ -5282,7 +4695,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "RPT1490LN 38.4MHz"
+		(property "Value" "TG2520CEN 38.4MHz"
 			(at 132.08 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5293,7 +4706,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "bay_station:Rakon_RPT1490LN_14.5x9.5mm_PLACEHOLDER"
+		(property "Footprint" "bay_station:Epson_TG2520CEN_2.5x2.0mm"
 			(at 127 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -5304,7 +4717,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.rakon.com/hubfs/Files/Product%20datasheets/TCXO/TCXO%20RPT1490LN.pdf"
+		(property "Datasheet" "https://download.epsondevice.com/td/pdf/app/TG2520CEN_en.pdf"
 			(at 127 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -5315,7 +4728,7 @@
 				)
 			)
 		)
-		(property "Description" "PROPOSED shared 38.4MHz reference. Rakon RPT1490LN (Issue B 2024): CMOS out, 3.3V, duty 49-51%, typ SSB phase noise at 38.4MHz -151.3 dBc/Hz @1kHz and -165.7 @10kHz (datasheet plot markers) vs DW3000 Table 10 limits -132/-145. Ordering code for 38.4MHz not confirmed with Rakon (distributor lists E8246LF) -- verify before order."
+		(property "Description" "Shared 38.4MHz reference: Epson TG2520CEN 38.4000M-KFGNNMB = CMOS, K 2.5-3.3V type (2.375-3.63V range), F +/-2ppm, G -40..+85C, N no OE, N no Vc (TCXO) per the Epson brief standard-form table. Epson TG3225_2520CEN_EN Ver 2.00: pins s3-1 (1 N.C. on the TCXO type -- do not connect, 2 GND, 3 OUT, 4 VCC); symmetry 45-55%; phase noise -136/-149 dBc/Hz at 1/10 kHz (39 MHz typical) vs DW3000 Table 10 -132/-145 -- typicals, measure on first articles. Replaces the unorderable Rakon RPT1490LN (2026-12-22); no Vc, so the old TCXO_VC divider is deleted."
 			(at 127 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -5326,7 +4739,7 @@
 				)
 			)
 		)
-		(property "MPN" "RPT1490LN (38.4MHz; ordering code TBC)"
+		(property "MPN" "TG2520CEN 38.4000M-KFGNNMB"
 			(at 127 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -5349,94 +4762,10 @@
 		(pin "4"
 			(uuid "b8c3cf25-968e-47e2-b8a0-28f6a1c18993")
 		)
-		(pin "5"
-			(uuid "4a086bc8-584e-4072-832b-4171b839561f")
-		)
-		(pin "6"
-			(uuid "c3b8bd78-d6d8-459d-861e-7cf33f424a1b")
-		)
 		(instances
 			(project "bay-station"
 				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/6b2a9d38-4e15-4c7f-a093-2f5c8e1d70b4"
 					(reference "U30")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 107.95 106.68 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a54d22a1-5214-4d17-93f3-1e07e6014b90")
-		(property "Reference" "#PWR02008"
-			(at 107.95 106.68 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 107.95 106.68 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 107.95 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 107.95 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 107.95 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "65ea2ef3-9a19-496e-9d66-b0b84225db7d")
-		)
-		(instances
-			(project "bay-station"
-				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/6b2a9d38-4e15-4c7f-a093-2f5c8e1d70b4"
-					(reference "#PWR02008")
 					(unit 1)
 				)
 			)
@@ -5684,84 +5013,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 128.27 90.17 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c43be90a-d19e-480f-8e0d-7497dd4883d0")
-		(property "Reference" "#PWR02007"
-			(at 128.27 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 128.27 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 128.27 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 128.27 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 128.27 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c3031731-56a0-4018-a3e0-898d854af490")
-		)
-		(instances
-			(project "bay-station"
-				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/6b2a9d38-4e15-4c7f-a093-2f5c8e1d70b4"
-					(reference "#PWR02007")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "bay_station:Local_Power")
 		(at 57.15 119.38 90)
 		(unit 1)
@@ -5994,87 +5245,6 @@
 			(project "bay-station"
 				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/6b2a9d38-4e15-4c7f-a093-2f5c8e1d70b4"
 					(reference "#PWR02005")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 101.6 99.06 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d3e6c83f-9d18-4fda-a9cf-460403806358")
-		(property "Reference" "R227"
-			(at 100.33 96.52 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 102.87 96.52 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 101.6 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.6 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Vc divider top. 10k/8.2k from 3.3V gives 1.49V, i.e. the Vc = 1.5V reference point of Rakon RPT1490LN frequency tuning (range 0.5-2.5V, input >=1Mohm)."
-			(at 101.6 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a502cac0-2a87-4d2e-96ad-9d6a7a9984fc")
-		)
-		(pin "2"
-			(uuid "aa77bc1a-80c0-4f4f-89c4-4750892eaeaf")
-		)
-		(instances
-			(project "bay-station"
-				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/6b2a9d38-4e15-4c7f-a093-2f5c8e1d70b4"
-					(reference "R227")
 					(unit 1)
 				)
 			)

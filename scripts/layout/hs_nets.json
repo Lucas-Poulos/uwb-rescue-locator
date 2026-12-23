@@ -114,7 +114,7 @@
       "id": "CLK_TCXO",
       "tier": "hand_first",
       "class": "CLK",
-      "description": "Rakon U30 RF out (pin 4) -> R230 22R -> U31 CLKIN; the shared 38.4 MHz reference. TCXO_OUT is also test pad TP5.",
+      "description": "U30 TG2520CEN OUT (pin 3) -> R230 22R -> U31 CLKIN; the shared 38.4 MHz reference. TCXO_OUT is also test pad TP5.",
       "patterns": ["TCXO_OUT", "*TCXO_RF"],
       "requirement": "single net, as short as possible, not parallel to any RF/SPI line; test pad is a stub",
       "requirement_cite": "clock_dist_notes.md 'Terminations', 'Layout'; positioning.md (one oscillator, four matched copies)",

@@ -30,7 +30,7 @@ Target performance: **10-30 cm at ~10 m, on Channel 5 (6489.6 MHz)**.
 > placed and outlined but nothing is routed (`../docs/layout-notes.md`), and
 > the board is not fab-ready.** The nRF9151, BT840 and TPS63802
 > footprints now come from vendor files (2026-11-18; `libs/README.md`). Still
-> blocking fab: the TCXO, SMA-launch and DNP eSIM footprints are
+> blocking fab: the SMA-launch and DNP eSIM footprints are
 > placeholders, the J500 pack connector's pin numbering and the custom CSD87503Q3E footprint are unverified, the PCB needs Update from Schematic for the 2026-12-23 charger change, FB1-FB4's land pattern is unverified, and all Nordic facts
 > were read from Nordic's HTML pages, not the PDFs. Full list:
 > `../docs/decisions.md`, Open.
@@ -57,7 +57,7 @@ unchanged from `../docs/net-contract.md` (2026-12-23).
 | `regulation` | **Wired** | U8 TPS62A02 -> `+3V3`; U40 TPS63802 buck-boost -> `+VBAT_LTE` 3.59 V (nRF9151 VDD); `+3V3` sequenced >= 6 ms after it; UVLO 2.91 V; R300/R302 PPK2 break links | `regulation_notes.md` |
 | `connectivity` | **Wired** | U20 nRF9151 + HDG decoupling; LTE (J10) and GNSS (J11, BGA524N6 LNA) on u.FL; nano-SIM + DNP eSIM; U3 BT840 bridge; I2C pull-ups R37/R38 3.3k, R39 2.2k | `connectivity_notes.md` |
 | `uwb_array` | **Wired** | 4x DW3210 (U4 = A0 center, U5-U7 = A1-A3 outer), Fig 32 decoupling, per-anchor 0R links, SPI-mode-0 straps, pi-match pads, SMA J20-J23 with TPD1E0B04 RF ESD diodes D20-D23, per-anchor VDD2b banks C216-C227, XTO caps C28-C31, DNP A0 fallback crystal | `uwb_array_notes.md` |
-| `clock_dist` | **Wired** | Proposed RPT1490LN TCXO -> LMK1C1104 -> 22R -> 2200 pF -> `UWB_CLK0..3`; no `TCXO_EN` | `clock_dist_notes.md` |
+| `clock_dist` | **Wired** | Epson TG2520CEN TCXO -> LMK1C1104 -> 22R -> 2200 pF -> `UWB_CLK0..3`; no `TCXO_EN` | `clock_dist_notes.md` |
 | `orientation` (was `gnss`) | **Wired** | IIS2MDC (U10, 0x1E) + IIS2DLPC (U11, 0x19) on `+3V3_SNS`; MAX-M10S removed | sheet notes; `components.csv` |
 | `indicators` | **Wired** | D5 (`CHG_STAT`, BQ25798 STAT, from `+VSYS`), D7 `LED_SYS`, D400 `LED_LTE`, D401 `LED_LINK` | `../docs/decisions.md`, LED drive rails |
 | `programming_debug` | **Wired** | J3 nRF9151 SWD, J32 BT840 SWD, DNP Tag-Connect J34/J35, J33 debug UART, SW2/SW11 resets, SW12 `BTN_USER` | `programming_debug_notes.md` |
@@ -96,8 +96,7 @@ mating faces, BT840 antenna side) are in `../docs/layout-notes.md`. The SMA foot
 20 copper-to-edge DRC errors are expected until the launch is simulated.
 
 Every part now has a footprint (U3, U20, U40 and FB1-FB4 were assigned
-2026-11-18). Placeholders that must be replaced before fab: **U30** (Rakon
-TCXO), **J20-J23** (SMA launch, needs EM simulation), **U23** (DNP eSIM).
+2026-11-18). Placeholders that must be replaced before fab: **J20-J23** (SMA launch, needs EM simulation), **U23** (DNP eSIM).
 Real but unverified: the Molex J500 and CSD87503Q3E footprints. FB1-FB4 use stock 0201 pads pending Murata's land table.
 See `../docs/decisions.md`.
 
@@ -119,13 +118,13 @@ keeping in view:
 
 1. **Replace the nRF9151 footprint** with Nordic's real land pattern and
    re-verify the Nordic facts against the PDFs.
-2. **Import the BT840 footprint**; resolve U40, FB1-FB4, TCXO and SMA
+2. **Import the BT840 footprint**; resolve U40, FB1-FB4 and SMA
    footprints; design the SMA launch.
 3. **Re-run whole-project ERC** on the merged branch and record it above.
 4. ~~Draw the board outline~~ -- done 2026-11-18 (128 x 68 mm, `../docs/layout-notes.md`);
    routing, the 50 ohm launch design and the equal-length clock meanders are next.
 5. Work through the Open items in `../docs/decisions.md` -- TCXO
-   availability, GNSS pre-filter, cable loss, array
+   phase noise, GNSS pre-filter, cable loss, array
    calibration. (No FCC/CE work: university prototype, not certified.)
 
 ## Libraries

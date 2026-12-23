@@ -267,7 +267,7 @@ Tolerances and where they come from:
   antenna. The LNA input path (GNSS_ANT, GNSS_LNA_IN_DC, GNSS_LNA_AI) is the
   noise-critical segment: keep it the shortest.
 * **Why the clock is 50 ohm at all.** 38.4 MHz is electrically short (lambda ~ 5 m). The
-  LMK1C1104 and RPT1490LN edges are 1-2 ns, critical length ~ tr/(6 x 6.15 ps/mm)
+  LMK1C1104 edges are 1-2 ns (the TG2520CEN's are up to 8 ns, so its short output run is electrically short), critical length ~ tr/(6 x 6.15 ps/mm)
   ~ 27 mm, and the runs are 15-60 mm, so source-terminated 50 ohm is the safe
   choice; equal length is for thermal skew stability, not reflections.
 

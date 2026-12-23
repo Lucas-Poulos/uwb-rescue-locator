@@ -89,7 +89,7 @@ architecture status below was last updated 2026-11-18.
 **Schematic capture is well along on the bay station and early on the
 wristband.** On branch `redesign/nrf9151-host` every bay-station sheet has
 been wired against one net contract (`docs/net-contract.md`). Neither board
-is fab-ready: the bay station still has placeholder footprints on the TCXO,
+is fab-ready: the bay station still has placeholder footprints on the
 SMA launch, the Molex pack connector J500 (pin numbering unverified), the custom CSD87503Q3E footprint and DNP eSIM (below); the PCB also needs Update from Schematic for the 2026-12-23 charger change. If you're an agent or a new teammate picking this
 up cold, read this whole section before touching anything -- it's written to
 be a complete handoff.
@@ -136,7 +136,7 @@ collisions) -- see each `libs/components.csv` for the full part-by-part BOM.
 | Regulation | **Wired** | U8 TPS62A02 -> `+3V3`; **U40 TPS63802 buck-boost -> `+VBAT_LTE`** (nRF9151 VDD, 3.59 V); `+3V3` sequenced >= 6 ms after it; PPK2 break links on both rails |
 | Connectivity | **Wired** | **nRF9151 (U20)** host with Nordic's HDG decoupling, LTE + GNSS (BGA524N6 LNA) on u.FL, nano-SIM (+ DNP eSIM); **BT840 (U3)** as UART BLE bridge |
 | UWB Array | **Wired** | 4x DW3210 (U4=A0 center, U5-U7=A1-A3 outer), Qorvo Fig 32 decoupling, per-anchor 0R rework links, pi-match pads, SMA J20-J23 (proposed CONSMA020.042-G) with TPD1E0B04 RF ESD diodes D20-D23, per-anchor VDD2b decoupling (2026-12-23). Schematic changes of 2026-12-23 are not on the PCB yet: run Update PCB from Schematic |
-| Clock Distribution | **Wired** | Proposed Rakon RPT1490LN TCXO -> TI LMK1C1104 1:4 buffer -> 2200 pF -> each XTI |
+| Clock Distribution | **Wired** | Epson TG2520CEN TCXO -> TI LMK1C1104 1:4 buffer -> 2200 pF -> each XTI |
 | Orientation (was GNSS / Orientation) | **Wired** | IIS2MDC magnetometer (U10, 0x1E) + IIS2DLPC accelerometer (U11, 0x19) |
 | Indicators | **Wired** | D5 charger status (BQ25798 STAT), D7 `LED_SYS`, D400 `LED_LTE`, D401 `LED_LINK`, resistors computed per rail |
 | Programming/Debug | **Wired** | J3 nRF9151 SWD, J32 BT840 SWD, DNP Tag-Connect pads, J33 debug UART, SW2/SW11 resets, SW12 user button |
@@ -180,7 +180,7 @@ in `bay-station/handoff/`.
 | ST **IIS2MDC** / **IIS2DLPC** | Magnetometer (heading) / accelerometer (tilt, knock). Industrial grade with ST's 10-year longevity commitment; replaced the terminated LIS3MDL and the obsolete LIS2DH on 2026-11-18 | Bay Station | 1 + 1 |
 | Infineon **BGA524N6** + TI **TPS7A0228** | GNSS LNA and its COEX0-switched 2.8 V LDO, as on the nRF9151 DK | Bay Station | 1 + 1 |
 | TI **TPD3F303** | SIM ESD/EMI filter | Bay Station | 1 |
-| Rakon **RPT1490LN** / TI **LMK1C1104** | 38.4 MHz CMOS TCXO / 1:4 clock buffer -- **PROPOSED**; the TCXO looks quote-only | Bay Station | 1 + 1 |
+| Epson **TG2520CEN** / TI **LMK1C1104** | 38.4 MHz CMOS TCXO (placed 2026-12-23) / 1:4 clock buffer -- buffer **PROPOSED**; TCXO lead time 20-26 weeks at DigiKey | Bay Station | 1 + 1 |
 
 Footprint caveats: the bay station's custom `TI_DTD0008A` CSD87503Q3E footprint
 (from the SLPS661 drawing) and the stock Molex Mini-Fit footprint for J500 are
@@ -189,8 +189,9 @@ unconfirmed against TI's land pattern and the Molex drawing (see
 footprint retained in `shared/` is a placeholder too, though nothing uses it now. On the bay
 station, the nRF9151 (U20), BT840 (U3) and TPS63802 (U40) footprints were
 replaced on 2026-11-18 with vendor-sourced geometry (`docs/decisions.md`,
-Resolved); the Rakon TCXO, the SMA edge launch (needs EM simulation) and the
-DNP eSIM are still placeholders.
+Resolved); the SMA edge launch (needs EM simulation) and the DNP eSIM are
+still placeholders. The TCXO (Epson TG2520CEN) was swapped in on 2026-12-23
+with a vendor-pattern footprint.
 
 `U3` on both boards (BT840 and DWM3001C) and bay-station FB1-FB4 were given
 footprints on 2026-11-18 (BT840 from Fanstel's library, DWM3001C from Qorvo's;
@@ -279,7 +280,7 @@ silent corruption from hand-resolving `.kicad_sch` conflicts still stands.
    nRF9151 footprint itself now comes from Nordic's DK files; compare it with
    the PS land-pattern figure when the PDF is in hand.
 2. **Footprints**: BT840, DWM3001C, U40 and nRF9151 are done (2026-11-18);
-   still open are FB1-FB4 (read Murata's BLM03PG land table), the TCXO,
+   still open are FB1-FB4 (read Murata's BLM03PG land table),
    the SMA launch and the DNP eSIM.
 3. **Close the redesign's open risks** in `docs/decisions.md`. Analysed
    2026-11-18 and reduced to concrete actions: the DW3210 has **no exposed
@@ -287,7 +288,7 @@ silent corruption from hand-resolving `.kicad_sch` conflicts still stands.
    measurement not a throughput problem, XTI amplitude is at the DW3000 limit
    and needs a bench check, and there is a ranked list of ways to free GPIOs
    (one is free since the sensor re-pick: P0.24). The terminated LIS3MDL and
-   obsolete LIS2DH were replaced by the IIS2MDC / IIS2DLPC on 2026-11-18. Still open: TCXO availability (quote), GNSS LNA
+   obsolete LIS2DH were replaced by the IIS2MDC / IIS2DLPC on 2026-11-18. Still open: TCXO phase noise (measure on first articles), GNSS LNA
    pre-filter.
 4. **Array calibration procedure and fixture** -- the project's critical
    path; drafted in `docs/verification-plan.md`.
@@ -383,7 +384,7 @@ number is final.
 | Reference | One 38.4 MHz TCXO -> 1:4 low-skew fan-out buffer -> all 4 DW3210 XTI pins |
 | Coupling | 2200 pF AC-coupled into each XTI; 1 pF from each XTO to ground |
 | TCXO spec | 0.8 V-VDD2 Vpp, -132 dBc/Hz @ 1 kHz, -145 dBc/Hz @ 10 kHz, 40-60% duty (DW3000 Datasheet Table 10) |
-| TCXO + buffer part numbers | Rakon RPT1490LN + TI LMK1C1104 -- PROPOSED, TCXO availability open |
+| TCXO + buffer part numbers | Epson TG2520CEN 38.4000M-KFGNNMB (placed) + TI LMK1C1104 -- buffer PROPOSED; TCXO phase noise unmeasured |
 
 **Positioning architecture**
 Hybrid two-way-ranging + TDoA, not symmetric multilateration -- see

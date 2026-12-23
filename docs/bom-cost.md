@@ -51,7 +51,7 @@ lines are visible early.
 | GlobTek 1S3P 15 Ah pack, BL5000C21701S3PFTM104IBC1NN (replaces the Li-Ion cell line; the pack has its own BQ27742 gauge) | 1 | TBD | TBD | [--] |
 | Nordic nRF9151 SiP (host, LTE-M + GNSS) | 1 | -- | -- | [--] |
 | Fanstel BT840 (nRF52840), now the BLE bridge | 1 | $6.88 | $6.88 | **[V]** Fanstel, Sept 2026 -- replaced ESP32-S3-WROOM-1 (~$3.50) |
-| 38.4 MHz TCXO, Rakon RPT1490LN (proposed) | 1 | -- | -- | [--] -- looks quote-only; likely far above the old $3 guess |
+| 38.4 MHz TCXO, Epson TG2520CEN 38.4000M-KFGNNMB (placed 2026-12-23) | 1 | -- | -- | [--] -- DigiKey lists it active (114-TG2520CEN38.4000M-KFGNNMB-ND, 20-26 week lead time shown); unit price not recorded, so the old $3 guess is unconfirmed |
 | 1:4 clock buffer, TI LMK1C1104 (proposed) | 1 | $2.50 | $2.50 | [E] |
 | TI BQ25798RQMR charger (U1) | 1 | TBD | TBD | [--] |
 | TI CSD87503Q3E, barrel and USB-C FET pairs (Q500, Q501) | 2 | TBD | TBD | [--] |
@@ -75,7 +75,7 @@ lines are visible early.
 | | | | **~$246 + TBD and [--] rows** | |
 
 **System total: roughly $315 for one prototype pair, before the TBD and unpriced
-rows** -- the nRF9151 and the Rakon TCXO are the two that could move it
+rows** -- the nRF9151 and the Epson TCXO are the two that could move it
 materially. The MAX-M10S (~$12) is gone.
 
 ## Wristband consolidation (2026-09-19)
