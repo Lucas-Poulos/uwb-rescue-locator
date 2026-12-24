@@ -202,6 +202,19 @@ only, so these limits are not a design constraint here. Any build that radiates 
 shielded room needs the TX power set by register so that EIRP, including antenna gain,
 stays under the limit, with PA mode off.
 
+## Cascade model
+
+`scripts/rf/uwb_frontend_cascade.py` (scikit-rf) cascades one anchor's chain, DW3210 pin to SMA, in
+the TX, RX and bypass states, and reports gain and group-delay ripple across CH5. **Every block is a
+placeholder for now**: datasheet gain and return loss, with the unknown reflection phases drawn at
+random, so the output is an envelope. Drop vendor `.s2p` files into `scripts/rf/models/` (names and
+port conventions in its README) and re-run. With placeholders (2026-12-24, 300 draws), the 95th-percentile
+group-delay ripple across CH5 is about 4-7 ps in each state. It stays under about 7 ps while the PA-LNA
+and R22x-PA tracks are each 5 mm or shorter, and roughly doubles by 10 mm, so keep both short. The
+absolute delay at the channel centre moves by about 25 ps between the 5th and 95th percentile of the
+draws (42-47 ps min to max): that is the size of the
+per-anchor offset the calibration has to absorb if parts differ in reflection phase.
+
 ## Open / verify before fab
 
 - **QM14070 RX through the bypass in reverse** is implied, not stated. Bench-check, or
