@@ -3565,6 +3565,16 @@
 	)
 	(wire
 		(pts
+			(xy 518.16 248.92) (xy 520.7 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e59588d-7df7-52fc-98ba-ea3ecc158745")
+	)
+	(wire
+		(pts
 			(xy 458.47 165.1) (xy 455.93 165.1)
 		)
 		(stroke
@@ -3672,6 +3682,16 @@
 			(type default)
 		)
 		(uuid "275e2aea-c2ed-44b4-827b-ff5dc721c11e")
+	)
+	(wire
+		(pts
+			(xy 68.58 248.92) (xy 71.12 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "277e67ca-5da5-558e-a08d-f6aad6bcb50f")
 	)
 	(wire
 		(pts
@@ -4915,6 +4935,16 @@
 	)
 	(wire
 		(pts
+			(xy 99.06 248.92) (xy 101.6 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8058611a-42b4-56f5-8012-ac7307319cbe")
+	)
+	(wire
+		(pts
 			(xy 238.76 134.62) (xy 241.3 134.62)
 		)
 		(stroke
@@ -5655,6 +5685,16 @@
 	)
 	(wire
 		(pts
+			(xy 238.76 248.92) (xy 241.3 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad6b3549-49f8-52cd-b028-85881c34eb87")
+	)
+	(wire
+		(pts
 			(xy 46.99 172.72) (xy 49.53 172.72)
 		)
 		(stroke
@@ -5692,6 +5732,16 @@
 			(type default)
 		)
 		(uuid "aff03c7c-7b94-419f-933e-13571f7202e4")
+	)
+	(wire
+		(pts
+			(xy 378.46 248.92) (xy 381 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0fd33c9-b7a6-5918-9634-8270d4d1dea6")
 	)
 	(wire
 		(pts
@@ -6475,6 +6525,16 @@
 	)
 	(wire
 		(pts
+			(xy 487.68 248.92) (xy 490.22 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1fdd286-d573-54a5-8833-57a1897ef065")
+	)
+	(wire
+		(pts
 			(xy 46.99 226.06) (xy 49.53 226.06)
 		)
 		(stroke
@@ -6775,6 +6835,16 @@
 	)
 	(wire
 		(pts
+			(xy 208.28 248.92) (xy 210.82 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f2c700ec-1f11-5123-9092-1ee4b69fe8d5")
+	)
+	(wire
+		(pts
 			(xy 318.77 180.34) (xy 316.23 180.34)
 		)
 		(stroke
@@ -6862,6 +6932,16 @@
 			(type default)
 		)
 		(uuid "f83af919-302a-49b3-8c2d-d759c07ba465")
+	)
+	(wire
+		(pts
+			(xy 347.98 248.92) (xy 350.52 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f9ddfa9d-7771-5f87-8a9e-fca0890f0f58")
 	)
 	(wire
 		(pts
@@ -7043,6 +7123,16 @@
 		)
 		(uuid "2d1bcf05-b501-43c6-bb7e-26527efa3b13")
 	)
+	(label "A1_RF_DW"
+		(at 210.82 248.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2d21bd73-cea9-5e8c-988c-b5e45d9abd5a")
+	)
 	(label "A2_CSN"
 		(at 381 142.24 0)
 		(effects
@@ -7053,6 +7143,26 @@
 		)
 		(uuid "2d45de34-dd2a-43be-9ea0-d73d64a84f64")
 	)
+	(label "A3_RF_ANT"
+		(at 518.16 248.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2da5f84c-ddd7-556c-9f62-3c8edd3468b0")
+	)
+	(label "A0_RF_DW"
+		(at 48.26 287.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "30442fec-aa6b-5a7d-8b65-0fc591a04c09")
+	)
 	(label "A3_SYNC"
 		(at 469.9 121.92 180)
 		(effects
@@ -7062,6 +7172,36 @@
 			(justify right bottom)
 		)
 		(uuid "32029338-6216-48fa-a8e3-209ebcd78730")
+	)
+	(label "A2_RF_ANT"
+		(at 327.66 289.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "368b2661-b2c1-5a58-b1c8-c31eeba6f13f")
+	)
+	(label "A1_GPIO4"
+		(at 190.5 119.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3c43a865-5083-5e43-8496-363527d8391d")
+	)
+	(label "A1_RF_DW"
+		(at 187.96 287.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3e189114-651e-5f09-b2ef-e4dd3efe24b5")
 	)
 	(label "A1_RF1"
 		(at 190.5 144.78 180)
@@ -7082,6 +7222,26 @@
 			(justify left bottom)
 		)
 		(uuid "3e7e9a2f-93dc-4e61-8062-23100a44a6e2")
+	)
+	(label "A3_RF_ANT"
+		(at 467.36 289.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "408105aa-a527-5c24-ba3c-ab22dd28d8b2")
+	)
+	(label "A0_GPIO6"
+		(at 48.26 297.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4224d7f8-1c1e-5098-8b96-f45a52fdedfb")
 	)
 	(label "A3_GPIO6"
 		(at 506.73 210.82 180)
@@ -7213,6 +7373,16 @@
 		)
 		(uuid "5d28f7a5-59f0-4734-87f9-7c8b4306bf71")
 	)
+	(label "A3_GPIO5"
+		(at 467.36 294.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "64be2be7-5fa2-595e-bfeb-9c41e7c7bc39")
+	)
 	(label "A0_GPIO5"
 		(at 87.63 203.2 180)
 		(effects
@@ -7223,6 +7393,26 @@
 		)
 		(uuid "656ed4c2-4676-4776-a746-4395a28bd9fb")
 	)
+	(label "A3_GPIO6"
+		(at 467.36 297.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6a986e19-02a3-560b-92f9-9d09660e8a2e")
+	)
+	(label "A0_RF_ANT"
+		(at 99.06 248.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7266c45c-969c-5a6b-846b-e111220a37b4")
+	)
 	(label "A0_SYNC"
 		(at 50.8 121.92 180)
 		(effects
@@ -7232,6 +7422,16 @@
 			(justify right bottom)
 		)
 		(uuid "77e9de8b-27bf-425d-b317-28cafedcbde8")
+	)
+	(label "A0_RF_DW"
+		(at 71.12 248.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7ba4b5e2-63ab-5690-be57-73e59dd05f91")
 	)
 	(label "A0_VTXD"
 		(at 101.6 116.84 0)
@@ -7303,6 +7503,16 @@
 		)
 		(uuid "88c14c41-8f27-42f7-acf2-c290fc1d5004")
 	)
+	(label "A0_GPIO5"
+		(at 48.26 294.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "893003a3-efe4-5633-835c-a8a7a14ae356")
+	)
 	(label "A1_SYNC"
 		(at 227.33 195.58 180)
 		(effects
@@ -7312,6 +7522,26 @@
 			(justify right bottom)
 		)
 		(uuid "8b46f56b-526d-4e6b-9ba0-1688f313a81f")
+	)
+	(label "A3_GPIO4"
+		(at 467.36 292.1 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8c32f056-9e5e-535e-95b3-62a94402add3")
+	)
+	(label "A3_RF_DW"
+		(at 467.36 287.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8daf2b8b-4682-5d98-b32b-c6aff059d750")
 	)
 	(label "A2_SYNC"
 		(at 330.2 121.92 180)
@@ -7353,6 +7583,16 @@
 		)
 		(uuid "97710b8c-9869-43d7-95bb-7fe7d3ea7ff5")
 	)
+	(label "A1_GPIO5"
+		(at 187.96 294.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "97ad17d5-ffe9-51a8-8950-a0fb7a82d673")
+	)
 	(label "A1_RSTN"
 		(at 227.33 187.96 180)
 		(effects
@@ -7373,6 +7613,16 @@
 		)
 		(uuid "99913b49-49cf-4d69-9de3-0e536ca8b476")
 	)
+	(label "A1_GPIO4"
+		(at 187.96 292.1 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9a78ac1b-dea5-56a1-bc52-68870e6bc0f9")
+	)
 	(label "A2_GPIO6"
 		(at 330.2 104.14 180)
 		(effects
@@ -7382,6 +7632,16 @@
 			(justify right bottom)
 		)
 		(uuid "9d986921-eff9-4799-8216-388d0331c54e")
+	)
+	(label "A1_RF_ANT"
+		(at 187.96 289.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a64e2395-ac88-571c-b266-89b18e1a9ece")
 	)
 	(label "A2_RSTN"
 		(at 367.03 187.96 180)
@@ -7423,6 +7683,16 @@
 		)
 		(uuid "a94a43c2-1c2a-4a32-9102-0260e490a2d5")
 	)
+	(label "A0_GPIO4"
+		(at 50.8 119.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ab9e8208-1c12-5018-85c7-ca6304601c41")
+	)
 	(label "A2_GPIO5"
 		(at 330.2 111.76 180)
 		(effects
@@ -7463,6 +7733,16 @@
 		)
 		(uuid "b3612de9-91a4-4374-91ed-9195cacb9512")
 	)
+	(label "A3_GPIO4"
+		(at 469.9 119.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b4a97e66-636b-5e3e-8bfe-93fcf8ebaf43")
+	)
 	(label "A1_GPIO6"
 		(at 227.33 210.82 180)
 		(effects
@@ -7492,6 +7772,16 @@
 			(justify right bottom)
 		)
 		(uuid "b6922538-d165-440c-ae82-ef2d094853e8")
+	)
+	(label "A2_GPIO5"
+		(at 327.66 294.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b6fcc972-5487-5c5d-84c0-b60a9d5e41ff")
 	)
 	(label "A1_IRQ"
 		(at 227.33 172.72 180)
@@ -7532,6 +7822,26 @@
 			(justify right bottom)
 		)
 		(uuid "bc1b954a-878b-4e53-8fa8-7725938e8db0")
+	)
+	(label "A2_GPIO6"
+		(at 327.66 297.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bcb0d531-e6d1-524a-a3bb-968266002e4b")
+	)
+	(label "A2_RF_DW"
+		(at 327.66 287.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "be4b56b4-f7ad-5385-a41b-074e8a158c15")
 	)
 	(label "A1_RF2"
 		(at 227.33 218.44 180)
@@ -7623,6 +7933,16 @@
 		)
 		(uuid "d18a4cc1-4143-4d97-9a22-a22fe46528fc")
 	)
+	(label "A2_RF_DW"
+		(at 350.52 248.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d1b57e54-4917-57a1-99e7-262a25d6957f")
+	)
 	(label "A2_IRQ"
 		(at 330.2 101.6 180)
 		(effects
@@ -7642,6 +7962,16 @@
 			(justify left bottom)
 		)
 		(uuid "d50bcd9e-3f01-4f5e-a22c-3b3438c08e60")
+	)
+	(label "A2_RF_ANT"
+		(at 378.46 248.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d5270428-3e7b-5aed-821a-852c4cdb9e4b")
 	)
 	(label "A0_GPIO6"
 		(at 50.8 104.14 180)
@@ -7693,6 +8023,16 @@
 		)
 		(uuid "e1796260-5d8c-4369-a59a-e4348732980d")
 	)
+	(label "A1_RF_ANT"
+		(at 238.76 248.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e41899ea-5b94-5b5b-925c-e0b08196c915")
+	)
 	(label "A0_CSN"
 		(at 87.63 165.1 180)
 		(effects
@@ -7713,6 +8053,26 @@
 		)
 		(uuid "e894eca3-1ed5-4b38-beb6-2839caf6fa49")
 	)
+	(label "A2_GPIO4"
+		(at 330.2 119.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e8cd22ed-6bc6-5531-8255-917fe520f860")
+	)
+	(label "A2_GPIO4"
+		(at 327.66 292.1 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e9e739bf-8359-5a58-9ab8-0f17d0d026e3")
+	)
 	(label "A1_VTXD"
 		(at 241.3 116.84 0)
 		(effects
@@ -7722,6 +8082,16 @@
 			(justify left bottom)
 		)
 		(uuid "ea4f0371-0d95-4156-a3f4-a47bdc8ddd96")
+	)
+	(label "A3_RF_DW"
+		(at 490.22 248.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ea5c34c3-4b0a-518f-8812-89bc4f745139")
 	)
 	(label "A0_IRQ"
 		(at 87.63 172.72 180)
@@ -7763,6 +8133,16 @@
 		)
 		(uuid "ebe0824b-0f81-4591-baad-fa5b15bffdf4")
 	)
+	(label "A0_RF_ANT"
+		(at 48.26 289.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ed85cf5c-0182-5d95-861c-572d25772a42")
+	)
 	(label "A1_VIOD"
 		(at 176.53 226.06 180)
 		(effects
@@ -7792,6 +8172,16 @@
 			(justify right bottom)
 		)
 		(uuid "effaa745-13e2-4b19-b96e-49270dedb9ff")
+	)
+	(label "A0_GPIO4"
+		(at 48.26 292.1 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f16fa086-f5a5-5a49-acaf-df31a907f22d")
 	)
 	(label "A2_VTXD"
 		(at 316.23 218.44 180)
@@ -7872,6 +8262,16 @@
 			(justify left bottom)
 		)
 		(uuid "feae0a14-79e9-4e6b-a8d1-be63d00f26cc")
+	)
+	(label "A1_GPIO6"
+		(at 187.96 297.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fec55152-c017-527e-8b0c-607d5d590285")
 	)
 	(hierarchical_label "UWB_SYNC"
 		(shape input)
@@ -39787,105 +40187,101 @@
 			)
 		)
 	)
-	(label "A0_GPIO4"
-		(at 50.8 119.38 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ab9e8208-1c12-5018-85c7-ca6304601c41")
-	)
-	(wire
-		(pts
-			(xy 68.58 248.92) (xy 71.12 248.92)
-		)
+	(sheet
+		(at 467.36 284.48)
+		(size 38.1 15.24)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
 		(stroke
-			(width 0)
-			(type default)
+			(width 0.1524)
+			(type solid)
 		)
-		(uuid "277e67ca-5da5-558e-a08d-f6aad6bcb50f")
-	)
-	(label "A0_RF_DW"
-		(at 71.12 248.92 0)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "0ebeeebf-c9ca-455a-8c23-6b48068aa26d")
+		(property "Sheetname" "A3 Front End"
+			(at 467.36 283.7684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
 			)
-			(justify left bottom)
 		)
-		(uuid "7ba4b5e2-63ab-5690-be57-73e59dd05f91")
-	)
-	(wire
-		(pts
-			(xy 99.06 248.92) (xy 101.6 248.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8058611a-42b4-56f5-8012-ac7307319cbe")
-	)
-	(label "A0_RF_ANT"
-		(at 99.06 248.92 180)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(property "Sheetfile" "uwb_frontend.kicad_sch"
+			(at 467.36 300.3084 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
 			)
-			(justify right bottom)
 		)
-		(uuid "7266c45c-969c-5a6b-846b-e111220a37b4")
-	)
-	(label "A0_RF_DW"
-		(at 48.26 287.02 180)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(pin "RF_DW" bidirectional
+			(at 467.36 287.02 180)
+			(uuid "117a2692-d6d2-551c-80e8-65ba9f6f0c5e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
-			(justify right bottom)
 		)
-		(uuid "30442fec-aa6b-5a7d-8b65-0fc591a04c09")
-	)
-	(label "A0_RF_ANT"
-		(at 48.26 289.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(pin "RF_ANT" bidirectional
+			(at 467.36 289.56 180)
+			(uuid "65885c79-e0ba-502d-8b84-d642c3ad4ebf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
-			(justify right bottom)
 		)
-		(uuid "ed85cf5c-0182-5d95-861c-572d25772a42")
-	)
-	(label "A0_GPIO4"
-		(at 48.26 292.1 180)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(pin "EXTPA" input
+			(at 467.36 292.1 180)
+			(uuid "604f56b4-cde9-540f-beb8-6197d09038bc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
-			(justify right bottom)
 		)
-		(uuid "f16fa086-f5a5-5a49-acaf-df31a907f22d")
-	)
-	(label "A0_GPIO5"
-		(at 48.26 294.64 180)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(pin "EXTTXE" input
+			(at 467.36 294.64 180)
+			(uuid "45db476e-8b4d-503c-b7ab-d3690518fd8f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
-			(justify right bottom)
 		)
-		(uuid "893003a3-efe4-5633-835c-a8a7a14ae356")
-	)
-	(label "A0_GPIO6"
-		(at 48.26 297.18 180)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(pin "EXTRXE" input
+			(at 467.36 297.18 180)
+			(uuid "7c7972d9-2528-5718-880d-ed9d8be83f77")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
-			(justify right bottom)
 		)
-		(uuid "4224d7f8-1c1e-5098-8b96-f45a52fdedfb")
+		(instances
+			(project "bay-station"
+				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/7a56b57e-fbec-43eb-be10-7a1a5f682193"
+					(page "15")
+				)
+			)
+		)
 	)
 	(sheet
 		(at 48.26 284.48)
@@ -39983,106 +40379,6 @@
 			)
 		)
 	)
-	(label "A1_GPIO4"
-		(at 190.5 119.38 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3c43a865-5083-5e43-8496-363527d8391d")
-	)
-	(wire
-		(pts
-			(xy 208.28 248.92) (xy 210.82 248.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f2c700ec-1f11-5123-9092-1ee4b69fe8d5")
-	)
-	(label "A1_RF_DW"
-		(at 210.82 248.92 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2d21bd73-cea9-5e8c-988c-b5e45d9abd5a")
-	)
-	(wire
-		(pts
-			(xy 238.76 248.92) (xy 241.3 248.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ad6b3549-49f8-52cd-b028-85881c34eb87")
-	)
-	(label "A1_RF_ANT"
-		(at 238.76 248.92 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e41899ea-5b94-5b5b-925c-e0b08196c915")
-	)
-	(label "A1_RF_DW"
-		(at 187.96 287.02 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3e189114-651e-5f09-b2ef-e4dd3efe24b5")
-	)
-	(label "A1_RF_ANT"
-		(at 187.96 289.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a64e2395-ac88-571c-b266-89b18e1a9ece")
-	)
-	(label "A1_GPIO4"
-		(at 187.96 292.1 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9a78ac1b-dea5-56a1-bc52-68870e6bc0f9")
-	)
-	(label "A1_GPIO5"
-		(at 187.96 294.64 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "97ad17d5-ffe9-51a8-8950-a0fb7a82d673")
-	)
-	(label "A1_GPIO6"
-		(at 187.96 297.18 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "fec55152-c017-527e-8b0c-607d5d590285")
-	)
 	(sheet
 		(at 187.96 284.48)
 		(size 38.1 15.24)
@@ -40179,106 +40475,6 @@
 			)
 		)
 	)
-	(label "A2_GPIO4"
-		(at 330.2 119.38 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e8cd22ed-6bc6-5531-8255-917fe520f860")
-	)
-	(wire
-		(pts
-			(xy 347.98 248.92) (xy 350.52 248.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f9ddfa9d-7771-5f87-8a9e-fca0890f0f58")
-	)
-	(label "A2_RF_DW"
-		(at 350.52 248.92 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d1b57e54-4917-57a1-99e7-262a25d6957f")
-	)
-	(wire
-		(pts
-			(xy 378.46 248.92) (xy 381 248.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b0fd33c9-b7a6-5918-9634-8270d4d1dea6")
-	)
-	(label "A2_RF_ANT"
-		(at 378.46 248.92 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "d5270428-3e7b-5aed-821a-852c4cdb9e4b")
-	)
-	(label "A2_RF_DW"
-		(at 327.66 287.02 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "be4b56b4-f7ad-5385-a41b-074e8a158c15")
-	)
-	(label "A2_RF_ANT"
-		(at 327.66 289.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "368b2661-b2c1-5a58-b1c8-c31eeba6f13f")
-	)
-	(label "A2_GPIO4"
-		(at 327.66 292.1 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e9e739bf-8359-5a58-9ab8-0f17d0d026e3")
-	)
-	(label "A2_GPIO5"
-		(at 327.66 294.64 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b6fcc972-5487-5c5d-84c0-b60a9d5e41ff")
-	)
-	(label "A2_GPIO6"
-		(at 327.66 297.18 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bcb0d531-e6d1-524a-a3bb-968266002e4b")
-	)
 	(sheet
 		(at 327.66 284.48)
 		(size 38.1 15.24)
@@ -40371,202 +40567,6 @@
 			(project "bay-station"
 				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/7a56b57e-fbec-43eb-be10-7a1a5f682193"
 					(page "14")
-				)
-			)
-		)
-	)
-	(label "A3_GPIO4"
-		(at 469.9 119.38 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b4a97e66-636b-5e3e-8bfe-93fcf8ebaf43")
-	)
-	(wire
-		(pts
-			(xy 487.68 248.92) (xy 490.22 248.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e1fdd286-d573-54a5-8833-57a1897ef065")
-	)
-	(label "A3_RF_DW"
-		(at 490.22 248.92 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ea5c34c3-4b0a-518f-8812-89bc4f745139")
-	)
-	(wire
-		(pts
-			(xy 518.16 248.92) (xy 520.7 248.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1e59588d-7df7-52fc-98ba-ea3ecc158745")
-	)
-	(label "A3_RF_ANT"
-		(at 518.16 248.92 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2da5f84c-ddd7-556c-9f62-3c8edd3468b0")
-	)
-	(label "A3_RF_DW"
-		(at 467.36 287.02 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8daf2b8b-4682-5d98-b32b-c6aff059d750")
-	)
-	(label "A3_RF_ANT"
-		(at 467.36 289.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "408105aa-a527-5c24-ba3c-ab22dd28d8b2")
-	)
-	(label "A3_GPIO4"
-		(at 467.36 292.1 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8c32f056-9e5e-535e-95b3-62a94402add3")
-	)
-	(label "A3_GPIO5"
-		(at 467.36 294.64 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "64be2be7-5fa2-595e-bfeb-9c41e7c7bc39")
-	)
-	(label "A3_GPIO6"
-		(at 467.36 297.18 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6a986e19-02a3-560b-92f9-9d09660e8a2e")
-	)
-	(sheet
-		(at 467.36 284.48)
-		(size 38.1 15.24)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "0ebeeebf-c9ca-455a-8c23-6b48068aa26d")
-		(property "Sheetname" "A3 Front End"
-			(at 467.36 283.7684 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "uwb_frontend.kicad_sch"
-			(at 467.36 300.3084 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "RF_DW" bidirectional
-			(at 467.36 287.02 180)
-			(uuid "117a2692-d6d2-551c-80e8-65ba9f6f0c5e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "RF_ANT" bidirectional
-			(at 467.36 289.56 180)
-			(uuid "65885c79-e0ba-502d-8b84-d642c3ad4ebf")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "EXTPA" input
-			(at 467.36 292.1 180)
-			(uuid "604f56b4-cde9-540f-beb8-6197d09038bc")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "EXTTXE" input
-			(at 467.36 294.64 180)
-			(uuid "45db476e-8b4d-503c-b7ab-d3690518fd8f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "EXTRXE" input
-			(at 467.36 297.18 180)
-			(uuid "7c7972d9-2528-5718-880d-ed9d8be83f77")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(instances
-			(project "bay-station"
-				(path "/543ba435-6cf4-448c-821e-3c5778b02e9c/7a56b57e-fbec-43eb-be10-7a1a5f682193"
-					(page "15")
 				)
 			)
 		)
