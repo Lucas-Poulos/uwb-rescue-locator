@@ -12,20 +12,22 @@ footprint -> datasheet URL -> verification notes).
 ## What's in here
 
 ```
-bay_station.kicad_sym   # 19 symbols: 13 hand-authored parts (DW3210, BT840, nRF9151, BGA525N6,
+bay_station.kicad_sym   # 22 symbols: 16 hand-authored parts (DW3210, BT840, nRF9151, BGA525N6,
                         #   TPS7A0228PDBVR, eSIM_MFF2, TPS63802, LMK1C1104PW, TG2520CEN, IIS2MDC,
-                        #   IIS2DLPC, CSD87503Q3E, 2N7002L) + 6 non-part symbols (ORIENTATION_MARK,
+                        #   IIS2DLPC, CSD87503Q3E, 2N7002L, and 2026-12-24 QM14070, QM14068,
+                        #   TPS7A0218PDBVR) + 6 non-part symbols (ORIENTATION_MARK,
                         #   Local_Power, and the power symbols +VSYS, +VBAT_LTE, +5V_IN, VBATT_PROT --
                         #   none of the four is placed on any sheet now; left in the library)
-bay_station.pretty/     # 13 footprints: 3 pinless OrientationMark_* silkscreen glyphs (added by
+bay_station.pretty/     # 15 footprints: 3 pinless OrientationMark_* silkscreen glyphs (added by
                         #   scripts/layout/build_orientation_marks.py; see docs/silkscreen-notes.md) and
-                        #   10 parts, of which 2 are still *_PLACEHOLDER (Qorvo DW3210, Linx SMA edge launch). Built from vendor files 2026-11-18:
+                        #   12 parts, of which 2 are still *_PLACEHOLDER (Qorvo DW3210, Linx SMA edge launch). Built from vendor files 2026-11-18:
                         #   Nordic_nRF9151_LGA-113 (Nordic DK PcbDoc), Fanstel_BT840_Module
                         #   (Fanstel BT840.lbr), TI_DLA0010A (TI rendered land-pattern page);
                         #   also Infineon_TSNP-6-2 (BGA525N6, same land as the BGA524N6), Murata_BLM03PG_0201,
                         #   eSIM_MFF2 (Infineon OC2550 datasheet Fig 3) and, 2026-12-23,
                         #   TI_DTD0008A_VSON-8_3.3x3.3mm_P0.65mm_DualCommonSource (CSD87503Q3E,
-                        #   TI SLPS661 s7.2, see below)
+                        #   TI SLPS661 s7.2, see below); 2026-12-24 Qorvo_QM14070_LGA-12-1EP_1.4x1.4mm
+                        #   and Qorvo_QM14068_LGA-9_1.0x1.2mm (Qorvo recommended land patterns, see below)
 sym-lib-table           # project-local library registration (symbols) -- not touched here
 fp-lib-table            # project-local library registration (footprints) -- not touched here
 components.csv          # BOM -> symbol/footprint mapping + verification notes
@@ -70,6 +72,18 @@ pad 9 with pins 7/8 = Drain 1, pad 10 with pins 5/6 = Drain 2), paste 1.86 x 1.0
 (s7.3). SLPS661 Table 1 does not name pads 9/10 in words, so the drain assignment comes from the
 drawing. It was not compared with a second TI artifact, so check it against TI's land pattern
 before sending the board to fab (`../../docs/decisions.md`, Open).
+
+## Qorvo QM14070 / QM14068 footprints (2026-12-24)
+
+Built from each datasheet's "Recommended Land Pattern" and "Recommended Land Pattern Mask" drawings:
+QM14070 DS Rev G p.10-11 (12 perimeter pads 0.17 mm square at +/-0.51 / +/-0.17 mm, centre pad
+0.51 mm square = pin 13 GND; mask 0.27 / 0.61 mm) and QM14068 DS Rev L s15 (3 x 3 grid, 0.45 x
+0.365 mm pitch, pads 0.20 x 0.17 mm, pad 1 chamfered; mask 0.30 x 0.27 mm). Pin numbering is the PCB
+top view, checked against each pin table. Two things to settle with the fab: Qorvo's mask webs are
+only 0.07-0.095 mm (expect them to be ganged), and neither datasheet gives a paste aperture (1:1 with
+copper here). The symbols QM14070 / QM14068 follow the same pin tables (the LNA's RF pins are named
+OUT/IN to keep the symbol readable); TPS7A0218PDBVR is a copy of the TPS7A0228 symbol (same DBV
+pinout, SBVS277C Table 5-1). Detail: `../uwb_frontend_notes.md`.
 
 ## Confidence summary
 

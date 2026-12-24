@@ -1,0 +1,216 @@
+(footprint "Qorvo_QM14070_LGA-12-1EP_1.4x1.4mm"
+	(version 20240108)
+	(generator "uwb_rescue_locator_lib_builder")
+	(layer "F.Cu")
+	(descr "Qorvo QM14070 UWB power amplifier, 12-pad + centre-pad LGA, body 1.40 x 1.40 x 0.56 mm (DS Rev G, Mechanical Information p.10, PCB Design Requirements p.11; pin table p.9). Land pattern per p.11 'Recommended Land Pattern': 12 perimeter pads 0.170 x 0.170 mm at +-0.51/+-0.17 mm (4 per side, corners included), centre pad S1 0.510 x 0.510 mm (pin 13, GND). Solder-mask openings per 'Recommended Land Pattern Mask': 0.270 mm (pads), 0.610 mm (S1), set via per-pad solder_mask_margin 0.05. Mask web between adjacent pad openings is 0.07 mm as drawn by Qorvo. Paste aperture not specified by the DS: 1:1 with copper here. Pin 1 top-left in the PCB top view, numbering counter-clockwise (1,2,3,4 left column down; 4-7 bottom row left to right; 7-10 right column up; 10-1 top row right to left).")
+	(tags "Qorvo QM14070 PA LGA-12 UWB")
+	(property "Reference" "REF**"
+		(at 0 -1.35 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Qorvo_QM14070_LGA-12-1EP_1.4x1.4mm"
+		(at 0 1.35 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -0.5 -0.7)
+		(end 0.7 -0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 0.7 -0.7)
+		(end 0.7 0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 0.7 0.7)
+		(end -0.7 0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -0.7 0.7)
+		(end -0.7 -0.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -0.7 -0.5)
+		(end -0.5 -0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -0.7 -0.5)
+		(end -0.5 -0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_circle
+		(center -0.86 -0.86)
+		(end -0.81 -0.86)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -0.95 -0.95)
+		(end 0.95 -0.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 0.95 -0.95)
+		(end 0.95 0.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 0.95 0.95)
+		(end -0.95 0.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -0.95 0.95)
+		(end -0.95 -0.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.3 0.3)
+				(thickness 0.05)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -0.51 -0.51)
+		(size 0.17 0.17)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+	)
+	(pad "2" smd rect
+		(at -0.51 -0.17)
+		(size 0.17 0.17)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+	)
+	(pad "3" smd rect
+		(at -0.51 0.17)
+		(size 0.17 0.17)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+	)
+	(pad "4" smd rect
+		(at -0.51 0.51)
+		(size 0.17 0.17)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+	)
+	(pad "5" smd rect
+		(at -0.17 0.51)
+		(size 0.17 0.17)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+	)
+	(pad "6" smd rect
+		(at 0.17 0.51)
+		(size 0.17 0.17)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+	)
+	(pad "7" smd rect
+		(at 0.51 0.51)
+		(size 0.17 0.17)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+	)
+	(pad "8" smd rect
+		(at 0.51 0.17)
+		(size 0.17 0.17)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+	)
+	(pad "9" smd rect
+		(at 0.51 -0.17)
+		(size 0.17 0.17)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+	)
+	(pad "10" smd rect
+		(at 0.51 -0.51)
+		(size 0.17 0.17)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+	)
+	(pad "11" smd rect
+		(at 0.17 -0.51)
+		(size 0.17 0.17)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+	)
+	(pad "12" smd rect
+		(at -0.17 -0.51)
+		(size 0.17 0.17)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+	)
+	(pad "13" smd rect
+		(at 0 0)
+		(size 0.51 0.51)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+	)
+)

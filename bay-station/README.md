@@ -53,10 +53,11 @@ unchanged from `../docs/net-contract.md` (2026-12-23).
 
 | Sheet | Status | Contents | Notes |
 |---|---|---|---|
-| `power_bms` | **Wired** (BQ25798 drawn 2026-12-23; PCB not updated) | Barrel jack + USB-C in -> CSD87503Q3E ACFETs -> `+VBUS_CHG` -> BQ25798 -> `+VSYS`; pack on J500 (`+VBAT`, I2C to the pack's BQ27742); NTC on J501 -> `CHG_TS`; `CHG_INT` to P0.27, `CHG_EN` from P0.24 (charging off until firmware enables) | `power_bms_notes.md` |
+| `power_bms` | **Wired** (BQ25798 drawn 2026-12-23) | Barrel jack + USB-C in -> CSD87503Q3E ACFETs -> `+VBUS_CHG` -> BQ25798 -> `+VSYS`; pack on J500 (`+VBAT`, I2C to the pack's BQ27742); NTC on J501 -> `CHG_TS`; `CHG_INT` to P0.27, `CHG_EN` from P0.24 (charging off until firmware enables) | `power_bms_notes.md` |
 | `regulation` | **Wired** | U8 TPS62A02 -> `+3V3`; U40 TPS63802 buck-boost -> `+VBAT_LTE` 3.59 V (nRF9151 VDD); `+3V3` sequenced >= 6 ms after it; UVLO 2.91 V; R300/R302 PPK2 break links | `regulation_notes.md` |
 | `connectivity` | **Wired** | U20 nRF9151 + HDG decoupling; LTE (J10) and GNSS (J11, BGA524N6 LNA) on u.FL; nano-SIM + DNP eSIM; U3 BT840 bridge; I2C pull-ups R37/R38 3.3k, R39 2.2k | `connectivity_notes.md` |
-| `uwb_array` | **Wired** | 4x DW3210 (U4 = A0 center, U5-U7 = A1-A3 outer), Fig 32 decoupling, per-anchor 0R links, SPI-mode-0 straps, pi-match pads, SMA J20-J23 with TPD1E0B04 RF ESD diodes D20-D23 and Hirose MS-156C3 RF test switches J24-J27, per-anchor VDD2b banks C216-C227, XTO caps C28-C31, DNP A0 fallback crystal | `uwb_array_notes.md` |
+| `uwb_array` | **Wired** | 4x DW3210 (U4 = A0 center, U5-U7 = A1-A3 outer), Fig 32 decoupling, per-anchor 0R links, SPI-mode-0 straps, pi-match pads, SMA J20-J23 with TPD1E0B04 RF ESD diodes D20-D23 and Hirose MS-156C3 RF test switches J24-J27, per-anchor VDD2b banks C216-C227, XTO caps C28-C31, DNP A0 fallback crystal; GPIO4/5/6 to the front end | `uwb_array_notes.md` |
+| `uwb_frontend` (x4) | **Wired** 2026-12-24; PCB not updated | One sheet used four times (A0-A3 Front End, pages 12-15): QM14070 PA + QM14068 LNA with bypass, EXTPA/EXTRXE control through 12k/15k dividers, TPS7A0218 1.8 V LDO, U80-U91, R600-R635, C600-C637 | `uwb_frontend_notes.md` |
 | `clock_dist` | **Wired** | Epson TG2520CEN TCXO -> LMK1C1104 -> 22R -> 2200 pF -> `UWB_CLK0..3`; no `TCXO_EN` | `clock_dist_notes.md` |
 | `orientation` (was `gnss`) | **Wired** | IIS2MDC (U10, 0x1E) + IIS2DLPC (U11, 0x19) on `+3V3_SNS`; MAX-M10S removed | sheet notes; `components.csv` |
 | `indicators` | **Wired** | D5 (`CHG_STAT`, BQ25798 STAT, from `+VSYS`), D7 `LED_SYS`, D400 `LED_LTE`, D401 `LED_LINK` | `../docs/decisions.md`, LED drive rails |

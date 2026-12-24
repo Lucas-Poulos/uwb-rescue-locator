@@ -1310,7 +1310,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "LAYOUT\n - UWB_CLK0..3 (Yn -> Rn -> Cn -> XTI): EQUAL LENGTH, same layer, same via count. Output skew is\n   50ps max (SNAS791D) and fixed -- it calibrates out; what must not happen is a long or\n   unequal trace that makes the skew temperature-dependent.\n - Put R231-R234 at the buffer pins, C24-C27 at each XTI. Keep 3W spacing from SPI and RF.\n - Test pads on the clock (TP5-TP9, testpoints sheet) are stubs: smallest pad, on the trace.\n - U30 is 14.5 x 9.5 x 6.0mm. Footprint is _PLACEHOLDER (pad 1.2x1.8mm x6, 2.54mm pitch,\n   row spacing 7.9mm read as centre-to-centre from the Rakon drawing -- confirm).\n\nBRING-UP: (1) +3V3_TCXO / +3V3_CLKBUF at TP528/TP529; (2) 38.4MHz at TCXO_OUT (TP5),\nfrequency counter: within ~1-2ppm; (3) 4 outputs at the XTI side of each AC cap, same\namplitude, duty 45-55%, no ringing below 0V/above VDD2; (4) skew between UWB_CLK0 and each\nof 1-3 on a 2-channel scope with matched probes -- record it, it is part of the calibration\nbaseline; (5) phase noise at TCXO_OUT and at one XTI if an analyser is available.\n\nSTATUS: TCXO + buffer PROPOSED (verified against their PDFs, availability of the Rakon part\nNOT confirmed -- it appears to be quote-only). Footprint for U30 is a PLACEHOLDER."
+	(text "LAYOUT\n - UWB_CLK0..3 (Yn -> Rn -> Cn -> XTI): EQUAL LENGTH, same layer, same via count. Output skew is\n   50ps max (SNAS791D) and fixed -- it calibrates out; what must not happen is a long or\n   unequal trace that makes the skew temperature-dependent.\n - Put R231-R234 at the buffer pins, C24-C27 at each XTI. Keep 3W spacing from SPI and RF.\n - Test pads on the clock (TP5-TP6, testpoints sheet; TP7-TP9 deleted 2026-11-18) are stubs: smallest pad, on the trace.\n - U30 is the Epson TG2520CEN, 2.5 x 2.0 x 0.8mm; footprint Epson_TG2520CEN_2.5x2.0mm from the\n   Epson land pattern (TG3225_2520CEN_EN Ver 2.00 s3-2-2). No tracks/vias under the body (s6 notes 9-10).\n\nBRING-UP: (1) +3V3_TCXO / +3V3_CLKBUF at TP528/TP529; (2) 38.4MHz at TCXO_OUT (TP5),\nfrequency counter: within ~1-2ppm; (3) 4 outputs at the XTI side of each AC cap, same\namplitude, duty 45-55%, no ringing below 0V/above VDD2; (4) skew between UWB_CLK0 and each\nof 1-3 on a 2-channel scope with matched probes -- record it, it is part of the calibration\nbaseline; (5) phase noise at TCXO_OUT and at one XTI if an analyser is available.\n\nSTATUS: Epson TG2520CEN TCXO + TI LMK1C1104 buffer, both checked against their PDFs. Before buying,\nconfirm the -KFGNNMB suffix is the no-Vc TCXO type: the Epson datasheet has no ordering table."
 		(exclude_from_sim no)
 		(at 215.9 172.72 0)
 		(effects
@@ -4570,7 +4570,7 @@
 				)
 			)
 		)
-		(property "Description" "TCXO HF decoupling, at pin 6."
+		(property "Description" "TCXO HF decoupling, at pin 4 (VCC). Epson TG3225_2520CEN_EN Ver 2.00 s3-2 and s5 note 3: 0.01-0.1 uF bypass as near as possible to VCC-GND."
 			(at 63.5 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -5034,7 +5034,7 @@
 				)
 			)
 		)
-		(property "Description" "TCXO supply link: 0R fitted, 0603 pads also take a ferrite bead if TCXO supply noise shows up in phase noise. Also the TCXO current-measure break point."
+		(property "Description" "TCXO supply link: 0R fitted; also the TCXO current-measure break point. Keep it 0R: Epson TG3225_2520CEN_EN Ver 2.00 s6 note 13 warns that a series filter may stop the oscillator operating properly. Fit a bead only if bench data shows it is safe."
 			(at 63.5 76.2 0)
 			(hide yes)
 			(show_name no)

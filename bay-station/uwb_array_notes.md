@@ -27,9 +27,10 @@ identically.
 | Pin | Name | Connection | Why / source |
 |---|---|---|---|
 | 1 | IRQ | 100k to GND (R25-R28) + 0R (R208-R211) -> `UWB_IRQn` | DS v1.1 Table 2: floats in SLEEP/DEEPSLEEP, "100kΩ recommended" pull-down. Active high by default. |
-| 2 | GPIO6/SPIPHA | 10k to GND (R11/13/15/17) | SPI mode strap, see below |
-| 5 | GPIO5/SPIPOL | 10k to GND (R10/12/14/16) | SPI mode strap |
-| 3,4,6,7,8 | GPIO0-4 | no-connect (test pads TP5xx deleted 2026-11-18) | Spare; configurable as RXOK/SFD/RX/TX/EXTPA strobes. DS Table 2 note 2: not for driving LEDs. DS s4.9.5 says only that the pull-downs are *software controllable*; it does not say they are on by default (the hardware pull-down is stated only for GPIO5/6 and GPIO7/SYNC). Firmware enables the internal pull-downs at init (firmware-pinout-and-scope.md); add DNP 100k pads only if that proves insufficient. |
+| 2 | GPIO6/SPIPHA/EXTRXE | 10k to GND (R11/13/15/17); `An_GPIO6` -> Front End LNA VCTRL divider | SPI mode strap, see below; after reset, EXTRXE turns the LNA on in RX (`uwb_frontend_notes.md`) |
+| 5 | GPIO5/SPIPOL/EXTTXE | 10k to GND (R10/12/14/16); `An_GPIO5` -> Front End (DNP R6x2 only) | SPI mode strap; spare EXTTXE path to the PA AGC |
+| 8 | GPIO4/EXTPA | `An_GPIO4` -> Front End PA AGC divider | EXTPA turns the PA on during TX (2026-12-24) |
+| 3,4,6,7 | GPIO0-3 | no-connect (test pads TP5xx deleted 2026-11-18) | Spare; configurable as RXOK/SFD/RX/TX strobes. DS Table 2 note 2: not for driving LEDs. DS s4.9.5 says only that the pull-downs are *software controllable*; it does not say they are on by default (the hardware pull-down is stated only for GPIO5/6 and GPIO7/SYNC). Firmware enables the internal pull-downs at init (firmware-pinout-and-scope.md); add DNP 100k pads only if that proves insufficient. |
 | 9 | GPIO7/SYNC | DNP 0R (R216-R219) -> `UWB_SYNC` | See SYNC below. "This pin is internally pulled down." |
 | 13 | RF2 | 49R9 to GND (R33-R36) | Non-PDoA: "should be grounded with 50 Ω. A 50 Ω PCB trace ... is also required" (Table 2; Fig 32 DW3110 inset R1 49R9). |
 | 18 | RF1 | RF chain, below | "50 Ω single ended ... A 2pF is required on the pin." |
@@ -98,19 +99,24 @@ rail this is automatic.
 ## RF front end (per anchor, identical)
 
 ```
-RF1 --[C47 2.0pF]--+--[R220 0R]--[J24 MS-156C3]--+-- J20 SMA
-                 C200 DNP         test switch    D20 TPD1E0B04
-                   |            (C = chip side,     |
-                  GND            A = SMA side)     GND
+RF1 --[C47 2.0pF]--+--[R220 0R]--[A0 Front End]--[J24 MS-156C3]--+-- J20 SMA
+                 C200 DNP        QM14070 PA      test switch    D20 TPD1E0B04
+                   |             QM14068 LNA   (C = chip side,     |
+                  GND           (2026-12-24)    A = SMA side)     GND
 ```
 
 Per anchor the switch is J24 (A0), J25 (A1), J26 (A2), J27 (A3), between
-R220-R223 and the D20-D23 / SMA J20-J23 side.
+the front end and the D20-D23 / SMA J20-J23 side. The front end
+(`uwb_frontend.kicad_sch`, one sheet used four times) sits between R220-R223
+(`An_RF_DW`) and the switch C terminal (`An_RF_ANT`), driven by GPIO4 (PA)
+and GPIO6 (LNA); its chain, control, power and calibration are in
+`uwb_frontend_notes.md`. It adds about 1.7 dB in each direction when both
+parts are in bypass, +14.2 dB on TX in PA mode and +15 dB on RX with the LNA on.
 
 - **Single-ended 50 Ω, no balun** (Table 2). No filter: the Fig 32 note says a
   BPF "may be required for certification in some regions that mandate
-  conducted testing", which does not apply to this prototype; the pi pads
-  can host one later.
+  conducted testing", which does not apply to this prototype; APS304 also
+  calls the BPF ahead of the LNA optional (user decision 2026-12-24, no BPF).
 - The 2.0pF is part of Qorvo's simulated line ("C2 and C3 are not only a DC
   blocking capacitor ... this capacitance value was chosen as the result of
   the simulation"). Do not change it.
@@ -241,8 +247,8 @@ two 0402 pads as stubs on A0's XTI/XTO; keep them tight to the pins.
 
 TP500-TP527 (per anchor `+3V3_An`, EXTON, GPIO0-GPIO4) were **deleted
 2026-11-18** when the board's test pads were cut from 127 to 62 (no
-verification-plan stage reads them). EXTON and GPIO0-4 are now no-connect
-flags on the DW3210 pins; the per-anchor rail is probed at the R200-R203 0R
+verification-plan stage reads them). EXTON and GPIO0-3 are now no-connect
+flags on the DW3210 pins (GPIO4 drives the front-end PA since 2026-12-24); the per-anchor rail is probed at the R200-R203 0R
 link pads or at TP101. Contract nets (CS/IRQ/SPI/RST/CLK) have their pads on
 testpoints.kicad_sch.
 
@@ -282,10 +288,13 @@ testpoints.kicad_sch.
 5. **Conducted TX power:** continuous-frame TX test mode on each anchor in
    turn into a spectrum analyser through its J24-J27 test switch (mate the
    MS-156-HRMJ-3 plug; mated IL 0.9 dB max to de-embed; the SMA side is then
-   disconnected). All four within ~1 dB; a lagging one points at its pi network
-   or switch/launch.
+   disconnected), with the PA in bypass and then in PA mode
+   (`uwb_frontend_notes.md` bring-up). All four within ~1 dB; a lagging one
+   points at its pi network, front end or switch/launch.
 6. **Loopback:** An TX -> 30-40 dB attenuator -> Am RX by cable, for each
-   pair. Confirms every RX path and gives a first RX power comparison.
+   pair, with the LNA on and off. Confirms every RX path and gives a first RX
+   power comparison. With PA and LNA both on, add attenuation so Am's DW pin
+   stays below -25 dBm (APS304 s2.2).
 7. **Inter-anchor timestamp skew:** one tag at a fixed, surveyed position;
    log RX timestamps of the same frames on all four for a few thousand
    frames. The per-anchor offsets are the calibration; what must be true is

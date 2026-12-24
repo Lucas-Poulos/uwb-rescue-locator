@@ -12,6 +12,19 @@ relitigate them. Keep this updated as the team decides things.
   each anchor. Decide after first articles whether production boards keep it. Details in Resolved,
   "UWB RF test switches J24-J27 (2026-12-23)".
 
+### UWB front end (QM14070 PA + QM14068 LNA) -- verify before fab (2026-12-24)
+
+- **QM14070 RX through its bypass in reverse** (RFOUT -> RFIN) is implied by the datasheet, not stated.
+  Bench-check or ask Qorvo before relying on it; the LNA bypass is stated bidirectional (QM14068 DS Rev L s8).
+- **EXTPA lead before the first TX symbol** was not found in DW3000 DS v1.1, against the QM14070's 305 ns
+  bypass -> PA switch. R6x2 (DNP) lets AGC follow EXTTXE instead.
+- **Group-delay drift vs temperature** is unpublished for both parts. Calibrate antenna delay per anchor and
+  per mode, and re-measure at a second board temperature.
+- **Footprints:** Qorvo's mask webs are 0.07-0.095 mm and no paste aperture is given; agree both with the fab.
+- **QM14070 is not on LCSC** (consign QM14070SB/SR); QM14068 LCSC stock ~101.
+- Details: Resolved, "UWB front end: QM14070 PA + QM14068 LNA on all four anchors (2026-12-24)", and
+  `bay-station/uwb_frontend_notes.md`.
+
 ### nRF9151 redesign -- open risks (2026-11-17)
 
 Raised by the five sheet/firmware handoffs (`bay-station/handoff/*.md`,
@@ -237,9 +250,9 @@ open risks" above.
   for how to treat the unused D+/D- pins and no statement turned up, so they are NC (as are QON, which has
   an internal ~200 k pull-up). BC1.2 runs only on VAC1 and firmware clears AUTO_INDET_EN anyway. Confirm
   against the datasheet pin table / TI's EVM schematic before fab.
-- **BQ25798 3D model not installed; PCB not updated.** The footprint
+- **BQ25798 3D model not installed.** The footprint
   `Package_DFN_QFN:Texas_RQM0029A_VQFN-29_4x4mm_P0.4mm` matches the datasheet but has no 3D model here.
-  The hand-routed board still needs "Update PCB from Schematic" (37 new footprints, 20 removed).
+  The PCB was updated from the schematic and the charger placed by `place_v2.py` (2026-12-24, parity 0).
 - **Wristband VDD 7.0 V abs max against the TVS clamp (W12 follow-up, open).** D3 is now a Vishay
   SMF5V0A-E3-08 (Resolved below), but its VBR max is 7.1 V and VC 9.2 V at 21.7 A, both above the
   MCP73831 VDD absolute maximum of 7.0 V (DS20001984H p2). The TVS limits the surge; it does not
@@ -577,6 +590,62 @@ not settle:
 
 ## Resolved
 
+### UWB front end: QM14070 PA + QM14068 LNA on all four anchors (2026-12-24)
+
+- **User decision:** add a PA and LNA to every anchor to increase range. The user stated this build is
+  tested in a shielded environment only, so the UWB emission limits (FCC 15.517/15.519, EU 2019/785) are not
+  a design constraint for it. This **reverses "30 m range target: no on-board LNAs" (2026-11-23)** below; the
+  costs listed there (group delay that drifts, A0's TX path, close-tag overload, Wi-Fi 6E blocking) are
+  accepted and handled as below. No band-pass filter (user decision; APS304 s1 calls it optional, and in a
+  shielded room there is no Wi-Fi blocker).
+- **Parts.** Qorvo **QM14068** LNA with bidirectional bypass (DS Rev L, Mar 2026: 15 dB, NF 1.85 dB, bypass
+  -0.86 dB, 1.8 V) and Qorvo **QM14070** PA with bypass (DS Rev G: 14.2 dB on CH5, bypass -0.84 dB, 145 mA,
+  2.5-4.75 V). They are the pair on Qorvo's QM33120WDK2 kit, and the QM14068 is the part in Qorvo's
+  **APS304** Rev 1.0 (13 Feb 2024) "Increasing Range Using an External LNA, DW3000/QM33100", which claims
+  4-6 dB of sensitivity. The Wi-Fi 6E FEMs and standalone LNAs looked at have no TX bypass, need 5 V, or
+  publish only 2-page briefs (search notes not kept in the repo).
+- **Chain:** DW3210 RF1 -> 2.0pF -> 0R -> QM14070 (PA side) -> QM14068 (LNA side) -> J24-J27 -> ESD -> SMA.
+  TX goes through the LNA bypass in reverse and RX through the PA bypass in reverse. Both parts have internal
+  DC blocks. With both in bypass the chain costs about 1.7 dB each way.
+- **Control from the DW3210's own strobes**, through 12k/15k dividers (3.3 V -> 1.83 V; the 15k is also the
+  reset-state pull-down): GPIO4/EXTPA -> PA AGC, GPIO6/EXTRXE -> LNA VCTRL; a DNP 12k lets AGC follow
+  GPIO5/EXTTXE instead. The SPI-mode straps on GPIO5/6 still read 0. Firmware:
+  `dwt_setlnapamode(DWT_LNA_ENABLE | DWT_PA_ENABLE)` (APS304 s3.3).
+- **Power:** PA straight from `+3V3` through a 0R link (current-measure point); a TPS7A0218 1.8 V LDO per
+  anchor for the LNA. `+3V3` peak becomes ~0.64 A with A0's PA on (2 A converter); `regulation_notes.md` s3.
+- **Drawn as one sheet file used four times** (`bay-station/uwb_frontend.kicad_sch`, sheet symbols
+  "A0 Front End" .. "A3 Front End", pages 12-15), so the four chains cannot drift apart in the schematic.
+  On UWB Array, J24-J27, D20-D23 and J20-J23 moved right to make room. 68 new parts (U80-U91,
+  R600-R635, C600-C637), 4 DNP. New footprints `bay_station:Qorvo_QM14068_LGA-9_1.0x1.2mm` and
+  `bay_station:Qorvo_QM14070_LGA-12-1EP_1.4x1.4mm`, built from Qorvo's recommended land patterns.
+- **Calibration:** antenna delay per anchor with the chain fitted, and A0's TX and RX delays separately (the
+  modes differ). This uses the existing calibration table (`firmware/handoff.md`).
+- **PCB:** not updated. Run Update PCB from Schematic and place the four chains identically.
+- Open items are listed under Open. Details: `bay-station/uwb_frontend_notes.md`.
+
+### Schematic review rev5 (2026-12-24)
+
+- **No blockers.** ERC at the known baseline (bay station 3 and wristband 2 `lib_symbol_mismatch`). Since
+  rev4, the only wiring changes are the TCXO swap and J24-J27. Three passes: MPN audit, LCSC check (92 codes,
+  83 clean), and a re-check of the circuits changed since rev4.
+- **Fixed (text and properties only, no wiring):**
+  - Bay U6 (DW3210 A2) carried LCSC C2859066, which is the wristband's MAX30101. Removed (DW3210TR13 is not
+    at LCSC).
+  - L1 Irms corrected to 8.0 A (Isat 4.5/5.1/5.4 A at 10/20/30 %); C21 is X5R 16 V, not X7R (11 uF effective
+    after DC bias, above the TPS62A02's 10 uF minimum on a thin margin); C300/C301 are 16 V, not 10 V.
+  - clock_dist text: the Rakon size and placeholder sentences, "TP5-TP9", C211 "pin 6" (it is pin 4, VCC),
+    and R225's ferrite-bead suggestion (Epson s6 note 13 warns a series filter may stop the oscillator).
+  - uwb_array text: the exposed-pad paragraph and BLM03 open item (both resolved 2026-11-18), the GPIO0-4
+    test-pad line, and "Datasheet v1.3" in the four DW3210 descriptions (the file on hand is v1.1).
+  - Wristband U5 note "45mA worst case" -> about 96 mA peak (`regulation_notes.md`), in the sheet and the
+    library copy.
+  - `programming_debug_notes.md` J3/J32 now name FTSH-105-01-L-D-K.
+- **Left open (minor):** passive-size exceptions to the CLAUDE.md 0603 rule; U20 MPN suffix `-R` vs `-R7`;
+  the TG2520CEN `-KFGNNMB` suffix cannot be decoded from Epson's datasheet; the FTSH THT ordering code is not
+  in the datasheet on file; 24 parts have no Manufacturer property; J20-J23 SMA LCSC stock 1 and IIS2MDC 26;
+  TPS62A02 LCSC lists SOT-23-THIN against the SOT-23-6 footprint; SMF5V0A (SMF) vs a SOD-123F footprint and
+  the LED package sizes need a footprint check at layout.
+
 ### Silkscreen text 24 mil high / 4 mil stroke (2026-12-24)
 
 - **User decision:** all generated silk text (references, values, labels, bottom test-pad labels) at
@@ -764,7 +833,7 @@ not settle:
   (MAX17048 0x36 gone). Library changes (MAX17048 symbol and footprint deleted; `CSD87503Q3E`,
   `2N7002L`, `TI_DTD0008A_..._DualCommonSource` added): `bay-station/libs/README.md`.
   Not closed, in Open: J500 footprint/pinout, the CSD87503Q3E land pattern, the D+/D- pins, the
-  BQ25798 3D model and the PCB update.
+  BQ25798 3D model and the PCB update (the PCB update was done by 2026-12-24).
 - **MCP73871 orderable variant / LBO item is moot** -- the part is removed.
 
 ### Bay-station top sheet shows the sheet connections (2026-12-23)
@@ -958,6 +1027,8 @@ not settle:
   - Older entries below still use the pre-rename names.
 
 - **30 m range target: no on-board LNAs; PCB goes to 6 layers; Freerouting approved (2026-11-23).**
+  **The "no on-board LNAs" part is superseded 2026-12-24** by "UWB front end: QM14070 PA + QM14068 LNA on
+  all four anchors" (top of Resolved); the reasoning below is kept as the record of what that accepts.
   - **Range.** The station must work at about 30 m. DW3000 Datasheet v1.1 Table 12
     gives an 86 dB link budget at CH5 (850 kbps, 1024-symbol preamble; 0 dBi
     antennas, no loss at the pins). Free-space loss at 30 m and 6489.6 MHz is

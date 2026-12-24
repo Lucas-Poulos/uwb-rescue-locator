@@ -111,15 +111,24 @@ Full table (per load, typ/peak, rail, source) is in
 
 | Rail | Typical | Peak (design) | Regulator rating | Headroom |
 |---|---|---|---|---|
-| `+3V3` | ~325 mA (4 anchors in RX) | ~356 mA; ~446 mA with nRF9151 `VDD_GPIO` at its 100 mA momentary ceiling | TPS62A02 2 A | >= 4.5x |
+| `+3V3` | ~367 mA (4 anchors in RX, LNAs on) | ~643 mA with A0's PA on during TX and nRF9151 `VDD_GPIO` at its 100 mA momentary ceiling; ~1.11 A if all four PAs were on at once | TPS62A02 2 A | ~3.1x normal, ~1.8x all PAs |
 | `+VBAT_LTE` | 41 mA LTE-M RX avg (3.7 V, 25 C) | 505 mA LTE-M TX subframe (B1, 3.0 V, 85 C, VSWR 3:1) | TPS63802 2 A (VI >= 2.3 V) | ~4x |
-| `+VSYS` (input to both) | ~0.3 A at 5 V | ~1.2 A at 3.0 V battery / ~0.75 A at 5 V (both converters at peak, 90% efficiency assumed) | BQ25798 input limit **500 mA** (ILIM_HIZ, static) on either input | Peaks above 500 mA at 5 V rely on the NVDC power path drawing the rest from the pack; confirm supplement behaviour against SLUSDV2C and on the bench. Charge current gets only what is left under the limit |
+| `+VSYS` (input to both) | ~0.33 A at 5 V | ~1.4 A at 3.0 V battery / ~0.9 A at 5 V (both converters at peak with one PA on, 90% efficiency assumed) | BQ25798 input limit **500 mA** (ILIM_HIZ, static) on either input | Peaks above 500 mA at 5 V rely on the NVDC power path drawing the rest from the pack; confirm supplement behaviour against SLUSDV2C and on the bench. Charge current gets only what is left under the limit |
 
 Which numbers are datasheet figures and which are allowances is marked
 row by row in the handoff table. The four estimate rows are: BT840 total
 (the Fanstel datasheet has no current table; 16.4 mA radio TX +8 dBm is
 from the nRF52840 Product Brief v2.3), nRF9151 `VDD_GPIO` (Nordic gives
 only the 100 mA ceiling), TCXO and fan-out buffer (not yet selected).
+
+**UWB front end (2026-12-24, `uwb_frontend_notes.md`):** four QM14068 LNAs
+at 10.4 mA each (41.6 mA, through the per-anchor TPS7A0218 LDOs) whenever the
+anchors listen, which is most of the time for A1-A3; one QM14070 PA at 145 mA
+(155 mA at Psat) on `+3V3` while A0 transmits, through its 0R link R6x0. The
+PA current flows only during TX frames, so its average is small, but the
+`+3V3` peak and the `+VSYS` input peak above include it. Both are datasheet
+figures (QM14068 DS Rev L s6, QM14070 DS Rev G); the `+VSYS` figures are
+scaled by the same 90 % efficiency assumption.
 
 The previous "~358 mA vs 2 A" budget (2026-09-19) is superseded: the
 MAX-M10S (~10 mA) is gone (GNSS moved into the nRF9151), and the nRF9151's

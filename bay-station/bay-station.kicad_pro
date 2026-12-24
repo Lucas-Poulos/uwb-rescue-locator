@@ -727,6 +727,18 @@
         "pattern": "*GNSS_LNA_IN_DC"
       },
       {
+        "netclass": "RF50",
+        "pattern": "*A?_RF_DW"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "*A?_RF_ANT"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "*Front End/PA_LNA"
+      },
+      {
         "netclass": "CLK",
         "pattern": "UWB_CLK?"
       },
@@ -937,6 +949,14 @@
       {
         "netclass": "POWER_LO",
         "pattern": "*+3V3_NRF"
+      },
+      {
+        "netclass": "POWER_LO",
+        "pattern": "*+3V3_PA"
+      },
+      {
+        "netclass": "POWER_LO",
+        "pattern": "*LNA_1V8"
       }
     ]
   },
@@ -1103,6 +1123,22 @@
     [
       "7a56b57e-fbec-43eb-be10-7a1a5f682193",
       "UWB Array"
+    ],
+    [
+      "5b79262d-6b8b-45eb-adff-f69dbf26606b",
+      "A0 Front End"
+    ],
+    [
+      "c7105930-bb65-4325-ae60-54eca0b8cea5",
+      "A1 Front End"
+    ],
+    [
+      "f284fcfc-c21c-411a-ab88-6d7ef38fa43a",
+      "A2 Front End"
+    ],
+    [
+      "0ebeeebf-c9ca-455a-8c23-6b48068aa26d",
+      "A3 Front End"
     ],
     [
       "adf6c49a-dc88-4f76-9bc6-0f3625bf3bc5",

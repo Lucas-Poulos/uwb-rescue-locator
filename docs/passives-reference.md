@@ -346,16 +346,17 @@ The nRF9151's own VDD bank sits downstream of the R302 break, at the SiP
 
 ## Epson TG2520CEN TCXO + TI LMK1C1104 buffer (bay-station clock_dist, U30/U31)
 
-Detail: `bay-station/clock_dist_notes.md`. The TCXO supply caps are
-judgement values (the Epson datasheet was not checked for a decoupling
-recommendation); the buffer follows TI SNAS791D Fig 11-1. The Vc divider
+Detail: `bay-station/clock_dist_notes.md`. The TCXO's 100 nF follows Epson
+TG3225_2520CEN_EN Ver 2.00 s3-2 / s5 note 3 (0.01-0.1 uF bypass as near as
+possible to VCC-GND, pin 4); the 10 uF is a judgement value. The buffer follows
+TI SNAS791D Fig 11-1. The Vc divider
 (R227/R228/C215) of the Rakon part was deleted 2026-12-23 (the TG2520CEN has no
 Vc pin).
 
 | Passive | Value | Role | Status |
 |---|---|---|---|
-| R225 / R226 | 0R 0603 | `+3V3` -> `+3V3_TCXO` / `+3V3_CLKBUF`; current-measure links whose pads take a low-DCR bead (TI s11 recommends, not requires; no bead PN chosen) | Placed |
-| C210 / C211 | 10uF 0603 / 100nF 0402 | TCXO supply | Placed (judgement, no vendor figure) |
+| R225 / R226 | 0R 0603 | `+3V3` -> `+3V3_TCXO` / `+3V3_CLKBUF`; current-measure links. R226's pads can take a low-DCR bead (TI s11 recommends, not requires; no bead PN chosen). **Keep R225 0R**: Epson s6 note 13 warns that a series filter may stop the TCXO operating properly | Placed |
+| C210 / C211 | 10uF 0603 / 100nF 0402 | TCXO supply; C211 at pin 4 (VCC) | Placed (100 nF per Epson s5 note 3; 10 uF judgement) |
 | C212 / C213 / C214 | 10uF 0603 / 1uF 0402 / 100nF 0402 | Buffer VDD: board side, then at the pin (SNAS791D Fig 11-1) | Placed |
 | R229 | 10k | Buffer 1G pull-up -- outputs always on | Placed |
 | R230, R231-R234 | 22R | Series source terminations TCXO->CLKIN and Yn->AC cap. Starting value (ROUT ~50 ohm); tune at XTI. **R231-R234 must stay equal** | Placed |
@@ -390,6 +391,24 @@ the real drive rail (replaces the indicative 1k); reasoning in `decisions.md`,
 |---|---|---|---|
 | R30 | 1.5k | `+VSYS` -> D5 -> BQ25798 STAT (open-drain sink). R29/D4 (STAT1/LBO) and R31/D6 (PG) removed 2026-12-23: the BQ25798 has one STAT pin and no PG | ~1-2 mA (not recomputed for the BQ25798) |
 | R32 / R400 / R401 | 1.2k | GPIO (nRF9151 P0.30 / P0.31, BT840 P0.02) -> R -> LED -> GND, active high | ~1.1 mA (0.7-1.5 mA); standard drive IOH >= 1 mA (nRF9151 PS *GPIO*) |
+
+## Qorvo QM14070 PA + QM14068 LNA + TI TPS7A0218 (bay-station uwb_frontend, x4)
+
+Detail: `bay-station/uwb_frontend_notes.md`. A0 refs shown; A1-A3 add 10 to the
+R/C number.
+
+| Passive | Value | Role | Source |
+|---|---|---|---|
+| C600 / C602 | 4.7uF 0603 | QM14070 VCC1 / VCC2 bulk | QM14070 DS Rev G EVB BOM |
+| C601 / C603 | 1nF 0402 C0G | QM14070 VCC1 / VCC2 RF bypass | same |
+| R600 | 0R 0603 | `+3V3` -> `+3V3_PA`, PA current-measure link | repo practice (break points) |
+| R601 / R603 | 12k / 15k 0603 1% | EXTPA -> AGC divider, 1.83 V; 15k = reset pull-down | AGC high 1.2-1.98 V, abs max 2.3 V (DS Rev G) |
+| R602 | DNP (12k) | EXTTXE -> AGC alternative; never with R601 | |
+| C604 / C605 | 1uF 0402 | TPS7A0218 CIN / COUT (>= 0.5 uF effective) | TI SBVS277C |
+| C606 / C607 | 100nF 0402 X7R / 100pF 0402 C0G | QM14068 VDD | QM14068 DS Rev L application circuit (C2 0.1 uF X7R, C1 100 pF C0G) |
+| R604 / R605 | 12k / 15k 0603 1% | EXTRXE -> VCTRL divider, 1.83 V | VCTRL high >= 0.75 VDD, max 1.98 V; DS footnote 1 asks for a divider from 3.3 V |
+
+No DC-block caps: both parts block DC internally on their RF pins.
 
 ## Summary: what changed this pass
 

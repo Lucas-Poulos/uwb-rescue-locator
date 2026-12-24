@@ -25,11 +25,11 @@ readable. Nets follow `docs/net-contract.md` Sec 5-6.
 
 | Ref | Part | Footprint | Nets / notes |
 |---|---|---|---|
-| J3 | ARM Cortex 10-pin 1.27 mm (Samtec FTSH-105 style), **no MPN** | `Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical` | **nRF9151.** 1 `+3V3` (VTref = nRF9151 `VDD_GPIO`), 2 `SWDIO_MCU`, 4 `SWDCLK_MCU`, 10 -> `RST_MCU_DBG` -> R313 -> `RESET_MCU_N`, 3/5/9 GND, 6/7/8 NC. Existing part, re-wired. |
+| J3 | ARM Cortex 10-pin 1.27 mm, Samtec **FTSH-105-01-L-D-K** (keyed shroud) | `Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical` | **nRF9151.** 1 `+3V3` (VTref = nRF9151 `VDD_GPIO`), 2 `SWDIO_MCU`, 4 `SWDCLK_MCU`, 10 -> `RST_MCU_DBG` -> R313 -> `RESET_MCU_N`, 3/5/9 GND, 6/7/8 NC. Existing part, re-wired. |
 | J34 | Tag-Connect TC2030-NL pads, **DNP** | `Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical` | nRF9151 alternate: 1 `+3V3`, 2 `SWDIO_MCU`, 3 `RST_MCU_DBG`, 4 `SWDCLK_MCU`, 5 GND, 6 NC. "NL" = no-legs footprint (no retaining-clip holes). |
 | R313 | 1k 0603 | R_0603 | Series between every nRF9151 reset source (J3.10, J34.3, SW2) and `RESET_MCU_N`. |
 | SW2 | Omron B3U-1000P | `Button_Switch_SMD:SW_SPST_B3U-1000P` | nRF9151 reset: `RST_MCU_DBG` to GND. **Footprint gap closed** (decisions.md Open). |
-| J32 | ARM Cortex 10-pin 1.27 mm, **no MPN** | as J3 | **BT840.** 1 `+3V3`, 2 `SWDIO_BLE`, 4 `SWDCLK_BLE`, 10 `RESET_BLE_N`, 3/5/9 GND, 6/7/8 NC. |
+| J32 | ARM Cortex 10-pin 1.27 mm, Samtec **FTSH-105-01-L-D-K** | as J3 | **BT840.** 1 `+3V3`, 2 `SWDIO_BLE`, 4 `SWDCLK_BLE`, 10 `RESET_BLE_N`, 3/5/9 GND, 6/7/8 NC. |
 | J35 | TC2030-NL pads, **DNP** | as J34 | BT840 alternate, same pin map with `*_BLE` nets and `RESET_BLE_N`. |
 | SW11 | Omron B3U-1000P | as SW2 | BT840 reset: `RESET_BLE_N` to GND. |
 | J33 | 1x4 2.54 mm header | `Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical` | Debug UART: 1 GND, 2 `DBG_UART_TX` (nRF9151 TX -> cable RXD), 3 `DBG_UART_RX` (cable TXD -> nRF9151 RX), 4 `DBG_VREF`. |
@@ -99,17 +99,17 @@ power block).
 ## Open items
 
 - nRF52840 PSELRESET / internal pull-up: verify against the nRF52840 PS.
-- **Cortex headers J3 and J32 can be plugged in rotated 180 degrees, and no
-  programming header has an MPN.** The footprint is the unshrouded THT
-  `PinHeader_2x05_P1.27mm_Vertical` (pin 7 present, only a silkscreen/symbol
-  "KEY"), and a Cortex cable is keyed by the shroud, not by the pins. Plugged
-  backwards it swaps VTref/GND and SWDIO/GND on a 3.3 V rail. J3, J32, J33,
-  J34 and J35 all have no MPN property (SW2, SW11, SW12 do: B3U-1000P). The
-  fix is a shrouded, keyed 2x05 1.27 mm header with its own land pattern,
-  chosen and datasheet-checked at BOM time; no MPN is named here because none
-  has been verified. The only header datasheet in the repo is
-  `FTSH-SMT-catalog.pdf` (surface-mount, shrouded, optional -K key), which is
-  not the THT footprint on the board.
+- **Cortex headers J3 and J32: keyed part chosen, footprint not yet updated.**
+  A Cortex cable is keyed by the shroud, not by the pins; plugged backwards it
+  swaps VTref/GND and SWDIO/GND on a 3.3 V rail. Since 2026-12-23 both carry
+  MPN Samtec **FTSH-105-01-L-D-K** (keyed shroud, option -K), whose pins fit
+  the 1.27 mm THT grid of the stock `PinHeader_2x05_P1.27mm_Vertical`. That
+  footprint does not draw the ~4.78 mm shroud, so check the courtyard and align
+  pin 1 with the shroud key at layout (BOM Comments say the same). The only
+  Samtec document in the repo is `FTSH-SMT-catalog.pdf` (surface-mount);
+  the THT ordering code above was **not** checked against a THT datasheet on
+  file (rev5 review). J33 is Samtec TSW-104-07-G-S; J34/J35 are Tag-Connect
+  pads only (DNL).
 - (Closed 2026-12-23: nRF9151 nRESET bypass, C110 100 nF at U20.9, see "nRF9151
   reset" above.)
 

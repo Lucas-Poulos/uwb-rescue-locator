@@ -65,7 +65,9 @@ New Resolved (firmware architecture calls; one-line reasons):
 - **All antenna/cable delay lives in the calibration table; DW3000
   antenna-delay registers fixed (proposed 0) on all four anchors**
   (2026-11-17). Prevents a delay being applied twice. A0 absolute and
-  A1-A3 relative delays are separate fields.
+  A1-A3 relative delays are separate fields. Since 2026-12-24 each anchor has a
+  PA + LNA front end whose delay depends on its mode, so A0's TX (PA mode) and
+  RX (LNA on) delays need separate entries (`bay-station/uwb_frontend_notes.md`).
 - **GNSS first, then LTE; steady state LTE in PSM with GNSS in idle windows;
   A-GNSS optional** (2026-11-17). `%XSYSTEMMODE=1,0,1,1` (LTE-M + GNSS, no
   NB-IoT -- revisit if coverage needs NB-IoT). GNSS priority mode only after

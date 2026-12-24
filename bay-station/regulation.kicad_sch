@@ -4858,7 +4858,7 @@
 				)
 			)
 		)
-		(property "Description" "U40 VIN capacitor. TI SLVSEU9D Sec 10.2.2.4: 'A 10 uF input capacitor is recommended'; effective CI >= 4 uF (Sec 8.3). 0805 10 V X5R/X7R (not the 0603 6.3 V Table 10-4 part) because +VSYS reaches ~5 V on external power and a 6.3 V 0603 loses most of its capacitance at that bias. Place at VIN/GND pins."
+		(property "Description" "U40 VIN capacitor. TI SLVSEU9D Sec 10.2.2.4: 'A 10 uF input capacitor is recommended'; effective CI >= 4 uF (Sec 8.3). 0805 16 V X5R, CL21A106KOQNNNE (not the 0603 6.3 V Table 10-4 part) because +VSYS reaches ~5 V on external power and a 6.3 V 0603 loses most of its capacitance at that bias. Place at VIN/GND pins."
 			(at 53.34 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -5475,7 +5475,7 @@
 				)
 			)
 		)
-		(property "Description" "U40 output capacitor. SLVSEU9D Sec 10.2.2.3: 'a single 22 uF for all programmed output voltages <= 3.6 V'; effective CO >= 7 uF for VO > 2.3 V (Sec 8.3), no upper limit. 0805 10 V X5R. The nRF9151's own VDD bank (47 uF + 10 uF + 2x4.7 uF + 1 uF ..., nRF9151 HDG schematic Table 1) sits on +VBAT_LTE at the SiP on connectivity.kicad_sch."
+		(property "Description" "U40 output capacitor. SLVSEU9D Sec 10.2.2.3: 'a single 22 uF for all programmed output voltages <= 3.6 V'; effective CO >= 7 uF for VO > 2.3 V (Sec 8.3), no upper limit. 0805 16 V X5R, CL21A226MOQNNNE. The nRF9151's own VDD bank (47 uF + 10 uF + 2x4.7 uF + 1 uF ..., nRF9151 HDG schematic Table 1) sits on +VBAT_LTE at the SiP on connectivity.kicad_sch."
 			(at 139.7 213.36 0)
 			(hide yes)
 			(show_name no)
@@ -6357,7 +6357,7 @@
 				)
 			)
 		)
-		(property "Description" "Coilcraft XFL4020-102MEC, 1.0uH +/-20%, DCR 10.80/11.90 mOhm typ/max, Isat 4.5 A (10% drop) / 5.1 A (20%), Irms 5.4 A (20 C rise) -- Coilcraft Document 745-1 (XFL4020, revised 03/10/26). Replaces the TI-listed XGL3520-102MEC (SLUSEG9E Table 8-2) because KiCad ships a verified footprint for XFL4020 (L_Coilcraft_XxL4020) and none for XGL3520. Same 1.0uH value TI Table 8-3 marks '++' with Cout = 22uF for VOUT >= 1.8V; Isat 4.5 A exceeds the TPS62A02 high-side current limit IHS(OC) 3.4 A max (Table 6.5), so the inductor does not saturate before the IC limits."
+		(property "Description" "Coilcraft XFL4020-102MEC, 1.0uH +/-20%, DCR 10.80/11.90 mOhm typ/max, Isat 4.5 A (10% drop) / 5.1 A (20%) / 5.4 A (30%), Irms 8.0 A (20 C rise) -- Coilcraft Document 745-1 (XFL4020, revised 03/10/26). Replaces the TI-listed XGL3520-102MEC (SLUSEG9E Table 8-2) because KiCad ships a verified footprint for XFL4020 (L_Coilcraft_XxL4020) and none for XGL3520. Same 1.0uH value TI Table 8-3 marks '++' with Cout = 22uF for VOUT >= 1.8V; Isat 4.5 A exceeds the TPS62A02 high-side current limit IHS(OC) 3.4 A max (Table 6.5), so the inductor does not saturate before the IC limits."
 			(at 133.35 87.63 90)
 			(hide yes)
 			(show_name no)
@@ -10141,7 +10141,7 @@
 				)
 			)
 		)
-		(property "Description" "TPS62A02 +3V3_SYS output decoupling, 22uF X7R per datasheet Table 8-2 recommended component (Murata GRM21BZ71A226KE15L, 0805) and Table 8-3's recommended L=1uH/Cout=22uF combination for VOUT>=1.8V (the '++' proven-stable combination)."
+		(property "Description" "TPS62A02 +3V3_SYS output decoupling, 22uF per datasheet Table 8-2 (TI lists Murata GRM21BZ71A226KE15L X7R 0805; fitted Samsung CL21A226MOQNNNE is X5R 16 V 0805: 22 uF x 0.5 per Table 8-3 note 2 = 11 uF, still >= the 10 uF effective minimum of SLUSEG9E s6.3, thin margin) and Table 8-3's recommended L=1uH/Cout=22uF combination for VOUT>=1.8V (the '++' proven-stable combination)."
 			(at 152.4 91.44 0)
 			(hide yes)
 			(show_name no)

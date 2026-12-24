@@ -258,7 +258,9 @@ Brief v2.3. "est" = allowance, not a datasheet figure.
 | LEDs on indicators.kicad_sch (D7, D400, D401 GPIO-sourced) | `+3V3` | 0-3.3 mA | 3.3 mA | ~1.1 mA each via 1.2k. D5 (BQ25798 STAT) is on `+VSYS` via R30 1.5k, ~1-1.5 mA, not on this rail. The `+3V3` total below still carries the older 6.5 mA allowance (conservative). |
 | I2C pull-ups R37-R39 (2.2k) | `+3V3` | ~0 | 4.5 mA | Only while a line is low. |
 | U8 PG pull-up R301 | `+3V3_REG` | 0.03 mA | 0.03 mA | 3.3 V / 100k. |
-| **`+3V3` total** | | **~325 mA** (anchors listening) / ~110 mA (anchors idle) | **~356 mA; ~446 mA at the VDD_GPIO ceiling** | TPS62A02: 2 A -> >= 4.5x headroom. |
+| 4x QM14068 LNA, high gain (via 4x TPS7A0218) | `+3V3` | 4 x 10.4 = 41.6 mA while listening | 41.6 mA | QM14068 DS Rev L s6 (VDD 1.8 V); bypass 6 nA. LDO Iq 25 nA (SBVS277C). Added 2026-12-24, `uwb_frontend_notes.md`. |
+| QM14070 PA, PA mode (A0 TX only) | `+3V3` (via R600) | -- | 145 mA quiescent, 155 mA at Psat | QM14070 DS Rev G; bypass 5 uA. Only while EXTPA is high. 620 mA if all four were in PA mode at once (not in the ranging scheme). |
+| **`+3V3` total** | | **~367 mA** (anchors listening, LNAs on) / ~110 mA (anchors idle) | **~398 mA; ~643 mA with the VDD_GPIO ceiling and A0's PA on; ~1.11 A with all four PAs** | TPS62A02: 2 A -> ~3.1x headroom (1.8x with all four PAs). |
 | nRF9151 `VDD`, LTE-M TX (PC3, 23 dBm) | `+VBAT_LTE` | -- | 435 mA (B1, 50 Ohm); **505 mA** (B1, 3.0 V, 85 C, VSWR 3:1) | HDG PC3 TX table, "average current consumption during TX subframe" (Nordic: = the nRF9160's "peak"). |
 | nRF9151 `VDD`, NB-IoT TX | `+VBAT_LTE` | -- | 390 mA (B8, 50 Ohm); 455 mA (B65, VSWR 3:1) | Same page, Table 2. |
 | nRF9151 `VDD`, LTE-M RX | `+VBAT_LTE` | 41 mA | 41 mA | HDG RX table (3.7 V, 25 C, -90 dBm). NB-IoT 35 mA. |
