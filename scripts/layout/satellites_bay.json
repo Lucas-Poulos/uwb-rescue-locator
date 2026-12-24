@@ -1,0 +1,2204 @@
+{
+ "C100": {
+  "after": "FB10",
+  "note": "source side of FB10 (guess pin 14)",
+  "owner": "U20",
+  "pin": "14",
+  "priority": 2,
+  "role": "decap"
+ },
+ "C101": {
+  "after": "C100",
+  "note": "optional 1uF, source side of FB10",
+  "owner": "U20",
+  "pin": "14",
+  "priority": 2,
+  "role": "decap"
+ },
+ "C102": {
+  "after": "C103",
+  "note": "HDG C3 47uF bulk at VDD pin 14",
+  "owner": "U20",
+  "pin": "14",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C103": {
+  "after": null,
+  "note": "HDG C4 10uF at VDD pin 14",
+  "owner": "U20",
+  "pin": "14",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C104": {
+  "after": null,
+  "note": "ENABLE decoupling at pin 10",
+  "owner": "U20",
+  "pin": "10",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C105": {
+  "after": null,
+  "note": "DNP ON delay cap",
+  "owner": "U21",
+  "pin": "3",
+  "priority": 3,
+  "role": "timing"
+ },
+ "C106": {
+  "after": null,
+  "note": "DNP TPS22917 CIN",
+  "owner": "U21",
+  "pin": "1",
+  "priority": 3,
+  "role": "decap"
+ },
+ "C107": {
+  "after": "C108",
+  "note": "HDG C6 4.7uF VDD_GPIO",
+  "owner": "U20",
+  "pin": "65",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C108": {
+  "after": null,
+  "note": "HDG C5 100nF VDD_GPIO HF",
+  "owner": "U20",
+  "pin": "65",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C109": {
+  "after": null,
+  "note": "DEC0 cap close to pin 24",
+  "owner": "U20",
+  "pin": "24",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C110": {
+  "after": null,
+  "note": "nRESET bypass close to pin 9",
+  "owner": "U20",
+  "pin": "9",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C111": {
+  "after": null,
+  "note": "+1V8_SIM cap at ESD part VCC (guess)",
+  "owner": "U22",
+  "pin": "5",
+  "priority": 2,
+  "role": "decap"
+ },
+ "C112": {
+  "after": null,
+  "note": "DNP eSIM VCC cap",
+  "owner": "U23",
+  "pin": "C1",
+  "priority": 3,
+  "role": "decap"
+ },
+ "C122": {
+  "after": "L100",
+  "note": "DNP bias-tee bypass",
+  "owner": "J11",
+  "pin": "1",
+  "priority": 3,
+  "role": "filter"
+ },
+ "C123": {
+  "after": "L101",
+  "note": "1nF DC block before L101",
+  "owner": "U24",
+  "pin": "5",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "C124": {
+  "after": "R125",
+  "note": "DNP pi shunt 1",
+  "owner": "U20",
+  "pin": "42",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "C125": {
+  "after": null,
+  "note": "DNP pi shunt 2 at pin 42",
+  "owner": "U20",
+  "pin": "42",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "C126": {
+  "after": "D100",
+  "note": "DNP shunt match at J11",
+  "owner": "J11",
+  "pin": "1",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "C127": {
+  "after": null,
+  "note": "TPS7A02 CIN at pin 1",
+  "owner": "U25",
+  "pin": "1",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C128": {
+  "after": null,
+  "note": "TPS7A02 COUT at pin 5",
+  "owner": "U25",
+  "pin": "5",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C129": {
+  "after": "C132",
+  "note": "1uF VCC bypass at pin 2",
+  "owner": "U24",
+  "pin": "2",
+  "priority": 2,
+  "role": "decap"
+ },
+ "C130": {
+  "after": "R130",
+  "note": "DNP LTE pi shunt 1",
+  "owner": "J10",
+  "pin": "1",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "C131": {
+  "after": "D101",
+  "note": "DNP LTE pi shunt 2 at J10",
+  "owner": "J10",
+  "pin": "1",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "C132": {
+  "after": null,
+  "note": "68pF C0G directly at VCC pin 2",
+  "owner": "U24",
+  "pin": "2",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C20": {
+  "after": null,
+  "note": "VIN-GND hot loop, tight to pins 4/2",
+  "owner": "U8",
+  "pin": "4",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C200": {
+  "after": "C47",
+  "note": "DNP shunt tuning pad at RF node",
+  "owner": "U4",
+  "pin": "18",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "C202": {
+  "after": "C55",
+  "note": "DNP shunt tuning pad at RF node",
+  "owner": "U5",
+  "pin": "18",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "C204": {
+  "after": "C63",
+  "note": "DNP shunt tuning pad at RF node",
+  "owner": "U6",
+  "pin": "18",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "C206": {
+  "after": "C71",
+  "note": "DNP shunt tuning pad at RF node",
+  "owner": "U7",
+  "pin": "18",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "C208": {
+  "after": "Y1",
+  "note": "DNP fallback crystal load cap XTO",
+  "owner": "U4",
+  "pin": "22",
+  "priority": 1,
+  "role": "timing"
+ },
+ "C209": {
+  "after": "Y1",
+  "note": "DNP fallback crystal load cap XTI",
+  "owner": "U4",
+  "pin": "21",
+  "priority": 1,
+  "role": "timing"
+ },
+ "C21": {
+  "after": null,
+  "note": "Cout hot loop; L1 pad2 to U8 GND return",
+  "owner": "L1",
+  "pin": "2",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C210": {
+  "after": "C211",
+  "note": "TCXO bulk 10uF",
+  "owner": "U30",
+  "pin": "4",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C211": {
+  "after": null,
+  "note": "TCXO HF decap at pin 4 VCC",
+  "owner": "U30",
+  "pin": "4",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C212": {
+  "after": "R226",
+  "note": "Board-side 10uF before R226",
+  "owner": "U31",
+  "pin": "6",
+  "priority": 3,
+  "role": "bulk"
+ },
+ "C213": {
+  "after": null,
+  "note": "Chip-side 1uF at VDD",
+  "owner": "U31",
+  "pin": "6",
+  "priority": 2,
+  "role": "decap"
+ },
+ "C214": {
+  "after": null,
+  "note": "Chip-side 100nF at VDD, nearest pin",
+  "owner": "U31",
+  "pin": "6",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C216": {
+  "after": "C217",
+  "note": "VDD2b 10uF, Fig 32 C6",
+  "owner": "U4",
+  "pin": "23",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C217": {
+  "after": "C218",
+  "note": "VDD2b 100nF, Fig 32 C7",
+  "owner": "U4",
+  "pin": "23",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C218": {
+  "after": null,
+  "note": "VDD2b 4.7nF smallest nearest pad",
+  "owner": "U4",
+  "pin": "23",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C219": {
+  "after": "C220",
+  "note": "VDD2b 10uF, Fig 32 C6",
+  "owner": "U5",
+  "pin": "23",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C22": {
+  "after": "R8",
+  "note": "DNP feedforward across R8",
+  "owner": "U8",
+  "pin": "6",
+  "priority": 3,
+  "role": "feedback"
+ },
+ "C220": {
+  "after": "C221",
+  "note": "VDD2b 100nF, Fig 32 C7",
+  "owner": "U5",
+  "pin": "23",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C221": {
+  "after": null,
+  "note": "VDD2b 4.7nF smallest nearest pad",
+  "owner": "U5",
+  "pin": "23",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C222": {
+  "after": "C223",
+  "note": "VDD2b 10uF, Fig 32 C6",
+  "owner": "U6",
+  "pin": "23",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C223": {
+  "after": "C224",
+  "note": "VDD2b 100nF, Fig 32 C7",
+  "owner": "U6",
+  "pin": "23",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C224": {
+  "after": null,
+  "note": "VDD2b 4.7nF smallest nearest pad",
+  "owner": "U6",
+  "pin": "23",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C225": {
+  "after": "C226",
+  "note": "VDD2b 10uF, Fig 32 C6",
+  "owner": "U7",
+  "pin": "23",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C226": {
+  "after": "C227",
+  "note": "VDD2b 100nF, Fig 32 C7",
+  "owner": "U7",
+  "pin": "23",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C227": {
+  "after": null,
+  "note": "VDD2b 4.7nF smallest nearest pad",
+  "owner": "U7",
+  "pin": "23",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C24": {
+  "after": null,
+  "note": "2200pF AC coupling at A0 XTI",
+  "owner": "U4",
+  "pin": "21",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "C25": {
+  "after": null,
+  "note": "2200pF AC coupling at A1 XTI",
+  "owner": "U5",
+  "pin": "21",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "C26": {
+  "after": null,
+  "note": "2200pF AC coupling at A2 XTI",
+  "owner": "U6",
+  "pin": "21",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "C27": {
+  "after": null,
+  "note": "2200pF AC coupling at A3 XTI",
+  "owner": "U7",
+  "pin": "21",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "C28": {
+  "after": null,
+  "note": "XTO 1pF to GND at pin",
+  "owner": "U4",
+  "pin": "22",
+  "priority": 1,
+  "role": "timing"
+ },
+ "C29": {
+  "after": null,
+  "note": "XTO 1pF to GND at pin",
+  "owner": "U5",
+  "pin": "22",
+  "priority": 1,
+  "role": "timing"
+ },
+ "C30": {
+  "after": null,
+  "note": "XTO 1pF to GND at pin",
+  "owner": "U6",
+  "pin": "22",
+  "priority": 1,
+  "role": "timing"
+ },
+ "C300": {
+  "after": null,
+  "note": "VIN-GND(8) hot loop, tight",
+  "owner": "U40",
+  "pin": "10",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C301": {
+  "after": null,
+  "note": "Cout hot loop, VOUT pin 6 to GND 8",
+  "owner": "U40",
+  "pin": "6",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C302": {
+  "after": "C301",
+  "note": "DNP second Cout, next to C301",
+  "owner": "U40",
+  "pin": "6",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C303": {
+  "after": null,
+  "note": "EN_3V3 delay cap, at EN pin",
+  "owner": "U8",
+  "pin": "1",
+  "priority": 2,
+  "role": "timing"
+ },
+ "C304": {
+  "after": null,
+  "note": "DNP debounce cap; guess near GPIO pin",
+  "owner": "U20",
+  "pin": "48",
+  "priority": 3,
+  "role": "filter"
+ },
+ "C31": {
+  "after": null,
+  "note": "XTO 1pF to GND at pin",
+  "owner": "U7",
+  "pin": "22",
+  "priority": 1,
+  "role": "timing"
+ },
+ "C35": {
+  "after": null,
+  "note": "IIS2MDC Vdd 100nF nearest pin 9",
+  "owner": "U10",
+  "pin": "9",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C36": {
+  "after": null,
+  "note": "IIS2DLPC Vdd 100nF nearest pin 9",
+  "owner": "U11",
+  "pin": "9",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C40": {
+  "after": null,
+  "note": "VDD1 100nF Fig 32 C5",
+  "owner": "U4",
+  "pin": "29",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C400": {
+  "after": null,
+  "note": "C1 220nF low ESR, close to pins 5/6",
+  "owner": "U10",
+  "pin": "5",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C401": {
+  "after": "C35",
+  "note": "IIS2MDC Vdd 10uF bulk",
+  "owner": "U10",
+  "pin": "9",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C402": {
+  "after": null,
+  "note": "Vdd_IO 100nF, DNP-able",
+  "owner": "U10",
+  "pin": "10",
+  "priority": 2,
+  "role": "decap"
+ },
+ "C403": {
+  "after": "C36",
+  "note": "IIS2DLPC Vdd 10uF bulk",
+  "owner": "U11",
+  "pin": "9",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C404": {
+  "after": null,
+  "note": "VDD_IO 100nF",
+  "owner": "U11",
+  "pin": "10",
+  "priority": 2,
+  "role": "decap"
+ },
+ "C41": {
+  "after": null,
+  "note": "VDD2a 4.7nF after ferrite, Fig 32 C1",
+  "owner": "U4",
+  "pin": "28",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C42": {
+  "after": null,
+  "note": "VDD3 4.7nF smallest, nearest pad",
+  "owner": "U4",
+  "pin": "26",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C43": {
+  "after": "C42",
+  "note": "VDD3 100nF, Fig 32 C11",
+  "owner": "U4",
+  "pin": "26",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C44": {
+  "after": "C43",
+  "note": "VDD3 10uF bulk, Fig 32 C12",
+  "owner": "U4",
+  "pin": "26",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C45": {
+  "after": null,
+  "note": "VTX_D 220nF decoupling only",
+  "owner": "U4",
+  "pin": "27",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C46": {
+  "after": null,
+  "note": "VIO_D 100nF decoupling only",
+  "owner": "U4",
+  "pin": "38",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C47": {
+  "after": null,
+  "note": "2pF series on RF1, first in chain",
+  "owner": "U4",
+  "pin": "18",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "C48": {
+  "after": null,
+  "note": "VDD1 100nF Fig 32 C5",
+  "owner": "U5",
+  "pin": "29",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C49": {
+  "after": null,
+  "note": "VDD2a 4.7nF after ferrite, Fig 32 C1",
+  "owner": "U5",
+  "pin": "28",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C5": {
+  "after": null,
+  "note": "10uF bulk for VDD/VDDH",
+  "owner": "U3",
+  "pin": "9",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C50": {
+  "after": null,
+  "note": "VDD3 4.7nF smallest, nearest pad",
+  "owner": "U5",
+  "pin": "26",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C500": {
+  "after": null,
+  "note": "VAC1 bypass at connector, per description",
+  "owner": "J1",
+  "pin": "1",
+  "priority": 2,
+  "role": "decap"
+ },
+ "C501": {
+  "after": null,
+  "note": "VAC2 bypass at USB-C connector",
+  "owner": "J2",
+  "pin": "A9",
+  "priority": 2,
+  "role": "decap"
+ },
+ "C502": {
+  "after": null,
+  "note": "BTST1-SW1 bootstrap, tight to U1, near L500 loop",
+  "owner": "U1",
+  "pin": "4",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C503": {
+  "after": null,
+  "note": "BTST2-SW2 bootstrap, tight to U1, near L500 loop",
+  "owner": "U1",
+  "pin": "19",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C504": {
+  "after": null,
+  "note": "VBUS 100nF HF cap nearest VBUS pin",
+  "owner": "U1",
+  "pin": "2",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C505": {
+  "after": null,
+  "note": "VBUS 10uF bulk at second VBUS pin",
+  "owner": "U1",
+  "pin": "3",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C506": {
+  "after": "C505",
+  "note": "VBUS 10uF bulk, beside C505",
+  "owner": "U1",
+  "pin": "2",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C507": {
+  "after": null,
+  "note": "PMID 100nF HF, same layer, nearest PMID (pad 29 EP)",
+  "owner": "U1",
+  "pin": "29",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C508": {
+  "after": "C507",
+  "note": "PMID 10uF hot-loop input cap, beside C507",
+  "owner": "U1",
+  "pin": "29",
+  "priority": 1,
+  "role": "bulk"
+ },
+ "C509": {
+  "after": "C508",
+  "note": "PMID 10uF bulk, beside C508",
+  "owner": "U1",
+  "pin": "29",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C51": {
+  "after": "C50",
+  "note": "VDD3 100nF, Fig 32 C11",
+  "owner": "U5",
+  "pin": "26",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C510": {
+  "after": "C509",
+  "note": "PMID 10uF bulk, beside C509",
+  "owner": "U1",
+  "pin": "29",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C511": {
+  "after": null,
+  "note": "SYS 100nF HF, nearest SYS pin",
+  "owner": "U1",
+  "pin": "25",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C512": {
+  "after": "C511",
+  "note": "SYS 10uF bulk, beside C511",
+  "owner": "U1",
+  "pin": "25",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C513": {
+  "after": "C512",
+  "note": "SYS 10uF bulk",
+  "owner": "U1",
+  "pin": "25",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C514": {
+  "after": "C513",
+  "note": "SYS 10uF bulk",
+  "owner": "U1",
+  "pin": "25",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C515": {
+  "after": "C514",
+  "note": "SYS 10uF bulk",
+  "owner": "U1",
+  "pin": "25",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C516": {
+  "after": "C515",
+  "note": "SYS 10uF bulk",
+  "owner": "U1",
+  "pin": "25",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C517": {
+  "after": null,
+  "note": "BAT 10uF at BAT_22",
+  "owner": "U1",
+  "pin": "22",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C518": {
+  "after": null,
+  "note": "BAT 10uF at BAT_23",
+  "owner": "U1",
+  "pin": "23",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C519": {
+  "after": null,
+  "note": "REGN 4.7uF at REGN pin",
+  "owner": "U1",
+  "pin": "5",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C52": {
+  "after": "C51",
+  "note": "VDD3 10uF bulk, Fig 32 C12",
+  "owner": "U5",
+  "pin": "26",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C520": {
+  "after": null,
+  "note": "SDRV 1nF to GND",
+  "owner": "U1",
+  "pin": "24",
+  "priority": 2,
+  "role": "decap"
+ },
+ "C53": {
+  "after": null,
+  "note": "VTX_D 220nF decoupling only",
+  "owner": "U5",
+  "pin": "27",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C54": {
+  "after": null,
+  "note": "VIO_D 100nF decoupling only",
+  "owner": "U5",
+  "pin": "38",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C55": {
+  "after": null,
+  "note": "2pF series on RF1, first in chain",
+  "owner": "U5",
+  "pin": "18",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "C56": {
+  "after": null,
+  "note": "VDD1 100nF Fig 32 C5",
+  "owner": "U6",
+  "pin": "29",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C57": {
+  "after": null,
+  "note": "VDD2a 4.7nF after ferrite, Fig 32 C1",
+  "owner": "U6",
+  "pin": "28",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C58": {
+  "after": null,
+  "note": "VDD3 4.7nF smallest, nearest pad",
+  "owner": "U6",
+  "pin": "26",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C59": {
+  "after": "C58",
+  "note": "VDD3 100nF, Fig 32 C11",
+  "owner": "U6",
+  "pin": "26",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C6": {
+  "after": null,
+  "note": "HF cap at VDD pin 9",
+  "owner": "U3",
+  "pin": "9",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C60": {
+  "after": "C59",
+  "note": "VDD3 10uF bulk, Fig 32 C12",
+  "owner": "U6",
+  "pin": "26",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C61": {
+  "after": null,
+  "note": "VTX_D 220nF decoupling only",
+  "owner": "U6",
+  "pin": "27",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C62": {
+  "after": null,
+  "note": "VIO_D 100nF decoupling only",
+  "owner": "U6",
+  "pin": "38",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C63": {
+  "after": null,
+  "note": "2pF series on RF1, first in chain",
+  "owner": "U6",
+  "pin": "18",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "C64": {
+  "after": null,
+  "note": "VDD1 100nF Fig 32 C5",
+  "owner": "U7",
+  "pin": "29",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C65": {
+  "after": null,
+  "note": "VDD2a 4.7nF after ferrite, Fig 32 C1",
+  "owner": "U7",
+  "pin": "28",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C66": {
+  "after": null,
+  "note": "VDD3 4.7nF smallest, nearest pad",
+  "owner": "U7",
+  "pin": "26",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C67": {
+  "after": "C66",
+  "note": "VDD3 100nF, Fig 32 C11",
+  "owner": "U7",
+  "pin": "26",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C68": {
+  "after": "C67",
+  "note": "VDD3 10uF bulk, Fig 32 C12",
+  "owner": "U7",
+  "pin": "26",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C69": {
+  "after": null,
+  "note": "VTX_D 220nF decoupling only",
+  "owner": "U7",
+  "pin": "27",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C7": {
+  "after": null,
+  "note": "HF cap at VDDH F4",
+  "owner": "U3",
+  "pin": "F4",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C70": {
+  "after": null,
+  "note": "VIO_D 100nF decoupling only",
+  "owner": "U7",
+  "pin": "38",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C71": {
+  "after": null,
+  "note": "2pF series on RF1, first in chain",
+  "owner": "U7",
+  "pin": "18",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "C72": {
+  "after": null,
+  "near": [
+   "R200",
+   "R201",
+   "R202",
+   "R203"
+  ],
+  "note": "array +3V3 entry bank: placed at the centroid of R200-R203",
+  "owner": "FREE",
+  "pin": "23",
+  "priority": 3,
+  "role": "bulk"
+ },
+ "C73": {
+  "after": null,
+  "near": [
+   "R200",
+   "R201",
+   "R202",
+   "R203"
+  ],
+  "note": "array +3V3 entry bank: placed at the centroid of R200-R203",
+  "owner": "FREE",
+  "pin": "23",
+  "priority": 3,
+  "role": "decap"
+ },
+ "C74": {
+  "after": null,
+  "near": [
+   "R200",
+   "R201",
+   "R202",
+   "R203"
+  ],
+  "note": "array +3V3 entry bank: placed at the centroid of R200-R203",
+  "owner": "FREE",
+  "pin": "23",
+  "priority": 3,
+  "role": "decap"
+ },
+ "D100": {
+  "after": null,
+  "note": "DNP RF ESD on J11 side of C123",
+  "owner": "J11",
+  "pin": "1",
+  "priority": 1,
+  "role": "esd"
+ },
+ "D101": {
+  "after": null,
+  "note": "DNP ESD footprint at J10; do not fit",
+  "owner": "J10",
+  "pin": "1",
+  "priority": 1,
+  "role": "esd"
+ },
+ "D20": {
+  "after": null,
+  "note": "TVS on SMA centre pin, connector side",
+  "owner": "J20",
+  "pin": "1",
+  "priority": 1,
+  "role": "esd"
+ },
+ "D21": {
+  "after": null,
+  "note": "TVS on SMA centre pin, connector side",
+  "owner": "J21",
+  "pin": "1",
+  "priority": 1,
+  "role": "esd"
+ },
+ "D22": {
+  "after": null,
+  "note": "TVS on SMA centre pin, connector side",
+  "owner": "J22",
+  "pin": "1",
+  "priority": 1,
+  "role": "esd"
+ },
+ "D23": {
+  "after": null,
+  "note": "TVS on SMA centre pin, connector side",
+  "owner": "J23",
+  "pin": "1",
+  "priority": 1,
+  "role": "esd"
+ },
+ "D400": {
+  "after": null,
+  "note": "LTE LED driven by LED_LTE GPIO",
+  "owner": "U20",
+  "pin": "50",
+  "priority": 3,
+  "role": "led"
+ },
+ "D401": {
+  "after": null,
+  "note": "BLE link LED driven by BT840 P0.02",
+  "owner": "U3",
+  "pin": "5",
+  "priority": 3,
+  "role": "led"
+ },
+ "D5": {
+  "after": null,
+  "note": "CHARGING LED, cathode on BQ25798 STAT",
+  "owner": "U1",
+  "pin": "1",
+  "priority": 3,
+  "role": "led"
+ },
+ "D500": {
+  "after": null,
+  "note": "TVS cathode on +VIN_BARREL at jack, before Q500",
+  "owner": "J1",
+  "pin": "1",
+  "priority": 1,
+  "role": "esd"
+ },
+ "D501": {
+  "after": null,
+  "note": "TVS cathode on VBUS at receptacle, before Q501",
+  "owner": "J2",
+  "pin": "A9",
+  "priority": 1,
+  "role": "esd"
+ },
+ "D7": {
+  "after": null,
+  "note": "SYS LED driven by LED_SYS GPIO",
+  "owner": "U20",
+  "pin": "49",
+  "priority": 3,
+  "role": "led"
+ },
+ "FB1": {
+  "after": "C41",
+  "note": "VDD2a ferrite from +3V3_An",
+  "owner": "U4",
+  "pin": "28",
+  "priority": 2,
+  "role": "filter"
+ },
+ "FB10": {
+  "after": null,
+  "note": "VDD ferrite; chain start at VDD pin 14",
+  "owner": "U20",
+  "pin": "14",
+  "priority": 1,
+  "role": "filter"
+ },
+ "FB2": {
+  "after": "C49",
+  "note": "VDD2a ferrite from +3V3_An",
+  "owner": "U5",
+  "pin": "28",
+  "priority": 2,
+  "role": "filter"
+ },
+ "FB3": {
+  "after": "C57",
+  "note": "VDD2a ferrite from +3V3_An",
+  "owner": "U6",
+  "pin": "28",
+  "priority": 2,
+  "role": "filter"
+ },
+ "FB4": {
+  "after": "C65",
+  "note": "VDD2a ferrite from +3V3_An",
+  "owner": "U7",
+  "pin": "28",
+  "priority": 2,
+  "role": "filter"
+ },
+ "L100": {
+  "after": "C126",
+  "note": "DNP bias-tee choke at J11",
+  "owner": "J11",
+  "pin": "1",
+  "priority": 3,
+  "role": "rf_chain"
+ },
+ "L101": {
+  "after": null,
+  "note": "11nH LNA input match at AI",
+  "owner": "U24",
+  "pin": "5",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "R10": {
+  "after": null,
+  "note": "GPIO5 SPIPOL 10k pulldown",
+  "owner": "U4",
+  "pin": "5",
+  "priority": 2,
+  "role": "strap"
+ },
+ "R101": {
+  "after": "C104",
+  "note": "ENABLE series R, close to pin 10",
+  "owner": "U20",
+  "pin": "10",
+  "priority": 2,
+  "role": "series"
+ },
+ "R102": {
+  "after": "C105",
+  "note": "DNP ON delay resistor",
+  "owner": "U21",
+  "pin": "3",
+  "priority": 3,
+  "role": "timing"
+ },
+ "R103": {
+  "after": null,
+  "note": "0R +3V3 to VDD_GPIO link",
+  "owner": "U20",
+  "pin": "65",
+  "priority": 3,
+  "role": "series"
+ },
+ "R104": {
+  "after": "R103",
+  "note": "0R current-measure link (chain guess)",
+  "owner": "U20",
+  "pin": "65",
+  "priority": 3,
+  "role": "series"
+ },
+ "R106": {
+  "after": null,
+  "note": "0R nano-SIM VCC steering",
+  "owner": "J12",
+  "pin": "1",
+  "priority": 2,
+  "role": "series"
+ },
+ "R107": {
+  "after": null,
+  "note": "0R nano-SIM RST steering",
+  "owner": "J12",
+  "pin": "2",
+  "priority": 2,
+  "role": "series"
+ },
+ "R108": {
+  "after": null,
+  "note": "0R nano-SIM CLK steering",
+  "owner": "J12",
+  "pin": "3",
+  "priority": 2,
+  "role": "series"
+ },
+ "R109": {
+  "after": null,
+  "note": "0R nano-SIM IO steering",
+  "owner": "J12",
+  "pin": "7",
+  "priority": 2,
+  "role": "series"
+ },
+ "R11": {
+  "after": null,
+  "note": "GPIO6 SPIPHA 10k pulldown",
+  "owner": "U4",
+  "pin": "2",
+  "priority": 2,
+  "role": "strap"
+ },
+ "R110": {
+  "after": null,
+  "note": "DNP eSIM VCC steering",
+  "owner": "U23",
+  "pin": "C1",
+  "priority": 3,
+  "role": "series"
+ },
+ "R111": {
+  "after": null,
+  "note": "DNP eSIM RST steering",
+  "owner": "U23",
+  "pin": "C2",
+  "priority": 3,
+  "role": "series"
+ },
+ "R112": {
+  "after": null,
+  "note": "DNP eSIM CLK steering",
+  "owner": "U23",
+  "pin": "C3",
+  "priority": 3,
+  "role": "series"
+ },
+ "R113": {
+  "after": null,
+  "note": "DNP eSIM IO steering",
+  "owner": "U23",
+  "pin": "C7",
+  "priority": 3,
+  "role": "series"
+ },
+ "R12": {
+  "after": null,
+  "note": "GPIO5 SPIPOL 10k pulldown",
+  "owner": "U5",
+  "pin": "5",
+  "priority": 2,
+  "role": "strap"
+ },
+ "R122": {
+  "after": "C122",
+  "note": "DNP bias feed (chain from J11, guess)",
+  "owner": "J11",
+  "pin": "1",
+  "priority": 3,
+  "role": "filter"
+ },
+ "R123": {
+  "after": null,
+  "note": "0R LNA output link",
+  "owner": "U24",
+  "pin": "3",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "R124": {
+  "after": "R123",
+  "note": "DNP LNA bypass link (guess)",
+  "owner": "U24",
+  "pin": "3",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "R125": {
+  "after": "C125",
+  "note": "0R pi series at GPS pin",
+  "owner": "U20",
+  "pin": "42",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "R13": {
+  "after": null,
+  "note": "GPIO6 SPIPHA 10k pulldown",
+  "owner": "U5",
+  "pin": "2",
+  "priority": 2,
+  "role": "strap"
+ },
+ "R130": {
+  "after": "C131",
+  "note": "0R LTE pi series, pi at J10",
+  "owner": "J10",
+  "pin": "1",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "R131": {
+  "after": "R130",
+  "note": "DNP steer to J13 (guess owner)",
+  "owner": "J10",
+  "pin": "1",
+  "priority": 2,
+  "role": "rf_chain"
+ },
+ "R14": {
+  "after": null,
+  "note": "GPIO5 SPIPOL 10k pulldown",
+  "owner": "U6",
+  "pin": "5",
+  "priority": 2,
+  "role": "strap"
+ },
+ "R140": {
+  "after": null,
+  "note": "bridge UART 0R link",
+  "owner": "U20",
+  "pin": "56",
+  "priority": 3,
+  "role": "series"
+ },
+ "R141": {
+  "after": null,
+  "note": "bridge UART 0R link",
+  "owner": "U20",
+  "pin": "57",
+  "priority": 3,
+  "role": "series"
+ },
+ "R142": {
+  "after": null,
+  "note": "bridge UART 0R link",
+  "owner": "U20",
+  "pin": "59",
+  "priority": 3,
+  "role": "series"
+ },
+ "R143": {
+  "after": null,
+  "note": "bridge UART 0R link",
+  "owner": "U20",
+  "pin": "58",
+  "priority": 3,
+  "role": "series"
+ },
+ "R144": {
+  "after": null,
+  "note": "bridge IRQ 0R link",
+  "owner": "U20",
+  "pin": "61",
+  "priority": 3,
+  "role": "series"
+ },
+ "R145": {
+  "after": null,
+  "note": "BLE reset 0R link",
+  "owner": "U20",
+  "pin": "47",
+  "priority": 3,
+  "role": "series"
+ },
+ "R15": {
+  "after": null,
+  "note": "GPIO6 SPIPHA 10k pulldown",
+  "owner": "U6",
+  "pin": "2",
+  "priority": 2,
+  "role": "strap"
+ },
+ "R150": {
+  "after": null,
+  "note": "33R SPI SCK edge-rate, near driver",
+  "owner": "U20",
+  "pin": "73",
+  "priority": 2,
+  "role": "series"
+ },
+ "R151": {
+  "after": null,
+  "note": "33R SPI MOSI edge-rate, near driver",
+  "owner": "U20",
+  "pin": "74",
+  "priority": 2,
+  "role": "series"
+ },
+ "R152": {
+  "after": null,
+  "note": "0R SPI MISO link",
+  "owner": "U20",
+  "pin": "75",
+  "priority": 3,
+  "role": "series"
+ },
+ "R153": {
+  "after": null,
+  "note": "0R I2C SCL host link",
+  "owner": "U20",
+  "pin": "62",
+  "priority": 3,
+  "role": "series"
+ },
+ "R154": {
+  "after": null,
+  "note": "0R I2C SDA host link",
+  "owner": "U20",
+  "pin": "63",
+  "priority": 3,
+  "role": "series"
+ },
+ "R155": {
+  "after": null,
+  "note": "DNP QOD-to-VOUT link",
+  "owner": "U21",
+  "pin": "5",
+  "priority": 3,
+  "role": "other"
+ },
+ "R156": {
+  "after": null,
+  "note": "COEX0 100k pull-down (HDG)",
+  "owner": "U20",
+  "pin": "52",
+  "priority": 2,
+  "role": "pulldown"
+ },
+ "R16": {
+  "after": null,
+  "note": "GPIO5 SPIPOL 10k pulldown",
+  "owner": "U7",
+  "pin": "5",
+  "priority": 2,
+  "role": "strap"
+ },
+ "R17": {
+  "after": null,
+  "note": "GPIO6 SPIPHA 10k pulldown",
+  "owner": "U7",
+  "pin": "2",
+  "priority": 2,
+  "role": "strap"
+ },
+ "R200": {
+  "after": null,
+  "note": "3V3 0R current-measure link; guess pin",
+  "owner": "U4",
+  "pin": "29",
+  "priority": 3,
+  "role": "series"
+ },
+ "R201": {
+  "after": null,
+  "note": "3V3 0R current-measure link; guess pin",
+  "owner": "U5",
+  "pin": "29",
+  "priority": 3,
+  "role": "series"
+ },
+ "R202": {
+  "after": null,
+  "note": "3V3 0R current-measure link; guess pin",
+  "owner": "U6",
+  "pin": "29",
+  "priority": 3,
+  "role": "series"
+ },
+ "R203": {
+  "after": null,
+  "note": "3V3 0R current-measure link; guess pin",
+  "owner": "U7",
+  "pin": "29",
+  "priority": 3,
+  "role": "series"
+ },
+ "R204": {
+  "after": null,
+  "note": "SPICSn 0R link to host",
+  "owner": "U4",
+  "pin": "37",
+  "priority": 3,
+  "role": "series"
+ },
+ "R205": {
+  "after": null,
+  "note": "SPICSn 0R link to host",
+  "owner": "U5",
+  "pin": "37",
+  "priority": 3,
+  "role": "series"
+ },
+ "R206": {
+  "after": null,
+  "note": "SPICSn 0R link to host",
+  "owner": "U6",
+  "pin": "37",
+  "priority": 3,
+  "role": "series"
+ },
+ "R207": {
+  "after": null,
+  "note": "SPICSn 0R link to host",
+  "owner": "U7",
+  "pin": "37",
+  "priority": 3,
+  "role": "series"
+ },
+ "R208": {
+  "after": null,
+  "note": "IRQ 0R link to host",
+  "owner": "U4",
+  "pin": "1",
+  "priority": 3,
+  "role": "series"
+ },
+ "R209": {
+  "after": null,
+  "note": "IRQ 0R link to host",
+  "owner": "U5",
+  "pin": "1",
+  "priority": 3,
+  "role": "series"
+ },
+ "R210": {
+  "after": null,
+  "note": "IRQ 0R link to host",
+  "owner": "U6",
+  "pin": "1",
+  "priority": 3,
+  "role": "series"
+ },
+ "R211": {
+  "after": null,
+  "note": "IRQ 0R link to host",
+  "owner": "U7",
+  "pin": "1",
+  "priority": 3,
+  "role": "series"
+ },
+ "R212": {
+  "after": null,
+  "note": "RSTn 0R link to shared reset",
+  "owner": "U4",
+  "pin": "33",
+  "priority": 3,
+  "role": "series"
+ },
+ "R213": {
+  "after": null,
+  "note": "RSTn 0R link to shared reset",
+  "owner": "U5",
+  "pin": "33",
+  "priority": 3,
+  "role": "series"
+ },
+ "R214": {
+  "after": null,
+  "note": "RSTn 0R link to shared reset",
+  "owner": "U6",
+  "pin": "33",
+  "priority": 3,
+  "role": "series"
+ },
+ "R215": {
+  "after": null,
+  "note": "RSTn 0R link to shared reset",
+  "owner": "U7",
+  "pin": "33",
+  "priority": 3,
+  "role": "series"
+ },
+ "R216": {
+  "after": null,
+  "note": "DNP SYNC 0R link",
+  "owner": "U4",
+  "pin": "9",
+  "priority": 3,
+  "role": "series"
+ },
+ "R217": {
+  "after": null,
+  "note": "DNP SYNC 0R link",
+  "owner": "U5",
+  "pin": "9",
+  "priority": 3,
+  "role": "series"
+ },
+ "R218": {
+  "after": null,
+  "note": "DNP SYNC 0R link",
+  "owner": "U6",
+  "pin": "9",
+  "priority": 3,
+  "role": "series"
+ },
+ "R219": {
+  "after": null,
+  "note": "DNP SYNC 0R link",
+  "owner": "U7",
+  "pin": "9",
+  "priority": 3,
+  "role": "series"
+ },
+ "R220": {
+  "after": "C47",
+  "note": "0R series, then test switch",
+  "owner": "U4",
+  "pin": "18",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "R221": {
+  "after": "C55",
+  "note": "0R series, then test switch",
+  "owner": "U5",
+  "pin": "18",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "R222": {
+  "after": "C63",
+  "note": "0R series, then test switch",
+  "owner": "U6",
+  "pin": "18",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "R223": {
+  "after": "C71",
+  "note": "0R series, then test switch",
+  "owner": "U7",
+  "pin": "18",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "R224": {
+  "after": null,
+  "note": "shared WAKEUP 100k pulldown; guess A0",
+  "owner": "U4",
+  "pin": "32",
+  "priority": 3,
+  "role": "pulldown"
+ },
+ "R225": {
+  "after": null,
+  "note": "TCXO supply 0R link, bead option",
+  "owner": "U30",
+  "pin": "4",
+  "priority": 2,
+  "role": "other"
+ },
+ "R226": {
+  "after": null,
+  "note": "Buffer supply 0R link, bead option",
+  "owner": "U31",
+  "pin": "6",
+  "priority": 2,
+  "role": "other"
+ },
+ "R229": {
+  "after": null,
+  "note": "1G output-enable pull-up to VDD",
+  "owner": "U31",
+  "pin": "2",
+  "priority": 3,
+  "role": "pullup"
+ },
+ "R230": {
+  "after": null,
+  "note": "TCXO output source termination at OUT",
+  "owner": "U30",
+  "pin": "3",
+  "priority": 1,
+  "role": "series"
+ },
+ "R231": {
+  "after": null,
+  "note": "Y0 source termination at buffer pin",
+  "owner": "U31",
+  "pin": "3",
+  "priority": 1,
+  "role": "series"
+ },
+ "R232": {
+  "after": null,
+  "note": "Y1 source termination at buffer pin",
+  "owner": "U31",
+  "pin": "8",
+  "priority": 1,
+  "role": "series"
+ },
+ "R233": {
+  "after": null,
+  "note": "Y2 source termination at buffer pin",
+  "owner": "U31",
+  "pin": "5",
+  "priority": 1,
+  "role": "series"
+ },
+ "R234": {
+  "after": null,
+  "note": "Y3 source termination at buffer pin",
+  "owner": "U31",
+  "pin": "7",
+  "priority": 1,
+  "role": "series"
+ },
+ "R25": {
+  "after": null,
+  "note": "IRQ 100k pulldown",
+  "owner": "U4",
+  "pin": "1",
+  "priority": 2,
+  "role": "pulldown"
+ },
+ "R26": {
+  "after": null,
+  "note": "IRQ 100k pulldown",
+  "owner": "U5",
+  "pin": "1",
+  "priority": 2,
+  "role": "pulldown"
+ },
+ "R27": {
+  "after": null,
+  "note": "IRQ 100k pulldown",
+  "owner": "U6",
+  "pin": "1",
+  "priority": 2,
+  "role": "pulldown"
+ },
+ "R28": {
+  "after": null,
+  "note": "IRQ 100k pulldown",
+  "owner": "U7",
+  "pin": "1",
+  "priority": 2,
+  "role": "pulldown"
+ },
+ "R30": {
+  "after": "D5",
+  "note": "D5 series R from +VSYS",
+  "owner": "U1",
+  "pin": "1",
+  "priority": 3,
+  "role": "led"
+ },
+ "R300": {
+  "after": null,
+  "note": "0R break link, next to J30 header",
+  "owner": "J30",
+  "pin": "1",
+  "priority": 3,
+  "role": "series"
+ },
+ "R301": {
+  "after": null,
+  "note": "PG pull-up",
+  "owner": "U8",
+  "pin": "5",
+  "priority": 3,
+  "role": "pullup"
+ },
+ "R302": {
+  "after": null,
+  "note": "0R break link, next to J31 header",
+  "owner": "J31",
+  "pin": "1",
+  "priority": 3,
+  "role": "series"
+ },
+ "R303": {
+  "after": "C303",
+  "note": "EN_3V3 delay R; guess adjacent C303",
+  "owner": "U8",
+  "pin": "1",
+  "priority": 3,
+  "role": "timing"
+ },
+ "R304": {
+  "after": null,
+  "note": "PG_LTE to EN_3V3 sequencing resistor",
+  "owner": "U8",
+  "pin": "1",
+  "priority": 3,
+  "role": "pulldown"
+ },
+ "R305": {
+  "after": null,
+  "note": "DNP EN tie to VSYS rework option",
+  "owner": "U8",
+  "pin": "1",
+  "priority": 3,
+  "role": "strap"
+ },
+ "R306": {
+  "after": null,
+  "note": "FB divider top, close to FB pin 4",
+  "owner": "U40",
+  "pin": "4",
+  "priority": 2,
+  "role": "feedback"
+ },
+ "R307": {
+  "after": "R306",
+  "note": "FB divider bottom, next to R306",
+  "owner": "U40",
+  "pin": "4",
+  "priority": 2,
+  "role": "feedback"
+ },
+ "R308": {
+  "after": null,
+  "note": "EN UVLO divider top",
+  "owner": "U40",
+  "pin": "1",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R309": {
+  "after": "R308",
+  "note": "EN UVLO divider bottom",
+  "owner": "U40",
+  "pin": "1",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R310": {
+  "after": null,
+  "note": "DNP EN to VSYS rework",
+  "owner": "U40",
+  "pin": "1",
+  "priority": 3,
+  "role": "strap"
+ },
+ "R311": {
+  "after": null,
+  "note": "MODE tied low, must not float",
+  "owner": "U40",
+  "pin": "2",
+  "priority": 2,
+  "role": "strap"
+ },
+ "R312": {
+  "after": "R311",
+  "note": "DNP MODE to VSYS forced PWM",
+  "owner": "U40",
+  "pin": "2",
+  "priority": 3,
+  "role": "strap"
+ },
+ "R313": {
+  "after": null,
+  "note": "1k reset series; near nRESET pin, beside C110",
+  "owner": "U20",
+  "pin": "9",
+  "priority": 2,
+  "role": "series"
+ },
+ "R314": {
+  "after": null,
+  "note": "DNP 0R DBG_VREF to +3V3, at J33 pin 4",
+  "owner": "J33",
+  "pin": "4",
+  "priority": 3,
+  "role": "pullup"
+ },
+ "R315": {
+  "after": null,
+  "note": "DNP BTN_USER pull-up; guess near GPIO pin",
+  "owner": "U20",
+  "pin": "48",
+  "priority": 3,
+  "role": "pullup"
+ },
+ "R32": {
+  "after": "D7",
+  "note": "D7 series R",
+  "owner": "U20",
+  "pin": "49",
+  "priority": 3,
+  "role": "led"
+ },
+ "R33": {
+  "after": null,
+  "note": "49R9 RF2 termination to GND",
+  "owner": "U4",
+  "pin": "13",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "R34": {
+  "after": null,
+  "note": "49R9 RF2 termination to GND",
+  "owner": "U5",
+  "pin": "13",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "R35": {
+  "after": null,
+  "note": "49R9 RF2 termination to GND",
+  "owner": "U6",
+  "pin": "13",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "R36": {
+  "after": null,
+  "note": "49R9 RF2 termination to GND",
+  "owner": "U7",
+  "pin": "13",
+  "priority": 1,
+  "role": "rf_chain"
+ },
+ "R37": {
+  "after": "R154",
+  "note": "I2C SDA pull-up (guess, anywhere)",
+  "owner": "U20",
+  "pin": "63",
+  "priority": 3,
+  "role": "pullup"
+ },
+ "R38": {
+  "after": "R153",
+  "note": "I2C SCL pull-up (guess, anywhere)",
+  "owner": "U20",
+  "pin": "62",
+  "priority": 3,
+  "role": "pullup"
+ },
+ "R39": {
+  "after": null,
+  "note": "CHG_INT pull-up at nRF input",
+  "owner": "U20",
+  "pin": "45",
+  "priority": 3,
+  "role": "pullup"
+ },
+ "R400": {
+  "after": "D400",
+  "note": "D400 series R",
+  "owner": "U20",
+  "pin": "50",
+  "priority": 3,
+  "role": "led"
+ },
+ "R401": {
+  "after": "D401",
+  "note": "D401 series R",
+  "owner": "U3",
+  "pin": "5",
+  "priority": 3,
+  "role": "led"
+ },
+ "R402": {
+  "after": null,
+  "note": "DNP probe link, short stub on TCXO_OUT clock trace",
+  "owner": "U31",
+  "pin": "1",
+  "priority": 1,
+  "role": "other"
+ },
+ "R403": {
+  "after": null,
+  "note": "DNP probe link, short stub on UWB_CLK0 at XTI",
+  "owner": "U4",
+  "pin": "21",
+  "priority": 1,
+  "role": "other"
+ },
+ "R407": {
+  "after": null,
+  "note": "I2C SCL isolation link",
+  "owner": "U10",
+  "pin": "1",
+  "priority": 3,
+  "role": "series"
+ },
+ "R408": {
+  "after": null,
+  "note": "I2C SDA isolation link",
+  "owner": "U10",
+  "pin": "4",
+  "priority": 3,
+  "role": "series"
+ },
+ "R409": {
+  "after": null,
+  "note": "I2C SCL isolation link",
+  "owner": "U11",
+  "pin": "1",
+  "priority": 3,
+  "role": "series"
+ },
+ "R410": {
+  "after": null,
+  "note": "I2C SDA isolation link",
+  "owner": "U11",
+  "pin": "4",
+  "priority": 3,
+  "role": "series"
+ },
+ "R411": {
+  "after": null,
+  "note": "Sensor rail break point; owner guess",
+  "owner": "U10",
+  "pin": "9",
+  "priority": 3,
+  "role": "other"
+ },
+ "R414": {
+  "after": null,
+  "note": "SA0 high strap, address 0x19",
+  "owner": "U11",
+  "pin": "3",
+  "priority": 3,
+  "role": "strap"
+ },
+ "R415": {
+  "after": "R414",
+  "note": "DNP SA0 low alternate",
+  "owner": "U11",
+  "pin": "3",
+  "priority": 3,
+  "role": "strap"
+ },
+ "R500": {
+  "after": null,
+  "note": "PROG resistor to GND, close to pin",
+  "owner": "U1",
+  "pin": "20",
+  "priority": 2,
+  "role": "strap"
+ },
+ "R501": {
+  "after": "R502",
+  "note": "ILIM divider top, REGN side; guess pin 17",
+  "owner": "U1",
+  "pin": "17",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R502": {
+  "after": null,
+  "note": "ILIM divider bottom at ILIM_HIZ pin",
+  "owner": "U1",
+  "pin": "17",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R503": {
+  "after": null,
+  "note": "TS bias top REGN to TS",
+  "owner": "U1",
+  "pin": "16",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R504": {
+  "after": "R503",
+  "note": "TS bias bottom to GND",
+  "owner": "U1",
+  "pin": "16",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R505": {
+  "after": null,
+  "note": "BATP 100R series at BATP pin",
+  "owner": "U1",
+  "pin": "18",
+  "priority": 2,
+  "role": "series"
+ },
+ "R506": {
+  "after": null,
+  "note": "/CE pull-up to REGN",
+  "owner": "U1",
+  "pin": "13",
+  "priority": 3,
+  "role": "pullup"
+ },
+ "R507": {
+  "after": null,
+  "note": "Q502 gate pull-down",
+  "owner": "Q502",
+  "pin": "1",
+  "priority": 3,
+  "role": "pulldown"
+ },
+ "R6": {
+  "after": null,
+  "note": "CC1 Rd 5.1k to GND at receptacle",
+  "owner": "J2",
+  "pin": "A5",
+  "priority": 2,
+  "role": "pulldown"
+ },
+ "R7": {
+  "after": null,
+  "note": "CC2 Rd 5.1k to GND at receptacle",
+  "owner": "J2",
+  "pin": "B5",
+  "priority": 2,
+  "role": "pulldown"
+ },
+ "R8": {
+  "after": null,
+  "note": "FB divider top, close to FB pin",
+  "owner": "U8",
+  "pin": "6",
+  "priority": 2,
+  "role": "feedback"
+ },
+ "R9": {
+  "after": "R8",
+  "note": "FB divider bottom, next to R8",
+  "owner": "U8",
+  "pin": "6",
+  "priority": 2,
+  "role": "feedback"
+ },
+ "Y1": {
+  "after": null,
+  "note": "DNP fallback crystal across XTI/XTO",
+  "owner": "U4",
+  "pin": "22",
+  "priority": 1,
+  "role": "timing"
+ }
+}

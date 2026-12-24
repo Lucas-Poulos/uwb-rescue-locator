@@ -1,6 +1,7 @@
 # Pad fan-out (stage 2)
 
-`scripts/layout/fanout.py` (KiCad python) runs after `place_bay_station.py`, before routing. Run:
+`scripts/layout/fanout.py` (KiCad python) was written to run after `place_bay_station.py`, before routing; it has
+not been checked against the 2026-12-24 placement (`place_v2.py`, `docs/layout-notes.md`). Run:
 `$KP scripts/layout/fanout.py [--board B] [--out O] [--report r.json] [--dump d.json]`; render with
 system python: `fanout.py --render d.json out.png --crop X0 Y0 X1 Y1 --scale 60` (sheet mm).
 
