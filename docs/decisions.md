@@ -620,7 +620,8 @@ not settle:
   `bay_station:Qorvo_QM14070_LGA-12-1EP_1.4x1.4mm`, built from Qorvo's recommended land patterns.
 - **Calibration:** antenna delay per anchor with the chain fitted, and A0's TX and RX delays separately (the
   modes differ). This uses the existing calibration table (`firmware/handoff.md`).
-- **PCB:** not updated. Run Update PCB from Schematic and place the four chains identically.
+- **PCB:** updated from the schematic 2026-12-24 (commit 1606868, parity 0); the 68 footprints are parked at the
+  top-left corner, not yet placed. Place the four chains identically.
 - Open items are listed under Open. Details: `bay-station/uwb_frontend_notes.md`.
 
 ### Schematic review rev5 (2026-12-24)
