@@ -16,8 +16,10 @@ relitigate them. Keep this updated as the team decides things.
 
 - **QM14070 RX through its bypass in reverse** (RFOUT -> RFIN) is implied by the datasheet, not stated.
   Bench-check or ask Qorvo before relying on it; the LNA bypass is stated bidirectional (QM14068 DS Rev L s8).
-- **EXTPA lead before the first TX symbol** was not found in DW3000 DS v1.1, against the QM14070's 305 ns
-  bypass -> PA switch. R6x2 (DNP) lets AGC follow EXTTXE instead.
+- **EXTPA lead before the first TX symbol** was not found in DW3000 DS v1.1, against the PA's turn-on of about
+  0.5 us (the slowed AGC edge plus the 305 ns bypass -> PA switch). R6x2 (DNP) lets AGC follow EXTTXE instead.
+- **AGC edge:** C6x8 (27 pF) sets the 400-500 ns rise time with an assumed 2-3 pF of pin capacitance, which
+  the datasheet does not give. Scope it at bring-up and trim C6x8.
 - **Group-delay drift vs temperature** is unpublished for both parts. Calibrate antenna delay per anchor and
   per mode, and re-measure at a second board temperature.
 - **Footprints:** Qorvo's mask webs are 0.07-0.095 mm and no paste aperture is given; agree both with the fab.
@@ -609,19 +611,23 @@ not settle:
   DC blocks. With both in bypass the chain costs about 1.7 dB each way.
 - **Control from the DW3210's own strobes**, through 12k/15k dividers (3.3 V -> 1.83 V; the 15k is also the
   reset-state pull-down): GPIO4/EXTPA -> PA AGC, GPIO6/EXTRXE -> LNA VCTRL; a DNP 12k lets AGC follow
-  GPIO5/EXTTXE instead. The SPI-mode straps on GPIO5/6 still read 0. Firmware:
+  GPIO5/EXTTXE instead. A 27 pF cap on AGC (C6x8) slows its edge to the QM14070's required 400-500 ns rise
+  time (DS Rev G, Recommended Operating Conditions). That requirement was missed at first and found by the
+  ngspice run (`uwb_frontend_notes.md`, "Control and supply simulation"); the bare divider gave 15-73 ns.
+  The SPI-mode straps on GPIO5/6 still read 0. Firmware:
   `dwt_setlnapamode(DWT_LNA_ENABLE | DWT_PA_ENABLE)` (APS304 s3.3).
 - **Power:** PA straight from `+3V3` through a 0R link (current-measure point); a TPS7A0218 1.8 V LDO per
   anchor for the LNA. `+3V3` peak becomes ~0.64 A with A0's PA on (2 A converter); `regulation_notes.md` s3.
 - **Drawn as one sheet file used four times** (`bay-station/uwb_frontend.kicad_sch`, sheet symbols
   "A0 Front End" .. "A3 Front End", pages 12-15), so the four chains cannot drift apart in the schematic.
-  On UWB Array, J24-J27, D20-D23 and J20-J23 moved right to make room. 68 new parts (U80-U91,
-  R600-R635, C600-C637), 4 DNP. New footprints `bay_station:Qorvo_QM14068_LGA-9_1.0x1.2mm` and
+  On UWB Array, J24-J27, D20-D23 and J20-J23 moved right to make room. 72 new parts (U80-U91,
+  R600-R635, C600-C638), 4 DNP. New footprints `bay_station:Qorvo_QM14068_LGA-9_1.0x1.2mm` and
   `bay_station:Qorvo_QM14070_LGA-12-1EP_1.4x1.4mm`, built from Qorvo's recommended land patterns.
 - **Calibration:** antenna delay per anchor with the chain fitted, and A0's TX and RX delays separately (the
   modes differ). This uses the existing calibration table (`firmware/handoff.md`).
 - **PCB:** updated from the schematic 2026-12-24 (commit 1606868, parity 0); the 68 footprints are parked at the
-  top-left corner, not yet placed. Place the four chains identically.
+  top-left corner, not yet placed. The four C6x8 added afterwards still need Update PCB from Schematic. Place
+  the four chains identically.
 - Open items are listed under Open. Details: `bay-station/uwb_frontend_notes.md`.
 
 ### Schematic review rev5 (2026-12-24)

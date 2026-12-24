@@ -59,11 +59,12 @@ UWB Array the labels are `An_RF_DW`, `An_RF_ANT`, `An_GPIO4/5/6`.
 | C601, C603 | | 1 nF 0402 C0G | PA VCC1/VCC2 RF bypass (EVB BOM) |
 | R601 / R603 | | 12k / 15k 0603 1% | EXTPA -> `PA_AGC` divider |
 | R602 | | DNP (12k if fitted) | EXTTXE -> `PA_AGC` alternative (see Control) |
+| C608 | | 27 pF 0402 C0G | Slows the AGC edge into the 400-500 ns rise-time window (see Control) |
 | C604 | | 1 uF 0402 | LDO input |
 | C605, C606, C607 | | 1 uF, 100 nF X7R, 100 pF C0G | LDO output / LNA VDD (QM14068 DS Rev L application circuit: C1 100 pF C0G, C2 0.1 uF X7R) |
 | R604 / R605 | | 12k / 15k 0603 1% | EXTRXE -> `LNA_VCTRL` divider |
 
-MPNs and LCSC codes: `libs/components.csv`. 68 parts in all, 4 of them DNP (R602,
+MPNs and LCSC codes: `libs/components.csv`. 72 parts in all, 4 of them DNP (R602,
 R612, R622, R632). The PWR_FLAG on `+3V3_PA` is there because the PA supply comes through
 a 0R link and ERC cannot see that it is driven.
 
@@ -83,6 +84,15 @@ a 0R link and ERC cannot see that it is driven.
   `+3V3` at +/-5 % and 1 % resistors: 1.73-1.94 V. That is inside the AGC window
   (1.2-1.98 V, under the 2.3 V abs max) and the VCTRL window (>= 1.37 V at VDD 1.827 V,
   <= 1.98 V). Low is 0 V. Load on each GPIO when high: 3.3 V / 27k = 0.12 mA.
+- **AGC rise time (C6x8, added 2026-12-24).** QM14070 DS Rev G, Recommended Operating Conditions:
+  "Vctrl (AGC) rise time 400 min / 500 max ns". Missed when the sheet was drawn; the ngspice run
+  below caught it. Without a cap the divider (6.67k Thevenin) gives a 15-73 ns 10-90 % edge for
+  1-5 pF of pin and trace capacitance, far too fast. 27 pF C0G from `PA_AGC` to GND puts it at
+  about 435 ns with 2-3 pF of pin capacitance, and 372-493 ns over R 1 %, C 5 % and 0-5 pF pin
+  (30 pF would be 413-540 ns, 33 pF 455-587 ns). The datasheet gives no AGC pin capacitance, so
+  scope the edge at bring-up and change C6x8 if needed. AGC crosses the 1.2 V high threshold
+  180-241 ns after EXTPA rises; add the 305 ns switching time and the PA is fully on about 0.5 us
+  after EXTPA. The LNA VCTRL has no rise-time requirement in QM14068 DS Rev L, so it has no cap.
 - **The 15k to GND is also the reset-state pull-down.** The DW3210 GPIOs are inputs after
   reset, so `PA_AGC` and `LNA_VCTRL` sit at 0 V (both parts in bypass) until firmware
   configures them.
@@ -93,10 +103,11 @@ a 0R link and ERC cannot see that it is driven.
   removed. At power-up the 15k holds AGC at 0 while `+3V3` (both PA VCC and the DW3210
   VDDIO) rises, so AGC can never lead VCC. At power-down, firmware should clear PA mode
   (`dwt_setlnapamode(0)` or GPIO4 low) before it drops `EN_3V3`; if it does not, AGC still
-  falls with `+3V3` and stays at 0.56 x VCC, but that is not what the datasheet asks for.
+  falls with `+3V3` and stays at 0.56 x VCC, but that is not what the datasheet asks for
+  (simulated: AGC is still 1.39 V when VCC falls through 2.5 V).
 - **EXTPA vs EXTTXE.** APS304 does not cover the PA. EXTPA (GPIO4) is the DW3000 strobe
   intended for an external PA. The exact lead before the first TX symbol was not found in
-  DS v1.1, against the QM14070's 305 ns bypass -> PA switching time. R6x2 (DNP) lets AGC
+  DS v1.1, against the PA's turn-on of about 0.5 us (AGC edge plus the 305 ns switching time). R6x2 (DNP) lets AGC
   follow EXTTXE (GPIO5) instead: move the 12k from R6x1 to R6x2. **Never fit both**: the
   two GPIOs would fight through 24k and AGC would sit at an undefined level.
 - **LNA timing.** QM14068 switches bypass -> high gain in 255 ns and back in 128 ns
@@ -215,12 +226,28 @@ absolute delay at the channel centre moves by about 25 ps between the 5th and 95
 draws (42-47 ps min to max): that is the size of the
 per-anchor offset the calibration has to absorb if parts differ in reflection phase.
 
+## Control and supply simulation (ngspice)
+
+`scripts/rf/uwb_frontend_ngspice.py` (needs ngspice; run 2026-12-24):
+
+- **AGC edge:** as in Control above. Before C6x8: 15/44/73 ns for 1/3/5 pF. With 27 pF: 372-493 ns.
+- **Power sequence:** `+3V3` on the TPS62A02 1 ms soft start (SLUSEG9E), GPIO4 an input after reset
+  (DW3000 DS v1.1 Table 2, "DIO (I)"). AGC stays under 1 uV until firmware drives GPIO4, sits at
+  1.84 V in PA mode, and is still 1.39 V when VCC falls through 2.5 V if firmware leaves PA mode on
+  at power-off. So firmware must clear PA mode before dropping `EN_3V3`.
+- **PA load step on `+3V3`:** behavioural TPS62A02 matched to SLUSEG9E Fig 8-23 (24 mV simulated
+  dip vs about 20 mV read off the plot), 0.155 A per PA stepped in 305 ns. One PA: 5 mV at U8,
+  10 mV at the anchors, PA VCC no lower than 3.284 V. All four together: 16 mV, 34 mV, 3.26 V.
+  The tightest +3V3 load (LMK1C1104, 3.135 V min) has plenty of margin. Track R/L between U8 and
+  the anchors is an estimate until the board is routed.
+
 ## Open / verify before fab
 
 - **QM14070 RX through the bypass in reverse** is implied, not stated. Bench-check, or
   ask Qorvo.
-- **EXTPA lead vs the 305 ns PA switching time** not found in DS v1.1; R6x2 is the
-  EXTTXE fallback.
+- **EXTPA lead vs the PA's ~0.5 us turn-on** (AGC edge + 305 ns switching) not found in DS v1.1;
+  R6x2 is the EXTTXE fallback.
+- **AGC edge with real pin capacitance:** scope `PA_AGC` and trim C6x8 so 10-90 % is 400-500 ns.
 - **Group delay drift vs temperature** of both parts is unpublished. Ask Qorvo, and
   measure across temperature at bring-up.
 - **Mask webs and paste** (Footprints above).
@@ -234,7 +261,8 @@ per-anchor offset the calibration has to absorb if parts differ in reflection ph
 1. **Supplies:** `LNA_1V8` = 1.8 V at C6x5 on each anchor; `+3V3_PA` present; lift R6x0
    and measure PA current with EXTPA forced high (expect about 145 mA) and low (about 5 uA).
 2. **Control levels:** with GPIO4/GPIO6 forced high in turn, `PA_AGC` and `LNA_VCTRL` about
-   1.83 V; with the DW3210 in reset, both 0 V.
+   1.83 V; with the DW3210 in reset, both 0 V. Scope the `PA_AGC` rising edge: 10-90 % must be
+   400-500 ns (C6x8).
 3. **TX:** conducted output through the J2x test switch (mated IL 0.9 dB) in bypass
    (EXTPA low) and in PA mode. Expect about +14 dB between them. All four within about 1 dB.
 4. **RX:** loopback An -> attenuator -> Am with Am's LNA on and off. Expect 4-6 dB more

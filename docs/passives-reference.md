@@ -404,6 +404,7 @@ R/C number.
 | R600 | 0R 0603 | `+3V3` -> `+3V3_PA`, PA current-measure link | repo practice (break points) |
 | R601 / R603 | 12k / 15k 0603 1% | EXTPA -> AGC divider, 1.83 V; 15k = reset pull-down | AGC high 1.2-1.98 V, abs max 2.3 V (DS Rev G) |
 | R602 | DNP (12k) | EXTTXE -> AGC alternative; never with R601 | |
+| C608 | 27pF 0402 C0G | AGC edge: ~435 ns 10-90 % with the 6.67k divider Thevenin | AGC rise time 400-500 ns (DS Rev G Recommended Operating Conditions); scope at bring-up |
 | C604 / C605 | 1uF 0402 | TPS7A0218 CIN / COUT (>= 0.5 uF effective) | TI SBVS277C |
 | C606 / C607 | 100nF 0402 X7R / 100pF 0402 C0G | QM14068 VDD | QM14068 DS Rev L application circuit (C2 0.1 uF X7R, C1 100 pF C0G) |
 | R604 / R605 | 12k / 15k 0603 1% | EXTRXE -> VCTRL divider, 1.83 V | VCTRL high >= 0.75 VDD, max 1.98 V; DS footnote 1 asks for a divider from 3.3 V |
