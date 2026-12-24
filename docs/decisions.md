@@ -577,6 +577,16 @@ not settle:
 
 ## Resolved
 
+### Silkscreen text 24 mil high / 4 mil stroke (2026-12-24)
+
+- **User decision:** all generated silk text (references, values, labels, bottom test-pad labels) at
+  0.6096 mm high / 0.1016 mm stroke. The user has had boards made at JLCPCB with this size and it reads fine.
+  JLCPCB's capabilities page lists 1.0 mm / 0.15 mm, so a DFM remark at order time is possible; accepted.
+- Applied in `scripts/layout/silkscreen.py` (`SILK_H`, `SILK_W`; no smaller fallback, a reference that
+  does not fit goes to F.Fab), `fab_checks.py`, and `bay-station.kicad_pro` (default silk text 24/4 mil, DRC
+  min text height 0.6 mm / stroke 0.1 mm). Silk pass run on the v2 board: DRC silk overlaps 0, 3 references
+  on F.Fab. Details: `docs/silkscreen-notes.md`.
+
 ### Bay-station placement v2: scripted, with rework rings (2026-12-24)
 
 - **User request:** unplace everything and re-place by script with room around each chip for rework, passives

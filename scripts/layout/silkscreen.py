@@ -40,11 +40,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PRETTY = os.path.normpath(os.path.join(HERE, "..", "..", "bay-station", "libs", "bay_station.pretty"))
 
 # ---------------------------------------------------------------- rules ----
-# JLCPCB PCB capabilities page (jlcpcb.com/capabilities/pcb-capabilities, fetched
-# 2026-11-18): silkscreen line width >= 0.15 mm, text height >= 1.0 mm,
-# silkscreen-to-pad clearance >= 0.15 mm.  Board-edge and hole clearance for
-# silkscreen are NOT stated there; EDGE_CLR is this project's own choice.
-TEXT_SIZES = [(1.0, 0.15), (0.8, 0.15)]   # (height, stroke); 0.8 is below JLC's 1.0 min -> logged
+# Text: 24 mil high / 4 mil stroke (0.6096 / 0.1016 mm), the user's spec of 2026-12-24 -- they have had
+# boards made at JLCPCB with this and it is readable.  JLCPCB's capabilities page
+# (jlcpcb.com/capabilities/pcb-capabilities, fetched 2026-11-18) lists line width >= 0.15 mm and text
+# height >= 1.0 mm, so this is below the published figure on purpose.  Silkscreen-to-pad clearance
+# >= 0.15 mm (same page).  Board-edge and hole clearance are NOT stated there; EDGE_CLR is our choice.
+SILK_H = 0.6096         # 24 mil
+SILK_W = 0.1016         # 4 mil
+TEXT_SIZES = [(SILK_H, SILK_W)]           # (height, stroke); no smaller fallback: what does not fit goes to F.Fab
 LINE_W = 0.15
 PAD_CLR_PLAN = 0.20     # planning clearance silk-bbox to pad (JLC min 0.15 + bbox slop)
 PAD_CLR_CHECK = 0.15    # checker clearance (JLC min)
@@ -55,8 +58,8 @@ DOT_D = 0.5
 GROUP_NAME = "SILK_AUTO"
 MARK_PREFIX = "OrientationMark_"
 TP_JSON = os.path.join(HERE, "testpoint_labels.json")
-BOT_SIZES = [(1.0, 0.15)]       # bottom labels never go below JLC's 1.0 mm / 0.15 mm
-BOT_LEGEND_SIZES = [(1.5, 0.2), (1.0, 0.15)]
+BOT_SIZES = [(SILK_H, SILK_W)]
+BOT_LEGEND_SIZES = [(1.0, 0.15), (SILK_H, SILK_W)]   # group headings may be larger
 GROUP_LEGEND = {"power": "POWER", "gnd": "GND", "clock": "CLOCK", "spi": "SPI", "a0": "A0 TDoA",
                 "a1": "A1 TDoA", "a2": "A2 TDoA", "a3": "A3 TDoA", "host": "HOST", "sensors": "SENSORS",
                 "modem": "MODEM"}
@@ -718,8 +721,8 @@ def do_board_text(c):
                     add_text(c, s, cx, cy, size, th, 0, "text_" + name)
                     c.commit(r, "text_" + name)
                     c.count("board_text")
-                    if size < 1.0:
-                        c.say("board text '%s' set at %.1f mm (below JLC 1.0 mm min)" % (name, size))
+                    if size < SILK_H - 1e-6:
+                        c.say("board text '%s' set at %.2f mm (below the %.4f mm spec)" % (name, size, SILK_H))
                     done = True
                     break
             if done:
@@ -746,7 +749,7 @@ def do_labels(c):
             add_spec(c, spec, ref)
             c.count("label")
             if spec["small"]:
-                c.say("label %s ('%s') set at 0.8 mm (below JLC 1.0 mm min)" % (ref, spec["text"].replace("\n", "/")))
+                c.say("label %s ('%s') set below the %.4f mm spec" % (ref, spec["text"].replace("\n", "/"), SILK_H))
             if spec["alt"] is not LABELS[ref][0]:
                 c.say("label %s shortened to '%s'" % (ref, spec["text"].replace("\n", "/")))
         else:
@@ -880,7 +883,7 @@ def do_testpoints(c):
         anchor = box_of(pads[0].GetBoundingBox())
         side = "B" if f.IsFlipped() else "F"
         if side == "B":
-            # bottom: 1.0 mm / 0.15 only, reads correctly after flipping the board, angle 0
+            # bottom: SILK_H / SILK_W only, reads correctly after flipping the board, angle 0
             spec = place_text(c, ref, [[name]], anchor, sizes=BOT_SIZES, angles=(0,),
                               rings=(0.1, 0.5, 1.0, 1.8, 3.0), side="B")
         else:

@@ -19,9 +19,13 @@ seeded). Close the KiCad GUI first. Re-run after any placement change.
 
 ## Fab rules used
 
-JLCPCB PCB capabilities page (jlcpcb.com/capabilities/pcb-capabilities, read
-2026-11-18): silkscreen line width **>= 0.15 mm**, text height **>= 1.0 mm**
-(40 mil), width:height about 1:6, silkscreen-to-pad clearance **>= 0.15 mm**.
+**Text: 24 mil high, 4 mil stroke (0.6096 / 0.1016 mm)** -- the user's spec of 2026-12-24: they have had
+boards made at JLCPCB with this size and it reads fine. It is deliberately below the figures on the
+JLCPCB PCB capabilities page (jlcpcb.com/capabilities/pcb-capabilities, read 2026-11-18): silkscreen line
+width >= 0.15 mm, text height >= 1.0 mm (40 mil), width:height about 1:6, so expect a DFM remark at
+order time. Silkscreen-to-pad clearance **>= 0.15 mm** (same page) is kept. The project's DRC minimums
+(`.kicad_pro`) are min text height 0.6 mm, min stroke 0.1 mm, and the board's default silk text is
+24/4 mil, so hand-placed text matches.
 The page states **no** silkscreen-to-board-edge or -to-hole clearance; the
 0.5 mm planning / 0.3 mm check edge margin in the script is this project's own
 choice. KiCad also clips silk at mask openings when plotting, so native footprint
@@ -31,21 +35,21 @@ outlines touching a pad do not reach the Gerber.
 
 | Item | Rule | Source |
 |---|---|---|
-| Reference designators | F.SilkS, centred, 1.0 mm / 0.15 stroke, angle 0 or 90 only (reads from the bottom or the right). Placed outside the part's courtyard, or inside it for parts > 60 mm2 where free; never over pads (0.2 mm planning clearance), vias, other silk/text, neighbours' courtyards, or within 0.5 mm of the edge. If it does not fit it shrinks once to 0.8 mm (**below JLC's 1.0 mm min, logged and counted**), else it moves to F.Fab. ICs, connectors and other non-passives (placed first) search out to 4.5 mm from the part and may fall back into a neighbour's courtyard (never over pads/silk); passives stay within 2 mm of their part, because a distant ref is ambiguous. `--relax-courtyards` extends the courtyard fallback to passives. | JLC page above; request |
-| Values | Stay on F.Fab, except non-passive parts (U/J/Q/Y/L/D/SW/BT/FB) whose value fits on F.SilkS 1.0 mm **inside the part's own courtyard** (> 60 mm2 parts) or within 1 mm of the part and clear of every neighbour's courtyard, tried only after all references are placed. Passives never. | `docs/decisions.md` 2026-11-06 allows per-part F.Fab "after all" |
+| Reference designators | F.SilkS, centred, 0.6096 mm / 0.1016 stroke (24/4 mil), angle 0 or 90 only (reads from the bottom or the right). Placed outside the part's courtyard, or inside it for parts > 60 mm2 where free; never over pads (0.2 mm planning clearance), vias, other silk/text, neighbours' courtyards, or within 0.5 mm of the edge. If it does not fit it moves to F.Fab (no smaller fallback). ICs, connectors and other non-passives (placed first) search out to 4.5 mm from the part and may fall back into a neighbour's courtyard (never over pads/silk); passives stay within 2 mm of their part, because a distant ref is ambiguous. `--relax-courtyards` extends the courtyard fallback to passives. | user spec; JLC page above |
+| Values | Stay on F.Fab, except non-passive parts (U/J/Q/Y/L/D/SW/BT/FB) whose value fits on F.SilkS at 24/4 mil **inside the part's own courtyard** (> 60 mm2 parts) or within 1 mm of the part and clear of every neighbour's courtyard, tried only after all references are placed. Passives never. | `docs/decisions.md` 2026-11-06 allows per-part F.Fab "after all" |
 | Pin 1 | Filled 0.5 mm dot at the pad-1 end, outside the part's courtyard when space allows, else just clear of the pad. For U/J/Q/Y/BT with >= 3 pads (and 2-pad J/BT). Skipped for symmetric or keyed parts (barrel jack, USB-C, SMA, u.FL, SW, passives, Tag-Connect). Added in addition to any native footprint marking. | |
 | Diodes/LEDs/TVS | Cathode bar on the outward side of pad 1 (KiCad `D_*` and `LED_*` footprints: pad 1 = K). No electrolytic/tantalum parts exist on this BOM; the script would add `+` at pad 1 of `CP_*` footprints. | KiCad stock libs; LED cathode vs Kingbright drawing NOT verified (`indicators.kicad_sch` note) |
 | Battery | `+` / `-` beside each pack-connector J500 pad, from the pad's net (GND = `-`). J500 pin 1 = `+VBAT` (P+), pin 2 = `GND` (P-); the Molex 39-28-1043 pin numbering is unverified (`layout-notes.md`). | PCB netlist; `power_bms.kicad_sch` |
 | Function labels | J/SW/LED/link table `LABELS` in the script, each with shorter fallbacks: J1 `5V DC IN / CENTRE + / 5V ONLY`, J2 `USB-C 5V PWR ONLY`, J3 `SWD 9151`, J32 `SWD BT840`, J33 `UART 1=GND`, J34/J35 `TC SWD/BLE DNP`, J30/J31 `PPK ... DNP`, J10 `LTE u.FL`, J11 `GNSS u.FL`, J12 `SIM`, J13 `LTE TEST DNP`, J20 `A0 CTR TWR`, J21-J23 `A1-A3 TDoA`, J500 `BATT`, SW2 `RESET`, SW11 `RESET BLE`, SW12 `USER`, D5 `CHG`, D7 `SYS`, D400 `LTE`, D401 `LINK`, R300/R302 `CUT 3V3` / `CUT VBAT`, R402-R406 `FIT`, U10 `MAG`, U11 `ACC`, H1-H4 `M3`. | A0 centre / A1-A3 outer, `Jn = An`: `uwb_array_notes.md` header; LED roles: `indicators.kicad_sch` D5 note (BQ25798 STAT: LOW = charging, HIGH = done; D4/D6 removed with the MCP73871); R300/R302 break links and PPK headers: `docs/verification-plan.md` Stage 2/3; clock links R402-R406 fitted for bring-up: verification plan Stage 5; USB-C power-only: `bay-station/README.md` |
 | DNP | `DNP` text beside DNP parts without a custom label, except 0201/0402/0603 passives (their ref is on silk, "DNP" is on the Fab layer and BOM); `--dnp-all` adds them too. | |
-| Test points, top (legacy, only while a TP is still on F.Cu) | Label from `scripts/layout/testpoint_labels.json` (<= 12 chars; falls back to the shortened net name for a TP not in the JSON) beside the pad on F.SilkS, 1.0 mm else 0.8 mm. TP designator on F.Fab, unless the label did not fit and `--tp-refs` is given. | `docs/verification-plan.md` Test-point index |
-| Test points, bottom (62 kept pads, B.Cu) | For every `TP*` footprint on the back: the JSON label on **B.SilkS, mirrored** (reads correctly with the board flipped over), 1.0 mm / 0.15 stroke only (no 0.8 mm fallback), angle 0, beside or below the pad (rings 0.1 to 3 mm), never over bottom pads / drilled pads / vias / other B silk / courtyards, 0.5 mm inside the edge (planning; checker 0.3 mm). Same obstacle hash as the top, built per side (`hashB`). A label that cannot fit is logged (`tp_label_dropped`) and `fab_checks.py` fails on it. | testpoint_labels.json; JLC page above |
+| Test points, top (legacy, only while a TP is still on F.Cu) | Label from `scripts/layout/testpoint_labels.json` (<= 12 chars; falls back to the shortened net name for a TP not in the JSON) beside the pad on F.SilkS, 24/4 mil. TP designator on F.Fab, unless the label did not fit and `--tp-refs` is given. | `docs/verification-plan.md` Test-point index |
+| Test points, bottom (62 kept pads, B.Cu) | For every `TP*` footprint on the back: the JSON label on **B.SilkS, mirrored** (reads correctly with the board flipped over), 24/4 mil only, angle 0, beside or below the pad (rings 0.1 to 3 mm), never over bottom pads / drilled pads / vias / other B silk / courtyards, 0.5 mm inside the edge (planning; checker 0.3 mm). Same obstacle hash as the top, built per side (`hashB`). A label that cannot fit is logged (`tp_label_dropped`) and `fab_checks.py` fails on it. | testpoint_labels.json; JLC page above |
 | Test points, bottom designators | `TPnnn` on **B.Fab** (mirrored), never on silk; the function label identifies the pad and the test-point index maps label to designator. | request |
-| Bottom row legends | One legend per function group of the JSON (`POWER`, `GND`, `CLOCK`, `SPI`, `A0 TDoA`, `A1 TDoA`, `A2 TDoA`, `A3 TDoA`, `HOST`, `SENSORS`, `MODEM`) on B.SilkS, mirrored, 1.5 mm / 0.2 stroke else 1.0 / 0.15, as close as fits to the union of the row's pads and labels. Placed after the pad labels, so a legend gives way to labels, never the reverse. | request |
+| Bottom row legends | One legend per function group of the JSON (`POWER`, `GND`, `CLOCK`, `SPI`, `A0 TDoA`, `A1 TDoA`, `A2 TDoA`, `A3 TDoA`, `HOST`, `SENSORS`, `MODEM`) on B.SilkS, mirrored, 1.0 mm / 0.15 stroke else 24/4 mil, as close as fits to the union of the row's pads and labels. Placed after the pad labels, so a legend gives way to labels, never the reverse. | request |
 | RF | `UWB CH5 6.5GHz` near the SMA group (6489.6 MHz, rounded). | CLAUDE.md |
 | Magnetometer | `MAG: NO FERROUS / >10mA KEEP OFF` beside U10. ST's wording is "keep currents higher than 10 mA a few millimeters away" (IIS2MDC DocID030986 Rev 1 s5.2, quoted in `orientation.kicad_sch`). No ring radius is drawn because ST gives no number. | |
 | BLE keep-out | Dashed outline of the BT840 antenna region (footprint-local y < -1.5 mm, Fanstel BT840 footprint description, datasheet Ver 1.15 p.16) with `BLE ANT / NO METAL / KEEP OUT`. Dashes that would hit pads or other silk are dropped. Footprint-internal rule areas (e.g. SIM, u.FL) larger than 4 x 1.5 mm get `NO METAL / KEEP OUT` text too. | footprint file |
-| Board text | `UWB RESCUE LOCATOR / BAY STATION`, `REV -   YYYY-MM-DD` (placeholder, edit by hand), `github.com/Lucas-Poulos /uwb-rescue-locator`, `PROTOTYPE / NOT CERTIFIED`, in free space near the board corners. Size is derived from the outline (1.0 mm below ~45 mm board height, growing to 1.6 mm, title 1.4x up to 2.2 mm) with the fixed 1.0 / 0.8 mm fallbacks; the station arrow and sensor glyphs are fixed-size footprints searched for over the whole `Edge.Cuts` extent. Nothing depends on a particular outline size. | request; git remote |
+| Board text | `UWB RESCUE LOCATOR / BAY STATION`, `REV -   YYYY-MM-DD` (placeholder, edit by hand), `github.com/Lucas-Poulos /uwb-rescue-locator`, `PROTOTYPE / NOT CERTIFIED`, in free space near the board corners. Size is derived from the outline (1.0 mm below ~45 mm board height, growing to 1.6 mm, title 1.4x up to 2.2 mm) with the 24/4 mil fallback; the station arrow and sensor glyphs are fixed-size footprints searched for over the whole `Edge.Cuts` extent. Nothing depends on a particular outline size. | request; git remote |
 | Fiducials / holes | Courtyard and mask opening are obstacles; refs placed outside; holes labelled `M3`. FID1-FID3 and H1-H4 are on the Mechanical sheet. | `bay-station/README.md` |
 
 Obstacles considered by the placer: every pad (with mask expansion), vias,
@@ -97,10 +101,23 @@ silk touching pads is counted separately (`native_silk_pad`) because the script
 does not edit library geometry.
 `fab_checks.py` works on a scratch copy with the three silk DRC rules forced to
 warning, reports `silk_over_copper` / `silk_overlap` / `silk_edge_clearance`,
-lists references without readable silk, checks B.SilkS (every text >= 1.0 mm high / 0.15 stroke, mirrored flag set, not over bottom pads or vias; every JSON test point on the bottom has its label within 12 mm; `--require-bottom` fails if a kept TP is still on the top), requires a non-empty `B_Silkscreen` Gerber (draw operations present) when B.SilkS items exist, and dry-runs Gerber + drill + position
+lists references without readable silk, checks B.SilkS (every text >= 0.6096 mm high / 0.1016 stroke, mirrored flag set, not over bottom pads or vias; every JSON test point on the bottom has its label within 12 mm; `--require-bottom` fails if a kept TP is still on the top), requires a non-empty `B_Silkscreen` Gerber (draw operations present) when B.SilkS items exist, and dry-runs Gerber + drill + position
 export (nothing written in the repo).
 
+## Result on the placement-v2 board (2026-12-24, 24/4 mil text)
+
+Run in place on `bay-station.kicad_pcb` (placement v2 plus the user's first hand fanout at U20; no outline
+yet, so text blocks are kept within the part bounding box + 3 mm and edge clearance is not enforced). 327
+references on F.SilkS, 3 on F.Fab (C108, C126, C218: no conflict-free spot), 28 values on silk, 34 function
+labels, 28 pin-1 dots, 6 cathode bars, 61 bottom test-pad labels + 11 row legends; the U10 axes glyph was
+dropped (no free spot within 14 mm). Own checker 0 / 0 / 0 / 0; DRC `silk_overlap`, `silk_over_copper` and
+`silk_edge_clearance` all **0** (they were 199 / 199 / 0 with the footprints' default 1.0 mm text);
+`fab_checks.py`: 0 references below spec, bottom silk 0 problems, Gerber/drill/pos export OK. Tracks, vias,
+zones and footprint positions were compared before/after: unchanged. Re-run after the outline is drawn.
+
 ## Test results (scratch arrangements, `scripts/layout/test_arrangements.py`)
+
+Run 2026-11-18 at the old 1.0 mm / 0.15 text (with a 0.8 mm fallback); kept as a record.
 
 Stand-ins for the real placement (shelf-packed, not a layout), kicad-cli 10.0.5:
 
@@ -150,7 +167,8 @@ The dense placed board (T) is the worst case: the 128 x 68 top side leaves 108 p
 * D5 `CHG` wording comes from the BQ25798 STAT behaviour (SLUSDV2C s7.3.11.1, Table 7-11): LED on (STAT low) = charging, off = done. D4 and D6 were removed with the MCP73871 charger.
 * BT840 antenna region is taken from the footprint description; keep clear of copper below it per Fanstel datasheet p.16 (not re-read here).
 * JLCPCB silk-to-edge and silk-to-hole minima are not published on the capabilities page; 0.5 mm edge margin is this project's choice.
-* Text at 0.8 mm is below JLC's 1.0 mm height minimum; `fab_checks.py` lists every such reference.
+* 24/4 mil text is below JLCPCB's published 1.0 mm / 0.15 mm; chosen from the user's experience with JLCPCB.
+  Confirm at order time if their DFM flags it.
 * Bottom placement is a stand-in; real rows, pitch and via/track clearance under the labels are the placement script's job. The bottom label planner only avoids obstacles, it does not move test points.
 * Mirrored-text orientation was checked in the 3D bottom render, not against a fab preview. B.SilkS text uses angle 0 only.
 * U23 (eSIM placeholder) has no pad named 1, so it gets no pin-1 dot.

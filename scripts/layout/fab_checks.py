@@ -8,12 +8,12 @@
    silk_edge_clearance forced to "warning" in the COPY's .kicad_pro (the repo
    project may have them ignored), reporting the three counts.
 2. List of footprints without readable reference silk (hidden, not on F.SilkS,
-   below JLCPCB's 1.0 mm / 0.15 mm minimum, or upside-down angle).
+   below the project's 24 mil / 4 mil (0.6096 / 0.1016 mm) spec, or upside-down angle).
 3. Gerber + drill + position-file export dry-run into the scratch dir; fails if a
    plot is missing or empty.  Nothing is written inside the repo (kicad-cli drops
    .rpt files in its cwd, so it is always run from the scratch directory).
 
-4. Bottom side (B.SilkS): every text is >= 1.0 mm high / 0.15 mm stroke, has the mirrored flag set, and does
+4. Bottom side (B.SilkS): every text is >= 0.6096 mm high / 0.1016 mm stroke, has the mirrored flag set, and does
    not touch a bottom-layer pad, drilled pad or via; every test point in testpoint_labels.json that sits on
    the bottom has its label on B.SilkS next to it (TPs still on the top are checked for an F.SilkS label;
    --require-bottom makes a TP left on the top a failure).  The B_Silkscreen Gerber must be non-empty (it must
@@ -38,7 +38,7 @@ from pcbnew import ToMM, FromMM, F_SilkS, B_SilkS, F_Cu, B_Cu
 KICAD_CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 if not os.path.exists(KICAD_CLI):
     KICAD_CLI = shutil.which("kicad-cli") or "kicad-cli"
-JLC_MIN_H, JLC_MIN_W = 1.0, 0.15
+JLC_MIN_H, JLC_MIN_W = 0.6096, 0.1016   # project spec 24 mil / 4 mil (2026-12-24); JLC's page lists 1.0 / 0.15
 TP_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "testpoint_labels.json")
 SILK_RULES = ("silk_over_copper", "silk_overlap", "silk_edge_clearance")
 
@@ -142,7 +142,7 @@ def bottom_silk_checks(pcb, require_bottom=False):
         name = txt.replace("\n", "/")
         h, w = ToMM(t.GetTextHeight()), ToMM(t.GetTextThickness())
         if h < JLC_MIN_H - 1e-6 or w < JLC_MIN_W - 1e-6:
-            problems.append("B.SilkS '%s' (%s): %.2f mm high / %.2f stroke is below JLC minimum" % (name, owner, h, w))
+            problems.append("B.SilkS '%s' (%s): %.2f mm high / %.2f stroke is below the 24/4 mil spec" % (name, owner, h, w))
         if not t.IsMirrored():
             problems.append("B.SilkS '%s' (%s): mirrored flag not set (would read backwards from the bottom)" % (name, owner))
         sh = t.GetEffectiveTextShape()
@@ -234,7 +234,7 @@ def main():
         bad = readable_refs(pcb)
         small = [x for x in bad if x[1].startswith("below JLC")]
         none = [x for x in bad if not x[1].startswith("below JLC")]
-        print("refs on silk but below JLC 1.0 mm text-height minimum (0.8 mm fallback): %d" % len(small))
+        print("refs on silk but below the 0.6096 mm / 0.1016 mm spec: %d" % len(small))
         print("refs without readable silk (hidden / on Fab / bad angle): %d" % len(none))
         for ref, why in none[:400]:
             print("  %s: %s" % (ref, why))

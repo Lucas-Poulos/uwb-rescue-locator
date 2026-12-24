@@ -190,7 +190,8 @@ SMA J20-J23 are edge launch on the footprint's pad-1 axis; their origin is the b
 ## DRC (`kicad-cli pcb drc --schematic-parity`, run from a scratch directory, 2026-12-24)
 
 420 violations, 499 unconnected (no routing), schematic parity 0. By type: silk_overlap 199 and
-silk_over_copper 199 (reference text; the silk script owns these), solder_mask_bridge 20 (J24-J27, the
+silk_over_copper 199 (reference text at the footprints' default size; **0 of each after the 24/4 mil silk pass
+of 2026-12-24**), solder_mask_bridge 20 (J24-J27, the
 MS-156C3 mask opening, expected), invalid_outline 1 (no outline yet, deliberate), lib_footprint_mismatch 1
 (U20, present on the previous board as well). **No courtyard, clearance, shorting, hole or edge errors.**
 The last committed placement had 474, including 12 courtyard overlaps and 16 shorting items.
@@ -212,8 +213,8 @@ The last committed placement had 474, including 12 courtyard overlaps and 16 sho
 9. **L1 is 27.9 mm from U10** against a 25 mm guideline; little margin.
 10. **The 12 mm switcher-to-GNSS keep-away** and the magnetometer distances are engineering guidance.
 11. **Test-pad arrangement** (under-pin vs labelled rows) is undecided.
-12. Silkscreen has not been re-run for v2 (`silkscreen.py`); `fanout.py` was written for the old board and has
-    not been checked against the v2 rings.
+12. Silkscreen was re-run on v2 at 24/4 mil on 2026-12-24 (`silkscreen-notes.md`); re-run once the outline exists.
+    `fanout.py` was written for the old board and has not been checked against the v2 rings.
 
 Images (`docs/images/`, from `render_v2.py`): `bay-station-placement.png` (whole board, all non-GND
 ratsnest), `bay-station-uwb-clock-ratsnest.png` (UWB block: UWB, clock and RF nets),
