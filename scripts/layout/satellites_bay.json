@@ -911,6 +911,78 @@
   "priority": 2,
   "role": "bulk"
  },
+ "C600": {
+  "after": "C601",
+  "note": "PA VCC2 4.7uF bulk, beside the 1nF",
+  "owner": "U80",
+  "pin": "2",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C601": {
+  "after": null,
+  "note": "PA VCC2 1nF C0G RF bypass at pin 2 (QM14070 EVB C6)",
+  "owner": "U80",
+  "pin": "2",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C602": {
+  "after": "C603",
+  "note": "PA VCC1 4.7uF bulk, beside the 1nF",
+  "owner": "U80",
+  "pin": "3",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C603": {
+  "after": null,
+  "note": "PA VCC1 1nF C0G RF bypass at pin 3",
+  "owner": "U80",
+  "pin": "3",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C604": {
+  "after": "U88",
+  "note": "LDO CIN 1uF at IN pins 1/3",
+  "owner": "U84",
+  "pin": "1",
+  "priority": 2,
+  "role": "decap"
+ },
+ "C605": {
+  "after": "U88",
+  "note": "LDO COUT 1uF at OUT pin 5",
+  "owner": "U84",
+  "pin": "1",
+  "priority": 2,
+  "role": "decap"
+ },
+ "C606": {
+  "after": "C607",
+  "note": "LNA VDD 100nF X7R (QM14068 C2)",
+  "owner": "U84",
+  "pin": "1",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C607": {
+  "after": null,
+  "note": "LNA VDD 100pF C0G at pin 1 (QM14068 C1)",
+  "owner": "U84",
+  "pin": "1",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C608": {
+  "after": null,
+  "note": "27pF AGC edge cap at pin 8 (400-500 ns rise time)",
+  "owner": "U80",
+  "pin": "8",
+  "priority": 1,
+  "role": "filter"
+ },
  "C61": {
   "after": null,
   "note": "VTX_D 220nF decoupling only",
@@ -918,6 +990,78 @@
   "pin": "27",
   "priority": 1,
   "role": "decap"
+ },
+ "C610": {
+  "after": "C611",
+  "note": "PA VCC2 4.7uF bulk, beside the 1nF",
+  "owner": "U81",
+  "pin": "2",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C611": {
+  "after": null,
+  "note": "PA VCC2 1nF C0G RF bypass at pin 2 (QM14070 EVB C6)",
+  "owner": "U81",
+  "pin": "2",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C612": {
+  "after": "C613",
+  "note": "PA VCC1 4.7uF bulk, beside the 1nF",
+  "owner": "U81",
+  "pin": "3",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C613": {
+  "after": null,
+  "note": "PA VCC1 1nF C0G RF bypass at pin 3",
+  "owner": "U81",
+  "pin": "3",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C614": {
+  "after": "U89",
+  "note": "LDO CIN 1uF at IN pins 1/3",
+  "owner": "U85",
+  "pin": "1",
+  "priority": 2,
+  "role": "decap"
+ },
+ "C615": {
+  "after": "U89",
+  "note": "LDO COUT 1uF at OUT pin 5",
+  "owner": "U85",
+  "pin": "1",
+  "priority": 2,
+  "role": "decap"
+ },
+ "C616": {
+  "after": "C617",
+  "note": "LNA VDD 100nF X7R (QM14068 C2)",
+  "owner": "U85",
+  "pin": "1",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C617": {
+  "after": null,
+  "note": "LNA VDD 100pF C0G at pin 1 (QM14068 C1)",
+  "owner": "U85",
+  "pin": "1",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C618": {
+  "after": null,
+  "note": "27pF AGC edge cap at pin 8 (400-500 ns rise time)",
+  "owner": "U81",
+  "pin": "8",
+  "priority": 1,
+  "role": "filter"
  },
  "C62": {
   "after": null,
@@ -927,6 +1071,78 @@
   "priority": 1,
   "role": "decap"
  },
+ "C620": {
+  "after": "C621",
+  "note": "PA VCC2 4.7uF bulk, beside the 1nF",
+  "owner": "U82",
+  "pin": "2",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C621": {
+  "after": null,
+  "note": "PA VCC2 1nF C0G RF bypass at pin 2 (QM14070 EVB C6)",
+  "owner": "U82",
+  "pin": "2",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C622": {
+  "after": "C623",
+  "note": "PA VCC1 4.7uF bulk, beside the 1nF",
+  "owner": "U82",
+  "pin": "3",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C623": {
+  "after": null,
+  "note": "PA VCC1 1nF C0G RF bypass at pin 3",
+  "owner": "U82",
+  "pin": "3",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C624": {
+  "after": "U90",
+  "note": "LDO CIN 1uF at IN pins 1/3",
+  "owner": "U86",
+  "pin": "1",
+  "priority": 2,
+  "role": "decap"
+ },
+ "C625": {
+  "after": "U90",
+  "note": "LDO COUT 1uF at OUT pin 5",
+  "owner": "U86",
+  "pin": "1",
+  "priority": 2,
+  "role": "decap"
+ },
+ "C626": {
+  "after": "C627",
+  "note": "LNA VDD 100nF X7R (QM14068 C2)",
+  "owner": "U86",
+  "pin": "1",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C627": {
+  "after": null,
+  "note": "LNA VDD 100pF C0G at pin 1 (QM14068 C1)",
+  "owner": "U86",
+  "pin": "1",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C628": {
+  "after": null,
+  "note": "27pF AGC edge cap at pin 8 (400-500 ns rise time)",
+  "owner": "U82",
+  "pin": "8",
+  "priority": 1,
+  "role": "filter"
+ },
  "C63": {
   "after": null,
   "note": "2pF series on RF1, first in chain",
@@ -934,6 +1150,78 @@
   "pin": "18",
   "priority": 1,
   "role": "rf_chain"
+ },
+ "C630": {
+  "after": "C631",
+  "note": "PA VCC2 4.7uF bulk, beside the 1nF",
+  "owner": "U83",
+  "pin": "2",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C631": {
+  "after": null,
+  "note": "PA VCC2 1nF C0G RF bypass at pin 2 (QM14070 EVB C6)",
+  "owner": "U83",
+  "pin": "2",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C632": {
+  "after": "C633",
+  "note": "PA VCC1 4.7uF bulk, beside the 1nF",
+  "owner": "U83",
+  "pin": "3",
+  "priority": 2,
+  "role": "bulk"
+ },
+ "C633": {
+  "after": null,
+  "note": "PA VCC1 1nF C0G RF bypass at pin 3",
+  "owner": "U83",
+  "pin": "3",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C634": {
+  "after": "U91",
+  "note": "LDO CIN 1uF at IN pins 1/3",
+  "owner": "U87",
+  "pin": "1",
+  "priority": 2,
+  "role": "decap"
+ },
+ "C635": {
+  "after": "U91",
+  "note": "LDO COUT 1uF at OUT pin 5",
+  "owner": "U87",
+  "pin": "1",
+  "priority": 2,
+  "role": "decap"
+ },
+ "C636": {
+  "after": "C637",
+  "note": "LNA VDD 100nF X7R (QM14068 C2)",
+  "owner": "U87",
+  "pin": "1",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C637": {
+  "after": null,
+  "note": "LNA VDD 100pF C0G at pin 1 (QM14068 C1)",
+  "owner": "U87",
+  "pin": "1",
+  "priority": 1,
+  "role": "decap"
+ },
+ "C638": {
+  "after": null,
+  "note": "27pF AGC edge cap at pin 8 (400-500 ns rise time)",
+  "owner": "U83",
+  "pin": "8",
+  "priority": 1,
+  "role": "filter"
  },
  "C64": {
   "after": null,
@@ -2169,6 +2457,198 @@
   "priority": 2,
   "role": "pulldown"
  },
+ "R600": {
+  "after": "C600",
+  "note": "+3V3 -> +3V3_PA 0R link, PA current-measure point",
+  "owner": "U80",
+  "pin": "2",
+  "priority": 3,
+  "role": "series"
+ },
+ "R601": {
+  "after": "R603",
+  "note": "AGC divider top 12k from GPIO4/EXTPA",
+  "owner": "U80",
+  "pin": "8",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R602": {
+  "after": "R601",
+  "note": "DNP EXTTXE alternative to R6x1",
+  "owner": "U80",
+  "pin": "8",
+  "priority": 3,
+  "role": "strap"
+ },
+ "R603": {
+  "after": "C608",
+  "note": "AGC divider bottom 15k",
+  "owner": "U80",
+  "pin": "8",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R604": {
+  "after": "R605",
+  "note": "VCTRL divider top 12k from GPIO6/EXTRXE",
+  "owner": "U84",
+  "pin": "8",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R605": {
+  "after": null,
+  "note": "VCTRL divider bottom 15k at pin 8",
+  "owner": "U84",
+  "pin": "8",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R610": {
+  "after": "C610",
+  "note": "+3V3 -> +3V3_PA 0R link, PA current-measure point",
+  "owner": "U81",
+  "pin": "2",
+  "priority": 3,
+  "role": "series"
+ },
+ "R611": {
+  "after": "R613",
+  "note": "AGC divider top 12k from GPIO4/EXTPA",
+  "owner": "U81",
+  "pin": "8",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R612": {
+  "after": "R611",
+  "note": "DNP EXTTXE alternative to R6x1",
+  "owner": "U81",
+  "pin": "8",
+  "priority": 3,
+  "role": "strap"
+ },
+ "R613": {
+  "after": "C618",
+  "note": "AGC divider bottom 15k",
+  "owner": "U81",
+  "pin": "8",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R614": {
+  "after": "R615",
+  "note": "VCTRL divider top 12k from GPIO6/EXTRXE",
+  "owner": "U85",
+  "pin": "8",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R615": {
+  "after": null,
+  "note": "VCTRL divider bottom 15k at pin 8",
+  "owner": "U85",
+  "pin": "8",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R620": {
+  "after": "C620",
+  "note": "+3V3 -> +3V3_PA 0R link, PA current-measure point",
+  "owner": "U82",
+  "pin": "2",
+  "priority": 3,
+  "role": "series"
+ },
+ "R621": {
+  "after": "R623",
+  "note": "AGC divider top 12k from GPIO4/EXTPA",
+  "owner": "U82",
+  "pin": "8",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R622": {
+  "after": "R621",
+  "note": "DNP EXTTXE alternative to R6x1",
+  "owner": "U82",
+  "pin": "8",
+  "priority": 3,
+  "role": "strap"
+ },
+ "R623": {
+  "after": "C628",
+  "note": "AGC divider bottom 15k",
+  "owner": "U82",
+  "pin": "8",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R624": {
+  "after": "R625",
+  "note": "VCTRL divider top 12k from GPIO6/EXTRXE",
+  "owner": "U86",
+  "pin": "8",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R625": {
+  "after": null,
+  "note": "VCTRL divider bottom 15k at pin 8",
+  "owner": "U86",
+  "pin": "8",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R630": {
+  "after": "C630",
+  "note": "+3V3 -> +3V3_PA 0R link, PA current-measure point",
+  "owner": "U83",
+  "pin": "2",
+  "priority": 3,
+  "role": "series"
+ },
+ "R631": {
+  "after": "R633",
+  "note": "AGC divider top 12k from GPIO4/EXTPA",
+  "owner": "U83",
+  "pin": "8",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R632": {
+  "after": "R631",
+  "note": "DNP EXTTXE alternative to R6x1",
+  "owner": "U83",
+  "pin": "8",
+  "priority": 3,
+  "role": "strap"
+ },
+ "R633": {
+  "after": "C638",
+  "note": "AGC divider bottom 15k",
+  "owner": "U83",
+  "pin": "8",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R634": {
+  "after": "R635",
+  "note": "VCTRL divider top 12k from GPIO6/EXTRXE",
+  "owner": "U87",
+  "pin": "8",
+  "priority": 2,
+  "role": "divider"
+ },
+ "R635": {
+  "after": null,
+  "note": "VCTRL divider bottom 15k at pin 8",
+  "owner": "U87",
+  "pin": "8",
+  "priority": 2,
+  "role": "divider"
+ },
  "R7": {
   "after": null,
   "note": "CC2 Rd 5.1k to GND at receptacle",
@@ -2192,6 +2672,38 @@
   "pin": "6",
   "priority": 2,
   "role": "feedback"
+ },
+ "U88": {
+  "after": "C606",
+  "note": "TPS7A0218 1.8 V LDO for the LNA",
+  "owner": "U84",
+  "pin": "1",
+  "priority": 2,
+  "role": "other"
+ },
+ "U89": {
+  "after": "C616",
+  "note": "TPS7A0218 1.8 V LDO for the LNA",
+  "owner": "U85",
+  "pin": "1",
+  "priority": 2,
+  "role": "other"
+ },
+ "U90": {
+  "after": "C626",
+  "note": "TPS7A0218 1.8 V LDO for the LNA",
+  "owner": "U86",
+  "pin": "1",
+  "priority": 2,
+  "role": "other"
+ },
+ "U91": {
+  "after": "C636",
+  "note": "TPS7A0218 1.8 V LDO for the LNA",
+  "owner": "U87",
+  "pin": "1",
+  "priority": 2,
+  "role": "other"
  },
  "Y1": {
   "after": null,

@@ -635,6 +635,11 @@ def add_marker(c, name, cx, cy, deg, owner_ref):
     f.SetOrientationDegrees(deg)
     f.Reference().SetVisible(False)
     f.Value().SetVisible(False)
+    # silkscreen-only: no symbol, so mark it board-only (else DRC parity reports it as an extra footprint and
+    # Update PCB from Schematic deletes it), and keep it out of the BOM / position files
+    f.SetBoardOnly(True)
+    f.SetExcludedFromBOM(True)
+    f.SetExcludedFromPosFiles(True)
     c.b.Add(f)
     for g in f.GraphicalItems():
         if g.GetClass() == "PCB_TEXT" and g.GetLayer() == F_SilkS:
